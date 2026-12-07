@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "jest --detectOpenHandles --forceExit",
-    "test:ci": "jest --detectOpenHandles --forceExit --ci",
+    "test": "jest --detectOpenHandles --forceExit --testPathIgnorePatterns=tests/billing/cryptoPayment.test.js && node --test tests/billing/cryptoPayment.test.js",
+    "test:ci": "jest --detectOpenHandles --forceExit --ci --testPathIgnorePatterns=tests/billing/cryptoPayment.test.js && node --test tests/billing/cryptoPayment.test.js",
     "test:security": "jest --detectOpenHandles --forceExit --runInBand tests/security/",
     "test:security:full": "node ../scripts/run-security-suite-node-entry.js",
     "check:frontend": "node scripts/check-frontend.js",
