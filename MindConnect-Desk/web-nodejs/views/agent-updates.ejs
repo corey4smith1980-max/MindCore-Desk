@@ -1,0 +1,70 @@
+<%- include('layouts/main', {
+    title: 'Agent Updates',
+    pageStyles: ['pages', 'agent-updates'],
+    pageScripts: ['agent-updates'],
+    currentPage: 'settings',
+    breadcrumb: [{ label: 'Settings', href: '/settings' }, { label: 'Agent Updates' }],
+    body: `
+        <div class="page-header">
+            <h1 class="page-title">
+                <span class="material-icons" aria-hidden="true">system_update</span>
+                Agent Updates
+            </h1>
+            <p class="page-subtitle">Publish a new build of the MindCore-Desk device app, then push it to every device. Apps read <a href="/downloads/latest.json" target="_blank" rel="noopener">/downloads/latest.json</a>; when a push is stamped and the version is newer, they download and install it automatically.</p>
+        </div>
+
+        <div class="au-page" id="au-root">
+            <p id="au-banner" class="au-banner" role="status" hidden></p>
+
+            <section class="card au-card">
+                <div class="card-header"><h2 class="card-title"><span class="material-icons" aria-hidden="true">android</span> Android &mdash; currently published</h2></div>
+                <div class="card-body">
+                    <div id="au-current" class="au-kv">Loading&hellip;</div>
+                    <div class="au-actions">
+                        <button type="button" class="btn btn-primary" id="au-push"><span class="material-icons" aria-hidden="true">send_to_mobile</span> Push to all devices</button>
+                        <button type="button" class="btn btn-secondary" id="au-refresh"><span class="material-icons" aria-hidden="true">refresh</span> Refresh</button>
+                    </div>
+                    <p class="form-hint">Push stamps a new <code>pushId</code>, <code>pushedAt</code> and <code>mandatory: true</code> into latest.json. Devices that see a new pushId and a higher versionCode download and install the build; online devices are also nudged immediately.</p>
+                </div>
+            </section>
+
+            <section class="card au-card">
+                <div class="card-header"><h2 class="card-title"><span class="material-icons" aria-hidden="true">cloud_download</span> Publish from a GitHub release</h2></div>
+                <div class="card-body">
+                    <p class="form-hint" id="au-repo"></p>
+                    <div class="table-wrapper"><table class="table au-table"><thead><tr><th>Release</th><th>Version</th><th>versionCode</th><th>Size</th><th>Published</th><th></th></tr></thead><tbody id="au-releases"><tr><td colspan="6">Loading&hellip;</td></tr></tbody></table></div>
+                    <div class="au-actions"><button type="button" class="btn btn-secondary" id="au-reload-releases"><span class="material-icons" aria-hidden="true">refresh</span> Reload releases</button></div>
+                </div>
+            </section>
+
+            <section class="card au-card">
+                <div class="card-header"><h2 class="card-title"><span class="material-icons" aria-hidden="true">upload_file</span> Upload an APK</h2></div>
+                <div class="card-body">
+                    <form id="au-upload-form" autocomplete="off">
+                        <div class="form-group"><label for="au-file">APK file</label><input type="file" id="au-file" class="form-input" accept=".apk,application/vnd.android.package-archive" required></div>
+                        <div class="form-group"><label for="au-changelog">Changelog (optional)</label><textarea id="au-changelog" class="form-input" rows="2" maxlength="2000" placeholder="What changed in this build"></textarea></div>
+                        <div class="au-actions"><button type="submit" class="btn btn-primary" id="au-upload-btn"><span class="material-icons" aria-hidden="true">publish</span> Upload and publish</button></div>
+                        <p class="form-hint">The server reads the version from the APK itself, stores it in the downloads folder, and records its sha256 and size. It must be the same app package as the published build.</p>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card au-card">
+                <div class="card-header"><h2 class="card-title"><span class="material-icons" aria-hidden="true">devices</span> Platforms</h2></div>
+                <div class="card-body">
+                    <div class="au-platforms">
+                        <div class="au-plat"><strong>Android</strong> <span class="au-pill au-pill-ok">live</span><div class="form-hint" id="au-android-url"></div></div>
+                        <div class="au-plat" id="au-ios"><strong>iOS</strong> <span class="au-pill au-pill-off">not available yet</span><div class="form-hint" id="au-ios-detail">Slot reserved for <code>/downloads/ios/latest.json</code>. Nothing is published for iOS.</div></div>
+                    </div>
+                    <label class="au-switch"><input type="checkbox" id="au-autosync"> Automatically publish newer GitHub releases (never downgrades, never pushes)</label>
+                    <p class="form-hint" id="au-lastsync"></p>
+                </div>
+            </section>
+
+            <section class="card au-card">
+                <div class="card-header"><h2 class="card-title"><span class="material-icons" aria-hidden="true">history</span> Recent update activity</h2></div>
+                <div class="card-body"><ul id="au-audit" class="au-audit"><li>Loading&hellip;</li></ul></div>
+            </section>
+        </div>
+    `
+}) %>

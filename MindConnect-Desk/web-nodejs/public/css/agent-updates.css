@@ -1,0 +1,24 @@
+.au-page { display: grid; gap: 16px; max-width: 1000px; }
+.au-card .card-body { padding: 16px 20px; }
+.au-kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 14px; }
+.au-kv dt, .au-kv .k { opacity: .65; }
+.au-kv .v { word-break: break-all; }
+.au-kv code { font-size: 12px; }
+.au-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.au-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+.au-banner { padding: 10px 14px; border-radius: 8px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
+.au-banner.err { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.45); }
+.au-banner.warn { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.45); }
+.au-table td, .au-table th { white-space: nowrap; }
+.au-table td:first-child { white-space: normal; word-break: break-all; }
+.au-pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+.au-pill-ok { background: rgba(34,197,94,.18); color: #4ade80; }
+.au-pill-off { background: rgba(148,163,184,.18); color: #94a3b8; }
+.au-pill-warn { background: rgba(245,158,11,.18); color: #fbbf24; }
+.au-platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.au-plat { padding: 12px 14px; border: 1px solid rgba(148,163,184,.25); border-radius: 8px; }
+.au-switch { display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
+.au-audit { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.au-audit li { padding: 6px 0; border-bottom: 1px solid rgba(148,163,184,.15); }
+.au-audit .t { opacity: .6; margin-right: 8px; font-size: 12px; }
+@media (max-width: 640px) { .au-kv { grid-template-columns: 1fr; } .au-table { font-size: 12px; } }

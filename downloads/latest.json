@@ -1,0 +1,13 @@
+{
+  "versionCode": 731,
+  "versionName": "4.0.9",
+  "apkUrl": "https://mindcore.network/downloads/MindCore-Desk-4.0.9-arm64-v8a-debug.apk",
+  "sha256": "1c5b214b4f812988083c73024a76f607c72f5b04c2788926b97fb02dcaf4eca1",
+  "changelog": "MindCore-Desk 4.0.9: remote screen sessions now prompt for capture permission instead of closing immediately; in-app update from https://mindcore.network/downloads/latest.json; donation wallet addresses included.",
+  "size": 215790556,
+  "publishedAt": "2026-12-07T00:04:21Z",
+  "filename": "MindCore-Desk-4.0.9-arm64-v8a-debug.apk",
+  "pushId": "5c93b297-30fe-4649-a4ef-e90055fe220a",
+  "pushedAt": "2026-12-07T03:18:59.983Z",
+  "mandatory": true
+}
