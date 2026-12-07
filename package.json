@@ -4,12 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node run-mindconnect-desk.mjs",
-    "start": "node run-mindconnect-desk.mjs",
-    "build": "node --check run-mindconnect-desk.mjs",
-    "preview": "node run-mindconnect-desk.mjs",
+    "dev": "node run-mindcore-desk.mjs",
+    "start": "node run-mindcore-desk.mjs",
+    "build": "node --check run-mindcore-desk.mjs",
+    "preview": "node run-mindcore-desk.mjs",
     "clean": "rm -rf runtime-data",
-    "lint": "node --check run-mindconnect-desk.mjs"
+    "lint": "node --check run-mindcore-desk.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

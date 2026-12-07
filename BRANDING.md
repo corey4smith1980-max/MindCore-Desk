@@ -1,16 +1,32 @@
 # MindCore-Desk branding
 
-Product name: **MindCore-Desk**
-Domain: **mindcore.network**
-Android applicationId: **network.mindcore.desk**
-Android label: **MindCore-Desk**
+| Item | Value |
+|------|--------|
+| Product name | **MindCore-Desk** |
+| Domain | **mindcore.network** |
+| Support | **support@mindcore.network** |
+| Android applicationId | **network.mindcore.desk** |
+| Android label | **MindCore-Desk** |
+| Founder | Corey Smith |
 
-## Installer / APK
+## Source tree names
 
-- Keep only the two newest APKs on the server under `downloads/`.
-- Build APKs with applicationId `network.mindcore.desk` and label MindCore-Desk.
-- Icons: use `plainweb-dist/mindcore-desk-icon.png` and `mindcore-desk-logo.png`.
+Legacy upstream folder names were renamed:
 
-## Source layout
+| Old | New |
+|-----|-----|
+| MindConnect-Desk | mindcore-desk |
+| betterdesk-server | mindcore-desk-server |
+| plain-app | mindcore-android |
+| plain-web | mindcore-web |
+| plain-core | mindcore-core |
+| plainweb-dist | mindcore-web-dist |
+| betterdesk.sh | mindcore-desk.sh |
 
-Some internal directory names (`plain-app`, `betterdesk-server`, protocol `.proto` packages) remain for build and wire-protocol compatibility. User-facing UI, docs, and package metadata use MindCore-Desk.
+Wire-protocol identifiers inside some `.proto` files may still use historical package names for client interoperability.
+
+## Assets
+
+- `docs/assets/readme/hero-banner.png`
+- `mindcore-web-dist/mindcore-desk-icon.png`
+- `mindcore-web-dist/mindcore-desk-logo.png`

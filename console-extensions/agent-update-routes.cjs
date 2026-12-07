@@ -4,8 +4,8 @@
 /**
  * Agent Updates — admin web panel + API for publishing / pushing app builds.
  *
- *  - Android: /opt/mindconnect-desk-live/downloads/latest.json (+ the APKs next to it)
- *  - iOS: /opt/mindconnect-desk-live/downloads/ios/latest.json (slot only; nothing is
+ *  - Android: /opt/mindcore-desk-live/downloads/latest.json (+ the APKs next to it)
+ *  - iOS: /opt/mindcore-desk-live/downloads/ios/latest.json (slot only; nothing is
  *    published or faked until an iOS build exists)
  *
  * Admin-only (session + requireAdmin; CSRF is enforced globally in server.js).
@@ -20,13 +20,13 @@ const router = express.Router();
 const { readApkManifest } = require('./apk-manifest.cjs');
 
 const DOWNLOADS_DIR = process.env.MINDCORE_DOWNLOADS_DIR
-    || '/opt/mindconnect-desk-live/downloads';
+    || '/opt/mindcore-desk-live/downloads';
 const PUBLIC_BASE = process.env.MINDCORE_PUBLIC_BASE || 'https://mindcore.network';
 const GITHUB_REPO = process.env.MINDCORE_APK_GITHUB_REPO || 'corey4smith1980-max/MindConnect-Client';
 const TOKEN_FILE = process.env.MINDCORE_PUBLISH_TOKEN_FILE
-    || '/opt/mindconnect-desk-live/runtime-data/agent-update-token';
+    || '/opt/mindcore-desk-live/runtime-data/agent-update-token';
 const SETTINGS_FILE = process.env.MINDCORE_AGENT_UPDATE_SETTINGS
-    || '/opt/mindconnect-desk-live/runtime-data/agent-update-settings.json';
+    || '/opt/mindcore-desk-live/runtime-data/agent-update-settings.json';
 const MAX_APK_BYTES = 600 * 1024 * 1024;
 const APK_NAME_RE = /^MindCore-Desk-[A-Za-z0-9._+-]+\.apk$/;
 const UPLOAD_TMP = '.uploads-tmp';
@@ -96,7 +96,7 @@ function tokenOk(req) {
 function loadAuth() {
     const candidates = [
         path.join(process.cwd(), 'middleware/auth'),
-        '/opt/mindconnect-desk-live/MindConnect-Desk/web-nodejs/middleware/auth',
+        '/opt/mindcore-desk-live/mindcore-desk/web-nodejs/middleware/auth',
     ];
     for (const c of candidates) { try { return require(c); } catch (_) {} }
     return {};
@@ -104,7 +104,7 @@ function loadAuth() {
 function loadDb() {
     const candidates = [
         path.join(process.cwd(), 'services/database'),
-        '/opt/mindconnect-desk-live/MindConnect-Desk/web-nodejs/services/database',
+        '/opt/mindcore-desk-live/mindcore-desk/web-nodejs/services/database',
     ];
     for (const c of candidates) { try { return require(c); } catch (_) {} }
     return null;
@@ -505,7 +505,7 @@ router.post('/api/agent-updates/sync-github', requireAdminOrToken, async (req, r
 
 // Upload an APK (admin session only). multipart/form-data: apk (file), changelog?, confirmDowngrade?
 let multer = null;
-try { multer = require('/opt/mindconnect-desk-live/MindConnect-Desk/web-nodejs/node_modules/multer'); } catch (_) {}
+try { multer = require('/opt/mindcore-desk-live/mindcore-desk/web-nodejs/node_modules/multer'); } catch (_) {}
 router.post('/api/agent-updates/upload', adminOnly, (req, res, next) => {
     if (!multer) return res.status(501).json({ success: false, error: 'upload_unavailable' });
     const dir = path.join(downloadsDir(), UPLOAD_TMP);

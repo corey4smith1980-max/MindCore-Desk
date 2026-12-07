@@ -1,7 +1,7 @@
 node_modules/
 **/node_modules/
-plain-web/node_modules/
-plain-web/dist/
+mindcore-web/node_modules/
+mindcore-web/dist/
 **/dist/
 MindCore-Desk/
 bin/
@@ -11,13 +11,13 @@ runtime-data/
 .env.local
 **/.env.local
 public/*.zip
-plain-app/.gradle/
-plain-app/**/build/
-plain-app/local.properties
-plain-app/screenshots/
-plain-app/fastlane/
-plain-app/**/*.apk
-plain-app/**/*.aab
+mindcore-android/.gradle/
+mindcore-android/**/build/
+mindcore-android/local.properties
+mindcore-android/screenshots/
+mindcore-android/fastlane/
+mindcore-android/**/*.apk
+mindcore-android/**/*.aab
 
 # GitHub 100MB limit
 downloads/*.apk
