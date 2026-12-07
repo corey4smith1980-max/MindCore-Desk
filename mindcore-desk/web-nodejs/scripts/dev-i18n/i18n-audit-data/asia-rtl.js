@@ -2338,7 +2338,7 @@ const _ar = {
     connection_section: 'اتصال الخادم',
     server_host: 'عنوان الخادم العام',
     server_host_placeholder: 'support.example.com أو 203.0.113.10',
-    server_host_hint: 'اسم النطاق أو IP العام الذي يصل من خلاله المستخدمون النهائيون إلى خادم MindCore-Desk. يُستمد المنفذ من تكوين وحدة التحكم.',
+    server_host_hint: 'اسم النطاق أو IP العام الذي يصل من خلاله المستخدمون النهائيون إلى خادم MindCoreDesk. يُستمد المنفذ من تكوين وحدة التحكم.',
     use_https: 'استخدام HTTPS / WSS (موصى به)',
     enrollment_token: 'تسجيل الأجهزة',
     enrollment_token_pending: 'لكل جهاز بعد الموافقة',

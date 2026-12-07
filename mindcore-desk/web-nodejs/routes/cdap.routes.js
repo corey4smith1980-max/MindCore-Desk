@@ -8,7 +8,7 @@ const express = require('express');
 const router = express.Router();
 const { assertSafeApiId } = require('../lib/goApiPath');
 const { requireAuth, requirePermission } = require('../middleware/auth');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const restartCoordinator = require('../services/restartCoordinator');
 
 // ── Page Routes ──────────────────────────────────────────────────────────
@@ -62,7 +62,7 @@ router.get('/cdap/devices/:id', requireAuth, (req, res) => {
 
 // ── API Routes ───────────────────────────────────────────────────────────
 
-// Unwrap the { success, data } envelope returned by mindcore-deskApi helpers
+// Unwrap the { success, data } envelope returned by mindcoreDeskApi helpers
 // so that the CDAP frontend receives the flat Go server response it expects.
 function unwrap(result) {
     return (result && result.success && result.data) ? result.data : result;
@@ -74,7 +74,7 @@ function unwrap(result) {
  */
 router.get('/api/cdap/status', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getCDAPStatus();
+        const result = await mindcoreDeskApi.getCDAPStatus();
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ enabled: false, error: 'Failed to get CDAP status' });
@@ -87,7 +87,7 @@ router.get('/api/cdap/status', requireAuth, async (req, res) => {
  */
 router.get('/api/cdap/devices', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getCDAPDevices();
+        const result = await mindcoreDeskApi.getCDAPDevices();
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ devices: [], error: 'Failed to list CDAP devices' });
@@ -100,7 +100,7 @@ router.get('/api/cdap/devices', requireAuth, async (req, res) => {
  */
 router.get('/api/cdap/devices/:id', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getCDAPDeviceInfo(req.params.id);
+        const result = await mindcoreDeskApi.getCDAPDeviceInfo(req.params.id);
         if (result && result.success && result.data) {
             return res.json(unwrap(result));
         }
@@ -108,7 +108,7 @@ router.get('/api/cdap/devices/:id', requireAuth, async (req, res) => {
         // Offline / never-registered CDAP devices still have an enrolled peer
         // record. Return what the console knows so the detail page can show
         // name, last seen, and online/offline instead of hanging on Loading.
-        const peer = await mindcore-deskApi.getPeer(req.params.id);
+        const peer = await mindcoreDeskApi.getPeer(req.params.id);
         if (peer) {
             return res.json({
                 id: peer.id,
@@ -136,7 +136,7 @@ router.get('/api/cdap/devices/:id', requireAuth, async (req, res) => {
  */
 router.get('/api/cdap/devices/:id/manifest', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getCDAPDeviceManifest(req.params.id);
+        const result = await mindcoreDeskApi.getCDAPDeviceManifest(req.params.id);
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ error: 'Failed to get CDAP device manifest' });
@@ -149,7 +149,7 @@ router.get('/api/cdap/devices/:id/manifest', requireAuth, async (req, res) => {
  */
 router.get('/api/cdap/devices/:id/state', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getCDAPDeviceState(req.params.id);
+        const result = await mindcoreDeskApi.getCDAPDeviceState(req.params.id);
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ error: 'Failed to get CDAP device state' });
@@ -169,7 +169,7 @@ router.post('/api/cdap/devices/:id/command', requireAuth, requirePermission('cda
             return res.status(400).json({ error: 'widget_id and action are required' });
         }
 
-        const result = await mindcore-deskApi.sendCDAPCommand(
+        const result = await mindcoreDeskApi.sendCDAPCommand(
             req.params.id,
             widget_id,
             action,
@@ -193,11 +193,11 @@ router.post('/api/cdap/toggle', requireAuth, requirePermission('server.config'),
         if (typeof enabled !== 'boolean') {
             return res.status(400).json({ success: false, error: 'enabled must be a boolean' });
         }
-        const previous = await mindcore-deskApi.getConfig('cdap_enabled');
+        const previous = await mindcoreDeskApi.getConfig('cdap_enabled');
         if (!previous.success) {
             return res.status(500).json({ success: false, error: previous.error || 'Failed to read CDAP setting' });
         }
-        await mindcore-deskApi.setConfig('cdap_enabled', enabled ? 'Y' : 'N');
+        await mindcoreDeskApi.setConfig('cdap_enabled', enabled ? 'Y' : 'N');
         const restartRequired = restartCoordinator.registerChange(req, {
             key: 'cdap-enabled',
             label: req.t('cdap.devices_title'),
@@ -221,7 +221,7 @@ router.post('/api/cdap/toggle', requireAuth, requirePermission('server.config'),
  */
 router.get('/api/cdap/alerts', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getCDAPAlerts(req.query.device_id);
+        const result = await mindcoreDeskApi.getCDAPAlerts(req.query.device_id);
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ alerts: [], total: 0, error: 'Failed to get CDAP alerts' });
@@ -234,7 +234,7 @@ router.get('/api/cdap/alerts', requireAuth, async (req, res) => {
  */
 router.get('/api/cdap/devices/:id/linked', requireAuth, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getLinkedPeers(req.params.id);
+        const result = await mindcoreDeskApi.getLinkedPeers(req.params.id);
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ error: 'Failed to get linked devices' });
@@ -252,7 +252,7 @@ router.post('/api/cdap/devices/:id/link', requireAuth, requirePermission('cdap.c
         if (linked_peer_id === undefined) {
             return res.status(400).json({ error: 'linked_peer_id is required' });
         }
-        const result = await mindcore-deskApi.linkDevice(req.params.id, linked_peer_id);
+        const result = await mindcoreDeskApi.linkDevice(req.params.id, linked_peer_id);
         res.json(unwrap(result));
     } catch (err) {
         res.status(500).json({ error: 'Failed to link device' });

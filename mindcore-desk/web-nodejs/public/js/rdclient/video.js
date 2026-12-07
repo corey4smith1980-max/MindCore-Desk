@@ -550,7 +550,7 @@ class RDVideo {
 
             // Periodic diagnostics (every 5 seconds, debug only)
             const now = performance.now();
-            if (typeof window !== 'undefined' && window.MindCore-Desk && window.MindCore-Desk.debugRelay === true) {
+            if (typeof window !== 'undefined' && window.MindCoreDesk && window.MindCoreDesk.debugRelay === true) {
                 if (!this._lastDiagTime || now - this._lastDiagTime > 5000) {
                     this._lastDiagTime = now;
                     let bufInfo = 'none';

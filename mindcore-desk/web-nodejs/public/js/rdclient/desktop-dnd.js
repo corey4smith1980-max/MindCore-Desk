@@ -29,7 +29,7 @@
     }
 
     function debugLog() {
-        if (window.MindCore-Desk && window.MindCore-Desk.debugRelay) {
+        if (window.MindCoreDesk && window.MindCoreDesk.debugRelay) {
             console.log.apply(console, ['[RDDesktopDnd]'].concat(Array.prototype.slice.call(arguments)));
         }
     }

@@ -24,7 +24,7 @@
     const statAccepted = document.getElementById('stat-accepted');
     const statResolved = document.getElementById('stat-resolved');
 
-    const csrfToken = window.MindCore-Desk?.csrfToken || '';
+    const csrfToken = window.MindCoreDesk?.csrfToken || '';
 
     // ---- Helpers ----
 

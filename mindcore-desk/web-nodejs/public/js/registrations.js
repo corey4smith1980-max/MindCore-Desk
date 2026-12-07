@@ -5,16 +5,16 @@
 (function () {
     'use strict';
 
-    const _ = window.MindCore-Desk?.translations
+    const _ = window.MindCoreDesk?.translations
         ? (key) => {
             const keys = key.split('.');
-            let val = window.MindCore-Desk.translations;
+            let val = window.MindCoreDesk.translations;
             for (const k of keys) { val = val?.[k]; }
             return val || key;
         }
         : (key) => key;
 
-    const csrfToken = window.MindCore-Desk?.csrfToken || '';
+    const csrfToken = window.MindCoreDesk?.csrfToken || '';
 
     // State
     let currentStatus = '';
@@ -648,8 +648,8 @@
 
     function showToast(message, type) {
         // Use MindCore-Desk notification system if available
-        if (window.MindCore-Desk?.notify) {
-            window.MindCore-Desk.notify(message, type);
+        if (window.MindCoreDesk?.notify) {
+            window.MindCoreDesk.notify(message, type);
             return;
         }
         // Fallback: use toast container

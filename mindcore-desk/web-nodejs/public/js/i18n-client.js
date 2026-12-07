@@ -5,10 +5,10 @@
 (function() {
     'use strict';
     
-    const translations = window.MindCore-Desk?.translations || {};
-    const currentLang = window.MindCore-Desk?.lang || 'en';
-    const availableLanguages = Array.isArray(window.MindCore-Desk?.availableLanguages)
-        ? window.MindCore-Desk.availableLanguages
+    const translations = window.MindCoreDesk?.translations || {};
+    const currentLang = window.MindCoreDesk?.lang || 'en';
+    const availableLanguages = Array.isArray(window.MindCoreDesk?.availableLanguages)
+        ? window.MindCoreDesk.availableLanguages
         : [];
     const availableLanguageCodes = new Set(availableLanguages.map(lang => lang.code));
 
@@ -22,9 +22,9 @@
 
     try {
         const savedLang = localStorage.getItem('mindcore-desk_lang');
-        const accountLang = window.MindCore-Desk?.user?.preferred_language;
+        const accountLang = window.MindCoreDesk?.user?.preferred_language;
         if (savedLang && savedLang !== currentLang && isSupportedLanguage(savedLang) && !hasCookieLanguage() && !accountLang) {
-            window.__mindcore-deskPendingLanguageRestore = savedLang;
+            window.__mindcoreDeskPendingLanguageRestore = savedLang;
         } else if (currentLang) {
             localStorage.setItem('mindcore-desk_lang', currentLang);
         }
@@ -107,9 +107,9 @@
         });
     });
 
-    if (window.__mindcore-deskPendingLanguageRestore) {
-        const langToRestore = window.__mindcore-deskPendingLanguageRestore;
-        delete window.__mindcore-deskPendingLanguageRestore;
+    if (window.__mindcoreDeskPendingLanguageRestore) {
+        const langToRestore = window.__mindcoreDeskPendingLanguageRestore;
+        delete window.__mindcoreDeskPendingLanguageRestore;
         window.changeLanguage(langToRestore);
     }
     

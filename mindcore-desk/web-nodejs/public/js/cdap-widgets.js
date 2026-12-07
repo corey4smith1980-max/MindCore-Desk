@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    const __ = window.MindCore-Desk?.translations || {};
+    const __ = window.MindCoreDesk?.translations || {};
     const t = (key) => {
         const parts = key.split('.');
         let val = __;
@@ -30,7 +30,7 @@
     let lastDeviceInfo = null;
     let emptyStateVisible = false;
 
-    // CDAP routes unwrap the { success, data } envelope that mindcore-deskApi.wrap()
+    // CDAP routes unwrap the { success, data } envelope that mindcoreDeskApi.wrap()
     // adds, while some other console APIs still return the envelope. Accept both.
     function payload(json) {
         if (!json || typeof json !== 'object') return null;
@@ -99,7 +99,7 @@
         try {
             const res = await fetch(`/api/devices/${encodeURIComponent(deviceId)}`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
             });
             if (!res.ok) return null;
             const data = await res.json();
@@ -127,7 +127,7 @@
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
             });
             const data = await res.json().catch(() => null);
             info = payload(data);
@@ -269,11 +269,11 @@
             const [manifestRes, stateRes] = await Promise.all([
                 fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/manifest`, {
                     credentials: 'same-origin',
-                    headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                    headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
                 }),
                 fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/state`, {
                     credentials: 'same-origin',
-                    headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                    headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
                 })
             ]);
 
@@ -710,7 +710,7 @@
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/state`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1324,7 +1324,7 @@
     async function pollAlerts() {
         try {
             const res = await fetch(`/api/cdap/alerts?device_id=${encodeURIComponent(deviceId)}`, {
-                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1375,7 +1375,7 @@
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/linked`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCoreDesk?.csrfToken || '' }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1435,7 +1435,7 @@
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
-                            'X-CSRF-Token': window.MindCore-Desk?.csrfToken || ''
+                            'X-CSRF-Token': window.MindCoreDesk?.csrfToken || ''
                         },
                         body: JSON.stringify({ linked_peer_id: '' })
                     });
@@ -1458,7 +1458,7 @@
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-Token': window.MindCore-Desk?.csrfToken || ''
+                        'X-CSRF-Token': window.MindCoreDesk?.csrfToken || ''
                     },
                     body: JSON.stringify({ linked_peer_id: deviceId })
                 });

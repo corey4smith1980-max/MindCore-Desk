@@ -51,7 +51,7 @@ function parseBundleBranding(raw) {
 }
 
 /** True for template-generator (v2) rows; false for leftover pre-migration pages. */
-function isMindCore-DeskSupportBundle(row) {
+function isMindCoreDeskSupportBundle(row) {
     const branding = parseBundleBranding(row?.branding);
     return branding.sku === 'mindcore-desk-support'
         || branding.generator_kind === 'mindcore-desk-support'
@@ -73,7 +73,7 @@ module.exports = {
     QUEUED_BUILD_STATUSES,
     normalizeProductType,
     isProductType,
-    isMindCore-DeskSupportBundle,
+    isMindCoreDeskSupportBundle,
     isQueuedBuildStatus,
     normalizeBuildStatus,
 };

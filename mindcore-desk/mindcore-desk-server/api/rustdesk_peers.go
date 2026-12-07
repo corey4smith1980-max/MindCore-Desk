@@ -12,11 +12,11 @@ import (
 	"github.com/unitronix/mindcore-desk-server/db"
 )
 
-// loadMindCore-DeskPeerByID loads peers for MindCore-Desk group/peer APIs.
+// loadMindCoreDeskPeerByID loads peers for MindCore-Desk group/peer APIs.
 // allowedIDs is non-nil when the role is limited to address-book inventory.
-func (s *Server) loadMindCore-DeskPeerByID(username, role string) (peerByID map[string]*db.Peer, allowedIDs map[string]bool) {
+func (s *Server) loadMindCoreDeskPeerByID(username, role string) (peerByID map[string]*db.Peer, allowedIDs map[string]bool) {
 	peerByID = make(map[string]*db.Peer)
-	if !canBrowseMindCore-DeskInventory(role) {
+	if !canBrowseMindCoreDeskInventory(role) {
 		allowedIDs = s.addressBookPeerIDs(username)
 		if len(allowedIDs) == 0 {
 			return peerByID, allowedIDs
@@ -52,8 +52,8 @@ func (s *Server) loadMindCore-DeskPeerByID(username, role string) (peerByID map[
 	return peerByID, nil
 }
 
-// buildMindCore-DeskPeerList mirrors web-nodejs getMindCore-DeskPeerList (folders, groups, tags, ACL).
-func (s *Server) buildMindCore-DeskPeerList(r *http.Request) ([]map[string]any, int) {
+// buildMindCoreDeskPeerList mirrors web-nodejs getMindCoreDeskPeerList (folders, groups, tags, ACL).
+func (s *Server) buildMindCoreDeskPeerList(r *http.Request) ([]map[string]any, int) {
 	username := getUsernameFromCtx(r)
 	role := getRoleFromCtx(r)
 	if username == "" || role == auth.RolePro || !auth.RoleHasPermission(role, auth.PermDeviceView) {
@@ -66,8 +66,8 @@ func (s *Server) buildMindCore-DeskPeerList(r *http.Request) ([]map[string]any, 
 	}
 
 	var allowedIDs map[string]bool
-	peerByID, allowedIDs := s.loadMindCore-DeskPeerByID(username, role)
-	if !canBrowseMindCore-DeskInventory(role) && len(allowedIDs) == 0 {
+	peerByID, allowedIDs := s.loadMindCoreDeskPeerByID(username, role)
+	if !canBrowseMindCoreDeskInventory(role) && len(allowedIDs) == 0 {
 		return nil, 0
 	}
 
@@ -92,7 +92,7 @@ func (s *Server) buildMindCore-DeskPeerList(r *http.Request) ([]map[string]any, 
 	}
 
 	visiblePeer := s.rustDeskVisiblePeerSet(user, role, peerByID)
-	if !canBrowseMindCore-DeskInventory(role) {
+	if !canBrowseMindCoreDeskInventory(role) {
 		filtered := make(map[string]*db.Peer, len(allowedIDs))
 		for id := range allowedIDs {
 			if p, ok := peerByID[id]; ok {
@@ -112,11 +112,11 @@ func (s *Server) buildMindCore-DeskPeerList(r *http.Request) ([]map[string]any, 
 		peerByID = filtered
 	}
 
-	params := parseMindCore-DeskPeerListParams(r)
-	peerByID = filterPeersByMindCore-DeskParams(s, peerByID, folderAssignments, params, user, role)
+	params := parseMindCoreDeskPeerListParams(r)
+	peerByID = filterPeersByMindCoreDeskParams(s, peerByID, folderAssignments, params, user, role)
 
-	deviceGroups := s.buildMindCore-DeskDeviceGroupsFromContext(user, role, peerByID, folderAssignments)
-	manualGroupNames := buildMindCore-DeskPeerManualGroupNames(deviceGroups)
+	deviceGroups := s.buildMindCoreDeskDeviceGroupsFromContext(user, role, peerByID, folderAssignments)
+	manualGroupNames := buildMindCoreDeskPeerManualGroupNames(deviceGroups)
 
 	abPeerMap := s.loadAddressBookPeerMap(username)
 
@@ -147,7 +147,7 @@ func (s *Server) buildMindCore-DeskPeerList(r *http.Request) ([]map[string]any, 
 	return result, total
 }
 
-func canBrowseMindCore-DeskInventory(role string) bool {
+func canBrowseMindCoreDeskInventory(role string) bool {
 	return role != auth.RolePro && auth.RoleHasPermission(role, auth.PermDeviceView)
 }
 
@@ -201,7 +201,7 @@ type rustDeskPeerListParams struct {
 	tags     []string
 }
 
-func parseMindCore-DeskPeerListParams(r *http.Request) rustDeskPeerListParams {
+func parseMindCoreDeskPeerListParams(r *http.Request) rustDeskPeerListParams {
 	params := rustDeskPeerListParams{
 		page:     1,
 		pageSize: 100,
@@ -303,7 +303,7 @@ func splitQueryTags(values ...string) []string {
 	return out
 }
 
-func filterPeersByMindCore-DeskParams(
+func filterPeersByMindCoreDeskParams(
 	s *Server,
 	peerByID map[string]*db.Peer,
 	assignments map[string]int64,
@@ -321,7 +321,7 @@ func filterPeersByMindCore-DeskParams(
 		return out
 	}
 	if params.groupRef != "" {
-		groups := s.buildMindCore-DeskDeviceGroupsFromContext(user, role, peerByID, assignments)
+		groups := s.buildMindCoreDeskDeviceGroupsFromContext(user, role, peerByID, assignments)
 		ref := strings.TrimSpace(params.groupRef)
 		refLower := strings.ToLower(ref)
 		for _, g := range groups {
@@ -467,7 +467,7 @@ func (s *Server) syncServerTagsIntoAddressBook(data string, r *http.Request, use
 		ab["peers"] = []any{}
 	}
 
-	serverTags := s.collectMindCore-DeskTags(r, username, role)
+	serverTags := s.collectMindCoreDeskTags(r, username, role)
 	if len(serverTags) == 0 {
 		out, err := json.Marshal(ab)
 		if err != nil {
@@ -519,8 +519,8 @@ func (s *Server) syncServerTagsIntoAddressBook(data string, r *http.Request, use
 	return string(out)
 }
 
-// collectMindCore-DeskTags returns address-book + server peer tags (not group/folder names).
-func (s *Server) collectMindCore-DeskTags(r *http.Request, username string, role string) []string {
+// collectMindCoreDeskTags returns address-book + server peer tags (not group/folder names).
+func (s *Server) collectMindCoreDeskTags(r *http.Request, username string, role string) []string {
 	data, err := s.db.GetAddressBook(username, "legacy")
 	if err != nil {
 		data = "{}"
@@ -545,7 +545,7 @@ func (s *Server) collectMindCore-DeskTags(r *http.Request, username string, role
 		seen[strings.ToLower(strings.TrimSpace(tag))] = true
 	}
 
-	peerByID, _ := s.loadMindCore-DeskPeerByID(username, role)
+	peerByID, _ := s.loadMindCoreDeskPeerByID(username, role)
 	user := s.rustDeskUserForGroups(r, username, role)
 	visible := s.rustDeskVisiblePeerSet(user, role, peerByID)
 	for id, p := range peerByID {

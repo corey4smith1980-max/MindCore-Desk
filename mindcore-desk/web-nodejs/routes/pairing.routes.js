@@ -13,7 +13,7 @@
 const express = require('express');
 const router = express.Router();
 const { requireAuth, requirePermission } = require('../middleware/auth');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const db = require('../services/database');
 
 const jsonBody = express.json({ limit: '4kb' });
@@ -45,7 +45,7 @@ router.get(
     requireAuth,
     requirePermission('enrollment.approve'),
     async (req, res) => {
-        const result = await mindcore-deskApi.listPairingCodes();
+        const result = await mindcoreDeskApi.listPairingCodes();
         if (!result.success) {
             return res.status(502).json({ success: false, error: result.error || 'upstream_error' });
         }
@@ -61,7 +61,7 @@ router.post(
     jsonBody,
     async (req, res) => {
         const label = String((req.body && req.body.label) || '').trim().slice(0, 64);
-        const result = await mindcore-deskApi.createPairingCode(label);
+        const result = await mindcoreDeskApi.createPairingCode(label);
         if (!result.success) {
             return res.status(502).json({ success: false, error: result.error || 'upstream_error' });
         }
@@ -98,7 +98,7 @@ router.delete(
         if (!/^[a-f0-9]{8,32}$/i.test(id)) {
             return res.status(400).json({ success: false, error: 'invalid_id' });
         }
-        const result = await mindcore-deskApi.revokePairingCode(id);
+        const result = await mindcoreDeskApi.revokePairingCode(id);
         if (!result.success) {
             const status = result.status === 404 ? 404 : 502;
             return res.status(status).json({ success: false, error: result.error || 'upstream_error' });

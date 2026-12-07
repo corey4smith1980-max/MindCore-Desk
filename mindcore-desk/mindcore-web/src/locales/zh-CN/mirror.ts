@@ -25,7 +25,7 @@ export default {
   nav_home: '主页',
   nav_recents: '最近任务',
   nav_lock_screen: '锁屏',
-  accessibility_service_required: '远程控制需要在手机上开启无障碍服务，以便MindCore-Desk注入触摸和导航事件。',
+  accessibility_service_required: '远程控制需要在手机上开启无障碍服务，以便MindCoreDesk注入触摸和导航事件。',
   accessibility_step_1: '打开手机「设置 > 无障碍」。',
   accessibility_step_2: '在服务列表中找到「MindCore-Desk」。',
   accessibility_step_3: '打开开关并确认权限。',

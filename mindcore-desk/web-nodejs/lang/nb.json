@@ -207,7 +207,7 @@
     "system_attention": "Krever oppmerksomhet",
     "config_not_ready": "Klientkonfigurasjonen er ikke klar ennå.",
     "client_config_qr_title": "MindCore-Desk-konfigurasjons-QR",
-    "client_config_qr_hint": "Skann med MindCore-Desk. På Android/iOS 1.4.9+ aktiver innebygd allow-deep-link-server-settings, eller bruk Copy deploy string → Network → Import Server Config.",
+    "client_config_qr_hint": "Skann med MindCoreDesk. På Android/iOS 1.4.9+ aktiver innebygd allow-deep-link-server-settings, eller bruk Copy deploy string → Network → Import Server Config.",
     "client_server_host_label": "Klient-serveradresse",
     "client_server_host_placeholder": "f.eks. 203.0.113.10 eller desk.example.com",
     "client_server_host_hint": "Adresse MindCore-Desk-klienter bruker for denne serveren. Endre når panel-URL avviker fra klient-IP/DNS. Separate domener: Innstillinger → Offentlige klient-endepunkter.",
@@ -4815,7 +4815,7 @@
     }
   },
   "client_branding": {
-    "subtitle": "White-label for MindCore-Desk desktop clients and a compatible subset for MindCore-Desk.",
+    "subtitle": "White-label for MindCore-Desk desktop clients and a compatible subset for MindCoreDesk.",
     "form_title": "Client Branding profile",
     "hint": "Saved to the MindCore-Desk (Go) server. MindCore-Desk clients fetch full branding automatically; stock MindCore-Desk receives only a safe subset via heartbeat.",
     "company_name": "Company name",

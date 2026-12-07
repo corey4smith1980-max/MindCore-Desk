@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestMindCore-DeskDesktopManifestCapabilitiesAreAccepted(t *testing.T) {
+func TestMindCoreDeskDesktopManifestCapabilitiesAreAccepted(t *testing.T) {
 	manifest := &Manifest{
 		ManifestVersion: "1.0",
 		Device: ManifestDevice{

@@ -237,7 +237,7 @@
         else greetingKey = 'dashboard.greeting_evening';
         
         // Get username from global config
-        const username = window.MindCore-Desk?.user?.username || 'Admin';
+        const username = window.MindCoreDesk?.user?.username || 'Admin';
         
         const greeting = _(greetingKey);
         el.textContent = greeting.replace('{name}', username);
@@ -1161,8 +1161,8 @@ Start-Process -FilePath $MindCore-Desk -ArgumentList @('--config', $CfgString) -
         return d.innerHTML;
     }
 
-    window.MindCore-DeskPanelMounts = window.MindCore-DeskPanelMounts || {};
-    window.MindCore-DeskPanelMounts.dashboard = {
+    window.MindCoreDeskPanelMounts = window.MindCoreDeskPanelMounts || {};
+    window.MindCoreDeskPanelMounts.dashboard = {
         mount: init,
         destroy: destroy,
         refresh: loadOverview

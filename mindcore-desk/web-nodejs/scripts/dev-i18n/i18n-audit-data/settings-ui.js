@@ -59,7 +59,7 @@ module.exports = {
         connection_restart_title: 'Uložit a restartovat server?',
         connection_restart: 'Uložit nastavení a restartovat server MindCore-Desk? Aktivní relace se mohou krátce odpojit.',
         enrollment_mode_title: 'Změnit režim registrace?',
-        enrollment_mode: 'Přepnout registraci na „{mode}“? Ovlivní registraci nových klientů MindCore-Desk.',
+        enrollment_mode: 'Přepnout registraci na „{mode}“? Ovlivní registraci nových klientů MindCoreDesk.',
         ldap_enable_title: 'Povolit LDAP?',
         ldap_enable: 'Povolit přihlášení přes LDAP / Active Directory?',
         ldap_save_title: 'Uložit nastavení LDAP?',

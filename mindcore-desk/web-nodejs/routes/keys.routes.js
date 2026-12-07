@@ -10,7 +10,7 @@ const { requireAuth } = require('../middleware/auth');
 
 function resolveClientEndpoints(req) {
     const queryHost = typeof req.query.host === 'string' ? req.query.host : '';
-    return clientConfigHost.resolveMindCore-DeskEndpoints(req, queryHost);
+    return clientConfigHost.resolveMindCoreDeskEndpoints(req, queryHost);
 }
 
 function buildServerInfoPayload(req) {

@@ -17,8 +17,8 @@ type rustDeskGroup struct {
 	peerIDs []string
 }
 
-// buildMindCore-DeskDeviceGroups returns panel device groups + folders for /api/group (not peer tags).
-func (s *Server) buildMindCore-DeskDeviceGroups(r *http.Request) []rustDeskGroup {
+// buildMindCoreDeskDeviceGroups returns panel device groups + folders for /api/group (not peer tags).
+func (s *Server) buildMindCoreDeskDeviceGroups(r *http.Request) []rustDeskGroup {
 	username := getUsernameFromCtx(r)
 	role := getRoleFromCtx(r)
 	if username == "" {
@@ -33,7 +33,7 @@ func (s *Server) buildMindCore-DeskDeviceGroups(r *http.Request) []rustDeskGroup
 		return nil
 	}
 
-	peerByID, _ := s.loadMindCore-DeskPeerByID(username, role)
+	peerByID, _ := s.loadMindCoreDeskPeerByID(username, role)
 
 	assignments := map[string]int64{}
 	if s.panelStore != nil {
@@ -42,10 +42,10 @@ func (s *Server) buildMindCore-DeskDeviceGroups(r *http.Request) []rustDeskGroup
 		}
 	}
 
-	return s.buildMindCore-DeskDeviceGroupsFromContext(user, role, peerByID, assignments)
+	return s.buildMindCoreDeskDeviceGroupsFromContext(user, role, peerByID, assignments)
 }
 
-func (s *Server) buildMindCore-DeskDeviceGroupsFromContext(
+func (s *Server) buildMindCoreDeskDeviceGroupsFromContext(
 	user *db.User,
 	role string,
 	peerByID map[string]*db.Peer,
@@ -331,9 +331,9 @@ func isFolderGroupGUID(guid string) bool {
 	return strings.HasPrefix(strings.ToLower(strings.TrimSpace(guid)), "folder_")
 }
 
-// buildMindCore-DeskPeerManualGroupNames maps peer IDs to panel device-group names.
+// buildMindCoreDeskPeerManualGroupNames maps peer IDs to panel device-group names.
 // MindCore-Desk desktop filters Available Devices by exact device_group_name match.
-func buildMindCore-DeskPeerManualGroupNames(groups []rustDeskGroup) map[string]string {
+func buildMindCoreDeskPeerManualGroupNames(groups []rustDeskGroup) map[string]string {
 	out := make(map[string]string)
 	for _, g := range groups {
 		if isFolderGroupGUID(g.guid) {

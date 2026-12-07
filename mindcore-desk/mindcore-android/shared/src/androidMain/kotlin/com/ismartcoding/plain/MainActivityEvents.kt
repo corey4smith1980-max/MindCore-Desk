@@ -40,9 +40,9 @@ internal fun MainActivity.initEvents() {
                 is PermissionsResultEvent -> {
                     if (event.map[Permission.POST_NOTIFICATIONS.toSysPermission()] == true) {
                         HttpServerForegroundService.start(this@initEvents, refreshNotification = true)
-                        com.ismartcoding.plain.agent.MindCore-DeskAgentService.start(this@initEvents)
+                        com.ismartcoding.plain.agent.MindCoreDeskAgentService.start(this@initEvents)
                     }
-                    com.ismartcoding.plain.agent.MindCore-DeskCdapAgent.refreshPermissions(this@initEvents)
+                    com.ismartcoding.plain.agent.MindCoreDeskCdapAgent.refreshPermissions(this@initEvents)
                 }
             }
         }

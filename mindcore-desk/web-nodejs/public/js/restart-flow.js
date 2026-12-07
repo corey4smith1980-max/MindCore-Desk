@@ -202,8 +202,8 @@
                 showFailure(pending, result.error);
                 return;
             }
-            window.MindCore-Desk = window.MindCore-Desk || {};
-            window.MindCore-Desk.consoleRestarting = true;
+            window.MindCoreDesk = window.MindCoreDesk || {};
+            window.MindCoreDesk.consoleRestarting = true;
             showProgress(pending);
             startPolling(pending.id, result.token);
         } catch (err) {
@@ -227,14 +227,14 @@
                 if (status.ready === true || status.phase === 'ready') {
                     clearInterval(pollTimer);
                     pollTimer = null;
-                    window.MindCore-Desk.consoleRestarting = false;
+                    window.MindCoreDesk.consoleRestarting = false;
                     showReady(pending);
                     return;
                 }
                 if (status.phase === 'failed') {
                     clearInterval(pollTimer);
                     pollTimer = null;
-                    window.MindCore-Desk.consoleRestarting = false;
+                    window.MindCoreDesk.consoleRestarting = false;
                     showFailure(pending, status.error);
                     return;
                 }
@@ -242,7 +242,7 @@
             if (attempts >= 90) {
                 clearInterval(pollTimer);
                 pollTimer = null;
-                window.MindCore-Desk.consoleRestarting = false;
+                window.MindCoreDesk.consoleRestarting = false;
                 showFailure(pending, t('restart_timeout', 'The restart did not become ready within the expected time.'));
             }
         }, 2000);
@@ -267,7 +267,7 @@
         } catch (_) {}
     }
 
-    window.MindCore-DeskRestart = {
+    window.MindCoreDeskRestart = {
         handle: function (item) {
             if (item?.id) showPrompt(item);
         },

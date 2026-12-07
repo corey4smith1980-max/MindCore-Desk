@@ -803,7 +803,7 @@ func TestResolveRegistrationPeerIDRedirectsSameDevice(t *testing.T) {
 	}
 }
 
-func TestTCPIDChangeEmptyPKMindCore-Desk147(t *testing.T) {
+func TestTCPIDChangeEmptyPKMindCoreDesk147(t *testing.T) {
 	srv, database := newTestSignalServer(t, config.EnrollmentModeOpen)
 
 	storedPK := bytes.Repeat([]byte{0x42}, 32)

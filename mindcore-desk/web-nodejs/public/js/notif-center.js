@@ -26,14 +26,14 @@
 
     function _(key) {
         try {
-            return (window.MindCore-Desk && window._) ? window._(key) : key;
+            return (window.MindCoreDesk && window._) ? window._(key) : key;
         } catch {
             return key;
         }
     }
 
     function csrf() {
-        return (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
+        return (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || '';
     }
 
     function formatTime(iso) {
@@ -235,8 +235,8 @@
     function toggleDropdown(open) {
         if (!dom) return;
         const isOpen = open !== undefined ? open : dom.dropdown.hidden;
-        if (isOpen && window.MindCore-Desk && typeof window.MindCore-Desk.closeAllTopbarPopovers === 'function') {
-            window.MindCore-Desk.closeAllTopbarPopovers(dom.dropdown);
+        if (isOpen && window.MindCoreDesk && typeof window.MindCoreDesk.closeAllTopbarPopovers === 'function') {
+            window.MindCoreDesk.closeAllTopbarPopovers(dom.dropdown);
         }
         dom.dropdown.hidden = !isOpen;
         dom.btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');

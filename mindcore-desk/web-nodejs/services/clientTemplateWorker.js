@@ -33,7 +33,7 @@ const {
 } = require('../lib/generatorBuildTypes');
 
 const ARTIFACT_ROOT = process.env.AGENT_ARTIFACT_DIR
-    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'agent-builds');
+    || path.join(config.dataDir || '/opt/MindCoreDeskConsole/data', 'agent-builds');
 const WORK_ROOT = path.join(
     config.dataDir || path.join(__dirname, '..', 'data'),
     'build-cache',

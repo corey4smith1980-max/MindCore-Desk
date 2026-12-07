@@ -40,11 +40,11 @@ try {
 const BUILD_USER = process.env.BUILD_USER || 'mindcore-desk';
 const BUILD_CACHE_DIR = process.env.CARGO_TARGET_DIR
     || process.env.BUILD_CACHE_DIR
-    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'build-cache');
+    || path.join(config.dataDir || '/opt/MindCoreDeskConsole/data', 'build-cache');
 const WORK_ROOT = path.join(BUILD_CACHE_DIR, 'agent-client-work');
 const AGENT_LIB_CACHE = path.join(BUILD_CACHE_DIR, 'agent-client-lib');
 const ARTIFACT_ROOT = process.env.AGENT_CLIENT_ARTIFACT_DIR
-    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'agent-client-builds');
+    || path.join(config.dataDir || '/opt/MindCoreDeskConsole/data', 'agent-client-builds');
 const POLL_INTERVAL_MS = parseInt(process.env.AGENT_CLIENT_BUILD_POLL_MS || '8000', 10);
 const BUILD_TIMEOUT_MS = parseInt(process.env.AGENT_CLIENT_BUILD_TIMEOUT_MS || (45 * 60 * 1000), 10);
 const IS_WINDOWS = process.platform === 'win32';
@@ -54,7 +54,7 @@ function _resolveSourceRoot() {
     if (process.env.AGENT_CLIENT_SOURCE_DIR) return process.env.AGENT_CLIENT_SOURCE_DIR;
     const candidates = [
         path.join(REPO_ROOT, 'mindcore-desk-agent-client'),
-        '/opt/MindCore-DeskConsole/agent-source/mindcore-desk-agent-client',
+        '/opt/MindCoreDeskConsole/agent-source/mindcore-desk-agent-client',
     ];
     for (const c of candidates) {
         if (fs.existsSync(path.join(c, 'src-tauri', 'Cargo.toml'))) return c;
@@ -66,7 +66,7 @@ function _resolveAgentLibRoot() {
     if (process.env.AGENT_LIB_DIR) return process.env.AGENT_LIB_DIR;
     const candidates = [
         path.join(REPO_ROOT, 'mindcore-desk-agent'),
-        '/opt/MindCore-DeskConsole/agent-source/mindcore-desk-agent',
+        '/opt/MindCoreDeskConsole/agent-source/mindcore-desk-agent',
     ];
     for (const c of candidates) {
         if (fs.existsSync(path.join(c, 'go.mod'))) return c;

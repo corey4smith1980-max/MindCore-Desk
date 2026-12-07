@@ -74,8 +74,8 @@
                 document.getElementById('notif-btn')?.setAttribute('aria-expanded', 'false');
             }
         }
-        window.MindCore-Desk = window.MindCore-Desk || {};
-        window.MindCore-Desk.closeAllTopbarPopovers = closeAllTopbarPopovers;
+        window.MindCoreDesk = window.MindCoreDesk || {};
+        window.MindCoreDesk.closeAllTopbarPopovers = closeAllTopbarPopovers;
 
         // Dropdowns
         document.querySelectorAll('.lang-selector').forEach(selector => {
@@ -257,11 +257,11 @@
             // The console is intentionally unavailable during an in-panel
             // restart. Do not create a burst of failed WSS handshakes while
             // systemd/NSSM is bringing the replacement process up.
-            if (window.MindCore-Desk?.consoleRestarting) return;
+            if (window.MindCoreDesk?.consoleRestarting) return;
             try {
                 ws = new WebSocket(wsUrl);
             } catch (_) {
-                if (window.MindCore-Desk?.consoleRestarting) return;
+                if (window.MindCoreDesk?.consoleRestarting) return;
                 setTimeout(connect, retryDelay);
                 retryDelay = Math.min(retryDelay * 2, 60000);
                 return;
@@ -295,13 +295,13 @@
             };
 
             ws.onclose = () => {
-                if (window.MindCore-Desk?.consoleRestarting) return;
+                if (window.MindCoreDesk?.consoleRestarting) return;
                 setTimeout(connect, retryDelay);
                 retryDelay = Math.min(retryDelay * 2, 60000);
             };
 
             ws.onerror = () => {
-                if (window.MindCore-Desk?.consoleRestarting) return;
+                if (window.MindCoreDesk?.consoleRestarting) return;
                 ws.close();
             };
         }

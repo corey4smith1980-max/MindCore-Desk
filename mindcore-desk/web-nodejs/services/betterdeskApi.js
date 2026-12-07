@@ -17,15 +17,15 @@ const { assertSafeGoApiRelativePath, assertSafeApiId } = require('../lib/goApiPa
 // Determine whether the Go API URL uses HTTPS so we only set the appropriate
 // agent. Setting httpsAgent on plain HTTP connections can trigger spurious
 // EPROTO / "wrong version number" errors on some axios/Node.js versions.
-const _isApiHttps = (config.mindcore-deskApiUrl || '').startsWith('https://');
+const _isApiHttps = (config.mindcoreDeskApiUrl || '').startsWith('https://');
 
 // Axios instance for MindCore-Desk Go API
 const apiClient = axios.create({
-    baseURL: config.mindcore-deskApiUrl,
-    timeout: config.mindcore-deskApiTimeout,
+    baseURL: config.mindcoreDeskApiUrl,
+    timeout: config.mindcoreDeskApiTimeout,
     headers: {
         'Content-Type': 'application/json',
-        'X-API-Key': config.mindcore-deskApiKey
+        'X-API-Key': config.mindcoreDeskApiKey
     },
     ...(_isApiHttps
         ? { httpsAgent: new https.Agent({ rejectUnauthorized: !config.allowSelfSignedCerts }) }
@@ -51,7 +51,7 @@ apiClient.interceptors.response.use(undefined, async (error) => {
         if (body.includes('HTTP request to an HTTPS server') || body.includes('Client sent an HTTP request')) {
             _tlsMismatchWarned = true;
             console.error('[MindCore-Desk API] ⚠ TLS MISMATCH: Go server has TLS_API=Y enabled on port ' +
-                (config.mindcore-deskApiUrl || '21121') + ' but this console connects via HTTP.');
+                (config.mindcoreDeskApiUrl || '21121') + ' but this console connects via HTTP.');
             console.error('[MindCore-Desk API]   Fix: remove TLS_API=Y from Go server environment or add -tls-api removal.');
             console.error('[MindCore-Desk API]   The API port must stay HTTP for console↔Go communication. See issue #104.');
         }
@@ -60,9 +60,9 @@ apiClient.interceptors.response.use(undefined, async (error) => {
         _keyReloaded = true;
         try {
             const fresh = fs.readFileSync(config.apiKeyPath, 'utf8').trim();
-            if (fresh && fresh !== config.mindcore-deskApiKey) {
+            if (fresh && fresh !== config.mindcoreDeskApiKey) {
                 apiClient.defaults.headers['X-API-Key'] = fresh;
-                config.mindcore-deskApiKey = fresh;
+                config.mindcoreDeskApiKey = fresh;
                 console.log('API key reloaded from', config.apiKeyPath);
                 // Retry the original request with new key
                 error.config.headers['X-API-Key'] = fresh;
@@ -1674,7 +1674,7 @@ async function proxyOIDCCallback(req, res) {
             maxRedirects: 0,
             validateStatus: () => true,
             responseType: 'arraybuffer',
-            timeout: Math.max(config.mindcore-deskApiTimeout || 15000, 30000),
+            timeout: Math.max(config.mindcoreDeskApiTimeout || 15000, 30000),
             headers: {
                 Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
             },

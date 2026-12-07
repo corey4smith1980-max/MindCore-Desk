@@ -135,9 +135,9 @@ class RDClient {
         if (arr) arr.forEach(fn => { try { fn(...args); } catch(e) { console.error(e); } });
     }
 
-    /** @returns {boolean} Verbose relay/auth logging (window.MindCore-Desk.debugRelay = true) */
+    /** @returns {boolean} Verbose relay/auth logging (window.MindCoreDesk.debugRelay = true) */
     static isRelayDebug() {
-        return typeof window !== 'undefined' && window.MindCore-Desk && window.MindCore-Desk.debugRelay === true;
+        return typeof window !== 'undefined' && window.MindCoreDesk && window.MindCoreDesk.debugRelay === true;
     }
 
     static isMobileRuntime() {

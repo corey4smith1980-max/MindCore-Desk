@@ -88,14 +88,14 @@ function buildWindowsSupportInstallerScript({ installService = false, autostart 
 
 async function writeWindowsSupportInstallers(stageDir, options = {}) {
     const script = buildWindowsSupportInstallerScript(options);
-    await fsp.writeFile(path.join(stageDir, 'Install-MindCore-Desk.ps1'), script, 'utf8');
-    await fsp.writeFile(path.join(stageDir, 'Uninstall-MindCore-Desk.ps1'), script, 'utf8');
+    await fsp.writeFile(path.join(stageDir, 'Install-MindCoreDesk.ps1'), script, 'utf8');
+    await fsp.writeFile(path.join(stageDir, 'Uninstall-MindCoreDesk.ps1'), script, 'utf8');
 }
 
 function hasWindowsSupportInstallers(stageDir) {
     return [
-        'Install-MindCore-Desk.ps1',
-        'Uninstall-MindCore-Desk.ps1',
+        'Install-MindCoreDesk.ps1',
+        'Uninstall-MindCoreDesk.ps1',
     ].every((name) => fs.existsSync(path.join(stageDir, name)));
 }
 

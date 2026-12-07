@@ -45,13 +45,13 @@ function i18nMiddleware(req, res, next) {
     // Language detection priority:
     // 1. URL query param ?lang=xx
     // 2. Authenticated user preference
-    // 3. Cookie mindcore-desk_lang
+    // 3. Cookie mindcoreDesk_lang
     // 4. Accept-Language header
     // 5. Default language
     
     let lang = req.query.lang
         || req.session?.user?.preferred_language
-        || req.cookies?.mindcore-desk_lang
+        || req.cookies?.mindcoreDesk_lang
         || parseAcceptLanguage(req.headers['accept-language'])
         || config.defaultLanguage;
     

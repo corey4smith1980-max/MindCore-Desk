@@ -7,7 +7,7 @@ const express = require('express');
 const router = express.Router();
 const { assertSafeApiId } = require('../lib/goApiPath');
 const { requireAuth, requirePermission } = require('../middleware/auth');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const { invalidateRole } = require('../services/rolePermissionService');
 
 // ── Page Route ───────────────────────────────────
@@ -30,7 +30,7 @@ router.get('/permissions', requireAuth, requirePermission('server.config'), (req
  */
 router.get('/api/panel/roles', requireAuth, requirePermission('user.view'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.listRoles();
+        const result = await mindcoreDeskApi.listRoles();
         if (!result.success) {
             return res.status(500).json({ success: false, error: result.error });
         }
@@ -47,7 +47,7 @@ router.get('/api/panel/roles', requireAuth, requirePermission('user.view'), asyn
 router.get('/api/panel/roles/:role/permissions', requireAuth, requirePermission('user.view'), async (req, res) => {
     try {
         const role = assertSafeApiId(req.params.role, 'role');
-        const result = await mindcore-deskApi.getRolePermissions(role);
+        const result = await mindcoreDeskApi.getRolePermissions(role);
         if (!result.success) {
             return res.status(500).json({ success: false, error: result.error });
         }
@@ -66,7 +66,7 @@ router.get('/api/panel/roles/:role/permissions', requireAuth, requirePermission(
  */
 router.get('/api/panel/role-permissions', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.listRolePermissionOverrides(req.query.role);
+        const result = await mindcoreDeskApi.listRolePermissionOverrides(req.query.role);
         if (!result.success) {
             return res.status(500).json({ success: false, error: result.error });
         }
@@ -88,7 +88,7 @@ router.post('/api/panel/role-permissions', requireAuth, requirePermission('serve
         }
         const safeRole = assertSafeApiId(role, 'role');
         const safePermission = assertSafeApiId(permission, 'permission');
-        const result = await mindcore-deskApi.setRolePermission(safeRole, safePermission, granted);
+        const result = await mindcoreDeskApi.setRolePermission(safeRole, safePermission, granted);
         if (!result.success) {
             return res.status(400).json({ success: false, error: result.error || 'Failed to set permission' });
         }
@@ -110,7 +110,7 @@ router.delete('/api/panel/role-permissions/:role/:permission', requireAuth, requ
     try {
         const role = assertSafeApiId(req.params.role, 'role');
         const permission = assertSafeApiId(req.params.permission, 'permission');
-        const result = await mindcore-deskApi.deleteRolePermission(role, permission);
+        const result = await mindcoreDeskApi.deleteRolePermission(role, permission);
         if (!result.success) {
             return res.status(400).json({ success: false, error: result.error || 'Failed to delete override' });
         }

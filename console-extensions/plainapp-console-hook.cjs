@@ -3,8 +3,8 @@
 const Module = require('module');
 const origRequire = Module.prototype.require;
 
-const { PLAINAPP_SECTION, PLAINAPP_PANEL_ENTRY } = require('./mindcore-desk-nav-catalog.cjs');
-const plainAppRoutes = require('./mindcore-desk-routes.cjs');
+const { PLAINAPP_SECTION, PLAINAPP_PANEL_ENTRY } = require('./plainapp-nav-catalog.cjs');
+const plainAppRoutes = require('./plainapp-routes.cjs');
 const agentUpdateRoutes = require('./agent-update-routes.cjs');
 
 function escapeHtml(s) {
@@ -15,7 +15,7 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;');
 }
 
-function buildUx35MindCore-DeskSidebarHtml(currentHref) {
+function buildUx35MindCoreDeskSidebarHtml(currentHref) {
     let lastGroup = '';
     const itemsHtml = PLAINAPP_SECTION.pages.map((p) => {
         let groupHtml = '';
@@ -73,7 +73,7 @@ Module.prototype.require = function (id) {
                                 const navStart = out.indexOf('id="ux35-sidebar-nav"');
                                 const markerIdx = out.indexOf('</nav>', navStart);
                                 if (markerIdx !== -1) {
-                                    const sectionHtml = buildUx35MindCore-DeskSidebarHtml(reqObj ? reqObj.path : '');
+                                    const sectionHtml = buildUx35MindCoreDeskSidebarHtml(reqObj ? reqObj.path : '');
                                     out = out.slice(0, markerIdx) + sectionHtml + out.slice(markerIdx);
                                 }
                             }
@@ -105,7 +105,7 @@ Module.prototype.require = function (id) {
                     };
                     return origRender.call(resObj, view, options, wrappedCb);
                 };
-                console.log('[MindCore-DeskHook] Attached global UX 3.5 sidebar injector to express.response.render');
+                console.log('[MindCoreDeskHook] Attached global UX 3.5 sidebar injector to express.response.render');
             }
 
             // 1. Hook consoleNav.js (UX 3.6 sidebar & Ctrl+K search)
@@ -113,7 +113,7 @@ Module.prototype.require = function (id) {
                 if (res && Array.isArray(res.SECTIONS)) {
                     if (!res.SECTIONS.some(s => s.id === 'mindcore-desk')) {
                         res.SECTIONS.push(PLAINAPP_SECTION);
-                        console.log('[MindCore-DeskHook] Attached MindCore-Desk Control section to consoleNav.SECTIONS');
+                        console.log('[MindCoreDeskHook] Attached MindCore-Desk Control section to consoleNav.SECTIONS');
                     }
                 }
             }
@@ -136,7 +136,7 @@ Module.prototype.require = function (id) {
                         }
                         return cat;
                     };
-                    console.log('[MindCore-DeskHook] Attached MindCore-Desk permissions to panelAccessCatalog');
+                    console.log('[MindCoreDeskHook] Attached MindCore-Desk permissions to panelAccessCatalog');
                 }
             }
 
@@ -151,7 +151,7 @@ Module.prototype.require = function (id) {
                         }
                         return origAccessAllows.apply(this, arguments);
                     };
-                    console.log('[MindCore-DeskHook] Attached MindCore-Desk access policy fallback');
+                    console.log('[MindCoreDeskHook] Attached MindCore-Desk access policy fallback');
                 }
             }
 
@@ -161,7 +161,7 @@ Module.prototype.require = function (id) {
                     if (!res.ROUTE_RULES.some(r => r.section === 'mindcore-desk')) {
                         res.ROUTE_RULES.unshift({ prefix: '/mindcore-desk', section: 'mindcore-desk' });
                         res.ROUTE_RULES.unshift({ prefix: '/api/mindcore-desk', section: 'mindcore-desk' });
-                        console.log('[MindCore-DeskHook] Attached MindCore-Desk route rules to panelAccess');
+                        console.log('[MindCoreDeskHook] Attached MindCore-Desk route rules to panelAccess');
                     }
                 }
             }
@@ -171,16 +171,16 @@ Module.prototype.require = function (id) {
                 if (res && typeof res.use === 'function') {
                     res.use('/', plainAppRoutes);
                     res.use('/', agentUpdateRoutes);
-                    console.log('[MindCore-DeskHook] Attached MindCore-Desk router to Express routes');
-                    console.log('[MindCore-DeskHook] Attached Android app-update router');
+                    console.log('[MindCoreDeskHook] Attached MindCore-Desk router to Express routes');
+                    console.log('[MindCoreDeskHook] Attached Android app-update router');
                 }
             }
         }
     } catch (err) {
-        console.error('[MindCore-DeskHook] Error applying hook to', id, err.message);
+        console.error('[MindCoreDeskHook] Error applying hook to', id, err.message);
     }
 
     return res;
 };
 
-console.log('[MindCore-DeskHook] Extension hook loaded successfully.');
+console.log('[MindCoreDeskHook] Extension hook loaded successfully.');

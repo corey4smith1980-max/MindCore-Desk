@@ -13,7 +13,7 @@
         warning: console.warn,
         info: console.info,
     };
-    const csrf = () => (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
+    const csrf = () => (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || '';
 
     const MAX_LOGO = 512 * 1024;
     const state = {

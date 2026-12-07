@@ -424,10 +424,10 @@ const ALLOWED_MINDCORE_DESK_SERVICES = new Set([
     'hbbs.service',
     'hbbr',
     'hbbr.service',
-    'MindCore-DeskServer',
-    'MindCore-DeskConsole',
-    'MindCore-DeskSignal',
-    'MindCore-DeskRelay',
+    'MindCoreDeskServer',
+    'MindCoreDeskConsole',
+    'MindCoreDeskSignal',
+    'MindCoreDeskRelay',
     // MindCore-Desk / mindcore-desk production unit (console + Go engine supervisor)
     'mindcore-desk',
     'mindcore-desk.service',
@@ -438,7 +438,7 @@ for (const extra of String(process.env.SERVER_MGMT_EXTRA_SERVICES || '').split('
     if (n && SERVICE_NAME_RE.test(n)) ALLOWED_MINDCORE_DESK_SERVICES.add(n);
 }
 
-function isAllowedMindCore-DeskService(name) {
+function isAllowedMindCoreDeskService(name) {
     return typeof name === 'string' && ALLOWED_MINDCORE_DESK_SERVICES.has(name);
 }
 
@@ -483,13 +483,13 @@ function listServices() {
         // Dedupe 'x' vs 'x.service' and keep only allowlisted product units.
         const seen = new Set();
         return svcs.filter((service) => {
-            if (!isAllowedMindCore-DeskService(service.name) && !isAllowedMindCore-DeskService(service.name.replace(/\.service$/, ''))) return false;
+            if (!isAllowedMindCoreDeskService(service.name) && !isAllowedMindCoreDeskService(service.name.replace(/\.service$/, ''))) return false;
             if (seen.has(service.name)) return false;
             seen.add(service.name);
             return true;
         });
     }
-    if (isWindows) return listServicesWindows().filter((service) => isAllowedMindCore-DeskService(service.name));
+    if (isWindows) return listServicesWindows().filter((service) => isAllowedMindCoreDeskService(service.name));
     return [];
 }
 
@@ -505,7 +505,7 @@ function isOwnUnit(name) {
 
 function controlServiceLinux(name, action) {
     if (!SERVICE_NAME_RE.test(name)) throw new Error('Invalid service name');
-    if (!isAllowedMindCore-DeskService(name)) throw new Error('Service is not allowlisted');
+    if (!isAllowedMindCoreDeskService(name)) throw new Error('Service is not allowlisted');
     if (!ALLOWED_SERVICE_ACTIONS_LINUX.has(action)) throw new Error('Action not allowed');
     const brokerService = name.replace(/\.service$/, '');
     if (action === 'restart'
@@ -545,7 +545,7 @@ function controlServiceLinux(name, action) {
 
 function controlServiceWindows(name, action) {
     if (!SERVICE_NAME_RE.test(name)) throw new Error('Invalid service name');
-    if (!isAllowedMindCore-DeskService(name)) throw new Error('Service is not allowlisted');
+    if (!isAllowedMindCoreDeskService(name)) throw new Error('Service is not allowlisted');
     if (!ALLOWED_SERVICE_ACTIONS_WINDOWS.has(action)) throw new Error('Action not allowed');
     let psAction = action === 'restart' ? 'Restart-Service' : action === 'start' ? 'Start-Service' : action === 'stop' ? 'Stop-Service' : 'Get-Service';
     return new Promise((resolve) => {
@@ -580,7 +580,7 @@ function controlService(name, action) {
 module.exports = {
     SERVICE_NAME_RE,
     ALLOWED_MINDCORE_DESK_SERVICES,
-    isAllowedMindCore-DeskService,
+    isAllowedMindCoreDeskService,
     FILE_MAX_BYTES,
     getResourceSnapshot,
     getMutableFileRoots,

@@ -4437,7 +4437,7 @@ module.exports = {
       bundle_name_hint: 'Numai pentru etichetare internă — utilizatorii finali nu îl văd.',
       connection_section: 'Conexiune server',
       server_host: 'Adresa serverului public',
-      server_host_hint: 'Numele de domeniu sau IP-ul public unde utilizatorii finali ajung la serverul dvs. MindCore-Desk.',
+      server_host_hint: 'Numele de domeniu sau IP-ul public unde utilizatorii finali ajung la serverul dvs. MindCoreDesk.',
       use_https: 'Utilizați HTTPS / WSS (recomandat)',
       enrollment_per_device: 'Per dispozitiv — aprobați în Înregistrări',
       branding_section: 'Branding',
@@ -4781,7 +4781,7 @@ module.exports = {
     device_detail: { os: 'Sistem de operare' },
     inventory: { os: 'Sistem de operare' },
     remote: {
-      cdap_fallback_hint: 'Deschideți vizualizatorul ușor de interogare JPEG care utilizează bd-signal/CDAP în loc de releul MindCore-Desk. Util dacă peer-ul este offline pe releu dar accesibil prin canalul de management agent.',
+      cdap_fallback_hint: 'Deschideți vizualizatorul ușor de interogare JPEG care utilizează bd-signal/CDAP în loc de releul MindCoreDesk. Util dacă peer-ul este offline pe releu dar accesibil prin canalul de management agent.',
     },
     cdap: {
       device_detail: 'Dispozitiv CDAP',
@@ -5243,7 +5243,7 @@ module.exports = {
       bundle_name_hint: 'Лише для внутрішнього маркування — кінцеві користувачі не бачать.',
       connection_section: 'Підключення до сервера',
       server_host: 'Публічна адреса сервера',
-      server_host_hint: 'Доменне імʼя або публічний IP, де кінцеві користувачі досягають вашого сервера MindCore-Desk.',
+      server_host_hint: 'Доменне імʼя або публічний IP, де кінцеві користувачі досягають вашого сервера MindCoreDesk.',
       use_https: 'Використовувати HTTPS / WSS (рекомендовано)',
       enrollment_per_device: 'По пристрою — затвердіть у Реєстраціях',
       branding_section: 'Брендинг',
@@ -5351,7 +5351,7 @@ module.exports = {
     },
     settings: {
       connection_mode_title: 'Стратегія підключення',
-      connection_mode_desc: 'Управляйте тим, як підключаються десктопні клієнти MindCore-Desk.',
+      connection_mode_desc: 'Управляйте тим, як підключаються десктопні клієнти MindCoreDesk.',
       connection_mode_label: 'Стандартний режим підключення',
       connection_mode_p2p_first: 'P2P першим (рекомендовано) — спробуйте пряме підключення, поверніться до ретрансляції',
       connection_mode_relay_only: 'Тільки ретрансляція — всі сесії використовують сервер ретрансляції',
@@ -5587,7 +5587,7 @@ module.exports = {
     device_detail: { os: 'Операційна система' },
     inventory: { os: 'Операційна система' },
     remote: {
-      cdap_fallback_hint: 'Відкрийте легкий переглядач JPEG-запитів, що використовує bd-signal/CDAP замість ретрансляції MindCore-Desk. Корисно, якщо пир офлайн на ретрансляції, але доступний через канал управління агентом.',
+      cdap_fallback_hint: 'Відкрийте легкий переглядач JPEG-запитів, що використовує bd-signal/CDAP замість ретрансляції MindCoreDesk. Корисно, якщо пир офлайн на ретрансляції, але доступний через канал управління агентом.',
     },
     cdap: {
       device_detail: 'CDAP-пристрій',

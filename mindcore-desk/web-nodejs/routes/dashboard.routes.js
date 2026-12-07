@@ -71,7 +71,7 @@ router.get('/api/stats', requireAuth, requireAdmin, async (req, res) => {
  */
 router.get('/api/server/status', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const isBD = serverBackend.isMindCore-Desk();
+        const isBD = serverBackend.isMindCoreDesk();
 
         // Primary check: always try the API health endpoint
         const hbbsHealth = await serverBackend.getHealth();
@@ -119,7 +119,7 @@ router.get('/api/server/status', requireAuth, requireAdmin, async (req, res) => 
 
         // Build port map for the UI
         const apiPort = parseInt(new URL(
-            isBD ? config.mindcore-deskApiUrl : config.hbbsApiUrl
+            isBD ? config.mindcoreDeskApiUrl : config.hbbsApiUrl
         ).port, 10) || config.goApiPort || 21114;
 
         res.json({
@@ -157,7 +157,7 @@ router.get('/api/server/status', requireAuth, requireAdmin, async (req, res) => 
 router.get('/api/dashboard/client-config', requireAuth, requireAdmin, async (req, res) => {
     try {
         const queryHost = typeof req.query.host === 'string' ? req.query.host : '';
-        const endpoints = clientConfigHost.resolveMindCore-DeskEndpoints(req, queryHost);
+        const endpoints = clientConfigHost.resolveMindCoreDeskEndpoints(req, queryHost);
         const clientConfig = await keyService.getClientConfig(endpoints);
         const qr = await keyService.getServerConfigQR(endpoints);
 
@@ -186,8 +186,8 @@ router.get('/api/dashboard/client-config', requireAuth, requireAdmin, async (req
  */
 router.get('/api/server/bandwidth', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const mindcore-deskApi = require('../services/mindcore-deskApi');
-        const stats = await mindcore-deskApi.getServerStats();
+        const mindcoreDeskApi = require('../services/mindcoreDeskApi');
+        const stats = await mindcoreDeskApi.getServerStats();
         if (!stats || !stats.success) {
             return res.json({ success: true, data: { relay_active: 0, total_relayed: 0, bytes_transferred: 0, active_sessions: 0, throttle_hits: 0 } });
         }
@@ -238,8 +238,8 @@ router.get('/api/dashboard/activity', requireAuth, requireAdmin, async (req, res
         
         // Try Go server audit endpoint
         try {
-            const mindcore-deskApi = require('../services/mindcore-deskApi');
-            const audit = await mindcore-deskApi.getAuditEvents(10);
+            const mindcoreDeskApi = require('../services/mindcoreDeskApi');
+            const audit = await mindcoreDeskApi.getAuditEvents(10);
             const entries = audit?.data?.entries || audit?.entries || (Array.isArray(audit?.data) ? audit.data : []);
             for (const entry of entries.slice(0, 10)) {
                 events.push({

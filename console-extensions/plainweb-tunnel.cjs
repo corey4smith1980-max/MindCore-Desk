@@ -22,7 +22,7 @@ const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const WebSocket = require('ws');
-const bridge = require('./mindcore-desk-bridge-service.cjs');
+const bridge = require('./plainapp-bridge-service.cjs');
 
 const K_REQ_BODY = 1;
 const K_RES_BODY = 2;

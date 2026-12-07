@@ -9,7 +9,7 @@
 const WebSocket = require('ws');
 const config = require('../config/config');
 const db = require('./database');
-const mindcore-deskApi = require('./mindcore-deskApi');
+const mindcoreDeskApi = require('./mindcoreDeskApi');
 const deviceGroupService = require('./deviceGroupService');
 const { roleHasEffectivePermission } = require('../middleware/auth');
 const { enforceOrigin } = require('../middleware/wsOrigin');
@@ -51,7 +51,7 @@ function initRemoteTargetGateway(server, sessionMiddleware) {
                     return reject(socket, 403, 'Forbidden');
                 }
                 try {
-                    const target = await mindcore-deskApi.getRemoteTarget(match[1]);
+                    const target = await mindcoreDeskApi.getRemoteTarget(match[1]);
                     const visible = target && await deviceGroupService.userCanAccessDevice(
                         db, user, target
                     );
@@ -74,13 +74,13 @@ function initRemoteTargetGateway(server, sessionMiddleware) {
 
     wss.on('connection', (browserWs, req) => {
         const meta = req._remoteTargetUser;
-        const base = (config.mindcore-deskApiUrl || 'http://127.0.0.1:21121/api')
+        const base = (config.mindcoreDeskApiUrl || 'http://127.0.0.1:21121/api')
             .replace(/\/api\/?$/, '');
         const goWsUrl = `${base.replace(/^http/, 'ws')}/api/remote-targets/` +
             `${encodeURIComponent(meta.targetId)}/tunnel`;
         const goWs = new WebSocket(goWsUrl, {
             headers: {
-                'X-API-Key': config.mindcore-deskApiKey || '',
+                'X-API-Key': config.mindcoreDeskApiKey || '',
                 'X-Username': meta.username,
                 'X-Role': meta.role
             },

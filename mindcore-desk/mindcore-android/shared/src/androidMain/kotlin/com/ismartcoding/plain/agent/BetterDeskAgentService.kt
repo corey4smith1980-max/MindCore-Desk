@@ -16,7 +16,7 @@ import com.ismartcoding.plain.lib.logcat.LogCat
 import com.ismartcoding.plain.mediaProjectionManager
 import com.ismartcoding.plain.ui.platform.notifications.NotificationHelper
 
-class MindCore-DeskAgentService : LifecycleService() {
+class MindCoreDeskAgentService : LifecycleService() {
     @Volatile
     private var ownedProjection: MediaProjection? = null
 
@@ -40,17 +40,17 @@ class MindCore-DeskAgentService : LifecycleService() {
             promoteForeground(withProjection = ownedProjection != null)
         }
 
-        MindCore-DeskCdapAgent.start(this)
+        MindCoreDeskCdapAgent.start(this)
         return START_STICKY
     }
 
     @SuppressLint("InlinedApi")
     private fun promoteForeground(withProjection: Boolean) {
-        val deviceId = MindCore-DeskCdapAgent.getDeviceId(this)
+        val deviceId = MindCoreDeskCdapAgent.getDeviceId(this)
         val notification = NotificationHelper.createServiceNotification(
             context = this,
             title = "MindCore-Desk Agent Online",
-            description = "ID: $deviceId • ${MindCore-DeskAgentConfig.idServer}",
+            description = "ID: $deviceId • ${MindCoreDeskAgentConfig.idServer}",
         )
         val fgsType = if (withProjection) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
@@ -60,17 +60,17 @@ class MindCore-DeskAgentService : LifecycleService() {
         runCatching {
             ServiceCompat.startForeground(this, notificationId, notification, fgsType)
         }.onFailure {
-            LogCat.w("MindCore-DeskAgentService startForeground warning: ${it.message}")
+            LogCat.w("MindCoreDeskAgentService startForeground warning: ${it.message}")
         }
     }
 
     @SuppressLint("InlinedApi")
     private fun attachDedicatedProjection(resultCode: Int, resultData: Intent) {
-        val deviceId = MindCore-DeskCdapAgent.getDeviceId(this)
+        val deviceId = MindCoreDeskCdapAgent.getDeviceId(this)
         val notification = NotificationHelper.createServiceNotification(
             context = this,
             title = "MindCore-Desk Agent Online",
-            description = "ID: $deviceId • ${MindCore-DeskAgentConfig.idServer}",
+            description = "ID: $deviceId • ${MindCoreDeskAgentConfig.idServer}",
         )
         val fgsType = ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
 
@@ -78,13 +78,13 @@ class MindCore-DeskAgentService : LifecycleService() {
         try {
             ServiceCompat.startForeground(this, notificationId, notification, fgsType)
         } catch (se: SecurityException) {
-            LogCat.w("MindCore-DeskAgentService projection FGS AppOp fallback: ${se.message}")
+            LogCat.w("MindCoreDeskAgentService projection FGS AppOp fallback: ${se.message}")
             projection = runCatching { mediaProjectionManager.getMediaProjection(resultCode, resultData) }.getOrNull()
             if (projection != null) {
                 runCatching {
                     ServiceCompat.startForeground(this, notificationId, notification, fgsType)
                 }.onFailure {
-                    LogCat.e("MindCore-DeskAgentService FGS retry failed: ${it.message}")
+                    LogCat.e("MindCoreDeskAgentService FGS retry failed: ${it.message}")
                     projection.stop()
                     promoteForeground(withProjection = false)
                     return
@@ -97,7 +97,7 @@ class MindCore-DeskAgentService : LifecycleService() {
 
         if (projection == null) {
             projection = runCatching { mediaProjectionManager.getMediaProjection(resultCode, resultData) }.getOrElse {
-                LogCat.e("MindCore-DeskAgentService getMediaProjection failed: ${it.message}")
+                LogCat.e("MindCoreDeskAgentService getMediaProjection failed: ${it.message}")
                 null
             }
         }
@@ -113,20 +113,20 @@ class MindCore-DeskAgentService : LifecycleService() {
             override fun onStop() {
                 if (ownedProjection === projection) {
                     ownedProjection = null
-                    MindCore-DeskCdapAgent.attachMediaProjection(null, fromAgentService = true)
+                    MindCoreDeskCdapAgent.attachMediaProjection(null, fromAgentService = true)
                     promoteForeground(withProjection = false)
                 }
             }
         }, Handler(Looper.getMainLooper()))
-        MindCore-DeskCdapAgent.attachMediaProjection(projection, fromAgentService = true)
+        MindCoreDeskCdapAgent.attachMediaProjection(projection, fromAgentService = true)
     }
 
     override fun onDestroy() {
         instance = null
         runCatching { ownedProjection?.stop() }
         ownedProjection = null
-        MindCore-DeskCdapAgent.attachMediaProjection(null, fromAgentService = true)
-        MindCore-DeskCdapAgent.stop()
+        MindCoreDeskCdapAgent.attachMediaProjection(null, fromAgentService = true)
+        MindCoreDeskCdapAgent.stop()
         super.onDestroy()
     }
 
@@ -136,20 +136,20 @@ class MindCore-DeskAgentService : LifecycleService() {
         private val notificationId: Int by lazy { NotificationHelper.generateId() }
 
         @Volatile
-        private var instance: MindCore-DeskAgentService? = null
+        private var instance: MindCoreDeskAgentService? = null
 
         fun start(context: Context) {
-            MindCore-DeskCdapAgent.start(context)
+            MindCoreDeskCdapAgent.start(context)
             runCatching {
                 ContextCompat.startForegroundService(
                     context,
-                    Intent(context, MindCore-DeskAgentService::class.java),
+                    Intent(context, MindCoreDeskAgentService::class.java),
                 )
             }
         }
 
         fun grantScreenCapture(context: Context, resultCode: Int, data: Intent) {
-            val intent = Intent(context, MindCore-DeskAgentService::class.java).apply {
+            val intent = Intent(context, MindCoreDeskAgentService::class.java).apply {
                 putExtra(EXTRA_PROJECTION_CODE, resultCode)
                 putExtra(EXTRA_PROJECTION_DATA, data)
             }

@@ -39,7 +39,7 @@ const crypto = require('crypto');
 const authService = require('../services/authService');
 const db = require('../services/database');
 const serverBackend = require('../services/serverBackend');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const addressBookSync = require('../services/rustdeskAddressBookSync');
 const deviceGroupService = require('../services/deviceGroupService');
 const config = require('../config/config');
@@ -199,7 +199,7 @@ router.get('/api/telemetry/key', (req, res) => {
     return goApiProxy(req, res);
 });
 
-function isReachableMindCore-DeskDevice(device) {
+function isReachableMindCoreDeskDevice(device) {
     if (!device || device.banned || device.disabled) return false;
     if (device.online === true || device.live_online === true || device.cdap_connected === true) return true;
 
@@ -329,7 +329,7 @@ async function getAddressBookPeerIds(user) {
     return allowedIds;
 }
 
-async function filterDevicesForMindCore-DeskUser(user, devices) {
+async function filterDevicesForMindCoreDeskUser(user, devices) {
     let scoped = devices;
     try {
         scoped = deviceGroupService.filterDevicesByScope(
@@ -392,7 +392,7 @@ async function getConsoleDeviceContext(user) {
     try {
         context.devices = await serverBackend.getAllDevices({});
         // Always apply device-group / folder ACL (including operators with device.view).
-        context.devices = await filterDevicesForMindCore-DeskUser(user, context.devices);
+        context.devices = await filterDevicesForMindCoreDeskUser(user, context.devices);
     } catch (err) {
         console.warn('[API:AB] Failed to read panel devices:', err.message);
     }
@@ -464,14 +464,14 @@ async function getSyncedAddressBookTags(user) {
     return tags.sort((a, b) => a.localeCompare(b));
 }
 
-async function getMindCore-DeskDeviceGroups(user) {
+async function getMindCoreDeskDeviceGroups(user) {
     const groups = [];
     let devices = [];
     const accessUser = await deviceGroupService.getUserAccessContext(db, user);
 
     try {
         devices = await serverBackend.getAllDevices();
-        devices = await filterDevicesForMindCore-DeskUser(user, devices);
+        devices = await filterDevicesForMindCoreDeskUser(user, devices);
     } catch (err) {
         console.warn('[API:DEVICE-GROUP] Failed to read devices for dynamic counts:', err.message);
     }
@@ -549,7 +549,7 @@ function rustDeskDeviceGroupPayload(group, index) {
     };
 }
 
-async function getMindCore-DeskPeerList(user, params = {}) {
+async function getMindCoreDeskPeerList(user, params = {}) {
     let folders = [];
     try {
         folders = await db.getAllFolders();
@@ -571,7 +571,7 @@ async function getMindCore-DeskPeerList(user, params = {}) {
         }
     } catch (_) { /* non-critical */ }
 
-    devices = await filterDevicesForMindCore-DeskUser(user, devices);
+    devices = await filterDevicesForMindCoreDeskUser(user, devices);
     const accessUser = await deviceGroupService.getUserAccessContext(db, user);
 
     // Filter banned/disabled but keep offline devices visible (with correct status)
@@ -610,7 +610,7 @@ async function getMindCore-DeskPeerList(user, params = {}) {
 
     const manualGroupNameByPeer = new Map();
     try {
-        const deviceGroups = await getMindCore-DeskDeviceGroups(user);
+        const deviceGroups = await getMindCoreDeskDeviceGroups(user);
         for (const group of deviceGroups) {
             if (folderIdFromGroupGuid(group.guid) !== null) continue;
             for (const id of group.peer_ids || []) {
@@ -640,7 +640,7 @@ async function getMindCore-DeskPeerList(user, params = {}) {
         const platform = sysinfo.platform || device.platform || device.os || '';
         const displayName = device.display_name || '';
         const alias = displayName || device.note || hostname || String(device.id || '');
-        const reachable = isReachableMindCore-DeskDevice(device);
+        const reachable = isReachableMindCoreDeskDevice(device);
 
         // Match Go server PeerPayload format — info as nested map, status as int
         return {
@@ -684,7 +684,7 @@ function rustDeskAccessibleDeviceGroupPayload(group, index) {
     };
 }
 
-async function sendMindCore-DeskDeviceGroups(req, res, accessibleOnly = null) {
+async function sendMindCoreDeskDeviceGroups(req, res, accessibleOnly = null) {
     try {
         if (req.authUser && req.authUser.role === 'pro') {
             return res.json({ data: [], total: 0, msg: 'success' });
@@ -692,7 +692,7 @@ async function sendMindCore-DeskDeviceGroups(req, res, accessibleOnly = null) {
         const useAccessible = typeof accessibleOnly === 'boolean'
             ? accessibleOnly
             : String(req.path || '').includes('/device-group/accessible');
-        const groups = await getMindCore-DeskDeviceGroups(req.authUser);
+        const groups = await getMindCoreDeskDeviceGroups(req.authUser);
         const payloadFn = useAccessible ? rustDeskAccessibleDeviceGroupPayload : rustDeskDeviceGroupPayload;
         return res.json({
             data: groups.map((g, i) => payloadFn(g, i)),
@@ -716,7 +716,7 @@ async function sendMindCore-DeskDeviceGroups(req, res, accessibleOnly = null) {
 router.get('/api/login-options', async (req, res) => {
     if (config.serverBackend === 'mindcore-desk') {
         try {
-            const result = await mindcore-deskApi.apiClient.get('/login-options', { timeout: 5000 });
+            const result = await mindcoreDeskApi.apiClient.get('/login-options', { timeout: 5000 });
             if (result && result.data && Array.isArray(result.data)) {
                 return res.json(result.data);
             }
@@ -1027,9 +1027,9 @@ router.get('/api/audit', async (req, res) => {
     try {
         if (AUDIT_SOURCE_IS_GO) {
             const [c, f, a] = await Promise.all([
-                mindcore-deskApi.getClientAuditConnections({ limit: 50 }),
-                mindcore-deskApi.getClientAuditFiles({ limit: 50 }),
-                mindcore-deskApi.getClientAuditAlarms({ limit: 50 })
+                mindcoreDeskApi.getClientAuditConnections({ limit: 50 }),
+                mindcoreDeskApi.getClientAuditFiles({ limit: 50 }),
+                mindcoreDeskApi.getClientAuditAlarms({ limit: 50 })
             ]);
             if (c || f || a) {
                 return res.json({
@@ -1164,7 +1164,7 @@ router.get('/api/peers', async (req, res, next) => {
     }
 
     try {
-        const result = await getMindCore-DeskPeerList(user, requestFilterParams(req));
+        const result = await getMindCoreDeskPeerList(user, requestFilterParams(req));
         return res.json(result);
     } catch (err) {
         console.error('[API:PEERS] Error:', err.message);
@@ -1182,7 +1182,7 @@ router.all('/api/peers/list', requireAuth, async (req, res) => {
         return res.json({ data: [], total: 0, msg: 'success' });
     }
     try {
-        const result = await getMindCore-DeskPeerList(req.authUser, requestFilterParams(req));
+        const result = await getMindCoreDeskPeerList(req.authUser, requestFilterParams(req));
         return res.json({
             data: result.data,
             total: result.total,
@@ -1199,19 +1199,19 @@ router.all('/api/peers/list', requireAuth, async (req, res) => {
  * Returns accessible device groups for the current user.
  */
 router.get('/api/device-group/accessible', requireAuth, async (req, res) => {
-    return sendMindCore-DeskDeviceGroups(req, res);
+    return sendMindCoreDeskDeviceGroups(req, res);
 });
 
-router.get('/api/group', requireAuth, sendMindCore-DeskDeviceGroups);
-router.get('/api/group/get', requireAuth, sendMindCore-DeskDeviceGroups);
-router.post('/api/group/get', requireAuth, sendMindCore-DeskDeviceGroups);
+router.get('/api/group', requireAuth, sendMindCoreDeskDeviceGroups);
+router.get('/api/group/get', requireAuth, sendMindCoreDeskDeviceGroups);
+router.post('/api/group/get', requireAuth, sendMindCoreDeskDeviceGroups);
 
 /**
  * GET /api/device-group
  * List all device groups.
  */
 router.get('/api/device-group', requireAuth, async (req, res) => {
-    return sendMindCore-DeskDeviceGroups(req, res);
+    return sendMindCoreDeskDeviceGroups(req, res);
 });
 
 /**
@@ -1722,7 +1722,7 @@ router.get('/api/audit/conn', async (req, res) => {
         };
 
         if (AUDIT_SOURCE_IS_GO) {
-            const remote = await mindcore-deskApi.getClientAuditConnections(filters);
+            const remote = await mindcoreDeskApi.getClientAuditConnections(filters);
             if (remote) return res.json(remote);
         }
 
@@ -1786,7 +1786,7 @@ router.get('/api/audit/file', requireAuth, async (req, res) => {
         };
 
         if (AUDIT_SOURCE_IS_GO) {
-            const remote = await mindcore-deskApi.getClientAuditFiles(filters);
+            const remote = await mindcoreDeskApi.getClientAuditFiles(filters);
             if (remote) return res.json(remote);
         }
 
@@ -1844,7 +1844,7 @@ router.get('/api/audit/alarm', requireAuth, async (req, res) => {
         };
 
         if (AUDIT_SOURCE_IS_GO) {
-            const remote = await mindcore-deskApi.getClientAuditAlarms(filters);
+            const remote = await mindcoreDeskApi.getClientAuditAlarms(filters);
             if (remote) return res.json(remote);
         }
 
@@ -2008,7 +2008,7 @@ router.delete('/api/strategies/:guid', requireAuth, requireAdmin, async (req, re
     }
 });
 
-async function resolveMindCore-DeskStrategyRefs(body = {}) {
+async function resolveMindCoreDeskStrategyRefs(body = {}) {
     const peers = [];
     for (const ref of body.peers || []) {
         peers.push(await db.resolvePeerAssignmentKey(ref));
@@ -2059,7 +2059,7 @@ router.post('/api/strategies/assign', requireAuth, requireAdmin, async (req, res
             return res.status(400).json({ error: 'At least one target is required' });
         }
         const strategyGuid = sanitizeStr(body.strategy || '', 64);
-        const resolved = await resolveMindCore-DeskStrategyRefs(body);
+        const resolved = await resolveMindCoreDeskStrategyRefs(body);
         await db.assignStrategy(strategyGuid, resolved);
         return res.json({ status: 'ok' });
     } catch (err) {
@@ -2141,6 +2141,6 @@ router.get('/api/peer-key/:id', requireAuth, async (req, res) => {
 });
 
 router.requireAuth = requireAuth;
-router.sendMindCore-DeskDeviceGroups = sendMindCore-DeskDeviceGroups;
+router.sendMindCoreDeskDeviceGroups = sendMindCoreDeskDeviceGroups;
 
 module.exports = router;

@@ -24,7 +24,7 @@ const REPORT_DIR = process.env.MINDCORE_DESK_LOCAL_GATE_REPORT_DIR
 const MAX_CAPTURE_BYTES = 512 * 1024;
 const COMMAND_TIMEOUT_MS = 30 * 60 * 1000;
 const SECURITY_TIMEOUT_MS = 20 * 60 * 1000;
-const POSTGRES_PASSWORD = 'MindCore-DeskLocalGateOnly2026';
+const POSTGRES_PASSWORD = 'MindCoreDeskLocalGateOnly2026';
 
 const COMPOSE_FILES = [
     'docker-compose.yml',

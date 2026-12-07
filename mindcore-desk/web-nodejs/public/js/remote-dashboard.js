@@ -28,9 +28,9 @@
     function renderBrandLogo() {
         var el = document.getElementById('rd-desk-logo');
         if (!el) return;
-        var b = (window.MindCore-Desk && window.MindCore-Desk.branding) || {};
+        var b = (window.MindCoreDesk && window.MindCoreDesk.branding) || {};
         var nameEl = document.getElementById('rd-desk-brand-name');
-        var brandName = b.appName || (window.MindCore-Desk && window.MindCore-Desk.appName) || 'MindCore-Desk';
+        var brandName = b.appName || (window.MindCoreDesk && window.MindCoreDesk.appName) || 'MindCore-Desk';
 
         if (nameEl) {
             if (b.logoType === 'text' && b.logoText) {
@@ -65,7 +65,7 @@
 
     function renderUser() {
         var el = document.getElementById('rd-desk-user');
-        var user = window.MindCore-Desk && window.MindCore-Desk.user;
+        var user = window.MindCoreDesk && window.MindCoreDesk.user;
         if (el && user) el.textContent = user.username || user.name || '';
     }
 
@@ -271,8 +271,8 @@
             return;
         }
 
-        var operatorKey = window.MindCore-Desk && window.MindCore-Desk.user
-            ? (window.MindCore-Desk.user.id || window.MindCore-Desk.user.username || 'current')
+        var operatorKey = window.MindCoreDesk && window.MindCoreDesk.user
+            ? (window.MindCoreDesk.user.id || window.MindCoreDesk.user.username || 'current')
             : 'current';
         var queueKey = 'mindcore-desk.remote.pendingSessions.' +
             encodeURIComponent(String(operatorKey));

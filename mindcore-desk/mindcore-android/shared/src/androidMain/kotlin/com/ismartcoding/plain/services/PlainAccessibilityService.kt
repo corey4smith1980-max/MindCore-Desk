@@ -7,7 +7,7 @@ import android.content.Intent
 import android.graphics.Point
 import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
-import com.ismartcoding.plain.agent.MindCore-DeskCdapAgent
+import com.ismartcoding.plain.agent.MindCoreDeskCdapAgent
 import com.ismartcoding.plain.lib.logcat.LogCat
 import com.ismartcoding.plain.features.screenmirror.ScreenMirrorControlInput
 import com.ismartcoding.plain.features.screenmirror.ScreenMirrorControlAction
@@ -28,7 +28,7 @@ class PlainAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
-        MindCore-DeskCdapAgent.refreshPermissions(this)
+        MindCoreDeskCdapAgent.refreshPermissions(this)
         LogCat.d("PlainAccessibilityService connected")
     }
 
@@ -41,7 +41,7 @@ class PlainAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         super.onDestroy()
         instance = null
-        MindCore-DeskCdapAgent.refreshPermissions(this)
+        MindCoreDeskCdapAgent.refreshPermissions(this)
         StreamTouchInjector.reset()
         TouchInjectThread.shutdown()
         LogCat.d("PlainAccessibilityService destroyed")

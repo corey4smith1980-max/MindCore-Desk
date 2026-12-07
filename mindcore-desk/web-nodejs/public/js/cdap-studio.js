@@ -891,8 +891,8 @@
     // ─── Flow Persistence (API) ─────────────────────────────────────
 
     function getCsrf() {
-        return window.MindCore-Desk && window.MindCore-Desk.csrfToken
-            ? { 'x-csrf-token': window.MindCore-Desk.csrfToken }
+        return window.MindCoreDesk && window.MindCoreDesk.csrfToken
+            ? { 'x-csrf-token': window.MindCoreDesk.csrfToken }
             : {};
     }
 

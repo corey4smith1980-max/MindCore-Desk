@@ -288,7 +288,7 @@ func TestEncodeHeaderSizes(t *testing.T) {
 	}
 }
 
-func TestRealMindCore-DeskHexDump(t *testing.T) {
+func TestRealMindCoreDeskHexDump(t *testing.T) {
 	// Synthetic hex dump matching MindCore-Desk 1.4.5 wire format:
 	// PunchHoleRequest for target "123456789" with test public key
 	// Build from protobuf instead of using captured traffic

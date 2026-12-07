@@ -24,7 +24,7 @@
         }
         lastCommandTime[key] = now;
 
-        const csrfToken = window.MindCore-Desk?.csrfToken || '';
+        const csrfToken = window.MindCoreDesk?.csrfToken || '';
 
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/command`, {
@@ -73,10 +73,10 @@
     }
 
     function sendWithConfirm(deviceId, widgetId, action, value, confirmMsg) {
-        const __ = window.MindCore-Desk?.translations || {};
+        const __ = window.MindCoreDesk?.translations || {};
         const title = __?.cdap?.confirm_command || 'Confirm Command';
 
-        if (!window.MindCore-DeskModal) {
+        if (!window.MindCoreDeskModal) {
             if (confirm(confirmMsg || title)) {
                 return send(deviceId, widgetId, action, value);
             }
@@ -84,7 +84,7 @@
         }
 
         return new Promise((resolve) => {
-            window.MindCore-DeskModal.confirm({
+            window.MindCoreDeskModal.confirm({
                 title: title,
                 message: confirmMsg || `${action} → ${widgetId}?`,
                 confirmText: __?.common?.confirm || 'Confirm',
@@ -164,8 +164,8 @@
     }
 
     function showToast(message, type) {
-        if (window.MindCore-DeskNotifications?.show) {
-            window.MindCore-DeskNotifications.show(message, type);
+        if (window.MindCoreDeskNotifications?.show) {
+            window.MindCoreDeskNotifications.show(message, type);
         }
     }
 

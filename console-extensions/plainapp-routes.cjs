@@ -2,7 +2,7 @@
 
 const express = require('express');
 const router = express.Router();
-const bridge = require('./mindcore-desk-bridge-service.cjs');
+const bridge = require('./plainapp-bridge-service.cjs');
 
 // Companion tools runtime state (synchronized with connected Android device via CDAP / GraphQL when online)
 const companionState = {
@@ -493,7 +493,7 @@ function renderCompanionHtml(tool, res) {
     </div>`;
 }
 
-function renderMindCore-DeskShell(req, res, pageKey, title, deepLinkPath, companionTool = null) {
+function renderMindCoreDeskShell(req, res, pageKey, title, deepLinkPath, companionTool = null) {
     const nonce = res.locals.cspNonce || '';
     const esc = (s) => (res.locals.escapeHtml ? res.locals.escapeHtml(s) : escapeAttr(s));
     const normalizedPath = !deepLinkPath || deepLinkPath === '/' ? '/' : deepLinkPath;
@@ -919,122 +919,122 @@ function renderMindCore-DeskShell(req, res, pageKey, title, deepLinkPath, compan
 
 // 1. Control Hub
 router.get('/mindcore-desk', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-home', 'Control Hub', '/');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-home', 'Control Hub', '/');
 });
 router.get('/mindcore-desk/search', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-search', 'Global Search', '/search');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-search', 'Global Search', '/search');
 });
 
 // 2. Files & Storage
 router.get('/mindcore-desk/files', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-files', 'Files Explorer', '/files');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-files', 'Files Explorer', '/files');
 });
 router.get('/mindcore-desk/files/recent', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-recent', 'Recent Files', '/files/recent');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-recent', 'Recent Files', '/files/recent');
 });
 router.get('/mindcore-desk/trash', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-trash', 'Trash Bin', '/files/trash');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-trash', 'Trash Bin', '/files/trash');
 });
 router.get('/mindcore-desk/files/apps', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-appfiles', 'App Files', '/chat/app-files');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-appfiles', 'App Files', '/chat/app-files');
 });
 router.get('/mindcore-desk/downloads', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-downloads', 'Downloads', '', 'downloads');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-downloads', 'Downloads', '', 'downloads');
 });
 router.get('/mindcore-desk/shares', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-shares', 'Shares', '', 'shares');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-shares', 'Shares', '', 'shares');
 });
 router.get('/mindcore-desk/favorites', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-favorites', 'Favorites', '', 'favorites');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-favorites', 'Favorites', '', 'favorites');
 });
 
 // 3. Media & Creative
 router.get('/mindcore-desk/images', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-images', 'Photos & Images', '/images');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-images', 'Photos & Images', '/images');
 });
 router.get('/mindcore-desk/videos', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-videos', 'Videos', '/videos');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-videos', 'Videos', '/videos');
 });
 router.get('/mindcore-desk/audios', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-audios', 'Audio & Music', '/audios');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-audios', 'Audio & Music', '/audios');
 });
 router.get('/mindcore-desk/docs', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-docs', 'Documents', '/docs');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-docs', 'Documents', '/docs');
 });
 router.get('/mindcore-desk/image-editor', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-image-editor', 'Image Editor', '/image-editor');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-image-editor', 'Image Editor', '/image-editor');
 });
 router.get('/mindcore-desk/dlna', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-dlna', 'DLNA TV Cast', '', 'dlna');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-dlna', 'DLNA TV Cast', '', 'dlna');
 });
 
 // 4. Communications
 router.get('/mindcore-desk/messages', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-messages', 'Messages (SMS)', '/messages');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-messages', 'Messages (SMS)', '/messages');
 });
 router.get('/mindcore-desk/calls', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-calls', 'Calls & Dialer', '/calls');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-calls', 'Calls & Dialer', '/calls');
 });
 router.get('/mindcore-desk/contacts', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-contacts', 'Contacts', '/contacts');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-contacts', 'Contacts', '/contacts');
 });
 router.get('/mindcore-desk/chat', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-chat', 'Device Chat & Channels', '/chat');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-chat', 'Device Chat & Channels', '/chat');
 });
 router.get('/mindcore-desk/notifications', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-notifications', 'Notifications Stream', '', 'notifications');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-notifications', 'Notifications Stream', '', 'notifications');
 });
 
 // 5. Productivity & Tools
 router.get('/mindcore-desk/notes', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-notes', 'Markdown Notes', '/notes');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-notes', 'Markdown Notes', '/notes');
 });
 router.get('/mindcore-desk/feeds', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-feeds', 'RSS Feeds', '/feeds');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-feeds', 'RSS Feeds', '/feeds');
 });
 router.get('/mindcore-desk/clipboard', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-clipboard', 'Clipboard Sync', '', 'clipboard');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-clipboard', 'Clipboard Sync', '', 'clipboard');
 });
 router.get('/mindcore-desk/screen-mirror', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-screen-mirror', 'Screen Mirror', '/screen-mirror');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-screen-mirror', 'Screen Mirror', '/screen-mirror');
 });
 router.get('/mindcore-desk/pomodoro', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-pomodoro', 'Pomodoro Timer', '', 'pomodoro');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-pomodoro', 'Pomodoro Timer', '', 'pomodoro');
 });
 router.get('/mindcore-desk/sound-meter', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-sound-meter', 'Sound Meter', '', 'sound-meter');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-sound-meter', 'Sound Meter', '', 'sound-meter');
 });
 router.get('/mindcore-desk/qr-history', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-qr-history', 'QR Scanner History', '', 'qr-history');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-qr-history', 'QR Scanner History', '', 'qr-history');
 });
 router.get('/mindcore-desk/exchange-rate', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-exchange-rate', 'Exchange Rates', '', 'exchange-rate');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-exchange-rate', 'Exchange Rates', '', 'exchange-rate');
 });
 
 // 6. Device & Network
 router.get('/mindcore-desk/apps', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-apps', 'Apps & Packages', '/apps');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-apps', 'Apps & Packages', '/apps');
 });
 router.get('/mindcore-desk/nearby', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-nearby', 'Nearby Discovery', '', 'nearby');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-nearby', 'Nearby Discovery', '', 'nearby');
 });
 router.get('/mindcore-desk/tags', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-tags', 'Tags & Key-Value', '', 'tags');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-tags', 'Tags & Key-Value', '', 'tags');
 });
 router.get('/mindcore-desk/access-control', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-access-control', 'Web Access Control', '', 'access-control');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-access-control', 'Web Access Control', '', 'access-control');
 });
 router.get('/mindcore-desk/sessions', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-sessions', 'Active Sessions', '/settings/sessions');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-sessions', 'Active Sessions', '/settings/sessions');
 });
 router.get('/mindcore-desk/device-info', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-device-info', 'Device Info & Hardware', '/settings/device-info');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-device-info', 'Device Info & Hardware', '/settings/device-info');
 });
 router.get('/mindcore-desk/logs', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-logs', 'Events & System Logs', '/settings/events');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-logs', 'Events & System Logs', '/settings/events');
 });
 router.get('/mindcore-desk/prefs', requireConsoleAuth, (req, res) => {
-    renderMindCore-DeskShell(req, res, 'mindcore-desk-prefs', 'Preferences & Database', '/settings/prefs');
+    renderMindCoreDeskShell(req, res, 'mindcore-desk-prefs', 'Preferences & Database', '/settings/prefs');
 });
 
 // ── Bridge API Routes ────────────────────────────────────────────────────────

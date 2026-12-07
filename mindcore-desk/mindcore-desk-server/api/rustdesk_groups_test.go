@@ -25,7 +25,7 @@ func TestPanelAccessAllowed(t *testing.T) {
 	}
 }
 
-func TestMindCore-DeskPeerDeviceGroupName(t *testing.T) {
+func TestMindCoreDeskPeerDeviceGroupName(t *testing.T) {
 	assignments := map[string]int64{"P1": 1, "P2": 1, "P3": 2}
 	folderNames := map[int64]string{1: "Admins", 2: "Users"}
 	manual := map[string]string{"P3": "Servers", "P4": "Servers"}
@@ -41,13 +41,13 @@ func TestMindCore-DeskPeerDeviceGroupName(t *testing.T) {
 	}
 }
 
-func TestBuildMindCore-DeskPeerManualGroupNames(t *testing.T) {
+func TestBuildMindCoreDeskPeerManualGroupNames(t *testing.T) {
 	groups := []rustDeskGroup{
 		{guid: "folder_1", name: "Admins", peerIDs: []string{"P1"}},
 		{guid: "g-servers", name: "Servers", peerIDs: []string{"P2", "P3"}},
 		{guid: "g-default", name: "Default", peerIDs: []string{"P3"}},
 	}
-	got := buildMindCore-DeskPeerManualGroupNames(groups)
+	got := buildMindCoreDeskPeerManualGroupNames(groups)
 	if got["P1"] != "" {
 		t.Fatalf("folder mirror group should be skipped, got %q", got["P1"])
 	}

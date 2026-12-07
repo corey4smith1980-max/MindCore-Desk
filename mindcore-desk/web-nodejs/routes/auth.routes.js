@@ -8,7 +8,7 @@ const router = express.Router();
 const net = require('net');
 const authService = require('../services/authService');
 const db = require('../services/database');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const brandingService = require('../services/brandingService');
 const userSync = require('../services/userSync');
 let serverAttestation;
@@ -83,7 +83,7 @@ async function bestEffortUserSync(action, label) {
  * (detected via localStorage preference or explicit ?desktop=1 query param).
  */
 router.get('/login', guestOnly, async (req, res) => {
-    const useDesktop = req.query.desktop === '1' || req.cookies.mindcore-desk_desktop_mode === 'true';
+    const useDesktop = req.query.desktop === '1' || req.cookies.mindcoreDesk_desktop_mode === 'true';
 
     let attestationBadge = { tier: null, maxConnections: null };
     try {
@@ -517,7 +517,7 @@ const bcrypt = require('bcrypt');
  */
 router.get('/api/auth/oidc/status', async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getOIDCStatus();
+        const result = await mindcoreDeskApi.getOIDCStatus();
         if (!result.success) {
             return res.json({ enabled: false });
         }
@@ -541,7 +541,7 @@ router.get('/api/auth/oidc/authorize', async (req, res) => {
     const requested = typeof req.query.return_url === 'string' ? req.query.return_url : '/';
     const returnUrl = isSafeReturnUrl(requested) ? requested : '/';
     try {
-        const result = await mindcore-deskApi.startOIDCAuthorize(returnUrl);
+        const result = await mindcoreDeskApi.startOIDCAuthorize(returnUrl);
         if (!result.success || !result.data?.auth_url) {
             return res.redirect('/login?error=oidc_error');
         }
@@ -560,7 +560,7 @@ router.get('/api/auth/oidc/authorize', async (req, res) => {
  */
 async function handlePanelOIDCCallback(req, res) {
     try {
-        await mindcore-deskApi.proxyOIDCCallback(req, res);
+        await mindcoreDeskApi.proxyOIDCCallback(req, res);
     } catch (err) {
         console.error('[OIDC] panel callback proxy error:', err.message);
         if (!res.headersSent) {
@@ -596,7 +596,7 @@ router.get('/api/auth/oidc/session', async (req, res) => {
     try {
         // Server-to-server exchange. Go returns { token, username, role, return_url }
         // only for a valid, unconsumed, unexpired code.
-        const exchange = await mindcore-deskApi.exchangeOIDCCode(code);
+        const exchange = await mindcoreDeskApi.exchangeOIDCCode(code);
         if (!exchange || !exchange.success || !exchange.data || !exchange.data.token || !exchange.data.username) {
             console.warn('[OIDC] Exchange rejected by Go server');
             return res.redirect('/login?error=oidc_invalid');

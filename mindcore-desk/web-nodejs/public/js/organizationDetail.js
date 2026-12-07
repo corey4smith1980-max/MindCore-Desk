@@ -22,7 +22,7 @@
     //  Helpers
     // -----------------------------------------------------------------------
     async function api(method, path, body) {
-        const csrfToken = window.MindCore-Desk?.csrfToken || '';
+        const csrfToken = window.MindCoreDesk?.csrfToken || '';
         const opts = {
             method,
             headers: { 'Content-Type': 'application/json' },
@@ -1056,7 +1056,7 @@
                                     return;
                                 }
                                 try {
-                                    const csrfToken = window.MindCore-Desk?.csrfToken || '';
+                                    const csrfToken = window.MindCoreDesk?.csrfToken || '';
                                     const res = await fetch('/api/device-groups', {
                                         method: 'POST',
                                         headers: {

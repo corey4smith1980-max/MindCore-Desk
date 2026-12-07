@@ -33,7 +33,7 @@ const bdRelay = require('../services/bdRelay');
 const remoteRelay = require('../services/remoteRelay');
 const brandingService = require('../services/brandingService');
 const authService = require('../services/authService');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const {
     requireDeviceToken,
     requireTokenDeviceMatch,
@@ -779,7 +779,7 @@ router.post('/help-request', requireDeviceToken, requireTokenDeviceMatch, async 
         // helpChatPush service fans out to browser clients.
         let requestId = null;
         try {
-            const goRes = await mindcore-deskApi.apiClient.post('/help/requests', {
+            const goRes = await mindcoreDeskApi.apiClient.post('/help/requests', {
                 device_id: cleanDeviceId,
                 hostname: cleanHostname,
                 message: cleanMessage,
@@ -831,7 +831,7 @@ router.post('/chat/send', requireDeviceToken, requireTokenDeviceMatch, async (re
         const sanitizedSender = typeof sender === 'string' ? sender.trim().slice(0, 128) : cleanDeviceId;
 
         // conversation_id is the device id; from_id identifies the device sender.
-        const result = await mindcore-deskApi.sendChatMessage({
+        const result = await mindcoreDeskApi.sendChatMessage({
             conversation_id: cleanDeviceId,
             from_id: cleanDeviceId,
             from_name: sanitizedSender,
@@ -861,7 +861,7 @@ router.get('/chat/history', requireDeviceToken, requireTokenDeviceMatch, async (
     if (!deviceId) return res.status(400).json({ error: 'Missing device_id' });
 
     const limit = Math.min(parseInt(req.query.limit, 10) || 100, 200);
-    const result = await mindcore-deskApi.getChatHistory(deviceId, limit);
+    const result = await mindcoreDeskApi.getChatHistory(deviceId, limit);
     if (!result.success) {
         console.warn('[BD-API] Chat history Go proxy failed:', result.error);
         return res.json([]);
@@ -991,7 +991,7 @@ router.get('/help-requests', requireDeviceAuth, requireOperatorRole, async (req,
         if (req.query.status) filter.status = String(req.query.status);
         if (req.query.device_id) filter.device_id = String(req.query.device_id);
 
-        const result = await mindcore-deskApi.listHelpRequests(filter);
+        const result = await mindcoreDeskApi.listHelpRequests(filter);
         if (!result.success) {
             console.warn('[BD-API] List help requests Go proxy failed:', result.error);
             return res.json({ success: true, requests: [] });
@@ -1015,7 +1015,7 @@ router.get('/help-requests', requireDeviceAuth, requireOperatorRole, async (req,
 
 router.post('/help-requests/:id/accept', requireDeviceAuth, requireOperatorRole, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.acknowledgeHelpRequest(req.params.id);
+        const result = await mindcoreDeskApi.acknowledgeHelpRequest(req.params.id);
         if (!result.success) {
             console.warn('[BD-API] Accept help request Go proxy failed:', result.error);
             return res.status(502).json({ error: 'Failed to accept help request' });
@@ -1041,7 +1041,7 @@ router.post('/help-requests/:id/accept', requireDeviceAuth, requireOperatorRole,
 
 router.post('/help-requests/:id/resolve', requireDeviceAuth, requireOperatorRole, async (req, res) => {
     try {
-        const result = await mindcore-deskApi.resolveHelpRequest(req.params.id);
+        const result = await mindcoreDeskApi.resolveHelpRequest(req.params.id);
         if (!result.success) {
             console.warn('[BD-API] Resolve help request Go proxy failed:', result.error);
             return res.status(502).json({ error: 'Failed to resolve help request' });
@@ -1069,7 +1069,7 @@ router.delete('/help-requests/:id', requireDeviceAuth, requireOperatorRole, asyn
     try {
         // The Go server has no hard-delete for help requests; closing it (resolve)
         // removes it from the active list, which is what the panel UI expects.
-        const result = await mindcore-deskApi.resolveHelpRequest(req.params.id);
+        const result = await mindcoreDeskApi.resolveHelpRequest(req.params.id);
         if (!result.success) {
             console.warn('[BD-API] Delete help request Go proxy failed:', result.error);
             return res.status(502).json({ error: 'Failed to delete help request' });
@@ -1122,7 +1122,7 @@ async function getRegistrationNotifications(req, readIds) {
     if (!canViewRegistrationNotifications(req)) {
         return [];
     }
-    const result = await listRegistrationNotifications(db, mindcore-deskApi);
+    const result = await listRegistrationNotifications(db, mindcoreDeskApi);
     return result.items.map((item) => ({
         ...item,
         read: readIds.has(String(item.id)),
@@ -1144,7 +1144,7 @@ router.get('/notifications', requireAuth, async (req, res) => {
         }
 
         const readIds = await db.getReadNotificationIds(userId);
-        const result = await mindcore-deskApi.listHelpRequests({ limit: 200 });
+        const result = await mindcoreDeskApi.listHelpRequests({ limit: 200 });
         const requests = (result.success ? (result.data || []) : [])
             .map(normalizeHelpRequest)
             .filter(Boolean);
@@ -1201,7 +1201,7 @@ router.post('/notifications/read-all', doubleCsrfProtection, requireAuth, async 
             return res.status(401).json({ error: 'Not authenticated' });
         }
 
-        const result = await mindcore-deskApi.listHelpRequests({ limit: 200 });
+        const result = await mindcoreDeskApi.listHelpRequests({ limit: 200 });
         const requests = (result.success ? (result.data || []) : [])
             .map(normalizeHelpRequest)
             .filter(Boolean);

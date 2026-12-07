@@ -16,7 +16,7 @@ const {
     canUsePrivilegedUpdate,
     invokePrivilegedUpdate,
 } = require('../lib/privilegedUpdateHelper');
-const { apiClient } = require('./mindcore-deskApi');
+const { apiClient } = require('./mindcoreDeskApi');
 
 const CONSOLE_ROOT = path.join(__dirname, '..');
 const REPO_ROOT = path.join(CONSOLE_ROOT, '..');
@@ -430,7 +430,7 @@ async function writeSystemdSettings(settings) {
         if (err.code === 'EACCES' || err.code === 'EPERM') {
             throw new Error(
                 `Cannot write systemd connection settings (permission denied on ${SYSTEMD_SERVER_UNIT}). `
-                + 'Run once as root: sudo node /opt/MindCore-DeskConsole/scripts/linux-ensure-console-user.js '
+                + 'Run once as root: sudo node /opt/MindCoreDeskConsole/scripts/linux-ensure-console-user.js '
                 + 'then retry — or set ALLOW_SHARED_NAT_INITIATOR via a systemd drop-in.'
             );
         }

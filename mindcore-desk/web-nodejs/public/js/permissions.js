@@ -6,10 +6,10 @@
 (function () {
     'use strict';
 
-    const _ = (window.MindCore-Desk && window.MindCore-Desk.translations)
+    const _ = (window.MindCoreDesk && window.MindCoreDesk.translations)
         ? (key) => {
             const keys = key.split('.');
-            let val = window.MindCore-Desk.translations;
+            let val = window.MindCoreDesk.translations;
             for (const k of keys) {
                 if (val && typeof val === 'object') val = val[k];
                 else return key;
@@ -18,7 +18,7 @@
         }
         : (key) => key;
 
-    const csrfToken = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
+    const csrfToken = (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || '';
 
     // ── Permission categories ──────────────────────────────────────────
 

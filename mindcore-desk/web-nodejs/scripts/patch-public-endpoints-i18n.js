@@ -77,7 +77,7 @@ const dashboardPatches = {
         client_server_host_env_hint: 'ID, relay e API públicos estão em Definições → Endpoints públicos do cliente. Limpe lá para usar este campo novamente.',
     },
     ro: {
-        client_server_host_hint: 'Adresa folosită de clienții MindCore-Desk. Modificați când URL-ul panoului diferă de IP/DNS client. Domenii separate: Setări → Endpoint-uri publice client.',
+        client_server_host_hint: 'Adresa folosită de clienții MindCoreDesk. Modificați când URL-ul panoului diferă de IP/DNS client. Domenii separate: Setări → Endpoint-uri publice client.',
         client_server_host_env_hint: 'ID, relay și API public sunt în Setări → Endpoint-uri publice client. Goliți acolo pentru a folosi din nou acest câmp.',
     },
     sv: {
@@ -93,7 +93,7 @@ const dashboardPatches = {
         client_server_host_env_hint: 'Genel ID, relay ve API Ayarlar → Genel istemci uç noktaları bölümünde. Bu alanı tekrar kullanmak için orayı temizleyin.',
     },
     uk: {
-        client_server_host_hint: 'Адреса для клієнтів MindCore-Desk. Змініть, якщо URL панелі відрізняється від IP/DNS клієнтів. Окремі домени: Налаштування → Публічні кінцеві точки клієнта.',
+        client_server_host_hint: 'Адреса для клієнтів MindCoreDesk. Змініть, якщо URL панелі відрізняється від IP/DNS клієнтів. Окремі домени: Налаштування → Публічні кінцеві точки клієнта.',
         client_server_host_env_hint: 'Публічні ID, relay і API налаштовані в Налаштування → Публічні кінцеві точки клієнта. Очистіть там, щоб знову використати це поле.',
     },
     vi: {
@@ -131,7 +131,7 @@ const settingsPatches = {
     },
     cs: {
         public_endpoints_title: 'Veřejné koncové body klientů',
-        public_endpoints_desc: 'Hostname a API URL pro klienty MindCore-Desk. Používá se v konfiguraci klienta na dashboardu, QR kódech a deploy řetězcích.',
+        public_endpoints_desc: 'Hostname a API URL pro klienty MindCoreDesk. Používá se v konfiguraci klienta na dashboardu, QR kódech a deploy řetězcích.',
         public_endpoints_hint: 'Nastavte, když se hostname konzole liší od ID/relay/API (reverse proxy / rozdělené DNS). Prázdné = auto-detekce.',
         public_endpoints_server_id: 'Veřejný ID server',
         public_endpoints_server_id_placeholder: 'např. remote.example.com',
@@ -185,7 +185,7 @@ const settingsPatches = {
     },
     es: {
         public_endpoints_title: 'Endpoints públicos del cliente',
-        public_endpoints_desc: 'Hostname y URL API que usan los clientes MindCore-Desk. Para configuración del dashboard, códigos QR y cadenas de despliegue.',
+        public_endpoints_desc: 'Hostname y URL API que usan los clientes MindCoreDesk. Para configuración del dashboard, códigos QR y cadenas de despliegue.',
         public_endpoints_hint: 'Configúrelos cuando el hostname de la consola difiera del ID/relay/API (proxy inverso / DNS separado). Vacío = autodetección.',
         public_endpoints_server_id: 'Servidor ID público',
         public_endpoints_server_id_placeholder: 'p. ej. remote.example.com',
@@ -221,7 +221,7 @@ const settingsPatches = {
     },
     fr: {
         public_endpoints_title: 'Points de terminaison clients publics',
-        public_endpoints_desc: 'Nom d’hôte et URL API utilisés par les clients MindCore-Desk. Configuration du tableau de bord, QR et chaînes de déploiement.',
+        public_endpoints_desc: 'Nom d’hôte et URL API utilisés par les clients MindCoreDesk. Configuration du tableau de bord, QR et chaînes de déploiement.',
         public_endpoints_hint: 'À définir quand l’hôte de la console diffère de l’ID/relai/API (proxy inverse / DNS séparé). Vide = détection auto.',
         public_endpoints_server_id: 'Serveur ID public',
         public_endpoints_server_id_placeholder: 'ex. remote.example.com',
@@ -275,7 +275,7 @@ const settingsPatches = {
     },
     id: {
         public_endpoints_title: 'Endpoint klien publik',
-        public_endpoints_desc: 'Hostname dan URL API untuk klien MindCore-Desk. Digunakan di konfigurasi dashboard, QR, dan deploy string.',
+        public_endpoints_desc: 'Hostname dan URL API untuk klien MindCoreDesk. Digunakan di konfigurasi dashboard, QR, dan deploy string.',
         public_endpoints_hint: 'Atur jika hostname konsol berbeda dari ID/relay/API (reverse proxy / DNS terpisah). Kosong = deteksi otomatis.',
         public_endpoints_server_id: 'Server ID publik',
         public_endpoints_server_id_placeholder: 'mis. remote.example.com',
@@ -293,7 +293,7 @@ const settingsPatches = {
     },
     it: {
         public_endpoints_title: 'Endpoint client pubblici',
-        public_endpoints_desc: 'Hostname e URL API usati dai client MindCore-Desk. Configurazione dashboard, QR e stringhe deploy.',
+        public_endpoints_desc: 'Hostname e URL API usati dai client MindCoreDesk. Configurazione dashboard, QR e stringhe deploy.',
         public_endpoints_hint: 'Imposta quando l’hostname della console differisce da ID/relay/API (reverse proxy / DNS separato). Vuoto = auto.',
         public_endpoints_server_id: 'Server ID pubblico',
         public_endpoints_server_id_placeholder: 'es. remote.example.com',
@@ -383,7 +383,7 @@ const settingsPatches = {
     },
     pl: {
         public_endpoints_title: 'Publiczne endpointy klienta',
-        public_endpoints_desc: 'Hostname i URL API używane przez klientów MindCore-Desk. Konfiguracja na pulpicie, kody QR i deploy string.',
+        public_endpoints_desc: 'Hostname i URL API używane przez klientów MindCoreDesk. Konfiguracja na pulpicie, kody QR i deploy string.',
         public_endpoints_hint: 'Ustaw, gdy hostname konsoli różni się od ID/relay/API (reverse proxy / osobne DNS). Puste = auto-wykrywanie.',
         public_endpoints_server_id: 'Publiczny serwer ID',
         public_endpoints_server_id_placeholder: 'np. remote.example.com',
@@ -401,7 +401,7 @@ const settingsPatches = {
     },
     pt: {
         public_endpoints_title: 'Endpoints públicos do cliente',
-        public_endpoints_desc: 'Hostname e URL API usados pelos clientes MindCore-Desk. Configuração do dashboard, QR e strings de deploy.',
+        public_endpoints_desc: 'Hostname e URL API usados pelos clientes MindCoreDesk. Configuração do dashboard, QR e strings de deploy.',
         public_endpoints_hint: 'Defina quando o hostname da consola difere do ID/relay/API (proxy inverso / DNS separado). Vazio = auto.',
         public_endpoints_server_id: 'Servidor ID público',
         public_endpoints_server_id_placeholder: 'ex. remote.example.com',
@@ -419,7 +419,7 @@ const settingsPatches = {
     },
     ro: {
         public_endpoints_title: 'Endpoint-uri publice client',
-        public_endpoints_desc: 'Hostname și URL API folosite de clienții MindCore-Desk. Configurare dashboard, QR și șiruri deploy.',
+        public_endpoints_desc: 'Hostname și URL API folosite de clienții MindCoreDesk. Configurare dashboard, QR și șiruri deploy.',
         public_endpoints_hint: 'Setați când hostname-ul consolei diferă de ID/relay/API (proxy invers / DNS separat). Gol = auto.',
         public_endpoints_server_id: 'Server ID public',
         public_endpoints_server_id_placeholder: 'ex. remote.example.com',
@@ -491,7 +491,7 @@ const settingsPatches = {
     },
     uk: {
         public_endpoints_title: 'Публічні кінцеві точки клієнта',
-        public_endpoints_desc: 'Ім’я хоста та URL API для клієнтів MindCore-Desk. Конфігурація панелі, QR і deploy-рядки.',
+        public_endpoints_desc: 'Ім’я хоста та URL API для клієнтів MindCoreDesk. Конфігурація панелі, QR і deploy-рядки.',
         public_endpoints_hint: 'Встановіть, якщо хост консолі відрізняється від ID/relay/API (reverse proxy / окремий DNS). Порожньо = авто.',
         public_endpoints_server_id: 'Публічний ID-сервер',
         public_endpoints_server_id_placeholder: 'напр. remote.example.com',

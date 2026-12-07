@@ -1217,9 +1217,9 @@ const DeviceDetail = (function () {
     function _folderName(folderId) {
         if (!folderId) return _('folders.unassigned');
         // Try to get folder name from the global folders list (devices.js maintains it)
-        if (window._mindcore-desk_folders) {
+        if (window._mindcoreDesk_folders) {
             const target = Number(folderId);
-            const f = window._mindcore-desk_folders.find(item => Number(item.id) === target);
+            const f = window._mindcoreDesk_folders.find(item => Number(item.id) === target);
             if (f) return Utils.escapeHtml(f.name);
         }
         return '#' + folderId;
@@ -1245,8 +1245,8 @@ const DeviceDetail = (function () {
         // Footer buttons
         panel.querySelector('#dp-close-btn')?.addEventListener('click', close);
         panel.querySelector('#dp-edit-btn')?.addEventListener('click', function () {
-            if (window.MindCore-DeskDevices && typeof window.MindCore-DeskDevices.showEditModal === 'function' && device) {
-                window.MindCore-DeskDevices.showEditModal(device.id);
+            if (window.MindCoreDeskDevices && typeof window.MindCoreDeskDevices.showEditModal === 'function' && device) {
+                window.MindCoreDeskDevices.showEditModal(device.id);
             } else {
                 Notifications.error(_('errors.server_error'));
             }
@@ -1793,8 +1793,8 @@ const DeviceDetail = (function () {
 
         switch (action) {
             case 'edit':
-                if (window.MindCore-DeskDevices && typeof window.MindCore-DeskDevices.showEditModal === 'function') {
-                    window.MindCore-DeskDevices.showEditModal(device.id);
+                if (window.MindCoreDeskDevices && typeof window.MindCoreDeskDevices.showEditModal === 'function') {
+                    window.MindCoreDeskDevices.showEditModal(device.id);
                 } else {
                     Notifications.error(_('errors.server_error'));
                 }

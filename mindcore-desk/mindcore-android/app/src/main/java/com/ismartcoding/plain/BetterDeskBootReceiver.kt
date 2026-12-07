@@ -3,10 +3,10 @@ package com.ismartcoding.plain
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.ismartcoding.plain.agent.MindCore-DeskAgentConfig
-import com.ismartcoding.plain.agent.MindCore-DeskAgentService
+import com.ismartcoding.plain.agent.MindCoreDeskAgentConfig
+import com.ismartcoding.plain.agent.MindCoreDeskAgentService
 
-class MindCore-DeskBootReceiver : BroadcastReceiver() {
+class MindCoreDeskBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val action = intent?.action ?: return
         if (
@@ -14,7 +14,7 @@ class MindCore-DeskBootReceiver : BroadcastReceiver() {
             action == "android.intent.action.QUICKBOOT_POWERON" ||
             action == Intent.ACTION_MY_PACKAGE_REPLACED
         ) {
-            MindCore-DeskAgentConfig.configure(
+            MindCoreDeskAgentConfig.configure(
                 idServer = BuildConfig.MINDCORE_DESK_ID_SERVER,
                 idPort = BuildConfig.MINDCORE_DESK_ID_PORT,
                 relayServer = BuildConfig.MINDCORE_DESK_RELAY_SERVER,
@@ -24,7 +24,7 @@ class MindCore-DeskBootReceiver : BroadcastReceiver() {
                 serverPublicKey = BuildConfig.MINDCORE_DESK_SERVER_KEY,
                 appVersion = BuildConfig.VERSION_NAME,
             )
-            MindCore-DeskAgentService.start(context.applicationContext)
+            MindCoreDeskAgentService.start(context.applicationContext)
         }
     }
 }

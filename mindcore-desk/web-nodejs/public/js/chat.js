@@ -635,7 +635,7 @@
             const resp = await fetch('/api/chat/upload', {
                 method: 'POST',
                 body: formData,
-                headers: { 'X-CSRF-Token': (typeof MindCore-Desk !== 'undefined' && MindCore-Desk.csrfToken) || '' },
+                headers: { 'X-CSRF-Token': (typeof MindCore-Desk !== 'undefined' && MindCoreDesk.csrfToken) || '' },
             });
             const data = await resp.json();
             if (!data.success) throw new Error(data.error);

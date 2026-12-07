@@ -7,7 +7,7 @@ const config = require('../config/config');
 const { upsertEnvKey } = require('../lib/envMerge');
 const updateService = require('./updateService');
 const serverConnectionConfigService = require('./serverConnectionConfigService');
-const { apiClient } = require('./mindcore-deskApi');
+const { apiClient } = require('./mindcoreDeskApi');
 
 const CONSOLE_ROOT = path.join(__dirname, '..');
 const ENV_PATH = path.join(CONSOLE_ROOT, '.env');

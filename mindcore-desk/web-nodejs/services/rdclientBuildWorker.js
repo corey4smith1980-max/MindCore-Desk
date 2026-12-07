@@ -37,10 +37,10 @@ try {
 }
 
 const BUILD_CACHE_DIR = process.env.BUILD_CACHE_DIR
-    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'build-cache');
+    || path.join(config.dataDir || '/opt/MindCoreDeskConsole/data', 'build-cache');
 const WORK_ROOT = path.join(BUILD_CACHE_DIR, 'rdclient-work');
 const ARTIFACT_ROOT = process.env.RDCLIENT_ARTIFACT_DIR
-    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'rdclient-builds');
+    || path.join(config.dataDir || '/opt/MindCoreDeskConsole/data', 'rdclient-builds');
 const POLL_INTERVAL_MS = parseInt(process.env.RDCLIENT_BUILD_POLL_MS || '8000', 10);
 const BUILD_TIMEOUT_MS = parseInt(process.env.RDCLIENT_BUILD_TIMEOUT_MS || (45 * 60 * 1000), 10);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');

@@ -59,13 +59,13 @@ function enrollmentToNotification(enrollment) {
  * A failed source is treated as empty so one unavailable backend does not
  * hide notifications from the other source.
  */
-async function listRegistrationNotifications(db, mindcore-deskApi) {
+async function listRegistrationNotifications(db, mindcoreDeskApi) {
     const [lanResult, enrollmentResult] = await Promise.all([
         typeof db?.getPendingRegistrations === 'function'
             ? Promise.resolve(db.getPendingRegistrations({ status: 'pending' })).catch(() => [])
             : Promise.resolve([]),
-        typeof mindcore-deskApi?.getEnrollmentPending === 'function'
-            ? Promise.resolve(mindcore-deskApi.getEnrollmentPending()).catch(() => ({ data: [] }))
+        typeof mindcoreDeskApi?.getEnrollmentPending === 'function'
+            ? Promise.resolve(mindcoreDeskApi.getEnrollmentPending()).catch(() => ({ data: [] }))
             : Promise.resolve({ data: [] }),
     ]);
 

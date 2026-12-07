@@ -79,7 +79,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * maintains a persistent cdap-v1 WebSocket session to the configured MindCore-Desk
  * server, and bridges telemetry, clipboard, files, screen capture, and touch.
  */
-object MindCore-DeskCdapAgent {
+object MindCoreDeskCdapAgent {
     private const val TAG = "MEscrowDeskAgent"
     private const val PREFS_NAME = "mindcore-desk_agent_identity"
     private const val KEY_DEVICE_ID = "device_id"
@@ -150,7 +150,7 @@ object MindCore-DeskCdapAgent {
             it.copy(
                 supported = true,
                 deviceId = identity.deviceId,
-                serverEndpoint = MindCore-DeskAgentConfig.idServer,
+                serverEndpoint = MindCoreDeskAgentConfig.idServer,
                 accessibilityEnabled = PlainAccessibilityService.isEnabled(appCtx),
                 projectionActive = mediaProjectionRef != null,
             )
@@ -247,7 +247,7 @@ object MindCore-DeskCdapAgent {
             it.copy(
                 supported = true,
                 deviceId = identity.deviceId,
-                serverEndpoint = MindCore-DeskAgentConfig.idServer,
+                serverEndpoint = MindCoreDeskAgentConfig.idServer,
                 accessibilityEnabled = PlainAccessibilityService.isEnabled(appCtx),
                 projectionActive = mediaProjectionRef != null,
             )
@@ -307,7 +307,7 @@ object MindCore-DeskCdapAgent {
 
     private fun ensureEnrolled(context: Context, identity: AgentIdentity): String? {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val serverFingerprint = "${MindCore-DeskAgentConfig.apiUrl}|${MindCore-DeskAgentConfig.serverPublicKey}"
+        val serverFingerprint = "${MindCoreDeskAgentConfig.apiUrl}|${MindCoreDeskAgentConfig.serverPublicKey}"
         val savedFingerprint = prefs.getString(KEY_SERVER_FINGERPRINT, null)
         if (savedFingerprint != null && savedFingerprint != serverFingerprint) {
             prefs.edit().remove(KEY_DEVICE_TOKEN).apply()
@@ -316,7 +316,7 @@ object MindCore-DeskCdapAgent {
         if (!cachedToken.isNullOrBlank() && savedFingerprint == serverFingerprint) return cachedToken
 
         val path = "/api/devices/register"
-        val url = "${MindCore-DeskAgentConfig.apiUrl}$path"
+        val url = "${MindCoreDeskAgentConfig.apiUrl}$path"
         val timestamp = DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC))
         val nonce = UUID.randomUUID().toString()
         val payloadToSign = "bd-enrollment-v1\nPOST\n$path\n${identity.deviceId}\n${identity.publicKeyB64}\n$timestamp\n$nonce"
@@ -329,7 +329,7 @@ object MindCore-DeskCdapAgent {
         _uiState.update {
             it.copy(
                 connectionState = AgentConnectionState.ENROLLING,
-                statusMessage = "Enrolling with ${MindCore-DeskAgentConfig.idServer}",
+                statusMessage = "Enrolling with ${MindCoreDeskAgentConfig.idServer}",
             )
         }
 
@@ -338,7 +338,7 @@ object MindCore-DeskCdapAgent {
             put("uuid", identity.uuid)
             put("hostname", "${Build.MANUFACTURER} ${Build.MODEL}".trim())
             put("platform", "android")
-            put("version", MindCore-DeskAgentConfig.appVersion)
+            put("version", MindCoreDeskAgentConfig.appVersion)
             put("device_type", "mindcore-desk")
             put("tags", "android,mescrowdesk")
             put("public_key", identity.publicKeyB64)
@@ -372,7 +372,7 @@ object MindCore-DeskCdapAgent {
                     .putString(KEY_DEVICE_TOKEN, token)
                     .putString(KEY_SERVER_FINGERPRINT, serverFingerprint)
                     .apply()
-                LogCat.d("$TAG: enrolled device ${identity.deviceId} against ${MindCore-DeskAgentConfig.idServer}")
+                LogCat.d("$TAG: enrolled device ${identity.deviceId} against ${MindCoreDeskAgentConfig.idServer}")
                 return token
             }
             LogCat.w("$TAG: enrollment status=$status (token present=${token.isNotBlank()})")
@@ -391,11 +391,11 @@ object MindCore-DeskCdapAgent {
         _uiState.update {
             it.copy(
                 connectionState = AgentConnectionState.CONNECTING,
-                statusMessage = "Connecting to ${MindCore-DeskAgentConfig.idServer}",
+                statusMessage = "Connecting to ${MindCoreDeskAgentConfig.idServer}",
             )
         }
         val request = Request.Builder()
-            .url(MindCore-DeskAgentConfig.cdapWsUrl)
+            .url(MindCoreDeskAgentConfig.cdapWsUrl)
             .header("Sec-WebSocket-Protocol", "cdap-v1")
             .build()
 
@@ -406,7 +406,7 @@ object MindCore-DeskCdapAgent {
                     put("method", "device_token")
                     put("device_id", identity.deviceId)
                     put("token", deviceToken)
-                    put("client_version", MindCore-DeskAgentConfig.appVersion)
+                    put("client_version", MindCoreDeskAgentConfig.appVersion)
                 }
                 sendEnvelope(webSocket, "auth", authPayload)
             }
@@ -491,7 +491,7 @@ object MindCore-DeskCdapAgent {
                 _uiState.update {
                     it.copy(
                         connectionState = AgentConnectionState.ONLINE,
-                        statusMessage = "Connected to ${MindCore-DeskAgentConfig.idServer}",
+                        statusMessage = "Connected to ${MindCoreDeskAgentConfig.idServer}",
                         accessibilityEnabled = PlainAccessibilityService.isEnabled(context),
                         projectionActive = mediaProjectionRef != null,
                     )
@@ -519,8 +519,8 @@ object MindCore-DeskCdapAgent {
             "file_write" -> handleFileWrite(ws, payload)
             "file_delete" -> handleFileDelete(ws, payload)
 
-            "mindcore-desk_graphql" -> handleMindCore-DeskGraphql(ws, payload)
-            "mindcore-desk_rpc" -> handleMindCore-DeskRpc(context, ws, payload)
+            "mindcore-desk_graphql" -> handleMindCoreDeskGraphql(ws, payload)
+            "mindcore-desk_rpc" -> handleMindCoreDeskRpc(context, ws, payload)
 
             "desktop_start" -> handleDesktopStart(context, ws, payload)
             "desktop_input" -> handleDesktopInput(context, payload)
@@ -545,10 +545,10 @@ object MindCore-DeskCdapAgent {
             })
             put("bridge", buildJsonObject {
                 put("name", "MEscrowDesk Android Agent")
-                put("version", MindCore-DeskAgentConfig.appVersion)
+                put("version", MindCoreDeskAgentConfig.appVersion)
                 put("protocol", "cdap-v1")
-                put("target_host", MindCore-DeskAgentConfig.idServer)
-                put("target_port", MindCore-DeskAgentConfig.idPort)
+                put("target_host", MindCoreDeskAgentConfig.idServer)
+                put("target_port", MindCoreDeskAgentConfig.idPort)
             })
             put("capabilities", buildJsonArray {
                 add(JsonPrimitive("telemetry"))
@@ -608,7 +608,7 @@ object MindCore-DeskCdapAgent {
                     put("type", "text")
                     put("label", "ID / Relay Server")
                     put("group", "Agent")
-                    put("value", "${MindCore-DeskAgentConfig.idServer}:${MindCore-DeskAgentConfig.idPort}")
+                    put("value", "${MindCoreDeskAgentConfig.idServer}:${MindCoreDeskAgentConfig.idPort}")
                     put("readonly", true)
                 })
                 add(buildJsonObject {
@@ -670,7 +670,7 @@ object MindCore-DeskCdapAgent {
                         put("storage_pct", diskPct.toInt())
                         put("accessibility_ready", accessibilityReady)
                         put("screen_share_ready", projectionReady)
-                        put("server_endpoint", "${MindCore-DeskAgentConfig.idServer}:${MindCore-DeskAgentConfig.idPort}")
+                        put("server_endpoint", "${MindCoreDeskAgentConfig.idServer}:${MindCoreDeskAgentConfig.idPort}")
                     })
                 }
                 sendEnvelope(ws, "heartbeat", hb)
@@ -687,7 +687,7 @@ object MindCore-DeskCdapAgent {
 
         when (widgetId) {
             "mindcore-desk_graphql" -> {
-                val resultObj = executeMindCore-DeskGraphqlObject(cmdValue ?: buildJsonObject {})
+                val resultObj = executeMindCoreDeskGraphqlObject(cmdValue ?: buildJsonObject {})
                 sendEnvelope(ws, "command_response", buildJsonObject {
                     put("command_id", commandId)
                     put("status", "ok")
@@ -699,7 +699,7 @@ object MindCore-DeskCdapAgent {
             "mindcore-desk_rpc" -> {
                 val method = cmdValue?.get("method")?.jsonPrimitive?.content.orEmpty()
                 val params = cmdValue?.get("params") as? JsonObject ?: buildJsonObject {}
-                val rpcResult = executeMindCore-DeskRpcObject(context, method, params)
+                val rpcResult = executeMindCoreDeskRpcObject(context, method, params)
                 sendEnvelope(ws, "command_response", buildJsonObject {
                     put("command_id", commandId)
                     put("status", "ok")
@@ -983,7 +983,7 @@ object MindCore-DeskCdapAgent {
         })
     }
 
-    private fun executeMindCore-DeskGraphqlObject(payload: JsonObject): JsonObject {
+    private fun executeMindCoreDeskGraphqlObject(payload: JsonObject): JsonObject {
         val query = payload["query"]?.jsonPrimitive?.content.orEmpty()
         val variables = payload["variables"] as? JsonObject
         val reqJson = buildJsonObject {
@@ -1004,7 +1004,7 @@ object MindCore-DeskCdapAgent {
         }
     }
 
-    private fun executeMindCore-DeskRpcObject(context: Context, method: String, params: JsonObject): JsonObject {
+    private fun executeMindCoreDeskRpcObject(context: Context, method: String, params: JsonObject): JsonObject {
         return buildJsonObject {
             put("method", method)
             when (method) {
@@ -1057,22 +1057,22 @@ object MindCore-DeskCdapAgent {
         }
     }
 
-    private fun handleMindCore-DeskGraphql(ws: WebSocket, payload: JsonObject) {
+    private fun handleMindCoreDeskGraphql(ws: WebSocket, payload: JsonObject) {
         val requestId = payload["request_id"]?.jsonPrimitive?.content.orEmpty()
-        val resultObj = executeMindCore-DeskGraphqlObject(payload)
+        val resultObj = executeMindCoreDeskGraphqlObject(payload)
         sendEnvelope(ws, "mindcore-desk_graphql_response", buildJsonObject {
             put("request_id", requestId)
             put("result", resultObj)
         })
     }
 
-    private fun handleMindCore-DeskRpc(context: Context, ws: WebSocket, payload: JsonObject) {
+    private fun handleMindCoreDeskRpc(context: Context, ws: WebSocket, payload: JsonObject) {
         val requestId = payload["request_id"]?.jsonPrimitive?.content.orEmpty()
         val method = payload["method"]?.jsonPrimitive?.content.orEmpty()
         val params = payload["params"] as? JsonObject ?: buildJsonObject {}
         val resp = buildJsonObject {
             put("request_id", requestId)
-            executeMindCore-DeskRpcObject(context, method, params).forEach { (k, v) -> put(k, v) }
+            executeMindCoreDeskRpcObject(context, method, params).forEach { (k, v) -> put(k, v) }
         }
         sendEnvelope(ws, "mindcore-desk_rpc_response", resp)
     }

@@ -1267,8 +1267,8 @@
             return;
         }
 
-        const operatorKey = window.MindCore-Desk && window.MindCore-Desk.user
-            ? (window.MindCore-Desk.user.id || window.MindCore-Desk.user.username || 'current')
+        const operatorKey = window.MindCoreDesk && window.MindCoreDesk.user
+            ? (window.MindCoreDesk.user.id || window.MindCoreDesk.user.username || 'current')
             : 'current';
         const queueKey = 'mindcore-desk.remote.pendingSessions.' +
             encodeURIComponent(String(operatorKey));
@@ -2673,8 +2673,8 @@
         });
     }
 
-    window.MindCore-DeskDevices = window.MindCore-DeskDevices || {};
-    window.MindCore-DeskDevices.showEditModal = showEditModal;
+    window.MindCoreDeskDevices = window.MindCoreDeskDevices || {};
+    window.MindCoreDeskDevices.showEditModal = showEditModal;
 
     function countDevicesWithTag(tag) {
         const expected = String(tag || '').trim().toLowerCase();
@@ -3104,7 +3104,7 @@
         try {
             const response = await fetchOnce('/api/device-groups', () => Utils.api('/api/device-groups'));
             deviceGroups = response.groups || [];
-            window._mindcore-desk_device_groups = deviceGroups;
+            window._mindcoreDesk_device_groups = deviceGroups;
             renderDeviceGroups();
             updateGroupCounts();
         } catch (error) {
@@ -3371,7 +3371,7 @@
             const response = await fetchOnce('/api/folders', () => Utils.api('/api/folders'));
             folders = response.folders || [];
             // Expose folders globally for DeviceDetail panel
-            window._mindcore-desk_folders = folders;
+            window._mindcoreDesk_folders = folders;
             renderFolders();
             updateBulkMoveSelect();
         } catch (error) {

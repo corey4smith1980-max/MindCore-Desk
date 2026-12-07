@@ -7,7 +7,7 @@ const express = require('express');
 const router = express.Router();
 const authService = require('../services/authService');
 const db = require('../services/database');
-const { apiClient } = require('../services/mindcore-deskApi');
+const { apiClient } = require('../services/mindcoreDeskApi');
 const { assertSafeApiId } = require('../lib/goApiPath');
 const userSync = require('../services/userSync');
 const subscriptionService = require('../services/subscriptionService');
@@ -181,7 +181,7 @@ async function applyUserScopeFromBody(userId, username, body) {
     }
     if (Object.prototype.hasOwnProperty.call(body || {}, 'strategyGuid')) {
         const strategyGuid = await db.setUserStrategyAssignment(userId, body.strategyGuid || '');
-        if (await serverBackend.isMindCore-Desk()) {
+        if (await serverBackend.isMindCoreDesk()) {
             try {
                 const userKey = typeof db.resolveUserAssignmentKey === 'function'
                     ? await db.resolveUserAssignmentKey(username)

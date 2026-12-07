@@ -217,7 +217,7 @@ func (s *Server) rememberUnverifiedIdentity(deviceID string, body clientHeartbea
 }
 
 func (s *Server) classifyPeerFromClient(deviceID, productSKU, connMode string, trusted bool) {
-	deviceType := classifyMindCore-DeskDevice(productSKU, connMode)
+	deviceType := classifyMindCoreDeskDevice(productSKU, connMode)
 	if deviceType == "" {
 		return
 	}
@@ -238,7 +238,7 @@ func (s *Server) withholdClientStrategy(deviceID string, body clientHeartbeatReq
 		if identity.ProductSKU == "mindcore-desk-support" || identity.ConnMode == db.ConnectionModeIncomingOnly {
 			return true
 		}
-	} else if classifyMindCore-DeskDevice(body.ProductSKU, body.ConnMode) == "mindcore-desk-support" || strings.EqualFold(peerDeviceType, "mindcore-desk-support") {
+	} else if classifyMindCoreDeskDevice(body.ProductSKU, body.ConnMode) == "mindcore-desk-support" || strings.EqualFold(peerDeviceType, "mindcore-desk-support") {
 		return true
 	}
 	policy, err := s.db.GetConnectionModePolicy(deviceID)

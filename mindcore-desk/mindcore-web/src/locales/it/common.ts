@@ -209,7 +209,7 @@ export default {
   screen_capture_permission_denied:
     "È richiesta l'autorizzazione di registrazione dello schermo. Consenti MindCore-Desk in Impostazioni di sistema > Privacy e sicurezza > Registrazione schermo e riprova.",
   check_phone: 'Si prega di controllare il telefono.',
-  login_confirmation_hint: 'Se attivi questa opzione, dovrai approvare i nuovi accessi in MindCore-Desk.',
+  login_confirmation_hint: 'Se attivi questa opzione, dovrai approvare i nuovi accessi in MindCoreDesk.',
   open_access_settings: 'Apri Impostazioni di accesso',
   no_data: 'Nessun dato.',
   show_more: 'Mostra altro',

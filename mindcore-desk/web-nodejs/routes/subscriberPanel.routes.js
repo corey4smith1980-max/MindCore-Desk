@@ -379,9 +379,9 @@ async function proxyTerminal(req, res, command) {
         } catch (_) { /* audit must not block */ }
         // Prefer mindcore-desk/serverBackend agent proxy if the live install exposes it.
         try {
-            const mindcore-deskApi = require('../services/mindcore-deskApi');
-            if (mindcore-deskApi && typeof mindcore-deskApi.agentRequest === 'function') {
-                result = await mindcore-deskApi.agentRequest(deviceId, 'terminal.execute', { command }, 30000);
+            const mindcoreDeskApi = require('../services/mindcoreDeskApi');
+            if (mindcoreDeskApi && typeof mindcoreDeskApi.agentRequest === 'function') {
+                result = await mindcoreDeskApi.agentRequest(deviceId, 'terminal.execute', { command }, 30000);
                 proxied = true;
             }
         } catch (err) {

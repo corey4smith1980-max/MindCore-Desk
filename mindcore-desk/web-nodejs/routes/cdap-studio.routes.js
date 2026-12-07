@@ -7,7 +7,7 @@
 const express = require('express');
 const router = express.Router();
 const { requireAuth, requireRole, isSuperAdminRole } = require('../middleware/auth');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const db = require('../services/dbAdapter');
 const crypto = require('crypto');
 

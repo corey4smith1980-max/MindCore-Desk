@@ -33,7 +33,7 @@ func (kp *KeyPair) PrivateKeyBase64() string {
 
 // SignIdPk signs an IdPk protobuf message with the server's private key.
 // Returns NaCl combined format: [ 64-byte Ed25519 signature ][ IdPk protobuf bytes ]
-// This matches libsodium crypto_sign() / sodiumoxide sign::sign() used by MindCore-Desk.
+// This matches libsodium crypto_sign() / sodiumoxide sign::sign() used by MindCoreDesk.
 // MindCore-Desk clients use decode_id_pk() with sign::verify() to extract and verify the payload.
 func (kp *KeyPair) SignIdPk(id string, pk []byte) ([]byte, error) {
 	idpk := &pb.IdPk{

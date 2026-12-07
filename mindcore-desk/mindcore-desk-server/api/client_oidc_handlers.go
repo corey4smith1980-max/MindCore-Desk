@@ -274,5 +274,5 @@ func (s *Server) finishClientOIDCCallback(w http.ResponseWriter, r *http.Request
 	}
 	_ = s.db.UpdateUserLogin(user.ID)
 
-	writeClientOIDCResultPage(w, true, "You can close this window and return to MindCore-Desk.")
+	writeClientOIDCResultPage(w, true, "You can close this window and return to MindCoreDesk.")
 }

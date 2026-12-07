@@ -8,7 +8,7 @@ import (
 	"github.com/unitronix/mindcore-desk-server/db"
 )
 
-func normalizeMindCore-DeskStrategyPermissions(raw json.RawMessage) (string, error) {
+func normalizeMindCoreDeskStrategyPermissions(raw json.RawMessage) (string, error) {
 	if len(raw) == 0 || string(raw) == "null" {
 		return "{}", nil
 	}
@@ -178,7 +178,7 @@ func (s *Server) handleStrategiesPost(w http.ResponseWriter, r *http.Request) {
 	if body.Enabled != nil {
 		enabled = *body.Enabled
 	}
-	perms, err := normalizeMindCore-DeskStrategyPermissions(body.Permissions)
+	perms, err := normalizeMindCoreDeskStrategyPermissions(body.Permissions)
 	if err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid strategy permissions"})
 		return

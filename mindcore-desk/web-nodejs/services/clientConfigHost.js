@@ -105,7 +105,7 @@ function detectHostSource(req, queryHost, envOverrides) {
  * @param {import('express').Request} [req]
  * @param {string} [queryHost]
  */
-function resolveMindCore-DeskEndpoints(req, queryHost) {
+function resolveMindCoreDeskEndpoints(req, queryHost) {
     const envOverrides = publicEndpoints.readPublicEndpointEnv();
     const host = resolveClientFacingHost(req, queryHost);
     const relay = envOverrides.public_relay_server || host;
@@ -131,7 +131,7 @@ function resolveMindCore-DeskEndpoints(req, queryHost) {
 
 module.exports = {
     resolveClientFacingHost,
-    resolveMindCore-DeskEndpoints,
+    resolveMindCoreDeskEndpoints,
     stripRequestHost,
     readPanelPublicHost,
     isPhoneUnreachableHost,

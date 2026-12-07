@@ -7,7 +7,7 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func TestMindCore-Desk15RelayFieldsRoundTrip(t *testing.T) {
+func TestMindCoreDesk15RelayFieldsRoundTrip(t *testing.T) {
 	in := &pb.RequestRelay{
 		Id:         "TARGET",
 		Uuid:       "relay-uuid",

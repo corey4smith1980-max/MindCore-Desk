@@ -34,7 +34,7 @@
     }
 
     function t(key) {
-        return window.MindCore-Desk?.t?.(key) || key.split('.').pop();
+        return window.MindCoreDesk?.t?.(key) || key.split('.').pop();
     }
 
     // ── File Browser Session Manager ─────────────────────────────────────

@@ -15,7 +15,7 @@ const protobuf = require('protobufjs');
 const config = require('../config/config');
 const db = require('./database');
 const { getResourceSnapshot } = require('./serverManagement');
-const mindcore-deskApi = require('./mindcore-deskApi');
+const mindcoreDeskApi = require('./mindcoreDeskApi');
 
 const SETTINGS_KEY = 'server_attestation_result';
 const BADGE_CONFIG_KEY = 'server_attestation_badge_config';
@@ -110,7 +110,7 @@ function getMaxDiskPercent(disks) {
 
 function parseApiHost() {
     try {
-        const raw = config.mindcore-deskApiUrl || config.hbbsApiUrl || '';
+        const raw = config.mindcoreDeskApiUrl || config.hbbsApiUrl || '';
         const u = new URL(raw);
         return u.hostname || null;
     } catch (_) {
@@ -362,7 +362,7 @@ async function collectMetrics() {
     const snap = getResourceSnapshot();
     let goStats = null;
     try {
-        const res = await mindcore-deskApi.getServerStats();
+        const res = await mindcoreDeskApi.getServerStats();
         if (res && res.success) goStats = res.data;
     } catch (_) { /* optional */ }
 

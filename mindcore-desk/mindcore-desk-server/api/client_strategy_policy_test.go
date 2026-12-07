@@ -25,8 +25,8 @@ func TestNormalizeStrategyOptionValue(t *testing.T) {
 	}
 }
 
-func TestMergeMindCore-DeskStrategyOptionsPreservesBrandingLocks(t *testing.T) {
-	got := mergeMindCore-DeskStrategyOptions(
+func TestMergeMindCoreDeskStrategyOptionsPreservesBrandingLocks(t *testing.T) {
+	got := mergeMindCoreDeskStrategyOptions(
 		map[string]string{"display-name": "Acme", "enable-file-transfer": "N"},
 		map[string]string{"display-name": "Override", "enable-file-transfer": "Y", "enable-audio": "N"},
 	)
@@ -43,7 +43,7 @@ func TestMergeMindCore-DeskStrategyOptionsPreservesBrandingLocks(t *testing.T) {
 
 // MindCore-Desk 1.5.3+ ignores these keys in heartbeat strategy updates (#16696).
 // MindCore-Desk must not treat them as deployable via rustDeskStrategyOptionKeys.
-func TestMindCore-DeskStrategyOptionKeysExcludeLockedEndpointKeys(t *testing.T) {
+func TestMindCoreDeskStrategyOptionKeysExcludeLockedEndpointKeys(t *testing.T) {
 	locked := []string{
 		"api-server",
 		"custom-rendezvous-server",
@@ -62,8 +62,8 @@ func TestMindCore-DeskStrategyOptionKeysExcludeLockedEndpointKeys(t *testing.T) 
 	}
 }
 
-func TestNormalizeMindCore-DeskStrategyPermissionsDropsLockedKeys(t *testing.T) {
-	got, err := normalizeMindCore-DeskStrategyPermissions(json.RawMessage(`{
+func TestNormalizeMindCoreDeskStrategyPermissionsDropsLockedKeys(t *testing.T) {
+	got, err := normalizeMindCoreDeskStrategyPermissions(json.RawMessage(`{
 		"enable-audio": true,
 		"relay-server": "relay.example.com:21117",
 		"api-server": "https://api.example.com",

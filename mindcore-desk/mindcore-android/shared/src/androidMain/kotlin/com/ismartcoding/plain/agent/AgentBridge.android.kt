@@ -7,7 +7,7 @@ import com.ismartcoding.plain.services.PlainAccessibilityService
 import kotlinx.coroutines.flow.StateFlow
 
 actual object AgentBridge {
-    actual val state: StateFlow<AgentUiState> = MindCore-DeskCdapAgent.uiState
+    actual val state: StateFlow<AgentUiState> = MindCoreDeskCdapAgent.uiState
 
     actual fun requestScreenCapture() {
         sendEvent(RequestAgentScreenCaptureEvent)
@@ -20,11 +20,11 @@ actual object AgentBridge {
 
     actual fun reconnect() {
         val ctx = appContextOrNull ?: return
-        MindCore-DeskCdapAgent.reconnectNow(ctx)
+        MindCoreDeskCdapAgent.reconnectNow(ctx)
     }
 
     actual fun refreshPermissions() {
         val ctx = appContextOrNull ?: return
-        MindCore-DeskCdapAgent.refreshPermissions(ctx)
+        MindCoreDeskCdapAgent.refreshPermissions(ctx)
     }
 }

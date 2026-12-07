@@ -19,7 +19,7 @@ const Utils = {
             minute: '2-digit'
         };
         
-        return date.toLocaleDateString(window.MindCore-Desk.lang, { ...defaultOptions, ...options });
+        return date.toLocaleDateString(window.MindCoreDesk.lang, { ...defaultOptions, ...options });
     },
     
     /**
@@ -208,8 +208,8 @@ const Utils = {
         };
         
         // Add CSRF token if available
-        if (window.MindCore-Desk.csrfToken) {
-            defaults.headers['X-CSRF-Token'] = window.MindCore-Desk.csrfToken;
+        if (window.MindCoreDesk.csrfToken) {
+            defaults.headers['X-CSRF-Token'] = window.MindCoreDesk.csrfToken;
         }
         
         const config = {
@@ -269,8 +269,8 @@ const Utils = {
             if (error.status === 401) {
                 var path = window.location.pathname || '';
                 var code = error.data && error.data.code;
-                if (typeof window.MindCore-DeskSession !== 'undefined' && window.MindCore-DeskSession.broadcastExpired) {
-                    window.MindCore-DeskSession.broadcastExpired(code || 'session_expired');
+                if (typeof window.MindCoreDeskSession !== 'undefined' && window.MindCoreDeskSession.broadcastExpired) {
+                    window.MindCoreDeskSession.broadcastExpired(code || 'session_expired');
                 }
                 if (path.startsWith('/remote') && !path.startsWith('/remote/login')) {
                     window.location.href = '/remote/login?return=' +

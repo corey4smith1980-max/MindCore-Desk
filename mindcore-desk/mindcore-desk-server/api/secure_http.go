@@ -12,7 +12,7 @@ import (
 const secureHTTPEnvelopeHeader = "X-MindCore-Desk-Envelope"
 
 type secureHTTPEnvelopeRequest struct {
-	MindCore-DeskEnvelope json.RawMessage `json:"mindcore-desk_envelope"`
+	MindCoreDeskEnvelope json.RawMessage `json:"mindcore-desk_envelope"`
 }
 
 type secureHTTPResponseWriter struct {
@@ -57,10 +57,10 @@ func (s *Server) secureEnvelopeMiddleware(next http.Handler) http.Handler {
 		}
 		envelopeRaw := raw
 		var wrapped secureHTTPEnvelopeRequest
-		if json.Unmarshal(raw, &wrapped) == nil && len(wrapped.MindCore-DeskEnvelope) > 0 {
+		if json.Unmarshal(raw, &wrapped) == nil && len(wrapped.MindCoreDeskEnvelope) > 0 {
 			// MindCore-Desk Client wraps secure HTTP requests in the same
-			// mindcore-desk_envelope object used by heartbeat responses.
-			envelopeRaw = wrapped.MindCore-DeskEnvelope
+			// mindcoreDesk_envelope object used by heartbeat responses.
+			envelopeRaw = wrapped.MindCoreDeskEnvelope
 		}
 		opened, err := s.openTelemetryEnvelope(deviceID, envelopeRaw)
 		if err != nil {

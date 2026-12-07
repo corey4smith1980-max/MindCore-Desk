@@ -1,7 +1,7 @@
 /**
  * MindCore-Desk Remote Target viewer.
  *
- * Minimal Guacamole protocol client kept local to MindCore-Desk. It deliberately
+ * Minimal Guacamole protocol client kept local to MindCoreDesk. It deliberately
  * handles only the protocol primitives required for RDP/VNC screen, mouse,
  * keyboard and clipboard sessions; optional Guacamole capabilities are exposed
  * through capability flags instead of being silently emulated.

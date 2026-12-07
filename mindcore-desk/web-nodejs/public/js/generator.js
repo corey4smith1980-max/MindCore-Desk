@@ -35,7 +35,7 @@
         return msg;
     };
     const notify = window.Notifications || { success: console.log, error: console.error, warning: console.warn, info: console.info };
-    const csrf = () => (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
+    const csrf = () => (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || '';
 
     async function api(method, url, body) {
         const headers = { Accept: 'application/json' };

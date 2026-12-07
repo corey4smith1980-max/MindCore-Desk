@@ -124,7 +124,7 @@ func TestWSSignalHealthCheckProxyPath(t *testing.T) {
 	}
 }
 
-func TestWSSignalMindCore-DeskKeepAlive(t *testing.T) {
+func TestWSSignalMindCoreDeskKeepAlive(t *testing.T) {
 	oldInterval := setWSSignalKeepAliveInterval(50 * time.Millisecond)
 	defer setWSSignalKeepAliveInterval(oldInterval)
 

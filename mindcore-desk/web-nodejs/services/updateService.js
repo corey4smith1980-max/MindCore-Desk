@@ -104,8 +104,8 @@ const IS_WINDOWS         = process.platform === 'win32';
 /**
  * Repo checkout: ROOT_DIR = web-nodejs/, project root = parent directory.
  * Flat Linux install: console files live directly under ROOT_DIR (e.g.
- * /opt/MindCore-DeskConsole) with mindcore-desk-server/ beside services/.
- * Windows default: C:\MindCore-DeskConsole — must NOT use drive root C:\ (#272).
+ * /opt/MindCoreDeskConsole) with mindcore-desk-server/ beside services/.
+ * Windows default: C:\MindCoreDeskConsole — must NOT use drive root C:\ (#272).
  */
 function resolveProjectRoot(rootDir = ROOT_DIR, opts) {
     return resolveProjectRootFromConsole(rootDir, opts);
@@ -116,7 +116,7 @@ let PROJECT_ROOT         = resolveProjectRoot();
 /**
  * Re-resolve project root. Long-lived console processes can keep a stale
  * PROJECT_ROOT from before nested server sources existed (e.g. /opt instead of
- * /opt/MindCore-DeskConsole), which poisons VERSION ldflags and writes.
+ * /opt/MindCoreDeskConsole), which poisons VERSION ldflags and writes.
  */
 function refreshProjectRoot() {
     PROJECT_ROOT = resolveProjectRoot();
@@ -167,21 +167,21 @@ const COMPONENTS = {
         prefix: 'web-nodejs/',
         label: 'Web Console',
         localRoot: ROOT_DIR,
-        service: IS_WINDOWS ? 'MindCore-DeskConsole' : 'mindcore-desk-console',
+        service: IS_WINDOWS ? 'MindCoreDeskConsole' : 'mindcore-desk-console',
         autoUpdate: true
     },
     server: {
         prefix: 'mindcore-desk-server/',
         label: 'Go Server',
         localRoot: path.join(PROJECT_ROOT, 'mindcore-desk-server'),
-        service: IS_WINDOWS ? 'MindCore-DeskServer' : 'mindcore-desk-server',
+        service: IS_WINDOWS ? 'MindCoreDeskServer' : 'mindcore-desk-server',
         autoUpdate: true
     },
     agent: {
         prefix: 'mindcore-desk-agent/',
         label: 'Agent library',
         localRoot: null,
-        service: IS_WINDOWS ? 'MindCore-DeskAgent' : 'mindcore-desk-agent',
+        service: IS_WINDOWS ? 'MindCoreDeskAgent' : 'mindcore-desk-agent',
         autoUpdate: false
     },
     scripts: {
@@ -1433,7 +1433,7 @@ function detectServerBinaryPath() {
     // 2. Read from systemd / NSSM service definition
     try {
         if (IS_WINDOWS) {
-            const out = execSync('nssm get MindCore-DeskServer Application 2>nul', {
+            const out = execSync('nssm get MindCoreDeskServer Application 2>nul', {
                 timeout: 5000, stdio: 'pipe'
             }).toString().trim();
             if (out && fs.existsSync(out)) return out;
@@ -3001,7 +3001,7 @@ function restartService(serviceName) {
     } catch (err) {
         const message = err.message || String(err);
         // Console service account often lacks rights to OpenService on sibling
-        // NSSM units (MindCore-DeskServer). Treat as non-critical so SHA save /
+        // NSSM units (MindCoreDeskServer). Treat as non-critical so SHA save /
         // success banner are not blocked — operator can restart via PS1 (#272).
         const nonCritical = IS_WINDOWS && /access is denied|OpenService/i.test(message);
         return {
@@ -3010,7 +3010,7 @@ function restartService(serviceName) {
             error: message,
             nonCritical,
             hint: nonCritical
-                ? 'Restart MindCore-DeskServer manually (Admin PowerShell: nssm restart MindCore-DeskServer) or run mindcore-desk.ps1 → Update'
+                ? 'Restart MindCoreDeskServer manually (Admin PowerShell: nssm restart MindCoreDeskServer) or run mindcore-desk.ps1 → Update'
                 : undefined,
         };
     }
@@ -3377,7 +3377,7 @@ async function rebuildServerBinary(opts = {}) {
 
     // 6. Restart the service so the new binary takes effect.
     if (opts.restart !== false) {
-        result.steps.restart = restartService(IS_WINDOWS ? 'MindCore-DeskServer' : 'mindcore-desk-server');
+        result.steps.restart = restartService(IS_WINDOWS ? 'MindCoreDeskServer' : 'mindcore-desk-server');
     }
 
     result.success = true;

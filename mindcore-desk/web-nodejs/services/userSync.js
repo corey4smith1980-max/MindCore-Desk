@@ -24,7 +24,7 @@
  */
 
 const crypto = require('crypto');
-const { apiClient } = require('./mindcore-deskApi');
+const { apiClient } = require('./mindcoreDeskApi');
 const { assertSafeApiId } = require('../lib/goApiPath');
 const db = require('./database');
 

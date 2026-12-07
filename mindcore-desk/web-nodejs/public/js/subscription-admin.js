@@ -4,7 +4,7 @@
 
     async function api(url, opts) {
         const resp = await fetch(url, Object.assign({
-            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || window.csrfToken || document.querySelector('meta[name="csrf-token"]')?.content || '' },
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || window.csrfToken || document.querySelector('meta[name="csrf-token"]')?.content || '' },
             credentials: 'same-origin',
         }, opts || {}));
         const data = await resp.json().catch(() => ({}));

@@ -118,7 +118,7 @@ module.exports = {
       oidc_error: "Si è verificato un errore durante l'accesso SSO.",
       oidc_no_account: "Account non trovato e la registrazione automatica è disabilitata.",
       invalid_credentials: "Nome utente o password non validi.",
-      pro_only_account: "Questo account è riservato al client desktop MindCore-Desk. Usa l'app MindCore-Desk per accedere.",
+      pro_only_account: "Questo account è riservato al client desktop MindCoreDesk. Usa l'app MindCore-Desk per accedere.",
       fill_all_fields: "Compila tutti i campi",
       logout_confirm: "Sei sicuro di voler uscire?",
       change_password: "Cambia password",
@@ -169,7 +169,7 @@ module.exports = {
       ago: "fa",
       tip_desktop_mode: "Prova la modalità desktop per uno spazio di lavoro multi-finestra con widget di monitoraggio.",
       tip_keyboard_shortcuts: "Premi Ctrl+K ovunque per aprire la palette di ricerca rapida.",
-      tip_address_book: "Sincronizza la rubrica tra dispositivi accedendo dal client MindCore-Desk.",
+      tip_address_book: "Sincronizza la rubrica tra dispositivi accedendo dal client MindCoreDesk.",
       tip_2fa: "Abilita l'autenticazione a due fattori nelle Impostazioni per una maggiore sicurezza.",
       tip_bulk_actions: "Seleziona più dispositivi e usa le azioni collettive per gestirli contemporaneamente.",
       tip_theme: "Passa dal tema scuro a quello chiaro nelle impostazioni della barra laterale.",
@@ -336,7 +336,7 @@ module.exports = {
     },
     remote: {
       use_cdap_fallback: "Usa visualizzatore CDAP",
-      cdap_fallback_hint: "Apri il visualizzatore leggero JPEG-polling che usa bd-signal/CDAP invece del relay MindCore-Desk. Utile quando il peer è offline sul relay ma raggiungibile tramite il canale di gestione dell'agente."
+      cdap_fallback_hint: "Apri il visualizzatore leggero JPEG-polling che usa bd-signal/CDAP invece del relay MindCoreDesk. Utile quando il peer è offline sul relay ma raggiungibile tramite il canale di gestione dell'agente."
     },
     cdap: {
       device_detail: "Dispositivo CDAP",
@@ -617,7 +617,7 @@ module.exports = {
       oidc_error: "Ocorreu um erro durante o início de sessão SSO.",
       oidc_no_account: "A sua conta não foi encontrada e o registo automático está desativado.",
       invalid_credentials: "Nome de utilizador ou palavra-passe inválidos.",
-      pro_only_account: "Esta conta é apenas para o cliente de secretária MindCore-Desk. Utilize a aplicação MindCore-Desk para iniciar sessão.",
+      pro_only_account: "Esta conta é apenas para o cliente de secretária MindCoreDesk. Utilize a aplicação MindCore-Desk para iniciar sessão.",
       fill_all_fields: "Preencha todos os campos",
       logout_confirm: "Tem a certeza de que pretende sair?",
       change_password: "Alterar palavra-passe",
@@ -668,7 +668,7 @@ module.exports = {
       ago: "atrás",
       tip_desktop_mode: "Experimente o modo de secretária para um espaço de trabalho multi-janela com widgets de monitorização.",
       tip_keyboard_shortcuts: "Prima Ctrl+K em qualquer lugar para abrir a paleta de pesquisa rápida.",
-      tip_address_book: "Sincronize a agenda entre dispositivos iniciando sessão no cliente MindCore-Desk.",
+      tip_address_book: "Sincronize a agenda entre dispositivos iniciando sessão no cliente MindCoreDesk.",
       tip_2fa: "Ative a autenticação de dois fatores nas Definições para maior segurança da conta.",
       tip_bulk_actions: "Selecione vários dispositivos e use ações em massa para os gerir de uma vez.",
       tip_theme: "Alterne entre os temas escuro e claro nas definições da barra lateral.",
@@ -835,7 +835,7 @@ module.exports = {
     },
     remote: {
       use_cdap_fallback: "Usar visualizador CDAP",
-      cdap_fallback_hint: "Abra o visualizador leve de polling JPEG que usa bd-signal/CDAP em vez do relay MindCore-Desk. Útil quando o peer está offline no relay mas acessível via o canal de gestão do agente."
+      cdap_fallback_hint: "Abra o visualizador leve de polling JPEG que usa bd-signal/CDAP em vez do relay MindCoreDesk. Útil quando o peer está offline no relay mas acessível via o canal de gestão do agente."
     },
     cdap: {
       device_detail: "Dispositivo CDAP",
@@ -1615,7 +1615,7 @@ module.exports = {
       oidc_error: "Při přihlašování přes SSO došlo k chybě.",
       oidc_no_account: "Váš účet nebyl nalezen a automatická registrace je zakázána.",
       invalid_credentials: "Neplatné uživatelské jméno nebo heslo.",
-      pro_only_account: "Tento účet je určen pouze pro desktopového klienta MindCore-Desk. Pro přihlášení použijte aplikaci MindCore-Desk.",
+      pro_only_account: "Tento účet je určen pouze pro desktopového klienta MindCoreDesk. Pro přihlášení použijte aplikaci MindCoreDesk.",
       fill_all_fields: "Vyplňte všechna pole",
       logout_confirm: "Opravdu se chcete odhlásit?",
       change_password: "Změnit heslo",
@@ -1666,7 +1666,7 @@ module.exports = {
       ago: "před",
       tip_desktop_mode: "Vyzkoušejte režim plochy pro pracovní prostor s více okny a monitorovacími widgety.",
       tip_keyboard_shortcuts: "Stiskněte Ctrl+K kdekoliv pro otevření palety rychlého vyhledávání.",
-      tip_address_book: "Synchronizujte adresář mezi zařízeními přihlášením z klienta MindCore-Desk.",
+      tip_address_book: "Synchronizujte adresář mezi zařízeními přihlášením z klienta MindCoreDesk.",
       tip_2fa: "Povolte dvoufaktorové ověřování v Nastavení pro zvýšenou bezpečnost účtu.",
       tip_bulk_actions: "Vyberte více zařízení a použijte hromadné akce pro jejich správu najednou.",
       tip_theme: "Přepínejte mezi tmavým a světlým tématem v nastavení postranního panelu.",

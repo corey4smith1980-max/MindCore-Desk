@@ -4815,7 +4815,7 @@
     }
   },
   "client_branding": {
-    "subtitle": "White-label for MindCore-Desk desktop clients and a compatible subset for MindCore-Desk.",
+    "subtitle": "White-label for MindCore-Desk desktop clients and a compatible subset for MindCoreDesk.",
     "form_title": "Client Branding profile",
     "hint": "Saved to the MindCore-Desk (Go) server. MindCore-Desk clients fetch full branding automatically; stock MindCore-Desk receives only a safe subset via heartbeat.",
     "company_name": "Company name",

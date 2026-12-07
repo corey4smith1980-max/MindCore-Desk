@@ -27,7 +27,7 @@
     'use strict';
 
     function debugLog() {
-        if (window.MindCore-Desk && window.MindCore-Desk.debugRemote === true) {
+        if (window.MindCoreDesk && window.MindCoreDesk.debugRemote === true) {
             console.log.apply(console, arguments);
         }
     }

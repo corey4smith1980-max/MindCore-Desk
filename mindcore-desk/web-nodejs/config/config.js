@@ -126,10 +126,10 @@ function parseApiUrlPort(urlString, fallback) {
     }
 }
 
-const _mindcore-deskApiUrlRaw = process.env.MINDCORE_DESK_API_URL || process.env.HBBS_API_URL
+const _mindcoreDeskApiUrlRaw = process.env.MINDCORE_DESK_API_URL || process.env.HBBS_API_URL
     || `http://127.0.0.1:${GO_API_PORT_DEFAULT}/api`;
 const goApiPort = parseInt(process.env.GO_API_PORT, 10)
-    || parseApiUrlPort(_mindcore-deskApiUrlRaw, GO_API_PORT_DEFAULT);
+    || parseApiUrlPort(_mindcoreDeskApiUrlRaw, GO_API_PORT_DEFAULT);
 
 module.exports = {
     // Environment
@@ -207,14 +207,14 @@ module.exports = {
     serverBackend: 'mindcore-desk',
 
     // MindCore-Desk Go Server API
-    hbbsApiUrl: _mindcore-deskApiUrlRaw,
+    hbbsApiUrl: _mindcoreDeskApiUrlRaw,
     hbbsApiKey: apiKey,
     hbbsApiTimeout: parseInt(process.env.MINDCORE_DESK_API_TIMEOUT || process.env.HBBS_API_TIMEOUT, 10) || 3000,
 
     // MindCore-Desk Go Server API (preferred names)
-    mindcore-deskApiUrl: _mindcore-deskApiUrlRaw,
-    mindcore-deskApiKey: process.env.MINDCORE_DESK_API_KEY || apiKey,
-    mindcore-deskApiTimeout: parseInt(process.env.MINDCORE_DESK_API_TIMEOUT, 10) || 5000,
+    mindcoreDeskApiUrl: _mindcoreDeskApiUrlRaw,
+    mindcoreDeskApiKey: process.env.MINDCORE_DESK_API_KEY || apiKey,
+    mindcoreDeskApiTimeout: parseInt(process.env.MINDCORE_DESK_API_TIMEOUT, 10) || 5000,
 
     // TLS certificate verification (BD-2026-002)
     // Default is false (reject self-signed certs) for production safety.
@@ -275,7 +275,7 @@ module.exports = {
 // H-2: warn when console→Go API traffic leaves localhost in production.
 if (isProduction) {
     try {
-        const raw = module.exports.mindcore-deskApiUrl || '';
+        const raw = module.exports.mindcoreDeskApiUrl || '';
         const apiUrl = new URL(raw.endsWith('/') ? raw : `${raw}/`);
         const host = apiUrl.hostname.toLowerCase();
         const localHosts = new Set(['127.0.0.1', 'localhost', '::1']);

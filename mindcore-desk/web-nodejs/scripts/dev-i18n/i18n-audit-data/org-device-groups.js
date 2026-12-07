@@ -9,7 +9,7 @@ function org(patch) {
 module.exports = {
   ar: org({
     device_groups_tab: 'مجموعات الأجهزة',
-    device_groups_intro: 'تحدد مجموعات الأجهزة المرتبطة بهذه المنظمة الأجهزة التي يمكن للأعضاء الوصول إليها في عميل MindCore-Desk. اضبط العضوية والوصول من صفحة الأجهزة.',
+    device_groups_intro: 'تحدد مجموعات الأجهزة المرتبطة بهذه المنظمة الأجهزة التي يمكن للأعضاء الوصول إليها في عميل MindCoreDesk. اضبط العضوية والوصول من صفحة الأجهزة.',
     manage_in_devices: 'فتح الأجهزة → المجموعات',
     no_org_device_groups: 'لا توجد مجموعات أجهزة مرتبطة بهذه المنظمة بعد.',
     create_org_device_group: 'إنشاء مجموعة أجهزة',
@@ -30,7 +30,7 @@ module.exports = {
     },
     organizations: {
       device_groups_tab: 'Skupiny zařízení',
-      device_groups_intro: 'Skupiny zařízení propojené s touto organizací určují, ke kterým strojům mají členové přístup v klientu MindCore-Desk. Členství a přístup nastavíte na stránce Zařízení.',
+      device_groups_intro: 'Skupiny zařízení propojené s touto organizací určují, ke kterým strojům mají členové přístup v klientu MindCoreDesk. Členství a přístup nastavíte na stránce Zařízení.',
       manage_in_devices: 'Otevřít Zařízení → Skupiny',
       no_org_device_groups: 'S touto organizací zatím nejsou propojeny žádné skupiny zařízení.',
       create_org_device_group: 'Vytvořit skupinu zařízení',
@@ -65,7 +65,7 @@ module.exports = {
   }),
   es: org({
     device_groups_tab: 'Grupos de dispositivos',
-    device_groups_intro: 'Los grupos de dispositivos vinculados a esta organización definen a qué máquinas pueden acceder los miembros en el cliente MindCore-Desk. Configure membresía y acceso en la página Dispositivos.',
+    device_groups_intro: 'Los grupos de dispositivos vinculados a esta organización definen a qué máquinas pueden acceder los miembros en el cliente MindCoreDesk. Configure membresía y acceso en la página Dispositivos.',
     manage_in_devices: 'Abrir Dispositivos → Grupos',
     no_org_device_groups: 'Aún no hay grupos de dispositivos vinculados a esta organización.',
     create_org_device_group: 'Crear grupo de dispositivos',
@@ -133,7 +133,7 @@ module.exports = {
   }),
   id: org({
     device_groups_tab: 'Grup perangkat',
-    device_groups_intro: 'Grup perangkat yang ditautkan ke organisasi ini menentukan mesin mana yang dapat diakses anggota di klien MindCore-Desk. Atur keanggotaan dan akses di halaman Perangkat.',
+    device_groups_intro: 'Grup perangkat yang ditautkan ke organisasi ini menentukan mesin mana yang dapat diakses anggota di klien MindCoreDesk. Atur keanggotaan dan akses di halaman Perangkat.',
     manage_in_devices: 'Buka Perangkat → Grup',
     no_org_device_groups: 'Belum ada grup perangkat yang ditautkan ke organisasi ini.',
     create_org_device_group: 'Buat grup perangkat',
@@ -150,7 +150,7 @@ module.exports = {
   }),
   it: org({
     device_groups_tab: 'Gruppi dispositivi',
-    device_groups_intro: 'I gruppi dispositivi collegati a questa organizzazione definiscono a quali macchine i membri possono accedere nel client MindCore-Desk. Configura appartenenza e accesso nella pagina Dispositivi.',
+    device_groups_intro: 'I gruppi dispositivi collegati a questa organizzazione definiscono a quali macchine i membri possono accedere nel client MindCoreDesk. Configura appartenenza e accesso nella pagina Dispositivi.',
     manage_in_devices: 'Apri Dispositivi → Gruppi',
     no_org_device_groups: 'Nessun gruppo dispositivi collegato a questa organizzazione.',
     create_org_device_group: 'Crea gruppo dispositivi',
@@ -235,7 +235,7 @@ module.exports = {
   }),
   pt: org({
     device_groups_tab: 'Grupos de dispositivos',
-    device_groups_intro: 'Os grupos de dispositivos ligados a esta organização definem quais máquinas os membros podem aceder no cliente MindCore-Desk. Configure membros e acesso na página Dispositivos.',
+    device_groups_intro: 'Os grupos de dispositivos ligados a esta organização definem quais máquinas os membros podem aceder no cliente MindCoreDesk. Configure membros e acesso na página Dispositivos.',
     manage_in_devices: 'Abrir Dispositivos → Grupos',
     no_org_device_groups: 'Ainda não há grupos de dispositivos ligados a esta organização.',
     create_org_device_group: 'Criar grupo de dispositivos',
@@ -252,7 +252,7 @@ module.exports = {
   }),
   ro: org({
     device_groups_tab: 'Grupuri de dispozitive',
-    device_groups_intro: 'Grupurile de dispozitive legate de această organizație definesc la ce mașini pot accesa membrii în clientul MindCore-Desk. Configurați apartenența și accesul în pagina Dispozitive.',
+    device_groups_intro: 'Grupurile de dispozitive legate de această organizație definesc la ce mașini pot accesa membrii în clientul MindCoreDesk. Configurați apartenența și accesul în pagina Dispozitive.',
     manage_in_devices: 'Deschide Dispozitive → Grupuri',
     no_org_device_groups: 'Niciun grup de dispozitive nu este legat încă de această organizație.',
     create_org_device_group: 'Creează grup de dispozitive',
@@ -320,7 +320,7 @@ module.exports = {
   }),
   uk: org({
     device_groups_tab: 'Групи пристроїв',
-    device_groups_intro: 'Групи пристроїв, пов\'язані з цією організацією, визначають, до яких машин члени мають доступ у клієнті MindCore-Desk. Членство та доступ налаштовуйте на сторінці Пристрої.',
+    device_groups_intro: 'Групи пристроїв, пов\'язані з цією організацією, визначають, до яких машин члени мають доступ у клієнті MindCoreDesk. Членство та доступ налаштовуйте на сторінці Пристрої.',
     manage_in_devices: 'Відкрити Пристрої → Групи',
     no_org_device_groups: 'До цієї організації ще не пов\'язано жодної групи пристроїв.',
     create_org_device_group: 'Створити групу пристроїв',
@@ -337,7 +337,7 @@ module.exports = {
   }),
   vi: org({
     device_groups_tab: 'Nhóm thiết bị',
-    device_groups_intro: 'Các nhóm thiết bị liên kết với tổ chức này xác định máy nào thành viên có thể truy cập trong client MindCore-Desk. Cấu hình thành viên và quyền truy cập tại trang Thiết bị.',
+    device_groups_intro: 'Các nhóm thiết bị liên kết với tổ chức này xác định máy nào thành viên có thể truy cập trong client MindCoreDesk. Cấu hình thành viên và quyền truy cập tại trang Thiết bị.',
     manage_in_devices: 'Mở Thiết bị → Nhóm',
     no_org_device_groups: 'Chưa có nhóm thiết bị nào liên kết với tổ chức này.',
     create_org_device_group: 'Tạo nhóm thiết bị',

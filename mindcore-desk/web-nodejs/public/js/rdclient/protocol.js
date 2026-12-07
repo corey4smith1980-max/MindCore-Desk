@@ -17,16 +17,16 @@ class RDProtocol {
     }
 
     /**
-     * Bind CSP-safe static protobuf (MindCore-DeskProtos) — no runtime .proto parse / eval.
+     * Bind CSP-safe static protobuf (MindCoreDeskProtos) — no runtime .proto parse / eval.
      */
     async load() {
         if (this.loaded) return;
 
-        const root = (typeof MindCore-DeskProtos !== 'undefined' && MindCore-DeskProtos)
-            || (typeof window !== 'undefined' && window.MindCore-DeskProtos)
+        const root = (typeof MindCoreDeskProtos !== 'undefined' && MindCoreDeskProtos)
+            || (typeof window !== 'undefined' && window.MindCoreDeskProtos)
             || null;
         if (!root || !root.hbb) {
-            throw new Error('MindCore-DeskProtos missing — run npm run protocols:rdclient');
+            throw new Error('MindCoreDeskProtos missing — run npm run protocols:rdclient');
         }
         this.protoRoot = root;
         const hbb = root.hbb;

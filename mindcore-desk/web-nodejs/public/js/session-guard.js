@@ -98,7 +98,7 @@
 
     function scheduleLocalTimers() {
         clearTimers();
-        if (!policy || !window.MindCore-Desk || !window.MindCore-Desk.user) return;
+        if (!policy || !window.MindCoreDesk || !window.MindCoreDesk.user) return;
         var idleMs = policy.idleTimeoutMs || (30 * 60 * 1000);
         var warnMs = policy.warnBeforeMs || 60 * 1000;
         var untilWarn = Math.max(0, idleMs - warnMs);
@@ -117,7 +117,7 @@
     }
 
     async function syncFromServer() {
-        if (!window.MindCore-Desk || !window.MindCore-Desk.user) return;
+        if (!window.MindCoreDesk || !window.MindCoreDesk.user) return;
         if (typeof Utils === 'undefined' || !Utils.api) return;
         try {
             var data = await Utils.api('/api/auth/verify');
@@ -127,7 +127,7 @@
                     maxAgeMs: data.session.maxAgeMs,
                     warnBeforeMs: data.session.warnBeforeMs
                 };
-                window.MindCore-Desk.sessionPolicy = policy;
+                window.MindCoreDesk.sessionPolicy = policy;
                 if (data.session.lastActivityAt) {
                     lastActivity = Math.max(lastActivity, data.session.lastActivityAt);
                 }
@@ -144,8 +144,8 @@
     }
 
     function init() {
-        if (!window.MindCore-Desk || !window.MindCore-Desk.user) return;
-        policy = window.MindCore-Desk.sessionPolicy || null;
+        if (!window.MindCoreDesk || !window.MindCoreDesk.user) return;
+        policy = window.MindCoreDesk.sessionPolicy || null;
 
         try {
             channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL) : null;
@@ -165,7 +165,7 @@
         scheduleLocalTimers();
     }
 
-    window.MindCore-DeskSession = {
+    window.MindCoreDeskSession = {
         broadcastExpired: broadcastExpired,
         markActivity: markActivity,
         syncFromServer: syncFromServer

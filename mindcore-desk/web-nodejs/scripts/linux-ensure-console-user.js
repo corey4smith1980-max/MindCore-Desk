@@ -650,7 +650,7 @@ function serviceUserLineIsValid(content) {
 }
 
 /**
- * Replace malformed User= lines (e.g. stdout pollution from ensure_mindcore-desk_console_user).
+ * Replace malformed User= lines (e.g. stdout pollution from ensure_mindcoreDesk_console_user).
  * @param {string} content
  * @param {string} [wantUser]
  * @returns {{ content: string, changed: boolean }}

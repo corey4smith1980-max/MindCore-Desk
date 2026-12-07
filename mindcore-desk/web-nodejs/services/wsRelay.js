@@ -92,8 +92,8 @@ async function consumeGuestSession(grant, token, peerId, sessionId) {
     if (existing) return existing;
 
     const pending = (async () => {
-        const mindcore-deskApi = require('./mindcore-deskApi');
-        await mindcore-deskApi.apiClient.post('/guest/access-links/consume', {
+        const mindcoreDeskApi = require('./mindcoreDeskApi');
+        await mindcoreDeskApi.apiClient.post('/guest/access-links/consume', {
             token,
             peer_id: peerId,
         });
@@ -314,8 +314,8 @@ function initWsProxy(server, sessionMiddleware) {
                             try {
                                 // Must validate against Go store and bind the token to
                                 // the requested peer — non-empty guest= alone is not auth.
-                                const mindcore-deskApi = require('./mindcore-deskApi');
-                                const result = await mindcore-deskApi.apiClient.get('/guest/access-links/validate', {
+                                const mindcoreDeskApi = require('./mindcoreDeskApi');
+                                const result = await mindcoreDeskApi.apiClient.get('/guest/access-links/validate', {
                                     params: { token: guestToken, peer_id: guestPeerId },
                                     timeout: 5000,
                                 });
@@ -363,7 +363,7 @@ function initWsProxy(server, sessionMiddleware) {
                         });
                     } else {
                         relayWss.handleUpgrade(request, socket, head, (ws) => {
-                            ws._mindcore-deskMessageTransport =
+                            ws._mindcoreDeskMessageTransport =
                                 url.searchParams.get('transport') === 'message';
                             relayWss.emit('connection', ws, request);
                         });
@@ -466,11 +466,11 @@ function handleProxyConnection(ws, req, targetHost, targetPort, label, options =
 
     function reportGuestEvent(event, reason = '') {
         if (!guestGrant || !guestPeerId) return;
-        const mindcore-deskApi = require('./mindcore-deskApi');
+        const mindcoreDeskApi = require('./mindcoreDeskApi');
         const duration = guestOpenedAt
             ? Math.max(0, Date.now() - guestOpenedAt)
             : 0;
-        mindcore-deskApi.apiClient.post('/guest/access-links/events', {
+        mindcoreDeskApi.apiClient.post('/guest/access-links/events', {
             event,
             grant_id: guestGrant.id || '',
             peer_id: guestPeerId,
@@ -647,8 +647,8 @@ function handleProxyConnection(ws, req, targetHost, targetPort, label, options =
         const revalidateGuestGrant = async () => {
             if (cleaned) return;
             try {
-                const mindcore-deskApi = require('./mindcore-deskApi');
-                const result = await mindcore-deskApi.apiClient.get('/guest/access-links/validate', {
+                const mindcoreDeskApi = require('./mindcoreDeskApi');
+                const result = await mindcoreDeskApi.apiClient.get('/guest/access-links/validate', {
                     params: { token: guestToken, peer_id: guestPeerId },
                     timeout: 5000,
                 });

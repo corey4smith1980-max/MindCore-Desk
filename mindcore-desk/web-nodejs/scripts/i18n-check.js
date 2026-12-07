@@ -285,7 +285,7 @@ function summarizeStatus(row) {
 }
 
 function printHuman(results) {
-    console.log('\nMindCore-Desk i18n audit');
+    console.log('\nMindCoreDesk i18n audit');
     console.log('Reference baseline: union of en.json and pl.json keys');
     console.log('English fallback check: exact EN values filtered through a technical-term allowlist\n');
 

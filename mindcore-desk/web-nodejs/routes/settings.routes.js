@@ -31,8 +31,8 @@ const serverConnectionConfig = require('../services/serverConnectionConfigServic
 const rustDeskPublicEndpoints = require('../services/rustDeskPublicEndpointsService');
 const clientConfigHost = require('../services/clientConfigHost');
 const { getSmtpSettings, putSmtpSettings, testSmtpSettings } = require('../lib/smtpSettingsHandlers');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
-const { apiClient } = mindcore-deskApi;
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
+const { apiClient } = mindcoreDeskApi;
 const { canUsePrivilegedUpdate, invokePrivilegedUpdate } = require('../lib/privilegedUpdateHelper');
 const { requireAuth, requirePermission, requestHasPermission } = require('../middleware/auth');
 const deviceGroupService = require('../services/deviceGroupService');
@@ -172,7 +172,7 @@ router.get('/api/settings/info', requireAuth, async (req, res) => {
  */
 router.get('/api/settings/server-info', requireAuth, (req, res) => {
     try {
-        const endpoints = clientConfigHost.resolveMindCore-DeskEndpoints(req, '');
+        const endpoints = clientConfigHost.resolveMindCoreDeskEndpoints(req, '');
         const apiKey = keyService.getApiKey(true);
 
         res.json({
@@ -242,8 +242,8 @@ function parseTruthy(v) {
  */
 router.get('/api/settings/availability-history', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const enabledRes = await mindcore-deskApi.getConfig(AVAIL_HISTORY_ENABLED_KEY);
-        const retentionRes = await mindcore-deskApi.getConfig(AVAIL_HISTORY_RETENTION_KEY);
+        const enabledRes = await mindcoreDeskApi.getConfig(AVAIL_HISTORY_ENABLED_KEY);
+        const retentionRes = await mindcoreDeskApi.getConfig(AVAIL_HISTORY_RETENTION_KEY);
         let retention = AVAIL_HISTORY_DEFAULT_RETENTION;
         const rawDays = retentionRes && retentionRes.success !== false
             ? (retentionRes.value ?? retentionRes.data?.value)
@@ -280,11 +280,11 @@ router.post('/api/settings/availability-history', requireAuth, requirePermission
         }
         retention = Math.min(retention, 3650);
 
-        const enRes = await mindcore-deskApi.setConfig(AVAIL_HISTORY_ENABLED_KEY, enabled ? 'true' : 'false');
+        const enRes = await mindcoreDeskApi.setConfig(AVAIL_HISTORY_ENABLED_KEY, enabled ? 'true' : 'false');
         if (enRes && enRes.success === false) {
             return res.status(502).json({ success: false, error: enRes.error || req.t('errors.server_error') });
         }
-        const retRes = await mindcore-deskApi.setConfig(AVAIL_HISTORY_RETENTION_KEY, String(retention));
+        const retRes = await mindcoreDeskApi.setConfig(AVAIL_HISTORY_RETENTION_KEY, String(retention));
         if (retRes && retRes.success === false) {
             return res.status(502).json({ success: false, error: retRes.error || req.t('errors.server_error') });
         }
@@ -1592,7 +1592,7 @@ router.post('/api/settings/updates/install', requireAuth, requirePermission('ser
 
         // Restart Go server when its binary was updated.
         if (result.needsServerRestart) {
-            const serviceName = process.platform === 'win32' ? 'MindCore-DeskServer' : 'mindcore-desk-server';
+            const serviceName = process.platform === 'win32' ? 'MindCoreDeskServer' : 'mindcore-desk-server';
             let svc = updateService.restartService(serviceName);
             if (!svc.success) {
                 svc = updateService.restartService(serviceName);
@@ -1858,13 +1858,13 @@ function parseBoolSetting(val, defaultValue = true) {
  */
 router.get('/api/settings/enrollment', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const modeResult = await mindcore-deskApi.getEnrollmentMode();
+        const modeResult = await mindcoreDeskApi.getEnrollmentMode();
         const mode = (modeResult.success && modeResult.data?.mode) ? modeResult.data.mode : 'open';
         const richVal = await db.getSetting(ENROLLMENT_SETTING_RICH);
         const tagVal = await db.getSetting(ENROLLMENT_SETTING_TAG_PICKER);
         let pendingCount = 0;
         try {
-            const pending = await mindcore-deskApi.getEnrollmentPending();
+            const pending = await mindcoreDeskApi.getEnrollmentPending();
             if (pending.success) pendingCount = pending.count || 0;
         } catch (_) { /* non-fatal */ }
         res.json({
@@ -1903,7 +1903,7 @@ router.put('/api/settings/enrollment', requireAuth, requirePermission('server.co
             if (!valid.includes(mode)) {
                 return res.status(400).json({ success: false, error: 'Invalid enrollment mode' });
             }
-            const setResult = await mindcore-deskApi.setEnrollmentMode(mode);
+            const setResult = await mindcoreDeskApi.setEnrollmentMode(mode);
             if (!setResult.success) {
                 return res.status(500).json({ success: false, error: setResult.error || 'Failed to set enrollment mode' });
             }
@@ -1923,7 +1923,7 @@ router.put('/api/settings/enrollment', requireAuth, requirePermission('server.co
             req.ip
         );
 
-        const modeResult = await mindcore-deskApi.getEnrollmentMode();
+        const modeResult = await mindcoreDeskApi.getEnrollmentMode();
         const currentMode = (modeResult.success && modeResult.data?.mode) ? modeResult.data.mode : (mode || 'open');
         const richVal = await db.getSetting(ENROLLMENT_SETTING_RICH);
         const tagVal = await db.getSetting(ENROLLMENT_SETTING_TAG_PICKER);
@@ -1950,7 +1950,7 @@ router.put('/api/settings/enrollment', requireAuth, requirePermission('server.co
  */
 router.get('/api/settings/ldap', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getLDAPConfig();
+        const result = await mindcoreDeskApi.getLDAPConfig();
         if (!result.success) {
             return res.status(500).json({ success: false, error: result.error || 'Failed to load LDAP config' });
         }
@@ -1966,7 +1966,7 @@ router.get('/api/settings/ldap', requireAuth, requirePermission('server.config')
  */
 router.put('/api/settings/ldap', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.saveLDAPConfig(req.body);
+        const result = await mindcoreDeskApi.saveLDAPConfig(req.body);
         if (!result.success) {
             return res.status(400).json({ success: false, error: result.error || 'Failed to save LDAP config' });
         }
@@ -1985,7 +1985,7 @@ router.put('/api/settings/ldap', requireAuth, requirePermission('server.config')
  */
 router.post('/api/settings/ldap/test', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.testLDAPConnection(req.body);
+        const result = await mindcoreDeskApi.testLDAPConnection(req.body);
         if (!result.success) {
             return res.json({ success: false, error: result.error || 'Connection test failed' });
         }
@@ -2021,9 +2021,9 @@ function parseClientSessionBool(value, fallback) {
 router.get('/api/settings/client-sessions', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
         const [expiryR, slidingR, maxR] = await Promise.all([
-            mindcore-deskApi.getConfig('client_session_expiry_days'),
-            mindcore-deskApi.getConfig('client_session_sliding'),
-            mindcore-deskApi.getConfig('client_session_max_days'),
+            mindcoreDeskApi.getConfig('client_session_expiry_days'),
+            mindcoreDeskApi.getConfig('client_session_sliding'),
+            mindcoreDeskApi.getConfig('client_session_max_days'),
         ]);
 
         const expiryRaw = expiryR.success ? expiryR.data?.value : '';
@@ -2056,9 +2056,9 @@ router.put('/api/settings/client-sessions', requireAuth, requirePermission('serv
         const sliding = body.sliding !== false;
 
         const results = await Promise.all([
-            mindcore-deskApi.setConfig('client_session_expiry_days', String(expiryDays)),
-            mindcore-deskApi.setConfig('client_session_sliding', sliding ? 'true' : 'false'),
-            mindcore-deskApi.setConfig('client_session_max_days', String(maxDays)),
+            mindcoreDeskApi.setConfig('client_session_expiry_days', String(expiryDays)),
+            mindcoreDeskApi.setConfig('client_session_sliding', sliding ? 'true' : 'false'),
+            mindcoreDeskApi.setConfig('client_session_max_days', String(maxDays)),
         ]);
         const failed = results.find(r => !r.success);
         if (failed) {
@@ -2093,7 +2093,7 @@ router.put('/api/settings/client-sessions', requireAuth, requirePermission('serv
  */
 router.get('/api/settings/oidc', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.getOIDCConfig();
+        const result = await mindcoreDeskApi.getOIDCConfig();
         if (!result.success) {
             return res.status(500).json({ success: false, error: result.error || 'Failed to load OIDC config' });
         }
@@ -2125,7 +2125,7 @@ router.put('/api/settings/oidc', requireAuth, requirePermission('server.config')
             }
         }
 
-        const result = await mindcore-deskApi.saveOIDCConfig(body);
+        const result = await mindcoreDeskApi.saveOIDCConfig(body);
         if (!result.success) {
             return res.status(400).json({ success: false, error: result.error || 'Failed to save OIDC config' });
         }
@@ -2144,7 +2144,7 @@ router.put('/api/settings/oidc', requireAuth, requirePermission('server.config')
  */
 router.post('/api/settings/oidc/test', requireAuth, requirePermission('server.config'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.testOIDCDiscovery(req.body);
+        const result = await mindcoreDeskApi.testOIDCDiscovery(req.body);
         if (!result.success) {
             return res.json({ success: false, error: result.error || 'Discovery test failed' });
         }

@@ -20,7 +20,7 @@ const db      = require('../services/database');
 const { requireAuth, requirePermission } = require('../middleware/auth');
 const { fileAccessLimiter } = require('../middleware/rateLimiter');
 const genericAgentReleases = require('../services/genericAgentReleaseService');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 
 // Shared auth.db handle used for agent_templates (kept alongside users)
 let _templatesReady = false;
@@ -262,12 +262,12 @@ router.post('/api/agent-pairing/activate', requireAuth, requirePermission('enrol
         return res.status(400).json({ success: false, error: 'invalid_device_id' });
     }
     try {
-        const pending = await mindcore-deskApi.getEnrollmentPending();
+        const pending = await mindcoreDeskApi.getEnrollmentPending();
         const isPending = (pending.data || []).some((item) => (
             String(item.device_id || '') === deviceId
         ));
         if (isPending) {
-            const approved = await mindcore-deskApi.approveEnrollment(
+            const approved = await mindcoreDeskApi.approveEnrollment(
                 deviceId,
                 displayName,
                 'standard',
@@ -275,7 +275,7 @@ router.post('/api/agent-pairing/activate', requireAuth, requirePermission('enrol
             );
             if (!approved.success) return res.status(502).json(approved);
         } else {
-            const updated = await mindcore-deskApi.updatePeer(deviceId, {
+            const updated = await mindcoreDeskApi.updatePeer(deviceId, {
                 display_name: displayName,
                 note: displayName,
             });

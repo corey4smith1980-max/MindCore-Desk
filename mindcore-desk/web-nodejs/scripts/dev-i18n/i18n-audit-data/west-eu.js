@@ -531,7 +531,7 @@ const fr = {
   remote: {
     use_cdap_fallback: "Utiliser le viewer CDAP",
     cdap_fallback_hint:
-      "Ouvre le viewer JPEG léger qui utilise bd-signal/CDAP au lieu du relais MindCore-Desk. Utile quand le pair est hors ligne sur le relais mais joignable via le canal de gestion de l'agent."
+      "Ouvre le viewer JPEG léger qui utilise bd-signal/CDAP au lieu du relais MindCoreDesk. Utile quand le pair est hors ligne sur le relais mais joignable via le canal de gestion de l'agent."
   },
 
   backup: {
@@ -675,7 +675,7 @@ const fr = {
     rebuilding_all: "Mise en file d'attente des reconstructions…",
     server_host: "Adresse publique du serveur",
     server_host_hint:
-      "Nom de domaine ou IP publique où les utilisateurs finaux joignent votre serveur MindCore-Desk. Le port est pris dans la configuration de la console.",
+      "Nom de domaine ou IP publique où les utilisateurs finaux joignent votre serveur MindCoreDesk. Le port est pris dans la configuration de la console.",
     server_host_placeholder: "support.example.com ou 203.0.113.10",
     status_ready_color: "Couleur de l'indicateur prêt",
     surface_color: "Arrière-plan de la carte",
@@ -1031,7 +1031,7 @@ const es = {
   remote: {
     use_cdap_fallback: "Usar el visor CDAP",
     cdap_fallback_hint:
-      "Abre el visor JPEG ligero que usa bd-signal/CDAP en lugar del relay de MindCore-Desk. Útil cuando el par está desconectado del relay pero es accesible a través del canal de gestión del agente."
+      "Abre el visor JPEG ligero que usa bd-signal/CDAP en lugar del relay de MindCoreDesk. Útil cuando el par está desconectado del relay pero es accesible a través del canal de gestión del agente."
   },
 
   backup: {
@@ -1174,7 +1174,7 @@ const es = {
     rebuilding_all: "Poniendo en cola las reconstrucciones…",
     server_host: "Dirección pública del servidor",
     server_host_hint:
-      "Nombre de dominio o IP pública donde los usuarios finales acceden a su servidor MindCore-Desk. El puerto se toma de la configuración de la consola.",
+      "Nombre de dominio o IP pública donde los usuarios finales acceden a su servidor MindCoreDesk. El puerto se toma de la configuración de la consola.",
     server_host_placeholder:
       "support.example.com o 203.0.113.10",
     status_ready_color: "Color del indicador de listo",

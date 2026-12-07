@@ -43,7 +43,7 @@
         
         if (!loginForm) return;
         
-        const csrfToken = window.MindCore-Desk?.csrfToken || '';
+        const csrfToken = window.MindCoreDesk?.csrfToken || '';
         const clientFingerprint = buildClientFingerprint();
 
         // Check OIDC status, show the SSO button, and optionally launch SSO.

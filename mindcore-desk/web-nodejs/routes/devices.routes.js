@@ -6,7 +6,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../services/database');
 const serverBackend = require('../services/serverBackend');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const webRemotePeerVault = require('../services/webRemotePeerVault');
 const addressBookSync = require('../services/rustdeskAddressBookSync');
 const deviceGroupService = require('../services/deviceGroupService');
@@ -62,7 +62,7 @@ function mapChangeIdError(req, error) {
 async function getLegacyAddressBookAliasMap(req) {
     const aliases = new Map();
     try {
-        const result = await mindcore-deskApi.getPanelLegacyAddressBook(req);
+        const result = await mindcoreDeskApi.getPanelLegacyAddressBook(req);
         if (!result.success) {
             console.warn('[API:DEVICES] Failed to read Go legacy address book:', result.error);
             return { aliases, available: false };
@@ -142,7 +142,7 @@ router.get('/api/devices', requireAuth, requirePermission('device.view'), async 
  */
 router.get('/api/remote-targets', requireAuth, requirePermission('remote_target.view'), async (req, res) => {
     try {
-        const targets = await mindcore-deskApi.getAllRemoteTargets({
+        const targets = await mindcoreDeskApi.getAllRemoteTargets({
             includeDisabled: req.query.include_disabled === 'true'
         });
         const scope = await deviceGroupService.getDeviceScopeForUser(db, req.session.user, targets);
@@ -160,7 +160,7 @@ router.get('/api/remote-targets', requireAuth, requirePermission('remote_target.
 router.post('/api/remote-targets', requireAuth, requirePermission('remote_target.edit'), async (req, res) => {
     try {
         const payload = plainBodyObject(req.body || {});
-        const result = await mindcore-deskApi.createRemoteTarget(payload);
+        const result = await mindcoreDeskApi.createRemoteTarget(payload);
         res.status(result.success ? 201 : 400).json(result);
     } catch (err) {
         console.error('Create remote target error:', err);
@@ -170,7 +170,7 @@ router.post('/api/remote-targets', requireAuth, requirePermission('remote_target
 
 router.post('/api/remote-targets/test', requireAuth, requirePermission('remote_target.test'), async (req, res) => {
     try {
-        const result = await mindcore-deskApi.testRemoteTarget(plainBodyObject(req.body || {}));
+        const result = await mindcoreDeskApi.testRemoteTarget(plainBodyObject(req.body || {}));
         res.status(result.success ? 200 : 400).json(result);
     } catch (err) {
         console.error('Test remote target error:', err);
@@ -180,7 +180,7 @@ router.post('/api/remote-targets/test', requireAuth, requirePermission('remote_t
 
 router.get('/api/remote-targets/:id', requireAuth, requirePermission('remote_target.view'), async (req, res) => {
     try {
-        const target = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const target = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!target) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, target)) return;
         target.groups = await db.getDeviceGroupsForPeer(target.id).catch(() => []);
@@ -193,10 +193,10 @@ router.get('/api/remote-targets/:id', requireAuth, requirePermission('remote_tar
 
 router.patch('/api/remote-targets/:id', requireAuth, requirePermission('remote_target.edit'), async (req, res) => {
     try {
-        const current = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const current = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!current) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, current)) return;
-        const result = await mindcore-deskApi.updateRemoteTarget(
+        const result = await mindcoreDeskApi.updateRemoteTarget(
             req.params.id,
             plainBodyObject(req.body || {})
         );
@@ -209,10 +209,10 @@ router.patch('/api/remote-targets/:id', requireAuth, requirePermission('remote_t
 
 router.get('/api/remote-targets/:id/credentials', requireAuth, requirePermission('remote_target.view'), async (req, res) => {
     try {
-        const target = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const target = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!target) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, target)) return;
-        const result = await mindcore-deskApi.getRemoteTargetCredentialStatus(req.params.id);
+        const result = await mindcoreDeskApi.getRemoteTargetCredentialStatus(req.params.id);
         res.status(result.success ? 200 : 502).json(result);
     } catch (err) {
         console.error('Get remote target credential status error:', err);
@@ -222,10 +222,10 @@ router.get('/api/remote-targets/:id/credentials', requireAuth, requirePermission
 
 router.put('/api/remote-targets/:id/credentials', requireAuth, requirePermission('remote_target.edit'), async (req, res) => {
     try {
-        const target = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const target = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!target) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, target)) return;
-        const result = await mindcore-deskApi.setRemoteTargetCredentials(
+        const result = await mindcoreDeskApi.setRemoteTargetCredentials(
             req.params.id,
             plainBodyObject(req.body || {})
         );
@@ -238,10 +238,10 @@ router.put('/api/remote-targets/:id/credentials', requireAuth, requirePermission
 
 router.delete('/api/remote-targets/:id/credentials', requireAuth, requirePermission('remote_target.edit'), async (req, res) => {
     try {
-        const target = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const target = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!target) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, target)) return;
-        const result = await mindcore-deskApi.clearRemoteTargetCredentials(req.params.id);
+        const result = await mindcoreDeskApi.clearRemoteTargetCredentials(req.params.id);
         res.status(result.success ? 200 : 400).json(result);
     } catch (err) {
         console.error('Clear remote target credentials error:', err);
@@ -251,10 +251,10 @@ router.delete('/api/remote-targets/:id/credentials', requireAuth, requirePermiss
 
 router.post('/api/remote-targets/:id/certificate/accept', requireAuth, requirePermission('remote_target.connect'), async (req, res) => {
     try {
-        const target = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const target = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!target) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, target)) return;
-        const result = await mindcore-deskApi.acceptRemoteTargetCertificate(
+        const result = await mindcoreDeskApi.acceptRemoteTargetCertificate(
             req.params.id,
             String(req.body?.fingerprint || '')
         );
@@ -267,10 +267,10 @@ router.post('/api/remote-targets/:id/certificate/accept', requireAuth, requirePe
 
 router.delete('/api/remote-targets/:id', requireAuth, requirePermission('remote_target.delete'), async (req, res) => {
     try {
-        const current = await mindcore-deskApi.getRemoteTarget(req.params.id);
+        const current = await mindcoreDeskApi.getRemoteTarget(req.params.id);
         if (!current) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, current)) return;
-        const result = await mindcore-deskApi.deleteRemoteTarget(req.params.id);
+        const result = await mindcoreDeskApi.deleteRemoteTarget(req.params.id);
         res.status(result.success ? 200 : 400).json(result);
     } catch (err) {
         console.error('Delete remote target error:', err);
@@ -304,7 +304,7 @@ router.get('/api/tags', requireAuth, requirePermission('device.view'), async (re
  */
 router.post('/api/tags/rename', requireAuth, requirePermission('device.edit'), async (req, res) => {
     try {
-        if (!(await serverBackend.isMindCore-Desk())) {
+        if (!(await serverBackend.isMindCoreDesk())) {
             return res.status(400).json({
                 success: false,
                 error: req.t('devices.tags_backend_unsupported')
@@ -377,7 +377,7 @@ router.post('/api/tags/rename', requireAuth, requirePermission('device.edit'), a
  */
 router.post('/api/tags/delete', requireAuth, requirePermission('device.edit'), async (req, res) => {
     try {
-        if (!(await serverBackend.isMindCore-Desk())) {
+        if (!(await serverBackend.isMindCoreDesk())) {
             return res.status(400).json({
                 success: false,
                 error: req.t('devices.tags_backend_unsupported')
@@ -827,7 +827,7 @@ router.get('/api/devices/:id', requireAuth, requirePermission('device.view'), as
 
         // Enrich with MindCore-Desk telemetry snapshots and capability/status data.
         try {
-            const telemetry = await mindcore-deskApi.getPeerTelemetry(req.params.id);
+            const telemetry = await mindcoreDeskApi.getPeerTelemetry(req.params.id);
             if (telemetry?.success && telemetry.data) {
                 device.telemetry = telemetry.data;
             }
@@ -836,7 +836,7 @@ router.get('/api/devices/:id', requireAuth, requirePermission('device.view'), as
         }
 
         try {
-            const mode = await mindcore-deskApi.getConnectionMode(req.params.id);
+            const mode = await mindcoreDeskApi.getConnectionMode(req.params.id);
             if (mode?.success && mode.data) {
                 device.connection_mode = {
                     ...mode.data,
@@ -885,7 +885,7 @@ router.get('/api/devices/:id/availability', requireAuth, requirePermission('devi
 
         const day = typeof req.query.day === 'string' ? req.query.day : '';
         const tzOffset = req.query.tz_offset;
-        const result = await mindcore-deskApi.getPeerAvailability(req.params.id, {
+        const result = await mindcoreDeskApi.getPeerAvailability(req.params.id, {
             day: day || undefined,
             tzOffset: tzOffset !== undefined ? tzOffset : new Date().getTimezoneOffset()
         });
@@ -914,7 +914,7 @@ router.get('/api/devices/:id/connection-sessions', requireAuth, requirePermissio
         // SECURITY (audit M5, 2026-11-13): clamp the row count forwarded to Go.
         const requested = parseInt(req.query.limit, 10);
         const limit = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), 200) : 50;
-        const result = await mindcore-deskApi.getPeerConnectionSessions(req.params.id, { limit });
+        const result = await mindcoreDeskApi.getPeerConnectionSessions(req.params.id, { limit });
         if (result && result.success === false) {
             return res.status(502).json({ success: false, error: result.error || req.t('errors.server_error') });
         }
@@ -934,7 +934,7 @@ router.post('/api/devices/:id/telemetry/refresh', requireAuth, requirePermission
         const device = await serverBackend.getDeviceById(req.params.id);
         if (!device) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
-        const result = await mindcore-deskApi.refreshPeerHardware(req.params.id);
+        const result = await mindcoreDeskApi.refreshPeerHardware(req.params.id);
         res.status(result?.success === false ? 502 : 202).json(result);
     } catch (err) {
         console.error('Queue hardware refresh error:', err);
@@ -953,7 +953,7 @@ router.post('/api/devices/:id/telemetry/command', requireAuth, requirePermission
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
         const command = typeof req.body?.command === 'string' ? req.body.command : '';
         const args = req.body?.args && typeof req.body.args === 'object' ? req.body.args : {};
-        const result = await mindcore-deskApi.queuePeerTelemetryCommand(req.params.id, command, args);
+        const result = await mindcoreDeskApi.queuePeerTelemetryCommand(req.params.id, command, args);
         res.status(result?.success === false ? 400 : 202).json(result);
     } catch (err) {
         console.error('Queue telemetry command error:', err);
@@ -1040,7 +1040,7 @@ router.patch('/api/devices/:id/address-book-alias', requireAuth, requirePermissi
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
 
         const alias = addressBookSync.sanitizeAlias(rawAlias);
-        const result = await mindcore-deskApi.updatePanelLegacyAddressBookAlias(id, alias, req);
+        const result = await mindcoreDeskApi.updatePanelLegacyAddressBookAlias(id, alias, req);
         if (!result.success) {
             return res.status(result.status || 502).json({
                 success: false,
@@ -1178,7 +1178,7 @@ router.post('/api/devices/:id/connection-mode', requireAuth, requirePermission('
             return res.status(400).json({ success: false, error: req.t('device_detail.connection_mode_reason') });
         }
 
-        const result = await mindcore-deskApi.setConnectionMode(id, {
+        const result = await mindcoreDeskApi.setConnectionMode(id, {
             mode,
             reason,
             operator_id: String(req.session.userId || ''),
@@ -1374,7 +1374,7 @@ router.put('/api/devices/:id/tags', requireAuth, requirePermission('device.edit'
         }
 
         // MindCore-Desk backend: delegate to Go server
-        if (await serverBackend.isMindCore-Desk()) {
+        if (await serverBackend.isMindCoreDesk()) {
             const result = await serverBackend.setPeerTags(id, cleaned);
             if (!result || !result.success) {
                 return res.status(400).json({
@@ -1457,7 +1457,7 @@ router.get('/api/devices/:id/access-policy', requireAuth, requirePermission('dev
         const device = await serverBackend.getDeviceById(req.params.id);
         if (!device) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
-        const goApi = require('../services/mindcore-deskApi');
+        const goApi = require('../services/mindcoreDeskApi');
         const result = await goApi.getAccessPolicy(req.params.id);
         res.json(result);
     } catch (err) {
@@ -1474,7 +1474,7 @@ router.put('/api/devices/:id/access-policy', requireAuth, requirePermission('dev
         const device = await serverBackend.getDeviceById(req.params.id);
         if (!device) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
-        const goApi = require('../services/mindcore-deskApi');
+        const goApi = require('../services/mindcoreDeskApi');
         const result = await goApi.saveAccessPolicy(req.params.id, req.body);
         res.json(result);
     } catch (err) {
@@ -1491,7 +1491,7 @@ router.delete('/api/devices/:id/access-policy', requireAuth, requirePermission('
         const device = await serverBackend.getDeviceById(req.params.id);
         if (!device) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
-        const goApi = require('../services/mindcore-deskApi');
+        const goApi = require('../services/mindcoreDeskApi');
         const result = await goApi.deleteAccessPolicy(req.params.id);
         res.json(result);
     } catch (err) {
@@ -1509,7 +1509,7 @@ router.get('/api/devices/:id/connect-password', requireAuth, requirePermission('
         const device = await serverBackend.getDeviceById(req.params.id);
         if (!device) return res.status(404).json({ success: false, error: req.t('devices.not_found') });
         if (await rejectIfDeviceOutOfScope(req, res, device)) return;
-        const goApi = require('../services/mindcore-deskApi');
+        const goApi = require('../services/mindcoreDeskApi');
         const result = await goApi.getPeerConnectPassword(req.params.id);
         res.json(result);
     } catch (err) {
@@ -1618,7 +1618,7 @@ async function proxyAgentRequest(req, res, type, payload = null, timeoutMs = 150
         };
         if (msg === 'agent_offline' && snapshotMap[type]) {
             try {
-                const telemetry = await mindcore-deskApi.getPeerTelemetry(req.params.id);
+                const telemetry = await mindcoreDeskApi.getPeerTelemetry(req.params.id);
                 const snapshot = telemetry?.data?.snapshots?.[snapshotMap[type]];
                 if (snapshot?.data) {
                     return res.json({
@@ -1633,7 +1633,7 @@ async function proxyAgentRequest(req, res, type, payload = null, timeoutMs = 150
             }
         }
         if (msg === 'agent_offline' && commandMap[type]) {
-            const queued = await mindcore-deskApi.queuePeerTelemetryCommand(
+            const queued = await mindcoreDeskApi.queuePeerTelemetryCommand(
                 req.params.id,
                 commandMap[type],
                 payload || {}
@@ -2038,9 +2038,9 @@ async function resolveStrategyAssignKeys(body = {}) {
 }
 
 async function syncStrategyAssignToGo(strategyGuid, body = {}) {
-    if (!(await serverBackend.isMindCore-Desk())) return;
+    if (!(await serverBackend.isMindCoreDesk())) return;
     try {
-        await mindcore-deskApi.assignStrategy({
+        await mindcoreDeskApi.assignStrategy({
             strategy: strategyGuid || undefined,
             peers: body.peers || [],
             users: body.users || [],
@@ -2061,8 +2061,8 @@ router.get('/api/panel/strategies/:guid', requireAuth, requirePermission('device
             return res.status(400).json({ success: false, error: 'Invalid strategy identifier' });
         }
         let strategy = await db.getStrategyByGuid(guid);
-        if (!strategy && (await serverBackend.isMindCore-Desk())) {
-            const remote = await mindcore-deskApi.getStrategy(guid);
+        if (!strategy && (await serverBackend.isMindCoreDesk())) {
+            const remote = await mindcoreDeskApi.getStrategy(guid);
             if (remote.success !== false && remote.guid) strategy = remote;
         }
         if (!strategy) {

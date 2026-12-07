@@ -41,7 +41,7 @@ const PATH_KEYS = new Set([
     'DATA_DIR', 'SSL_CERT_PATH', 'SSL_KEY_PATH', 'SSL_CA_PATH',
 ]);
 const MANAGED_ENV_PATHS = new Set([
-    '/opt/MindCore-DeskConsole/.env',
+    '/opt/MindCoreDeskConsole/.env',
     '/opt/mindcore-desk/.env',
     '/var/lib/mindcore-desk/.env',
 ]);
@@ -149,7 +149,7 @@ function validateManagedEnvValue(key, value) {
     if (/[\0\r\n]/.test(raw)) throw new Error(`Invalid control character in ${key}`);
     if (PATH_KEYS.has(key)) {
         const normalized = path.resolve(raw);
-        const allowedRoots = ['/opt/MindCore-DeskConsole', '/opt/mindcore-desk', '/var/lib/mindcore-desk', '/etc/letsencrypt'];
+        const allowedRoots = ['/opt/MindCoreDeskConsole', '/opt/mindcore-desk', '/var/lib/mindcore-desk', '/etc/letsencrypt'];
         if (!path.isAbsolute(raw) || !allowedRoots.some((root) =>
             normalized === root || normalized.startsWith(`${root}${path.sep}`))) {
             throw new Error(`Path is outside MindCore-Desk roots for ${key}`);

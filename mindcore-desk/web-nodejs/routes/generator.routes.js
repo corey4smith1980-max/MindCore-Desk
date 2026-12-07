@@ -26,7 +26,7 @@ const config = require('../config/config');
 const brandingService = require('../services/brandingService');
 const clientConfigHost = require('../services/clientConfigHost');
 const installerBuilder = require('../services/installerBuilder');
-const { PRODUCT_TYPES, normalizeProductType, isMindCore-DeskSupportBundle } = require('../lib/generatorBuildTypes');
+const { PRODUCT_TYPES, normalizeProductType, isMindCoreDeskSupportBundle } = require('../lib/generatorBuildTypes');
 const { resolveConfinedMulterPath } = require('../lib/multerCleanup');
 // Default is download-only (signed MindCore-Desk-Client GitHub releases).
 // Set MINDCORE_DESK_CLIENT_GENERATOR_MODE=embedded only for maintainer local builds.
@@ -72,7 +72,7 @@ function serializeBundle(row) {
         branding:        publicBrandingView(parseBranding(row.branding)),
         branding_hash:   row.branding_hash,
         revoked:         !!row.revoked,
-        legacy:          !isMindCore-DeskSupportBundle(row),
+        legacy:          !isMindCoreDeskSupportBundle(row),
         download_count:  Number(row.download_count || 0),
         created_at:      row.created_at,
         updated_at:      row.updated_at,
@@ -103,7 +103,7 @@ function generatorBuildErrorKey(code) {
         unsupported_platform: 'unsupported_platform',
         local_builder_no_supported_targets: 'no_supported_targets',
         local_builder_toolchain_missing: 'toolchain_missing',
-        mindcore-desk_client_builder_not_ready: 'validation_failed',
+        mindcoreDesk_client_builder_not_ready: 'validation_failed',
         support_generator_module_not_ready: 'validation_failed',
     };
     return keys[code] ? `generator.errors.${keys[code]}` : 'errors.bad_request';
@@ -591,7 +591,7 @@ router.get('/api/generator/bundles', requireAuth, requireAdmin, async (req, res)
         const rows = await db.listAgentBundles({ includeRevoked });
         const filtered = includeLegacy
             ? rows
-            : (rows || []).filter(isMindCore-DeskSupportBundle);
+            : (rows || []).filter(isMindCoreDeskSupportBundle);
         res.json({ success: true, data: { bundles: filtered.map(serializeBundle) } });
     } catch (err) {
         console.error('[generator] list bundles error:', err);

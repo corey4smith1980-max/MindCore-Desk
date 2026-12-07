@@ -18,8 +18,8 @@ function isFilesystemRoot(dirPath) {
  *
  * Layouts:
  * - Repo checkout: `…/MindCore-Desk/web-nodejs` → parent with `mindcore-desk-server/go.mod`
- * - Flat console: `…/MindCore-DeskConsole` with nested `mindcore-desk-server/go.mod` → console dir
- * - Split Windows install: `C:\MindCore-DeskConsole` (no nested server) → console dir,
+ * - Flat console: `…/MindCoreDeskConsole` with nested `mindcore-desk-server/go.mod` → console dir
+ * - Split Windows install: `C:\MindCoreDeskConsole` (no nested server) → console dir,
  *   never `C:\` (drive root). Writing installer scripts to the drive root caused
  *   `EPERM: mkdir 'C:\'` and blocked SHA tracking (#272).
  *

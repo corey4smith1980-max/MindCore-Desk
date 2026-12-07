@@ -40,15 +40,15 @@ func TestNormalizeAbDataField(t *testing.T) {
 	}
 }
 
-func TestClassifyMindCore-DeskSupportSKU(t *testing.T) {
+func TestClassifyMindCoreDeskSupportSKU(t *testing.T) {
 	t.Parallel()
-	if got := classifyMindCore-DeskDevice("mindcore-desk-support", "normal"); got != "mindcore-desk-support" {
+	if got := classifyMindCoreDeskDevice("mindcore-desk-support", "normal"); got != "mindcore-desk-support" {
 		t.Fatalf("support SKU classified as %q", got)
 	}
-	if got := classifyMindCore-DeskDevice("", "incoming-only"); got != "mindcore-desk-support" {
+	if got := classifyMindCoreDeskDevice("", "incoming-only"); got != "mindcore-desk-support" {
 		t.Fatalf("incoming-only mode classified as %q", got)
 	}
-	if got := classifyMindCore-DeskDevice("mindcore-desk-desktop", "normal"); got != "mindcore-desk" {
+	if got := classifyMindCoreDeskDevice("mindcore-desk-desktop", "normal"); got != "mindcore-desk" {
 		t.Fatalf("full client classified as %q", got)
 	}
 }

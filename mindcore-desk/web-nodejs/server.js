@@ -49,7 +49,7 @@ const userSync = require('./services/userSync');
 const { initWsProxy } = require('./services/wsRelay');
 const { initBdRelay } = require('./services/bdRelay');
 const { initChatRelay } = require('./services/chatRelay');
-const { apiClient: goApiClient } = require('./services/mindcore-deskApi');
+const { apiClient: goApiClient } = require('./services/mindcoreDeskApi');
 const { initRemoteRelay } = require('./services/remoteRelay');
 const { initCdapTerminalProxy } = require('./services/cdapTerminalProxy');
 const { initServerTerminalProxy } = require('./services/serverTerminalProxy');
@@ -290,7 +290,7 @@ app.use((req, res, next) => {
     // layer uses instead of hand-rolling it per template.
     res.locals.escapeHtml = escapeHtml;
     // Shell choice is resolved once (lib/uiShell.js) so SSR markup, CSS/JS
-    // includes and window.MindCore-Desk.uiShell cannot disagree. UX 3.5 is the
+    // includes and window.MindCoreDesk.uiShell cannot disagree. UX 3.5 is the
     // default; UX 3.6 is an opt-in beta. Unknown values (including the removed
     // `classic` shell) fall back to the default instead of erroring.
     res.locals.uiShell = resolveShell(req);
@@ -563,7 +563,7 @@ function attachPlainHttpTlsHint(server, port) {
     });
 }
 
-function shouldUseMindCore-DeskApiTls(sslOptions) {
+function shouldUseMindCoreDeskApiTls(sslOptions) {
     const mode = String(config.rustdeskApiTls || 'auto').toLowerCase();
     if (mode === 'false' || mode === '0' || mode === 'off' || mode === 'http') return false;
     if (mode === 'true' || mode === '1' || mode === 'on' || mode === 'https') return !!sslOptions;
@@ -726,8 +726,8 @@ async function startServer() {
         initRemoteTargetGateway(server, sessionMiddleware);
 
         // Initialize real-time device status push (Go event bus → browser)
-        initDeviceStatusPush(server, sessionMiddleware, config.mindcore-deskApiUrl, config.mindcore-deskApiKey);
-        initHelpRequestEmailService(config.mindcore-deskApiUrl, config.mindcore-deskApiKey);
+        initDeviceStatusPush(server, sessionMiddleware, config.mindcoreDeskApiUrl, config.mindcoreDeskApiKey);
+        initHelpRequestEmailService(config.mindcoreDeskApiUrl, config.mindcoreDeskApiKey);
 
         // Panel section catalog: Go is the source of truth (strangler stage P3).
         // The bundled copy in lib/panelAccessCatalog.js stays as the fallback
@@ -786,7 +786,7 @@ async function startServer() {
         // ============ MindCore-Desk Client API (WAN :21121 → Go :21114 proxy) ============
         let apiServer = null;
         if (config.apiEnabled) {
-            apiServer = startMindCore-DeskApiServer();
+            apiServer = startMindCoreDeskApiServer();
         } else if (config.serverBackend === 'mindcore-desk') {
             console.log(`  ║   Client API: disabled — use :${config.apiPort} proxy or Go :${config.goApiPort}`.padEnd(53) + '║');
         }
@@ -886,7 +886,7 @@ async function startServer() {
  * This is a minimal, hardened Express app with only 4 endpoints.
  * Designed for WAN/internet exposure with aggressive security.
  */
-function startMindCore-DeskApiServer() {
+function startMindCoreDeskApiServer() {
     const apiApp = express();
     const { goApiProxy, getGoApiOrigin } = require('./middleware/goApiProxy');
     const useGoProxy = config.apiProxyToGo && config.serverBackend === 'mindcore-desk';
@@ -944,7 +944,7 @@ function startMindCore-DeskApiServer() {
     // private CA here. Keep that exception explicit: it affects only :21121.
     let apiServerInstance;
     const sslOptions = loadSslCertificates();
-    const useApiTls = shouldUseMindCore-DeskApiTls(sslOptions);
+    const useApiTls = shouldUseMindCoreDeskApiTls(sslOptions);
     if (useApiTls) {
         apiServerInstance = https.createServer(sslOptions, apiApp);
         attachPlainHttpTlsHint(apiServerInstance, config.apiPort);
@@ -1003,10 +1003,10 @@ function printStartupBanner(protocol, port) {
     // API port 21121 can use a separate TLS mode for MindCore-Desk client compatibility.
     const apiHasCerts = config.sslCertPath && config.sslKeyPath && 
                         fs.existsSync(config.sslCertPath) && fs.existsSync(config.sslKeyPath);
-    const apiProtocol = shouldUseMindCore-DeskApiTls(apiHasCerts ? {} : null) ? 'HTTPS' : 'HTTP';
+    const apiProtocol = shouldUseMindCoreDeskApiTls(apiHasCerts ? {} : null) ? 'HTTPS' : 'HTTP';
     const apiStatus = config.apiEnabled ? `✅ Port ${config.apiPort} (${apiProtocol})` : '❌ Disabled';
     const panelUrl = `${protocol}://${config.host}:${port}`;
-    const goApiUrl = redactUrlForLog(config.mindcore-deskApiUrl || process.env.MINDCORE_DESK_API_URL || 'http://localhost:21114/api');
+    const goApiUrl = redactUrlForLog(config.mindcoreDeskApiUrl || process.env.MINDCORE_DESK_API_URL || 'http://localhost:21114/api');
     console.log('');
     console.log('  ╔══════════════════════════════════════════════════╗');
     console.log('  ║                                                  ║');
@@ -1039,8 +1039,8 @@ function printStartupBanner(protocol, port) {
     }
 
     if (config.isProduction && config.host === '0.0.0.0' && !config.httpsEnabled) {
-        const mindcore-deskApi = require('./services/mindcore-deskApi');
-        mindcore-deskApi.getEnrollmentMode().then((result) => {
+        const mindcoreDeskApi = require('./services/mindcoreDeskApi');
+        mindcoreDeskApi.getEnrollmentMode().then((result) => {
             const mode = (result && result.data && (result.data.mode || result.data)) || 'open';
             if (String(mode).toLowerCase() === 'open') {
                 console.log('  ⛔ ERROR [SECURITY]: Production panel on 0.0.0.0 without HTTPS and enrollment=open.');

@@ -25,7 +25,7 @@ export default {
   nav_home: '홈',
   nav_recents: '최근 앱',
   nav_lock_screen: '화면 잠금',
-  accessibility_service_required: '원격 제어를 사용하려면 휴대폰에서 접근성 서비스를 활성화해야 합니다. 이를 통해 MindCore-Desk이 터치 및 내비게이션 이벤트를 주입할 수 있습니다.',
+  accessibility_service_required: '원격 제어를 사용하려면 휴대폰에서 접근성 서비스를 활성화해야 합니다. 이를 통해 MindCoreDesk이 터치 및 내비게이션 이벤트를 주입할 수 있습니다.',
   accessibility_step_1: '휴대폰에서 설정 > 접근성을 여세요.',
   accessibility_step_2: '서비스 목록에서 "MindCore-Desk"을 찾으세요.',
   accessibility_step_3: '스위치를 켜고 권한을 확인하세요.',

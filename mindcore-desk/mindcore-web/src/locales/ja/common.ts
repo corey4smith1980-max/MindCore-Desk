@@ -253,7 +253,7 @@ export default {
   load_failed: '{name}の読み込みに失敗しました',
   NETWORK_ERROR: 'ネットワークエラー、APIに接続できません',
   remote_access: 'リモートアクセス',
-  REMOTE_ACCESS_DISABLED: 'デスクトップアクセスがオフになっています。スマートフォンでMindCore-Deskを開き、「MindCore-Deskサービス」をオンにしてください。',
+  REMOTE_ACCESS_DISABLED: 'デスクトップアクセスがオフになっています。スマートフォンでMindCoreDeskを開き、「MindCoreDeskサービス」をオンにしてください。',
   select_first: '最初に選択してください！',
   clear_list: 'リストをクリア',
   tools: 'ツール',

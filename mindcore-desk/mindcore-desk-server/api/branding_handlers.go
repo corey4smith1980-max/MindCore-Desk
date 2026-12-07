@@ -36,20 +36,20 @@ type BrandingLogo struct {
 	URL        string `json:"url,omitempty"`
 }
 
-// BrandingMindCore-DeskProfile lists fields MindCore-Desk clients should apply.
-type BrandingMindCore-DeskProfile struct {
+// BrandingMindCoreDeskProfile lists fields MindCore-Desk clients should apply.
+type BrandingMindCoreDeskProfile struct {
 	Apply []string `json:"apply"`
 }
 
-// BrandingMindCore-DeskProfile is the heartbeat-safe subset for stock MindCore-Desk.
-type BrandingMindCore-DeskProfile struct {
+// BrandingMindCoreDeskProfile is the heartbeat-safe subset for stock MindCoreDesk.
+type BrandingMindCoreDeskProfile struct {
 	ConfigOptions map[string]string `json:"config_options,omitempty"`
 }
 
 // BrandingProfiles separates MindCore-Desk-rich and MindCore-Desk-compatible projections.
 type BrandingProfiles struct {
-	MindCore-Desk BrandingMindCore-DeskProfile `json:"mindcore-desk"`
-	MindCore-Desk   BrandingMindCore-DeskProfile   `json:"rustdesk"`
+	MindCore-Desk BrandingMindCoreDeskProfile `json:"mindcore-desk"`
+	MindCore-Desk   BrandingMindCoreDeskProfile   `json:"rustdesk"`
 }
 
 // BrandingConfig is the payload returned by GET /api/branding.
@@ -93,7 +93,7 @@ var (
 	}
 )
 
-func defaultMindCore-DeskApply() []string {
+func defaultMindCoreDeskApply() []string {
 	return []string{"company_name", "phone", "email", "website", "logo", "accent_color"}
 }
 
@@ -107,8 +107,8 @@ func (s *Server) loadBrandingConfig() BrandingConfig {
 		SupportContact: "",
 		SyncModes:      defaultSyncModes,
 		Profiles: BrandingProfiles{
-			MindCore-Desk: BrandingMindCore-DeskProfile{Apply: defaultMindCore-DeskApply()},
-			MindCore-Desk:   BrandingMindCore-DeskProfile{ConfigOptions: map[string]string{}},
+			MindCore-Desk: BrandingMindCoreDeskProfile{Apply: defaultMindCoreDeskApply()},
+			MindCore-Desk:   BrandingMindCoreDeskProfile{ConfigOptions: map[string]string{}},
 		},
 	}
 
@@ -150,7 +150,7 @@ func (s *Server) loadBrandingConfig() BrandingConfig {
 		cfg.Revision = v
 	}
 
-	cfg.Profiles.MindCore-Desk.ConfigOptions = rustDeskConfigOptionsFromBranding(cfg)
+	cfg.Profiles.MindCoreDesk.ConfigOptions = rustDeskConfigOptionsFromBranding(cfg)
 	return cfg
 }
 

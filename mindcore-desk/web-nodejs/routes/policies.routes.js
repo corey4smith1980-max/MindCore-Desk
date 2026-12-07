@@ -32,7 +32,7 @@
 
 const express = require('express');
 const router = express.Router();
-const { apiClient } = require('../services/mindcore-deskApi');
+const { apiClient } = require('../services/mindcoreDeskApi');
 const { assertSafeApiId } = require('../lib/goApiPath');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 const { requireDeviceToken, requireTokenDeviceMatch } = require('../middleware/deviceAuth');

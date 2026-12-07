@@ -23,3 +23,8 @@ mindcore-android/**/*.aab
 downloads/*.apk
 .session_secret
 **/.session_secret
+
+.env
+runtime-data/
+node_modules/
+downloads/*.apk

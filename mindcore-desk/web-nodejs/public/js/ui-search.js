@@ -5,7 +5,7 @@
  * @rathlinus (issue #493 / PR #495), rebuilt on this console:
  *
  *  - pages come from the navigation the server rendered for this user
- *    (`window.MindCore-Desk.searchPages`, built in lib/consoleNav.js and filtered
+ *    (`window.MindCoreDesk.searchPages`, built in lib/consoleNav.js and filtered
  *    by panel access + RBAC, so the index never lists a page the role cannot
  *    open);
  *  - devices and people load on first use from the APIs the session may call,
@@ -24,7 +24,7 @@
         }
         return fallback;
     };
-    var caps = (window.MindCore-Desk && window.MindCore-Desk.searchCaps) || {};
+    var caps = (window.MindCoreDesk && window.MindCoreDesk.searchCaps) || {};
     var can = function (scope) {
         // The server renders which searches this session may run, so the dialog
         // never calls an API the role cannot use (and never probes for one).
@@ -104,7 +104,7 @@
         if (!words.length) return [];
         var out = [];
 
-        var pages = (window.MindCore-Desk && window.MindCore-Desk.searchPages) || [];
+        var pages = (window.MindCoreDesk && window.MindCoreDesk.searchPages) || [];
         pages.filter(function (p) {
             return matches([p.text, p.section, p.group, p.keywords].join(' '), words);
         }).sort(function (a, b) {

@@ -71,7 +71,7 @@
     }
 
     function toggleCDAP(enable) {
-        var csrfToken = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
+        var csrfToken = (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || '';
         var headers = { 'Content-Type': 'application/json' };
         if (csrfToken) headers['x-csrf-token'] = csrfToken;
         fetch('/api/cdap/toggle', {
@@ -84,20 +84,20 @@
         .then(function (data) {
             if (data.success) {
                 var msg = enable ? _i18n('cdap.enabled_restart') : _i18n('cdap.disabled_restart');
-                if (data.restartRequired && window.MindCore-DeskRestart) {
-                    window.MindCore-DeskRestart.handle(data.restartRequired);
+                if (data.restartRequired && window.MindCoreDeskRestart) {
+                    window.MindCoreDeskRestart.handle(data.restartRequired);
                 }
-                if (window.MindCore-Desk && window.MindCore-Desk.notify) {
-                    window.MindCore-Desk.notify(msg, 'info');
-                } else if (window.parent !== window && window.parent.MindCore-Desk && window.parent.MindCore-Desk.notify) {
-                    window.parent.MindCore-Desk.notify(msg, 'info');
+                if (window.MindCoreDesk && window.MindCoreDesk.notify) {
+                    window.MindCoreDesk.notify(msg, 'info');
+                } else if (window.parent !== window && window.parent.MindCore-Desk && window.parent.MindCoreDesk.notify) {
+                    window.parent.MindCoreDesk.notify(msg, 'info');
                 } else {
                     console.log('[CDAP]', msg);
                 }
             } else {
                 var errMsg = data.error || 'Failed';
-                if (window.MindCore-Desk && window.MindCore-Desk.notify) {
-                    window.MindCore-Desk.notify(errMsg, 'error');
+                if (window.MindCoreDesk && window.MindCoreDesk.notify) {
+                    window.MindCoreDesk.notify(errMsg, 'error');
                 }
             }
         })

@@ -5,13 +5,13 @@
 (function () {
     'use strict';
 
-    const _ = window.MindCore-Desk?.translations
-        ? (key) => key.split('.').reduce((o, k) => (o && o[k]) || key, window.MindCore-Desk.translations)
+    const _ = window.MindCoreDesk?.translations
+        ? (key) => key.split('.').reduce((o, k) => (o && o[k]) || key, window.MindCoreDesk.translations)
         : (key) => key;
 
     let allTokens = [];
     let currentFilter = 'all';
-    const csrfToken = window.MindCore-Desk?.csrfToken || '';
+    const csrfToken = window.MindCoreDesk?.csrfToken || '';
 
     // ── Helpers ──────────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@
     }
 
     function showToast(message, type) {
-        if (window.MindCore-Desk?.notify) { window.MindCore-Desk.notify(message, type); return; }
+        if (window.MindCoreDesk?.notify) { window.MindCoreDesk.notify(message, type); return; }
         const container = document.getElementById('toast-container');
         if (!container) return;
         const toast = document.createElement('div');

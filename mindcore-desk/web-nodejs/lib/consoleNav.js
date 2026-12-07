@@ -239,7 +239,7 @@ function buildNav({ t, allows, can, role, currentPage, currentTab, activateAgent
  *
  * Only pages the current request may open are returned, so the client cannot
  * use the index to learn about a page its role cannot reach. `searchPages` is
- * rendered into the page as `window.MindCore-Desk.searchPages`.
+ * rendered into the page as `window.MindCoreDesk.searchPages`.
  */
 function buildSearchPages({ t, allows, can, role }) {
     const translate = typeof t === 'function' ? t : (key) => key;

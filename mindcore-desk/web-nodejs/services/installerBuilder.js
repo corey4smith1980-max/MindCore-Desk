@@ -146,7 +146,7 @@ function hostedOneclick() {
 async function getDefaults(req) {
     let endpoints = { host: '', relay: '', api: '' };
     try {
-        endpoints = clientConfigHost.resolveMindCore-DeskEndpoints(req);
+        endpoints = clientConfigHost.resolveMindCoreDeskEndpoints(req);
     } catch (_) {
         // fall through to env / baked defaults
     }
@@ -224,7 +224,7 @@ function validateInput(body = {}) {
         err.code = 'fields_required';
         throw err;
     }
-    if (serverKey && !keyService.isValidMindCore-DeskPublicKey(serverKey)) {
+    if (serverKey && !keyService.isValidMindCoreDeskPublicKey(serverKey)) {
         const err = new Error('invalid_server_key');
         err.code = 'invalid_server_key';
         throw err;
@@ -264,11 +264,11 @@ function unixInstallScript(opts, osName) {
     const links = downloadLinks();
     const packageUrl = osName === 'macos' ? links.macosPackageUrl : links.linuxPackageUrl;
     const confRust = osName === 'macos'
-        ? '$HOME/Library/Preferences/MindCore-Desk/MindCore-Desk2.toml'
-        : '${HOME}/.config/rustdesk/MindCore-Desk2.toml';
+        ? '$HOME/Library/Preferences/MindCore-Desk/MindCoreDesk2.toml'
+        : '${HOME}/.config/rustdesk/MindCoreDesk2.toml';
     const confBetter = osName === 'macos'
-        ? '$HOME/Library/Preferences/MindCore-Desk/MindCore-Desk2.toml'
-        : '${HOME}/.config/mindcore-desk/MindCore-Desk2.toml';
+        ? '$HOME/Library/Preferences/MindCore-Desk/MindCoreDesk2.toml'
+        : '${HOME}/.config/mindcore-desk/MindCoreDesk2.toml';
 
     const passwordBlock = permanentPassword
         ? [
@@ -300,8 +300,8 @@ function unixInstallScript(opts, osName) {
 
     const extraBins = osName === 'macos'
         ? [
-            '  /Applications/MindCore-Desk.app/Contents/MacOS/MindCore-Desk',
-            '  /Applications/MindCore-Desk.app/Contents/MacOS/MindCore-Desk',
+            '  /Applications/MindCoreDesk.app/Contents/MacOS/MindCore-Desk',
+            '  /Applications/MindCoreDesk.app/Contents/MacOS/MindCore-Desk',
             '  /Applications/MindConnect.app/Contents/MacOS/MindConnect',
         ].join('\n')
         : [
@@ -452,13 +452,13 @@ Write-Host "Keep this script private if it includes a permanent password."
 
 function build(input) {
     const cfg = validateInput(input);
-    const payload = keyService.buildMindCore-DeskConfigPayload({
+    const payload = keyService.buildMindCoreDeskConfigPayload({
         host: cfg.idServer,
         relay: cfg.relayServer,
         api: cfg.apiUrl,
     }, { publicKey: cfg.serverKey, useHttps: String(cfg.apiUrl).startsWith('https://') });
-    const deployString = keyService.encodeMindCore-DeskCliConfigString(payload);
-    const configUri = keyService.encodeMindCore-DeskConfigUri(payload);
+    const deployString = keyService.encodeMindCoreDeskCliConfigString(payload);
+    const configUri = keyService.encodeMindCoreDeskConfigUri(payload);
     const overrideSettings = buildSupportCustomTxt({
         appName: 'MindConnect Agent',
         host: cfg.idServer,

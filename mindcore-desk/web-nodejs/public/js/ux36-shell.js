@@ -141,7 +141,7 @@
     }
 
     function init() {
-        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
+        if (window.MindCoreDesk && window.MindCoreDesk.embed) return;
         initSections();
         initMoreRows();
         initFilterSync();

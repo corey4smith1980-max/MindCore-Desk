@@ -97,7 +97,7 @@ function createCdapMediaProxy(server, sessionMiddleware, opts) {
         const role = req._cdapUserRole || req.session?.user?.role || req.session?.role || 'admin';
         console.log(`[CDAP ${label}] Proxy started for device ${deviceId} by ${username} (role=${role})`);
 
-        const goApiBase = config.mindcore-deskApiUrl || 'http://localhost:21121/api';
+        const goApiBase = config.mindcoreDeskApiUrl || 'http://localhost:21121/api';
         const goWsUrl = goApiBase
             .replace(/^http/, 'ws')
             .replace(/\/api\/?$/, '') +
@@ -105,7 +105,7 @@ function createCdapMediaProxy(server, sessionMiddleware, opts) {
 
         const goWs = new WebSocket(goWsUrl, [subprotocol], {
             headers: {
-                'X-API-Key': config.mindcore-deskApiKey || '',
+                'X-API-Key': config.mindcoreDeskApiKey || '',
                 'X-Username': username,
                 'X-Role': role
             },

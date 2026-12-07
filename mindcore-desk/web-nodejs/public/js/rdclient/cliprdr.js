@@ -84,7 +84,7 @@
     }
 
     function debugLog() {
-        if (typeof window !== 'undefined' && window.MindCore-Desk && window.MindCore-Desk.debugRelay) {
+        if (typeof window !== 'undefined' && window.MindCoreDesk && window.MindCoreDesk.debugRelay) {
             console.log.apply(console, ['[RDCliprdr]'].concat(Array.prototype.slice.call(arguments)));
         }
     }

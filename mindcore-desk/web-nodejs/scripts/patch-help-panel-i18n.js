@@ -306,7 +306,7 @@ const PANEL = {
     },
     ko: {
         title: '도움말 및 후원자',
-        thanks: 'MindCore-Desk는 셀프호스팅 원격 관리를 믿는 사람들과 조직 덕분에 무료 오픈소스입니다. 감사합니다.',
+        thanks: 'MindCoreDesk는 셀프호스팅 원격 관리를 믿는 사람들과 조직 덕분에 무료 오픈소스입니다. 감사합니다.',
         honorary: '명예 후원자',
         backers: '개인 후원자',
         sponsor_cta: '프로젝트 후원',

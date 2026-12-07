@@ -16,7 +16,7 @@ const {
     requestHasPermission,
 } = require('../middleware/auth');
 const { rdClientPageLimiter } = require('../middleware/rateLimiter');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const keyService = require('../services/keyService');
 const serverConnectionConfig = require('../services/serverConnectionConfigService');
 const deviceGroupService = require('../services/deviceGroupService');
@@ -61,7 +61,7 @@ async function assertPanelRemoteDeviceScope(req, deviceId) {
         resolveDevice: async (id) => {
             if (isRemoteTarget) {
                 try {
-                    return await mindcore-deskApi.getRemoteTarget(id);
+                    return await mindcoreDeskApi.getRemoteTarget(id);
                 } catch (_) {
                     return null;
                 }
@@ -86,7 +86,7 @@ const DEFAULT_CONNECTION_SNAPSHOT = {
  */
 async function resolveConnectionSnapshot() {
     try {
-        const health = await mindcore-deskApi.getHealth();
+        const health = await mindcoreDeskApi.getHealth();
         if (health && health.connection && typeof health.connection === 'object') {
             return {
                 ...DEFAULT_CONNECTION_SNAPSHOT,
@@ -136,7 +136,7 @@ async function requireRemoteAccess(req, res, next) {
     // Cookie-only failures fall through to panel auth / login.
     if (guestToken && deviceId) {
         try {
-            const grant = await attachGuestGrant(req, mindcore-deskApi, deviceId);
+            const grant = await attachGuestGrant(req, mindcoreDeskApi, deviceId);
             if (grant && peerAllowedByGrant(grant, deviceId)) {
                 setGuestCookie(res, guestToken, grant.expires_at);
                 return next();
@@ -158,7 +158,7 @@ async function requireRemoteAccess(req, res, next) {
     const share = String(req.query.mesh_share || '').trim();
     if (share && deviceId) {
         try {
-            const result = await mindcore-deskApi.apiClient.get('/mesh/share/validate', {
+            const result = await mindcoreDeskApi.apiClient.get('/mesh/share/validate', {
                 params: { token: share, peer_id: deviceId },
             });
             const data = result.data || {};
@@ -215,7 +215,7 @@ router.get('/remote/guest', rdClientPageLimiter, async (req, res) => {
         });
     }
     try {
-        const result = await mindcore-deskApi.apiClient.get('/guest/access-links/peers', {
+        const result = await mindcoreDeskApi.apiClient.get('/guest/access-links/peers', {
             params: { token },
         });
         const data = result.data || {};
@@ -361,7 +361,7 @@ async function renderRemoteViewer(req, res) {
     if (!device) {
         try {
             device = isRemoteTarget
-                ? await mindcore-deskApi.getRemoteTarget(deviceId)
+                ? await mindcoreDeskApi.getRemoteTarget(deviceId)
                 : await db.getDevice(deviceId);
         } catch {
             // Database lookup failure is non-blocking - viewer can still work
@@ -374,7 +374,7 @@ async function renderRemoteViewer(req, res) {
     let meshConnected = false;
     let goPeer = null;
     try {
-        const api = require('../services/mindcore-deskApi');
+        const api = require('../services/mindcoreDeskApi');
         goPeer = isRemoteTarget
             ? device
             : await api.getPeer(deviceId);

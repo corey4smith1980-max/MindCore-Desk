@@ -16,7 +16,7 @@
  */
 
 const config = require('../config/config');
-const mindcore-deskApi = require('./mindcore-deskApi');
+const mindcoreDeskApi = require('./mindcoreDeskApi');
 const panelTrust = require('./panelTrust');
 
 const OWNER_GO = 'go';
@@ -51,7 +51,7 @@ function isUnavailable(result) {
 /**
  * Request config for one panel call: the trust statement that carries the
  * operator's own identity, so Go enforces their role instead of the API key's.
- * `path` is the API path without the /api prefix, matching what mindcore-deskApi
+ * `path` is the API path without the /api prefix, matching what mindcoreDeskApi
  * appends to its base URL.
  */
 function panelConfig(method, path, req) {
@@ -68,7 +68,7 @@ function panelConfig(method, path, req) {
  * back to its own writer instead of throwing.
  */
 async function callGo(name, ...args) {
-    const fn = mindcore-deskApi[name];
+    const fn = mindcoreDeskApi[name];
     if (typeof fn !== 'function') return null;
     try {
         return await fn(...args);

@@ -114,7 +114,7 @@
 
     function getApps() {
         var t = typeof _ === 'function' ? _ : function(k) { return k; };
-        var role = window.MindCore-Desk && window.MindCore-Desk.user && window.MindCore-Desk.user.role;
+        var role = window.MindCoreDesk && window.MindCoreDesk.user && window.MindCoreDesk.user.role;
         var isAdmin = role === 'admin'
             || role === 'super_admin'
             || role === 'server_admin'
@@ -160,7 +160,7 @@
     // ============ Initialization ============
 
     function init() {
-        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
+        if (window.MindCoreDesk && window.MindCoreDesk.embed) return;
         
         // Initialize foldable device detection
         initFoldableDetection();

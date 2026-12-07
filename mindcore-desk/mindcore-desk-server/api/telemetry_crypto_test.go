@@ -183,7 +183,7 @@ func TestFreshEnrollmentDoesNotResetActiveOrDeletedPeerState(t *testing.T) {
 	})
 }
 
-func TestClassifyMindCore-DeskDevice(t *testing.T) {
+func TestClassifyMindCoreDeskDevice(t *testing.T) {
 	tests := []struct {
 		name, sku, mode, want string
 	}{
@@ -195,8 +195,8 @@ func TestClassifyMindCore-DeskDevice(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			if got := classifyMindCore-DeskDevice(test.sku, test.mode); got != test.want {
-				t.Fatalf("classifyMindCore-DeskDevice(%q, %q) = %q, want %q",
+			if got := classifyMindCoreDeskDevice(test.sku, test.mode); got != test.want {
+				t.Fatalf("classifyMindCoreDeskDevice(%q, %q) = %q, want %q",
 					test.sku, test.mode, got, test.want)
 			}
 		})

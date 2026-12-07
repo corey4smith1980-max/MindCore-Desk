@@ -14,7 +14,7 @@
     }
 
     function getCsrfToken() {
-        return (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
+        return (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || '';
     }
 
     async function api(path, options = {}) {

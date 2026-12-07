@@ -1189,7 +1189,7 @@ func parsePeerListPagination(r *http.Request) (limit, offset int, paginated bool
 // This fixes Issue #138: "type 'String' is not a subtype of type 'int?'"
 // which occurred because the admin API returned status as a string.
 func (s *Server) handleClientPeersList(w http.ResponseWriter, r *http.Request) {
-	data, total := s.buildMindCore-DeskPeerList(r)
+	data, total := s.buildMindCoreDeskPeerList(r)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"total": total,
 		"data":  data,

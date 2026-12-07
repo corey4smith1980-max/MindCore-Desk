@@ -149,7 +149,7 @@
 
     const Prefs = window.RemoteViewerPrefs || {};
     const globalViewerPrefs = typeof Prefs.loadRemoteViewerPrefs === 'function'
-        ? Prefs.loadRemoteViewerPrefs(window.MindCore-Desk?.user?.id)
+        ? Prefs.loadRemoteViewerPrefs(window.MindCoreDesk?.user?.id)
         : { quality: 'Best', scale: 'fit', codec: 'Auto', fpsMode: 'adaptive', adaptiveQuality: true, backgroundFps: 1 };
 
     function cloneViewerPrefs(prefs) {
@@ -167,20 +167,20 @@
     function persistGlobalViewerPrefs(prefs) {
         Object.assign(globalViewerPrefs, prefs);
         if (typeof Prefs.saveRemoteViewerPrefs === 'function') {
-            Prefs.saveRemoteViewerPrefs(window.MindCore-Desk?.user?.id, globalViewerPrefs);
+            Prefs.saveRemoteViewerPrefs(window.MindCoreDesk?.user?.id, globalViewerPrefs);
         }
     }
 
     function buildClientOpts(session) {
         const prefs = session.viewerPrefs || globalViewerPrefs;
-        const userName = (window.MindCore-Desk.user && (window.MindCore-Desk.user.display_name || window.MindCore-Desk.user.username)) || 'MindCore-Desk Web';
+        const userName = (window.MindCoreDesk.user && (window.MindCoreDesk.user.display_name || window.MindCoreDesk.user.username)) || 'MindCore-Desk Web';
         const activeFps = typeof Prefs.getActiveFpsForMode === 'function'
             ? Prefs.getActiveFpsForMode(prefs.fpsMode, prefs.quality)
             : 60;
         return {
             deviceId: session.deviceId,
-            serverPubKey: window.MindCore-Desk.serverPubKey || '',
-            connection: window.MindCore-Desk.connection || null,
+            serverPubKey: window.MindCoreDesk.serverPubKey || '',
+            connection: window.MindCoreDesk.connection || null,
             myName: userName,
             scaleMode: prefs.scale || 'fit',
             fps: activeFps,
@@ -1146,7 +1146,7 @@
 
         c.on('diagnostics', (diagnostics) => {
             session.lastDiagnostics = diagnostics;
-            if (window.MindCore-Desk && window.MindCore-Desk.debugRelay === true) {
+            if (window.MindCoreDesk && window.MindCoreDesk.debugRelay === true) {
                 console.info('[Remote] Session diagnostics:', diagnostics);
             }
         });
@@ -2303,7 +2303,7 @@
     if (typeof window._ === 'undefined') {
         window._ = function (key) {
             const parts = key.split('.');
-            let val = window.MindCore-Desk?.translations;
+            let val = window.MindCoreDesk?.translations;
             for (const p of parts) {
                 if (!val) return key;
                 val = val[p];
@@ -2450,8 +2450,8 @@
     function consumePendingViewerSessions() {
         if (isGuestAccessMode()) return [];
         try {
-            const operatorKey = window.MindCore-Desk && window.MindCore-Desk.user
-                ? (window.MindCore-Desk.user.id || window.MindCore-Desk.user.username || 'current')
+            const operatorKey = window.MindCoreDesk && window.MindCoreDesk.user
+                ? (window.MindCoreDesk.user.id || window.MindCoreDesk.user.username || 'current')
                 : 'current';
             const key = 'mindcore-desk.remote.pendingSessions.' +
                 encodeURIComponent(String(operatorKey));

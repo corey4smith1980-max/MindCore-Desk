@@ -129,7 +129,7 @@ func devRemoteConnectAgent(t *testing.T, env devRemoteInteropEnv) (*devRemoteAge
 	}
 
 	meshRaw := make([]byte, 48)
-	copy(meshRaw, []byte("MindCore-DeskInteropDevRemoteAgent!!"))
+	copy(meshRaw, []byte("MindCoreDeskInteropDevRemoteAgent!!"))
 	authInfo := buildAuthInfoPacket(meshRaw, "interop-win-dev")
 	if err := conn.Write(ctx, websocket.MessageBinary, authInfo); err != nil {
 		cancel()

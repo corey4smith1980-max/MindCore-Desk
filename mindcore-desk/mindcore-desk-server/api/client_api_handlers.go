@@ -60,10 +60,10 @@ type clientHeartbeatRequest struct {
 	PolicyError        string          `json:"policy_error"`
 	Telemetry          json.RawMessage `json:"telemetry"`
 	TelemetryEnvelope  json.RawMessage `json:"telemetry_envelope"`
-	MindCore-DeskEnvelope json.RawMessage `json:"mindcore-desk_envelope"`
+	MindCoreDeskEnvelope json.RawMessage `json:"mindcore-desk_envelope"`
 }
 
-func classifyMindCore-DeskDevice(productSKU, connMode string) string {
+func classifyMindCoreDeskDevice(productSKU, connMode string) string {
 	switch productSKU {
 	case "mindcore-desk-support":
 		return "mindcore-desk-support"
@@ -842,7 +842,7 @@ func (s *Server) handleClientAddressBookTags(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{"data": s.collectMindCore-DeskTags(r, username, role)})
+	writeJSON(w, http.StatusOK, map[string]any{"data": s.collectMindCoreDeskTags(r, username, role)})
 }
 
 // handleClientGroupList returns panel device groups and folders (auth.db) for /api/group.
@@ -856,7 +856,7 @@ func (s *Server) handleClientGroupList(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	built := s.buildMindCore-DeskDeviceGroups(r)
+	built := s.buildMindCoreDeskDeviceGroups(r)
 	accessibleOnly := strings.Contains(r.URL.Path, "/device-group")
 	payload := make([]map[string]any, 0, len(built))
 	for i, g := range built {
@@ -889,7 +889,7 @@ func (s *Server) handleClientGroupPeers(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	data, total := s.buildMindCore-DeskPeerList(r)
+	data, total := s.buildMindCoreDeskPeerList(r)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"total": total,
 		"data":  data,
@@ -937,8 +937,8 @@ func (s *Server) handleClientHeartbeat(w http.ResponseWriter, r *http.Request) {
 	}
 	var responsePublicKey *[32]byte
 	envelopeVerified := false
-	if len(body.MindCore-DeskEnvelope) > 0 {
-		opened, err := s.openTelemetryEnvelope(deviceID, body.MindCore-DeskEnvelope)
+	if len(body.MindCoreDeskEnvelope) > 0 {
+		opened, err := s.openTelemetryEnvelope(deviceID, body.MindCoreDeskEnvelope)
 		if err != nil {
 			log.Printf("[api] MindCore-Desk heartbeat envelope rejected for %s: %v", deviceID, err)
 			writeJSON(w, http.StatusOK, map[string]any{"modified_at": s.clientBrandingModifiedAt()})
@@ -1008,8 +1008,8 @@ func (s *Server) handleClientHeartbeat(w http.ResponseWriter, r *http.Request) {
 	strategyOptions := s.clientStrategyConfigOptions(deviceID)
 	if (body.ModifiedAt != serverModifiedAt || len(strategyOptions) > 0) && !s.withholdClientStrategy(deviceID, body, peer.DeviceType, envelopeVerified) {
 		branding := s.loadBrandingConfig()
-		opts := mergeMindCore-DeskStrategyOptions(
-			branding.Profiles.MindCore-Desk.ConfigOptions,
+		opts := mergeMindCoreDeskStrategyOptions(
+			branding.Profiles.MindCoreDesk.ConfigOptions,
 			strategyOptions,
 		)
 		if len(opts) > 0 {
@@ -1114,7 +1114,7 @@ func normalizeStrategyOptionValue(value any) (string, bool) {
 	return "", false
 }
 
-func mergeMindCore-DeskStrategyOptions(branding, strategy map[string]string) map[string]string {
+func mergeMindCoreDeskStrategyOptions(branding, strategy map[string]string) map[string]string {
 	out := make(map[string]string, len(branding)+len(strategy))
 	for key, value := range branding {
 		out[key] = value

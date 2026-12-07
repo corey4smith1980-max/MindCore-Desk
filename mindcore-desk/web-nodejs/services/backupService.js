@@ -10,7 +10,7 @@
  *   - Address books
  *   - Go server peers + blocklist + config (fetched via REST when available)
  *
- * Archive format: single JSON file (*.mindcore-desk-backup.json)
+ * Archive format: single JSON file (*.mindcoreDesk-backup.json)
  */
 
 const db = require('./database');
@@ -51,7 +51,7 @@ async function createBackup() {
 
     // --- Go server data (best-effort) ---
     let goServer = null;
-    if (serverBackend.isMindCore-Desk()) {
+    if (serverBackend.isMindCoreDesk()) {
         goServer = await fetchGoServerData();
     }
 
@@ -81,12 +81,12 @@ async function createBackup() {
  */
 async function fetchGoServerData() {
     try {
-        const mindcore-deskApi = require('./mindcore-deskApi');
+        const mindcoreDeskApi = require('./mindcoreDeskApi');
         const [peersRes, blocklistRes, auditRes, healthRes] = await Promise.all([
-            mindcore-deskApi.getAllPeers().catch(() => []),
-            mindcore-deskApi.getBlocklist().catch(() => []),
-            mindcore-deskApi.getAuditEvents(500).catch(() => []),
-            mindcore-deskApi.getHealth().catch(() => ({}))
+            mindcoreDeskApi.getAllPeers().catch(() => []),
+            mindcoreDeskApi.getBlocklist().catch(() => []),
+            mindcoreDeskApi.getAuditEvents(500).catch(() => []),
+            mindcoreDeskApi.getHealth().catch(() => ({}))
         ]);
 
         return {
@@ -440,7 +440,7 @@ async function createFullBackup() {
 
     // --- Go server data (best-effort, informational) ---
     let goServer = null;
-    if (await serverBackend.isMindCore-Desk()) {
+    if (await serverBackend.isMindCoreDesk()) {
         goServer = await fetchGoServerData();
     }
     if (goServer) {

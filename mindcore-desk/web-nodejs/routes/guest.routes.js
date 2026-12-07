@@ -6,7 +6,7 @@ const express = require('express');
 const router = express.Router();
 const { requireAuth, requirePermission } = require('../middleware/auth');
 const { proxyToGo } = require('../lib/goApiProxy');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 const deviceGroupService = require('../services/deviceGroupService');
 const db = require('../services/database');
 const {
@@ -36,7 +36,7 @@ router.post('/api/guest/access-links', requireAuth, requirePermission('guest.cre
         if (!ok) {
             return res.status(403).json({ error: 'One or more devices are outside your device scope' });
         }
-        return proxyToGo(mindcore-deskApi.apiClient, req, res, 'POST', '/guest/access-links', {
+        return proxyToGo(mindcoreDeskApi.apiClient, req, res, 'POST', '/guest/access-links', {
             peer_ids: peerIds,
             ttl_minutes: req.body.ttl_minutes,
             view_only: !!req.body.view_only,
@@ -49,13 +49,13 @@ router.post('/api/guest/access-links', requireAuth, requirePermission('guest.cre
 });
 
 router.get('/api/guest/access-links', requireAuth, requirePermission('guest.create'), async (req, res) => {
-    return proxyToGo(mindcore-deskApi.apiClient, req, res, 'GET', '/guest/access-links');
+    return proxyToGo(mindcoreDeskApi.apiClient, req, res, 'GET', '/guest/access-links');
 });
 
 router.delete('/api/guest/access-links/:id', requireAuth, requirePermission('guest.create'), async (req, res) => {
     const id = encodeURIComponent(req.params.id);
     try {
-        const result = await mindcore-deskApi.apiClient.delete(`/guest/access-links/${id}`);
+        const result = await mindcoreDeskApi.apiClient.delete(`/guest/access-links/${id}`);
         invalidateGuestGrant(req.params.id);
         return res.status(result.status || 200).json(result.data);
     } catch (err) {
@@ -67,7 +67,7 @@ router.delete('/api/guest/access-links/:id', requireAuth, requirePermission('gue
 // --- Public guest APIs (token-gated; no panel session) ---
 
 router.get('/api/guest/access-links/validate', rdClientPageLimiter, async (req, res) => {
-    return proxyToGo(mindcore-deskApi.apiClient, req, res, 'GET', () => {
+    return proxyToGo(mindcoreDeskApi.apiClient, req, res, 'GET', () => {
         const qs = new URLSearchParams(req.query).toString();
         return '/guest/access-links/validate' + (qs ? `?${qs}` : '');
     });
@@ -77,7 +77,7 @@ router.get('/api/guest/access-links/peers', rdClientPageLimiter, async (req, res
     const token = getGuestToken(req);
     if (!token) return res.status(400).json({ error: 'token required' });
     try {
-        const result = await mindcore-deskApi.apiClient.get('/guest/access-links/peers', {
+        const result = await mindcoreDeskApi.apiClient.get('/guest/access-links/peers', {
             params: { token },
         });
         const data = result.data || {};
@@ -100,11 +100,11 @@ router.post('/api/guest/mesh/devices/:id/desktop', rdClientPageLimiter, async (r
     const meshShare = String(req.query.mesh_share || '').trim();
 
     if (guest) {
-        const grant = await attachGuestGrant(req, mindcore-deskApi, peerId);
+        const grant = await attachGuestGrant(req, mindcoreDeskApi, peerId);
         if (!grant || !peerAllowedByGrant(grant, peerId)) {
             return res.status(403).json({ error: 'Invalid or expired guest link' });
         }
-        return proxyToGo(mindcore-deskApi.apiClient, req, res, 'POST', () => {
+        return proxyToGo(mindcoreDeskApi.apiClient, req, res, 'POST', () => {
             const qs = new URLSearchParams(req.query);
             qs.delete('t');
             if (!qs.has('guest')) qs.set('guest', guest);
@@ -116,7 +116,7 @@ router.post('/api/guest/mesh/devices/:id/desktop', rdClientPageLimiter, async (r
 
     if (meshShare) {
         try {
-            const result = await mindcore-deskApi.apiClient.get('/mesh/share/validate', {
+            const result = await mindcoreDeskApi.apiClient.get('/mesh/share/validate', {
                 params: { token: meshShare, peer_id: peerId },
             });
             if (!result.data?.valid) {
@@ -125,7 +125,7 @@ router.post('/api/guest/mesh/devices/:id/desktop', rdClientPageLimiter, async (r
         } catch {
             return res.status(403).json({ error: 'Invalid or expired share link' });
         }
-        return proxyToGo(mindcore-deskApi.apiClient, req, res, 'POST', () => {
+        return proxyToGo(mindcoreDeskApi.apiClient, req, res, 'POST', () => {
             const qs = new URLSearchParams(req.query).toString();
             return `/mesh/devices/${encodeURIComponent(peerId)}/desktop` + (qs ? `?${qs}` : '');
         });

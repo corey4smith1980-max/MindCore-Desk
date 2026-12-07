@@ -30,7 +30,7 @@ func TestMeshAgentLiveConnect(t *testing.T) {
 	meshHex := make([]byte, 32)
 	rand.Read(meshHex)
 	meshID := "0x" + fmt.Sprintf("%x", meshHex)
-	msh := fmt.Sprintf("MeshName=MindCore-DeskInterop\nMeshType=2\nMeshID=%s\nServerID=%s\nMeshServer=%s\nMeshServerNoSSL=1\n",
+	msh := fmt.Sprintf("MeshName=MindCoreDeskInterop\nMeshType=2\nMeshID=%s\nServerID=%s\nMeshServer=%s\nMeshServerNoSSL=1\n",
 		meshID,
 		gw.creds.ServerID,
 		strings.Replace(srv.URL, "http://", "ws://", 1)+"/agent.ashx",

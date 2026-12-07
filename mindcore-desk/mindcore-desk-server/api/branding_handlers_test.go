@@ -47,7 +47,7 @@ func TestBrandingGetDefaultsAndSave(t *testing.T) {
 	if got.CompanyName != "MindCore-Desk" {
 		t.Fatalf("company=%q", got.CompanyName)
 	}
-	if len(got.Profiles.MindCore-Desk.Apply) == 0 {
+	if len(got.Profiles.MindCoreDesk.Apply) == 0 {
 		t.Fatal("expected mindcore-desk apply list")
 	}
 	etag := resp.Header.Get("ETag")
@@ -123,7 +123,7 @@ func TestBrandingGetDefaultsAndSave(t *testing.T) {
 	if got2.Logo == nil || got2.Logo.DataBase64 == "" {
 		t.Fatal("expected logo payload")
 	}
-	if got2.Profiles.MindCore-Desk.ConfigOptions["display-name"] != "Acme Corp" {
+	if got2.Profiles.MindCoreDesk.ConfigOptions["display-name"] != "Acme Corp" {
 		t.Fatalf("rustdesk profile: %+v", got2.Profiles.MindCore-Desk)
 	}
 }

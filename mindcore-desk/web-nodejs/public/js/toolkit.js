@@ -15,7 +15,7 @@
     // ── Helpers ─────────────────────────────────────────────────────────
 
     function getCsrfToken() {
-        return window.MindCore-Desk?.csrfToken || '';
+        return window.MindCoreDesk?.csrfToken || '';
     }
 
     function t(key, fallback) {

@@ -230,8 +230,8 @@
                 showRestartFailure(pending, result.error);
                 return;
             }
-            window.MindCore-Desk = window.MindCore-Desk || {};
-            window.MindCore-Desk.consoleRestarting = true;
+            window.MindCoreDesk = window.MindCoreDesk || {};
+            window.MindCoreDesk.consoleRestarting = true;
             showRestartProgress(pending, tSettings('restart_phase_stopping', 'Stopping and starting the MindCore-Desk services…'));
             startRestartPolling(pending.id, result.token);
         } catch (err) {
@@ -241,8 +241,8 @@
 
     async function completeRestartAndLogin() {
         const pending = _restartPending;
-        if (typeof window.MindCore-DeskRestart?.completeAndLogin === 'function') {
-            await window.MindCore-DeskRestart.completeAndLogin(pending?.id);
+        if (typeof window.MindCoreDeskRestart?.completeAndLogin === 'function') {
+            await window.MindCoreDeskRestart.completeAndLogin(pending?.id);
             return;
         }
         try {
@@ -277,14 +277,14 @@
                 if (status.ready === true || status.phase === 'ready') {
                     clearInterval(_restartPollTimer);
                     _restartPollTimer = null;
-                    window.MindCore-Desk.consoleRestarting = false;
+                    window.MindCoreDesk.consoleRestarting = false;
                     showRestartReady(_restartPending);
                     return;
                 }
                 if (status.phase === 'failed') {
                     clearInterval(_restartPollTimer);
                     _restartPollTimer = null;
-                    window.MindCore-Desk.consoleRestarting = false;
+                    window.MindCoreDesk.consoleRestarting = false;
                     showRestartFailure(_restartPending, status.error);
                     return;
                 }
@@ -294,7 +294,7 @@
             if (_restartPollAttempts >= 90) {
                 clearInterval(_restartPollTimer);
                 _restartPollTimer = null;
-                window.MindCore-Desk.consoleRestarting = false;
+                window.MindCoreDesk.consoleRestarting = false;
                 showRestartFailure(_restartPending, tSettings('restart_timeout', 'The restart did not become ready within the expected time.'));
             }
         }, 2000);
@@ -1965,7 +1965,7 @@
         try {
             const resp = await fetch('/api/settings/fonts/upload', {
                 method: 'POST',
-                headers: { 'x-csrf-token': window.MindCore-Desk?.csrfToken || '' },
+                headers: { 'x-csrf-token': window.MindCoreDesk?.csrfToken || '' },
                 body: formData
             });
             const result = await resp.json();
@@ -2314,7 +2314,7 @@
             try {
                 const formData = new FormData();
                 formData.append('background', file);
-                const csrf = window.MindCore-Desk?.csrfToken || '';
+                const csrf = window.MindCoreDesk?.csrfToken || '';
                 const res = await fetch('/api/settings/branding/upload-background', {
                     method: 'POST',
                     headers: csrf ? { 'X-CSRF-Token': csrf } : {},
@@ -2624,7 +2624,7 @@
             const xhr = new XMLHttpRequest();
             xhr.open('POST', '/api/settings/branding/upload-background');
             xhr.withCredentials = true;
-            const token = window.MindCore-Desk?.csrfToken || '';
+            const token = window.MindCoreDesk?.csrfToken || '';
             if (token) xhr.setRequestHeader('x-csrf-token', token);
             xhr.responseType = 'json';
 
@@ -2742,7 +2742,7 @@
         try {
             const resp = await fetch('/api/settings/branding/upload-logo', {
                 method: 'POST',
-                headers: { 'x-csrf-token': window.MindCore-Desk?.csrfToken || '' },
+                headers: { 'x-csrf-token': window.MindCoreDesk?.csrfToken || '' },
                 body: formData
             });
             const result = await resp.json();
@@ -2789,13 +2789,13 @@
             radio.addEventListener('change', () => {
                 if (!radio.checked) return;
                 if (radio.value === 'light') {
-                    applyBuiltInPalette(window.MindCore-Desk?.themePalettes?.light || {});
+                    applyBuiltInPalette(window.MindCoreDesk?.themePalettes?.light || {});
                     const glassColor = document.getElementById('glass-color');
                     const glassPicker = document.getElementById('glass-color-picker');
                     if (glassColor) glassColor.value = '#ffffff';
                     if (glassPicker) glassPicker.value = '#ffffff';
                 } else if (radio.value === 'dark') {
-                    applyBuiltInPalette(window.MindCore-Desk?.themePalettes?.dark || {});
+                    applyBuiltInPalette(window.MindCoreDesk?.themePalettes?.dark || {});
                     const glassColor = document.getElementById('glass-color');
                     const glassPicker = document.getElementById('glass-color-picker');
                     if (glassColor) glassColor.value = '#161b22';
@@ -3145,8 +3145,8 @@
             
             try {
                 const fetchHeaders = {};
-                if (window.MindCore-Desk && window.MindCore-Desk.csrfToken) {
-                    fetchHeaders['X-CSRF-Token'] = window.MindCore-Desk.csrfToken;
+                if (window.MindCoreDesk && window.MindCoreDesk.csrfToken) {
+                    fetchHeaders['X-CSRF-Token'] = window.MindCoreDesk.csrfToken;
                 }
                 const response = await fetch('/api/settings/backup', {
                     credentials: 'same-origin',
@@ -3223,8 +3223,8 @@
                 if (label) label.classList.add('loading');
                 
                 const headers = {};
-                if (window.MindCore-Desk && window.MindCore-Desk.csrfToken) {
-                    headers['X-CSRF-Token'] = window.MindCore-Desk.csrfToken;
+                if (window.MindCoreDesk && window.MindCoreDesk.csrfToken) {
+                    headers['X-CSRF-Token'] = window.MindCoreDesk.csrfToken;
                 }
                 
                 const response = await fetch('/api/settings/restore', {
@@ -4751,8 +4751,8 @@
         }
 
         if (result.needsConsoleRestart && !result.consoleRestartBlocked) {
-            window.MindCore-Desk = window.MindCore-Desk || {};
-            window.MindCore-Desk.consoleRestarting = true;
+            window.MindCoreDesk = window.MindCoreDesk || {};
+            window.MindCoreDesk.consoleRestarting = true;
             setUpdatePhase('restart', 'active', _('updates.restarting'));
             logUpdate(_('updates.console_will_restart'));
             // systemd/NSSM normally needs a few seconds to replace the
@@ -4775,11 +4775,11 @@
     }
 
     function pollConsoleRestart(installResult) {
-        window.MindCore-Desk = window.MindCore-Desk || {};
-        window.MindCore-Desk.consoleRestarting = true;
+        window.MindCoreDesk = window.MindCoreDesk || {};
+        window.MindCoreDesk.consoleRestarting = true;
         let attempts = 0;
         const maxAttempts = 90;
-        const previousCacheVersion = window.MindCore-Desk?.cacheVersion || '';
+        const previousCacheVersion = window.MindCoreDesk?.cacheVersion || '';
         const interval = setInterval(async () => {
             attempts++;
             setUpdatePhase('restart', 'active', `${_('updates.restarting')} (${attempts}/${maxAttempts})`);
@@ -4797,7 +4797,7 @@
                     }
 
                     clearInterval(interval);
-                    window.MindCore-Desk.consoleRestarting = false;
+                    window.MindCoreDesk.consoleRestarting = false;
                     setUpdatePhase('restart', 'done', _('updates.restart_complete'));
                     setUpdatePhase('done', 'done', _('updates.complete'));
                     logUpdate(_('updates.restart_complete'));
@@ -4815,7 +4815,7 @@
             }
             if (attempts >= maxAttempts) {
                 clearInterval(interval);
-                window.MindCore-Desk.consoleRestarting = false;
+                window.MindCoreDesk.consoleRestarting = false;
                 setUpdatePhase('restart', 'warning', _('updates.restart_timeout'));
                 setUpdatePhase('done', 'done', _('updates.complete'));
                 logUpdate(_('updates.restart_timeout'));
@@ -5023,7 +5023,7 @@
                 if (richCb) richCb.checked = data.rich_approve !== false;
                 if (tagPickerCb) tagPickerCb.checked = data.tag_picker !== false;
                 if (pendingHint && data.pending_count > 0) {
-                    const msg = (window.MindCore-Desk?.translations?.settings?.enrollment_pending_count
+                    const msg = (window.MindCoreDesk?.translations?.settings?.enrollment_pending_count
                         || '{count} pending enrollment request(s)')
                         .replace('{count}', String(data.pending_count));
                     pendingHint.textContent = msg;
@@ -5043,7 +5043,7 @@
                         method: 'PUT',
                         body: patch,
                     });
-                    Notifications?.success?.(window.MindCore-Desk?.translations?.common?.saved || 'Saved');
+                    Notifications?.success?.(window.MindCoreDesk?.translations?.common?.saved || 'Saved');
                     await loadEnrollmentSettings();
                 } catch (err) {
                     Notifications?.error?.(err.message || 'Save failed');
@@ -5058,7 +5058,7 @@
                 const next = radio.value;
                 if (next === previous) return;
 
-                const modeLabel = (window.MindCore-Desk?.translations?.tokens?.['mode_' + next]
+                const modeLabel = (window.MindCoreDesk?.translations?.tokens?.['mode_' + next]
                     || next);
                 const ok = await applyWithConfirm({
                     previousValue: previous,
@@ -5081,7 +5081,7 @@
                             body: { mode },
                         });
                         enrollmentMode = mode;
-                        Notifications?.success?.(window.MindCore-Desk?.translations?.common?.saved || 'Saved');
+                        Notifications?.success?.(window.MindCoreDesk?.translations?.common?.saved || 'Saved');
                         await loadEnrollmentSettings();
                     }
                 });
@@ -5141,7 +5141,7 @@
                         max_days: maxDays,
                     },
                 });
-                Notifications?.success?.(window.MindCore-Desk?.translations?.common?.saved || 'Saved');
+                Notifications?.success?.(window.MindCoreDesk?.translations?.common?.saved || 'Saved');
                 await loadClientSessionsSettings();
             } catch (err) {
                 Notifications?.error?.(err.message || 'Save failed');
@@ -5907,11 +5907,11 @@
     }
 
     function pollAdvancedConsoleRestart() {
-        window.MindCore-Desk = window.MindCore-Desk || {};
-        window.MindCore-Desk.consoleRestarting = true;
+        window.MindCoreDesk = window.MindCoreDesk || {};
+        window.MindCoreDesk.consoleRestarting = true;
         let attempts = 0;
         const maxAttempts = 90;
-        const previousCacheVersion = window.MindCore-Desk?.cacheVersion || '';
+        const previousCacheVersion = window.MindCoreDesk?.cacheVersion || '';
         Notifications.info(_('settings.advanced_restart_polling'));
 
         const interval = setInterval(async () => {
@@ -5928,7 +5928,7 @@
                         return;
                     }
                     clearInterval(interval);
-                    window.MindCore-Desk.consoleRestarting = false;
+                    window.MindCoreDesk.consoleRestarting = false;
                     Notifications.success(_('settings.advanced_restart_done'));
                     setTimeout(() => window.location.reload(), 2000);
                     return;
@@ -5936,7 +5936,7 @@
             } catch (_) { /* console still restarting */ }
             if (attempts >= maxAttempts) {
                 clearInterval(interval);
-                window.MindCore-Desk.consoleRestarting = false;
+                window.MindCoreDesk.consoleRestarting = false;
                 Notifications.warning(_('settings.advanced_restart_timeout'));
             }
         }, 2000);

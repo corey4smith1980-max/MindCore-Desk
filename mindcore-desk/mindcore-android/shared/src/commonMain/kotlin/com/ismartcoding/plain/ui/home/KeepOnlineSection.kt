@@ -24,7 +24,7 @@ import com.ismartcoding.plain.ui.theme.tipsText
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun MindCore-DeskServiceSection(
+fun MindCoreDeskServiceSection(
     supportsBackgroundService: Boolean,
     errorMessage: String,
     onRetry: (() -> Unit)?,

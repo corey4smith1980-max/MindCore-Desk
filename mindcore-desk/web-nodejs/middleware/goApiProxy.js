@@ -14,7 +14,7 @@ const HOP_BY_HOP = new Set([
 ]);
 
 function getGoApiOrigin() {
-    const raw = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://127.0.0.1:21114/api';
+    const raw = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://127.0.0.1:21114/api';
     const u = new URL(raw.endsWith('/') ? raw : `${raw}/`);
     return `${u.protocol}//${u.host}`;
 }

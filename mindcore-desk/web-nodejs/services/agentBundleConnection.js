@@ -20,7 +20,7 @@ function clip(s, max) {
 /** Default API port from console config (MindCore-Desk Go API). */
 function defaultApiPort() {
     try {
-        const raw = config.hbbsApiUrl || config.mindcore-deskApiUrl || '';
+        const raw = config.hbbsApiUrl || config.mindcoreDeskApiUrl || '';
         const u = new URL(raw.includes('://') ? raw : `http://${raw}`);
         if (u.port) return u.port;
         return u.protocol === 'https:' ? '443' : '21114';
@@ -52,7 +52,7 @@ function configuredCertificatePin() {
 /** Suggested host prefill from local server config. */
 function defaultServerHost() {
     try {
-        const raw = config.hbbsApiUrl || config.mindcore-deskApiUrl || '';
+        const raw = config.hbbsApiUrl || config.mindcoreDeskApiUrl || '';
         const u = new URL(raw.includes('://') ? raw : `http://${raw}`);
         return u.hostname || '';
     } catch (_) {
@@ -62,7 +62,7 @@ function defaultServerHost() {
 
 function defaultUseHttps() {
     try {
-        const raw = config.hbbsApiUrl || config.mindcore-deskApiUrl || '';
+        const raw = config.hbbsApiUrl || config.mindcoreDeskApiUrl || '';
         const u = new URL(raw.includes('://') ? raw : `http://${raw}`);
         return u.protocol === 'https:';
     } catch (_) {

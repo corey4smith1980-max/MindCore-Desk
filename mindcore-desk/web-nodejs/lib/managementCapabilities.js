@@ -72,7 +72,7 @@ const ENUM_VALUES = new Map([
 const SECRET_KEY_RE = /(PASSWORD|PASS|SECRET|TOKEN|API_KEY|PRIVATE_KEY|DATABASE_URL)/i;
 const SERVICE_NAMES = {
     linux: ['mindcore-desk-server', 'mindcore-desk-console'],
-    win32: ['MindCore-DeskServer', 'MindCore-DeskConsole'],
+    win32: ['MindCoreDeskServer', 'MindCoreDeskConsole'],
     docker: ['mindcore-desk', 'mindcore-desk-server', 'mindcore-desk-console'],
 };
 

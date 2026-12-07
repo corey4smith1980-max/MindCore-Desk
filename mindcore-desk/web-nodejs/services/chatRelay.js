@@ -51,7 +51,7 @@ const rooms = new Map();
 // separate index so device-originated events can reach the chat inbox.
 const panelOperators = new Set();
 
-// Reference to mindcore-deskApi for Go server calls
+// Reference to mindcoreDeskApi for Go server calls
 let goApi = null;
 
 function getRoom(deviceId) {
@@ -715,10 +715,10 @@ async function authorizeGuestChatOperator(req, url, deviceId) {
 
 // --- Init ---
 
-function initChatRelay(server, sessionMiddleware, mindcore-deskApi) {
+function initChatRelay(server, sessionMiddleware, mindcoreDeskApi) {
     // Store API reference for persistence
-    if (mindcore-deskApi) {
-        goApi = mindcore-deskApi;
+    if (mindcoreDeskApi) {
+        goApi = mindcoreDeskApi;
         log.info('Chat persistence enabled via Go server API');
     }
 

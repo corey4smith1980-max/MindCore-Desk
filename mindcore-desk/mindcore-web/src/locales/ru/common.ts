@@ -205,7 +205,7 @@ export default {
   clipboard_direction_both: 'Двусторонняя синхронизация',
   screen_capture_permission_denied: 'Требуется разрешение на запись экрана. Разрешите MindCore-Desk в Системных настройках > Конфиденциальность и безопасность > Запись экрана и повторите попытку.',
   check_phone: 'Пожалуйста, проверьте телефон.',
-  login_confirmation_hint: 'Если эта настройка включена, вам нужно будет подтверждать новые входы в MindCore-Desk.',
+  login_confirmation_hint: 'Если эта настройка включена, вам нужно будет подтверждать новые входы в MindCoreDesk.',
   open_access_settings: 'Открыть настройки доступа',
   no_data: 'Нет данных',
   show_more: 'Показать больше',

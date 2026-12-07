@@ -141,7 +141,7 @@
         }
     }
 
-    var THEME_PALETTES = (window.MindCore-Desk && window.MindCore-Desk.themePalettes) || {};
+    var THEME_PALETTES = (window.MindCoreDesk && window.MindCoreDesk.themePalettes) || {};
 
     var THEME_INLINE_KEYS = [
         '--bg-primary', '--bg-secondary', '--bg-tertiary', '--bg-elevated',
@@ -316,12 +316,12 @@
         var next = prev === 'light' ? 'dark' : 'light';
         applyThemeLocally(next);
 
-        if (window.MindCore-Desk && window.MindCore-Desk.csrfToken) {
+        if (window.MindCoreDesk && window.MindCoreDesk.csrfToken) {
             fetch('/api/settings/branding', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-Token': window.MindCore-Desk.csrfToken
+                    'X-CSRF-Token': window.MindCoreDesk.csrfToken
                 },
                 credentials: 'same-origin',
                 body: JSON.stringify({
@@ -331,8 +331,8 @@
                 })
             }).then(function (res) {
                 if (res.ok) {
-                    if (window.MindCore-Desk.branding) {
-                        window.MindCore-Desk.branding.themeMode = next;
+                    if (window.MindCoreDesk.branding) {
+                        window.MindCoreDesk.branding.themeMode = next;
                     }
                     reloadBrandingStylesheet(next);
                 } else {
@@ -653,7 +653,7 @@
     }
 
     function init() {
-        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
+        if (window.MindCoreDesk && window.MindCoreDesk.embed) return;
         restoreSidebarWidth();
         initDrawer();
         initResize();

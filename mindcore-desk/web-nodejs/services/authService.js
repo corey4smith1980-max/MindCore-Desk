@@ -41,7 +41,7 @@ async function checkGoServerHealth() {
         return _goHealthCache.healthy;
     }
 
-    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let healthUrl;
     try {
         const base = new URL(apiUrl);
@@ -91,7 +91,7 @@ async function checkGoServerHealth() {
  * @returns {Promise<Object|null>}
  */
 function authenticateViaGo(username, password) {
-    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let authUrl;
     try {
         const base = new URL(apiUrl);
@@ -102,7 +102,7 @@ function authenticateViaGo(username, password) {
 
     const body = JSON.stringify({ username, password });
     const mod = authUrl.protocol === 'https:' ? https : http;
-    const timeout = Math.min(config.mindcore-deskApiTimeout || 5000, 5000);
+    const timeout = Math.min(config.mindcoreDeskApiTimeout || 5000, 5000);
 
     return new Promise((resolve) => {
         const req = mod.request(authUrl, {
@@ -151,7 +151,7 @@ function authenticateViaGo(username, password) {
  * @returns {Promise<Object|null>} — { token, role, username } or null
  */
 function verifyTotpViaGo(partialToken, code) {
-    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let url;
     try {
         const base = new URL(apiUrl);
@@ -162,7 +162,7 @@ function verifyTotpViaGo(partialToken, code) {
 
     const body = JSON.stringify({ partial_token: partialToken, code });
     const mod = url.protocol === 'https:' ? https : http;
-    const timeout = Math.min(config.mindcore-deskApiTimeout || 5000, 5000);
+    const timeout = Math.min(config.mindcoreDeskApiTimeout || 5000, 5000);
 
     return new Promise((resolve) => {
         const req = mod.request(url, {
@@ -312,7 +312,7 @@ function getGoSSOStatus() {
     if (_ssoStatusCache.value && (now - _ssoStatusCache.at) < SSO_STATUS_TTL_MS) {
         return Promise.resolve(_ssoStatusCache.value);
     }
-    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let statusUrl;
     try {
         const base = new URL(apiUrl);
@@ -321,7 +321,7 @@ function getGoSSOStatus() {
         return Promise.resolve({ ldap: false, oidc: false, any: false });
     }
     const mod = statusUrl.protocol === 'https:' ? https : http;
-    const timeout = config.mindcore-deskApiTimeout || 3000;
+    const timeout = config.mindcoreDeskApiTimeout || 3000;
 
     return new Promise((resolve) => {
         const req = mod.request(statusUrl, {
@@ -489,7 +489,7 @@ function authSuccessFromUser(user, goResult) {
  * Returns { role, auth_provider } on success, or null on failure.
  */
 function tryGoServerAuth(username, password) {
-    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let authUrl;
     try {
         const base = new URL(apiUrl);
@@ -500,7 +500,7 @@ function tryGoServerAuth(username, password) {
 
     const body = JSON.stringify({ username, password });
     const mod = authUrl.protocol === 'https:' ? https : http;
-    const timeout = config.mindcore-deskApiTimeout || 3000;
+    const timeout = config.mindcoreDeskApiTimeout || 3000;
 
     return new Promise((resolve) => {
         const req = mod.request(authUrl, {
@@ -555,7 +555,7 @@ function tryGoServerAuth(username, password) {
  * Used to detect username collisions when a local account already exists.
  */
 function tryLdapVerifyOnGo(username, password) {
-    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcoreDeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let verifyUrl;
     try {
         const base = new URL(apiUrl);
@@ -566,7 +566,7 @@ function tryLdapVerifyOnGo(username, password) {
 
     const body = JSON.stringify({ username, password });
     const mod = verifyUrl.protocol === 'https:' ? https : http;
-    const timeout = config.mindcore-deskApiTimeout || 3000;
+    const timeout = config.mindcoreDeskApiTimeout || 3000;
 
     // SECURITY (audit H5, 2026-11-13): `/api/auth/ldap/verify` is no longer on
     // the Go public-path list — it is a credential oracle for the customer's
@@ -576,7 +576,7 @@ function tryLdapVerifyOnGo(username, password) {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(body),
     };
-    const goApiKey = config.mindcore-deskApiKey || config.hbbsApiKey;
+    const goApiKey = config.mindcoreDeskApiKey || config.hbbsApiKey;
     if (goApiKey) verifyHeaders['X-API-Key'] = goApiKey;
 
     return new Promise((resolve) => {

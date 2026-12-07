@@ -972,8 +972,8 @@ func resolveAuthDBPath(explicit, dbPath string) string {
 		return explicit
 	}
 	candidates := []string{
-		"/opt/MindCore-DeskConsole/data/auth.db",
-		"/opt/rustdesk/../MindCore-DeskConsole/data/auth.db",
+		"/opt/MindCoreDeskConsole/data/auth.db",
+		"/opt/rustdesk/../MindCoreDeskConsole/data/auth.db",
 	}
 	if v := os.Getenv("CONSOLE_DATA_DIR"); v != "" {
 		candidates = append(candidates, filepath.Join(v, "auth.db"))
@@ -989,8 +989,8 @@ func resolveAuthDBPath(explicit, dbPath string) string {
 		candidates = append(candidates,
 			filepath.Join(dir, "auth.db"),
 			filepath.Join(dir, "../data/auth.db"),
-			filepath.Join(dir, "../../MindCore-DeskConsole/data/auth.db"),
-			filepath.Join(dir, "../MindCore-DeskConsole/data/auth.db"),
+			filepath.Join(dir, "../../MindCoreDeskConsole/data/auth.db"),
+			filepath.Join(dir, "../MindCoreDeskConsole/data/auth.db"),
 		)
 	}
 	for _, p := range candidates {

@@ -3,7 +3,7 @@
     var root = document.getElementById('crypto-methods-body');
     if (!root) return;
     function csrf() {
-        return (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || window.csrfToken || (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+        return (window.MindCoreDesk && window.MindCoreDesk.csrfToken) || window.csrfToken || (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
     }
     function api(url, opts) {
         opts = opts || {};

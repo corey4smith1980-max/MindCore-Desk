@@ -13,7 +13,7 @@ const router = express.Router();
 const { requireAuth, requirePermission } = require('../middleware/auth');
 
 const { requireFeature } = require('../middleware/subscriptionFeatures');
-const mindcore-deskApi = require('../services/mindcore-deskApi');
+const mindcoreDeskApi = require('../services/mindcoreDeskApi');
 
 const largeJson = express.json({ limit: '2mb' });
 
@@ -34,7 +34,7 @@ router.get(
     requirePermission('branding.edit'), requireFeature('branding'),
     async (req, res) => {
         try {
-            const result = await mindcore-deskApi.getBranding();
+            const result = await mindcoreDeskApi.getBranding();
             if (!result.success) {
                 return res.status(502).json({
                     success: false,
@@ -72,7 +72,7 @@ router.post(
                 payload.logo = body.logo;
             }
 
-            const result = await mindcore-deskApi.saveBranding(payload);
+            const result = await mindcoreDeskApi.saveBranding(payload);
             if (!result.success) {
                 return res.status(502).json({
                     success: false,

@@ -5,14 +5,14 @@
  * Always uses MindCore-Desk Go server (mindcore-desk mode).
  *
  * Legacy 'rustdesk' (hbbs/hbbr) backend has been removed.
- * All operations delegate to mindcore-deskApi.js (Go server REST API).
+ * All operations delegate to mindcoreDeskApi.js (Go server REST API).
  *
  * The active backend is always 'mindcore-desk'.
  */
 
 const config = require('../config/config');
 const db = require('./database');
-const mindcore-deskApi = require('./mindcore-deskApi');
+const mindcoreDeskApi = require('./mindcoreDeskApi');
 
 /**
  * Return the active backend name: always 'mindcore-desk'
@@ -35,14 +35,14 @@ async function setActiveBackend(name) {
 /**
  * Returns true — always MindCore-Desk (Go server).
  */
-async function isMindCore-Desk() {
+async function isMindCoreDesk() {
     return true;
 }
 
 // ========================== Health / Stats ===================================
 
 async function getHealth() {
-    return mindcore-deskApi.getHealth();
+    return mindcoreDeskApi.getHealth();
 }
 
 async function getStats() {
@@ -60,7 +60,7 @@ async function getStats() {
         return { total, online, offline: total - online, banned, withNotes };
     }
     // Empty list can also mean the Go API was unreachable; fall back.
-    const result = await mindcore-deskApi.getServerStats();
+    const result = await mindcoreDeskApi.getServerStats();
     if (result.success && result.data) {
         const d = result.data;
         const total2 = d.peers_total ?? d.total_peers ?? d.total ?? 0;
@@ -77,18 +77,18 @@ async function getStats() {
 }
 
 async function getServerInfo() {
-    return mindcore-deskApi.getServerInfo();
+    return mindcoreDeskApi.getServerInfo();
 }
 
 // ========================== Devices / Peers ==================================
 
 async function getAllDevices(filters = {}) {
-    if (await isMindCore-Desk()) {
-        let peers = await mindcore-deskApi.getAllPeers({
+    if (await isMindCoreDesk()) {
+        let peers = await mindcoreDeskApi.getAllPeers({
             includeDeleted: !!filters.includeDeleted
         });
-        const remoteTargets = typeof mindcore-deskApi.getAllRemoteTargets === 'function'
-            ? await mindcore-deskApi.getAllRemoteTargets({
+        const remoteTargets = typeof mindcoreDeskApi.getAllRemoteTargets === 'function'
+            ? await mindcoreDeskApi.getAllRemoteTargets({
                 includeDisabled: !!filters.includeDeleted
             })
             : [];
@@ -162,11 +162,11 @@ async function getAllDevices(filters = {}) {
 
 async function getDeviceById(id, options = {}) {
     if (String(id || '').startsWith('rt_')) {
-        return mindcore-deskApi.getRemoteTarget(id);
+        return mindcoreDeskApi.getRemoteTarget(id);
     }
     const peer = options.includeDeleted
-        ? await mindcore-deskApi.getPeerIncludingDeleted(id)
-        : await mindcore-deskApi.getPeer(id);
+        ? await mindcoreDeskApi.getPeerIncludingDeleted(id)
+        : await mindcoreDeskApi.getPeer(id);
     // Overlay folder_id from auth.db
     if (peer) {
         try {
@@ -181,17 +181,17 @@ async function getDeviceById(id, options = {}) {
 }
 
 async function deleteDevice(id, options = {}) {
-    return mindcore-deskApi.deletePeer(id, options);
+    return mindcoreDeskApi.deletePeer(id, options);
 }
 
 async function setBanStatus(id, banned, reason = '') {
     return banned
-        ? mindcore-deskApi.banPeer(id, reason)
-        : mindcore-deskApi.unbanPeer(id);
+        ? mindcoreDeskApi.banPeer(id, reason)
+        : mindcoreDeskApi.unbanPeer(id);
 }
 
 async function restoreDevice(id) {
-    return mindcore-deskApi.restorePeer(id);
+    return mindcoreDeskApi.restorePeer(id);
 }
 
 async function updateDevice(id, data) {
@@ -202,7 +202,7 @@ async function updateDevice(id, data) {
     if (data.display_name !== undefined) fields.display_name = String(data.display_name);
 
     if (Object.keys(fields).length > 0) {
-        const result = await mindcore-deskApi.updatePeer(id, fields);
+        const result = await mindcoreDeskApi.updatePeer(id, fields);
         if (!result || !result.success) {
             return { changes: 0, error: result?.error || 'Failed to update peer' };
         }
@@ -217,51 +217,51 @@ async function updateDevice(id, data) {
 }
 
 async function changePeerId(oldId, newId) {
-    return mindcore-deskApi.changePeerId(oldId, newId);
+    return mindcoreDeskApi.changePeerId(oldId, newId);
 }
 
 // ========================== Online Status Sync ===============================
 
 async function syncOnlineStatus() {
     // MindCore-Desk Go server owns the peer map — no sync needed.
-    return mindcore-deskApi.syncOnlineStatus();
+    return mindcoreDeskApi.syncOnlineStatus();
 }
 
 // ========================== MindCore-Desk Features ==============================
 
 async function getStatusSummary() {
-    return mindcore-deskApi.getStatusSummary();
+    return mindcoreDeskApi.getStatusSummary();
 }
 
 async function getBlocklist() {
-    return mindcore-deskApi.getBlocklist();
+    return mindcoreDeskApi.getBlocklist();
 }
 
 async function addBlocklistEntry(entry) {
-    return mindcore-deskApi.addBlocklistEntry(entry);
+    return mindcoreDeskApi.addBlocklistEntry(entry);
 }
 
 async function removeBlocklistEntry(entry) {
-    return mindcore-deskApi.removeBlocklistEntry(entry);
+    return mindcoreDeskApi.removeBlocklistEntry(entry);
 }
 
 async function setPeerTags(id, tags) {
-    return mindcore-deskApi.setPeerTags(id, tags);
+    return mindcoreDeskApi.setPeerTags(id, tags);
 }
 
 async function getPeersByTag(tag) {
-    return mindcore-deskApi.getPeersByTag(tag);
+    return mindcoreDeskApi.getPeersByTag(tag);
 }
 
 async function getAuditEvents(limit) {
-    return mindcore-deskApi.getAuditEvents(limit);
+    return mindcoreDeskApi.getAuditEvents(limit);
 }
 
 module.exports = {
     // Backend management
     getActiveBackend,
     setActiveBackend,
-    isMindCore-Desk,
+    isMindCoreDesk,
     // Health / Stats
     getHealth,
     getStats,

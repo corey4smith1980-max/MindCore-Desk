@@ -136,7 +136,7 @@
     }
 
     function init() {
-        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
+        if (window.MindCoreDesk && window.MindCoreDesk.embed) return;
 
         buildDrawerFromSidebar();
         var moreBtn = document.getElementById('mobile-more-btn');
