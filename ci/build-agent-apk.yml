@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, master, dev]
     paths:
-      - 'mindcore-android/**'
+      - 'mindcore-desk/mindcore-android/**'
       - '.github/workflows/build-agent-apk.yml'
   workflow_dispatch:
     inputs:
@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: mindcore-android
+        working-directory: mindcore-desk/mindcore-android
     env:
       RUSTUP_TOOLCHAIN: stable
       CARGO_BUILD_JOBS: "2"
@@ -58,8 +58,8 @@ jobs:
           java-version: '17'
           cache: gradle
           cache-dependency-path: |
-            mindcore-android/**/*.gradle*
-            mindcore-android/**/gradle-wrapper.properties
+            mindcore-desk/mindcore-android/**/*.gradle*
+            mindcore-desk/mindcore-android/**/gradle-wrapper.properties
 
       - uses: android-actions/setup-android@v4
 
@@ -121,6 +121,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mindcore-desk-android-agent-apk
-          path: mindcore-android/mindcore-desk-arm64-v8a-debug.apk
+          path: mindcore-desk/mindcore-android/mindcore-desk-arm64-v8a-debug.apk
           if-no-files-found: error
           retention-days: 30
