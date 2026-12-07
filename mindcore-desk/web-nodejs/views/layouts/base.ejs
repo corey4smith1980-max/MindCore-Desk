@@ -42,7 +42,7 @@
     <!-- Scripts -->
     <script nonce="<%= cspNonce %>">
         // Global config
-        window.MindCoreDesk = window.MindCore-Desk = {
+        window.MindCoreDesk = {
             lang: '<%= lang || "en" %>',
             translations: <%- bdJson(translations || {}) %>,
             cacheVersion: '<%= cacheVersion %>',
