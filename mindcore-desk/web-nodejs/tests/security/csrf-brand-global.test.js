@@ -14,8 +14,8 @@ describe('MindCoreDesk CSRF bootstrap globals', () => {
     test.each(templates)('%s assigns the valid MindCoreDesk global', (template) => {
         const source = fs.readFileSync(path.join(viewsDir, template), 'utf8');
 
-        expect(source).not.toMatch(/window\\.MindCoreDesk\\s*=\\s*window\\.MindCore-Desk\\s*=/);
-        expect(source).toMatch(/window\\.MindCoreDesk\\s*=\\s*\\{/);
+        expect(source).not.toMatch(/window\.MindCoreDesk\s*=\s*window\.MindCore-Desk\s*=/);
+        expect(source).toMatch(/window\.MindCoreDesk\s*=\s*\{/);
         expect(source).toContain('csrfToken:');
     });
 });
