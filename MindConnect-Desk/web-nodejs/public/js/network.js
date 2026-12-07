@@ -1,20 +1,20 @@
 /**
- * BetterDesk Console - Network Monitor Script
+ * MindCore-Desk Console - Network Monitor Script
  */
 
 (function () {
     'use strict';
 
-    const _ = window.BetterDesk?.translations
+    const _ = window.MindCore-Desk?.translations
         ? (key) => {
             const keys = key.split('.');
-            let val = window.BetterDesk.translations;
+            let val = window.MindCore-Desk.translations;
             for (const k of keys) { val = val?.[k]; }
             return val || key;
         }
         : (key) => key;
 
-    const csrfToken = window.BetterDesk?.csrfToken || '';
+    const csrfToken = window.MindCore-Desk?.csrfToken || '';
 
     async function apiFetch(url, options = {}) {
         const headers = { 'Content-Type': 'application/json' };
@@ -42,7 +42,7 @@
     }
 
     function showToast(message, type) {
-        if (window.BetterDesk?.notify) { window.BetterDesk.notify(message, type); return; }
+        if (window.MindCore-Desk?.notify) { window.MindCore-Desk.notify(message, type); return; }
         const container = document.getElementById('toast-container');
         if (!container) return;
         const toast = document.createElement('div');

@@ -18,7 +18,7 @@ const (
 	RoleAdmin       = "admin" // maps to super_admin in permission terms
 	RoleOperator    = "operator"
 	RoleViewer      = "viewer"
-	RolePro         = "pro"          // API-only RustDesk PRO activation; no device access
+	RolePro         = "pro"          // API-only MindCore-Desk PRO activation; no device access
 	RoleGuestIssuer = "guest_issuer" // device view + temporary guest link issuance
 
 	// RoleDevice is an internal, device-scoped principal used for authenticated

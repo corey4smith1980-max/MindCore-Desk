@@ -5,7 +5,7 @@ const fs = require('fs');
 const PRIVILEGED_PORT_MAX = 1023;
 /** Linux capability.h — CAP_NET_BIND_SERVICE */
 const CAP_NET_BIND_SERVICE = 12;
-const BIND_SERVICE_ENV = 'BETTERDESK_HAS_BIND_SERVICE';
+const BIND_SERVICE_ENV = 'MINDCORE_DESK_HAS_BIND_SERVICE';
 
 function isPrivilegedPort(port) {
     const n = Number(port);
@@ -119,7 +119,7 @@ function serviceUnitHasBindServiceEnv(content) {
 }
 
 /**
- * Idempotently add CAP_NET_BIND_SERVICE so User=betterdesk can bind :443/:80.
+ * Idempotently add CAP_NET_BIND_SERVICE so User=mindcore-desk can bind :443/:80.
  */
 function ensureBindCapabilityInServiceUnit(content) {
     const unit = String(content || '');

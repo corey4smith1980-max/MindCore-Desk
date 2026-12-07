@@ -10,7 +10,7 @@ Confirmed priorities (in order):
 5. Branding: NOT baked into binary — configurator on target device with secure data storage
 6. Client Generator panel in Node.js web (defines branding + initial config bundle to deploy)
 7. OTA updates (server-gated approval, agent self-update)
-8. RustDesk parity (H.264, audio, multi-monitor) — last phase
+8. MindCore-Desk parity (H.264, audio, multi-monitor) — last phase
 
 Chat storage: persistent in DB (server). Employee change preserves old user data, marks old account as "sleeping/unavailable", peers cannot send to sleeping accounts.
 
@@ -52,7 +52,7 @@ Confirmed priorities (in order):
 5. Branding: NOT baked into binary — configurator on target device with secure data storage
 6. Client Generator panel in Node.js web (defines branding + initial config bundle to deploy)
 7. OTA updates (server-gated approval, agent self-update)
-8. RustDesk parity (H.264, audio, multi-monitor) — last phase
+8. MindCore-Desk parity (H.264, audio, multi-monitor) — last phase
 
 Chat storage: persistent in DB (server). Employee change preserves old user data, marks old account as "sleeping/unavailable", peers cannot send to sleeping accounts.
 

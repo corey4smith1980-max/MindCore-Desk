@@ -31,10 +31,10 @@ const load = (key: string) => i18n.global.t(key)
 export function applyMenuLabels(): void {
   if (!__IS_TAURI__) return
   const labels: MenuLabels = {
-    about: `${load('menu.about')} PlainApp`,
-    quit: `${load('menu.quit')} PlainApp`,
+    about: `${load('menu.about')} MindCore-Desk`,
+    quit: `${load('menu.quit')} MindCore-Desk`,
     services: load('menu.services'),
-    hide: `${load('menu.hide')} PlainApp`,
+    hide: `${load('menu.hide')} MindCore-Desk`,
     hideOthers: load('menu.hide_others'),
     showAll: load('menu.show_all'),
     file: load('menu.file'),

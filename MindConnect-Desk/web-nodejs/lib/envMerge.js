@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Merge .env files for BetterDesk updates (issue #158).
+ * Merge .env files for MindCore-Desk updates (issue #158).
  * On update: preserve every existing key; append only missing keys from template.
  * On fresh install: write full template (after substitution).
  */
@@ -76,7 +76,7 @@ function applySubstitutions(text, subs = {}) {
  * @param {object} [opts]
  * @param {string} [opts.existingContent]
  * @param {Map<string,string>} [opts.envMap]
- * @param {object} [opts.config] - BetterDesk config module export
+ * @param {object} [opts.config] - MindCore-Desk config module export
  */
 function buildEnvSubstitutions(opts = {}) {
     const envMap = opts.envMap || parseEnvLines(opts.existingContent || '').map;
@@ -95,8 +95,8 @@ function buildEnvSubstitutions(opts = {}) {
     const goPort = pick('GO_API_PORT', config.goApiPort, '21114');
     const apiPort = pick('API_PORT', config.apiPort, '21121');
     const dbType = pick('DB_TYPE', config.dbType, 'sqlite');
-    const sslCert = pick('SSL_CERT_PATH', config.sslCertPath, rustdeskDir ? `${rustdeskDir}/ssl/betterdesk.crt` : '');
-    const sslKey = pick('SSL_KEY_PATH', config.sslKeyPath, rustdeskDir ? `${rustdeskDir}/ssl/betterdesk.key` : '');
+    const sslCert = pick('SSL_CERT_PATH', config.sslCertPath, rustdeskDir ? `${rustdeskDir}/ssl/mindcore-desk.crt` : '');
+    const sslKey = pick('SSL_KEY_PATH', config.sslKeyPath, rustdeskDir ? `${rustdeskDir}/ssl/mindcore-desk.key` : '');
     const remoteTargetVaultKey = pick(
         'REMOTE_TARGET_VAULT_KEY',
         config.remoteTargetVaultKey,
@@ -115,7 +115,7 @@ function buildEnvSubstitutions(opts = {}) {
         DATA_DIR: pick('DATA_DIR', config.dataDir, ''),
         GO_API_PORT: String(goPort),
         HBBS_API_URL: pick('HBBS_API_URL', goApiBase),
-        BETTERDESK_API_URL: pick('BETTERDESK_API_URL', goApiBase),
+        MINDCORE_DESK_API_URL: pick('MINDCORE_DESK_API_URL', goApiBase),
         API_PORT: String(apiPort),
         DEFAULT_ADMIN_PASSWORD: pick('DEFAULT_ADMIN_PASSWORD', ''),
         SESSION_SECRET: pick('SESSION_SECRET', config.sessionSecret, ''),

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - WebSocket Relay Proxy
+ * MindCore-Desk Console - WebSocket Relay Proxy
  * Bridges browser WebSocket connections to TCP connections for hbbs/hbbr
  * 
  * Provides two WebSocket endpoints:
@@ -28,7 +28,7 @@ const IDLE_TIMEOUT_MS = 120000;
 // MindCore-Desk: relay sessions may be silent for minutes (password prompt,
 // static screen); match the Go relay's 10-minute session idle.
 const RELAY_IDLE_TIMEOUT_MS = 10 * 60 * 1000;
-// RustDesk desktop frames can exceed the small control-message limit.
+// MindCore-Desk desktop frames can exceed the small control-message limit.
 const MAX_RELAY_FRAME_SIZE = 64 * 1024 * 1024;
 const GUEST_REVALIDATION_INTERVAL_MS = 15000;
 
@@ -92,8 +92,8 @@ async function consumeGuestSession(grant, token, peerId, sessionId) {
     if (existing) return existing;
 
     const pending = (async () => {
-        const betterdeskApi = require('./betterdeskApi');
-        await betterdeskApi.apiClient.post('/guest/access-links/consume', {
+        const mindcore-deskApi = require('./mindcore-deskApi');
+        await mindcore-deskApi.apiClient.post('/guest/access-links/consume', {
             token,
             peer_id: peerId,
         });
@@ -116,7 +116,7 @@ async function consumeGuestSession(grant, token, peerId, sessionId) {
 function encodeRelayFrame(data) {
     const payload = Buffer.isBuffer(data) ? data : Buffer.from(data);
     const len = payload.length;
-    // RustDesk BytesCodec uses a single 0x00 header for a valid empty
+    // MindCore-Desk BytesCodec uses a single 0x00 header for a valid empty
     // payload. Empty frames are meaningful for raw relay data (for example
     // empty file blocks) and must not be confused with an invalid protobuf
     // control frame.
@@ -287,7 +287,7 @@ function initWsProxy(server, sessionMiddleware) {
                             if (!guestToken) {
                                 const { GUEST_COOKIE } = require('../middleware/guestAccess');
                                 const raw = request.headers.cookie || '';
-                                const names = [GUEST_COOKIE, 'bd.guest', 'betterdesk.guest'];
+                                const names = [GUEST_COOKIE, 'bd.guest', 'mindcore-desk.guest'];
                                 for (const cookieName of names) {
                                     const match = raw.split(';').map((p) => p.trim()).find((p) => p.startsWith(cookieName + '='));
                                     if (match) {
@@ -314,8 +314,8 @@ function initWsProxy(server, sessionMiddleware) {
                             try {
                                 // Must validate against Go store and bind the token to
                                 // the requested peer — non-empty guest= alone is not auth.
-                                const betterdeskApi = require('./betterdeskApi');
-                                const result = await betterdeskApi.apiClient.get('/guest/access-links/validate', {
+                                const mindcore-deskApi = require('./mindcore-deskApi');
+                                const result = await mindcore-deskApi.apiClient.get('/guest/access-links/validate', {
                                     params: { token: guestToken, peer_id: guestPeerId },
                                     timeout: 5000,
                                 });
@@ -363,7 +363,7 @@ function initWsProxy(server, sessionMiddleware) {
                         });
                     } else {
                         relayWss.handleUpgrade(request, socket, head, (ws) => {
-                            ws._betterdeskMessageTransport =
+                            ws._mindcore-deskMessageTransport =
                                 url.searchParams.get('transport') === 'message';
                             relayWss.emit('connection', ws, request);
                         });
@@ -405,7 +405,7 @@ function initWsProxy(server, sessionMiddleware) {
     // Relay connections
     relayWss.on('connection', (ws, req) => {
         handleProxyConnection(ws, req, hbbrHost, hbbrPort, 'relay', {
-            messageTransport: ws._betterdeskMessageTransport === true,
+            messageTransport: ws._mindcore-deskMessageTransport === true,
             guestGrant: req.guestGrant,
             guestToken: req.guestToken,
             guestPeerId: req.guestPeerId,
@@ -466,11 +466,11 @@ function handleProxyConnection(ws, req, targetHost, targetPort, label, options =
 
     function reportGuestEvent(event, reason = '') {
         if (!guestGrant || !guestPeerId) return;
-        const betterdeskApi = require('./betterdeskApi');
+        const mindcore-deskApi = require('./mindcore-deskApi');
         const duration = guestOpenedAt
             ? Math.max(0, Date.now() - guestOpenedAt)
             : 0;
-        betterdeskApi.apiClient.post('/guest/access-links/events', {
+        mindcore-deskApi.apiClient.post('/guest/access-links/events', {
             event,
             grant_id: guestGrant.id || '',
             peer_id: guestPeerId,
@@ -647,8 +647,8 @@ function handleProxyConnection(ws, req, targetHost, targetPort, label, options =
         const revalidateGuestGrant = async () => {
             if (cleaned) return;
             try {
-                const betterdeskApi = require('./betterdeskApi');
-                const result = await betterdeskApi.apiClient.get('/guest/access-links/validate', {
+                const mindcore-deskApi = require('./mindcore-deskApi');
+                const result = await mindcore-deskApi.apiClient.get('/guest/access-links/validate', {
                     params: { token: guestToken, peer_id: guestPeerId },
                     timeout: 5000,
                 });

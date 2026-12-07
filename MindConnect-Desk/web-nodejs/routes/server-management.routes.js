@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Server Management Routes (BETA)
+ * MindCore-Desk Console — Server Management Routes (BETA)
  *
  * Page:
  *   GET  /server-management

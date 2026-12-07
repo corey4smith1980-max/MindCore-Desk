@@ -29,7 +29,7 @@ type PostgresDB struct {
 // OpenPostgres connects to a PostgreSQL server. The dsn must use the
 // postgres:// or postgresql:// scheme, for example:
 //
-//	postgres://user:pass@localhost:5432/betterdesk?sslmode=prefer
+//	postgres://user:pass@localhost:5432/mindcore-desk?sslmode=prefer
 //
 // Connection pooling is built-in via pgxpool. Configure max connections
 // with the pool_max_conns query parameter:
@@ -197,7 +197,7 @@ func (pg *PostgresDB) Migrate() error {
 		`CREATE INDEX IF NOT EXISTS idx_device_tokens_peer ON device_tokens(peer_id) WHERE peer_id != ''`,
 		`CREATE INDEX IF NOT EXISTS idx_device_tokens_status ON device_tokens(status)`,
 
-		// Address books table (RustDesk client AB sync)
+		// Address books table (MindCore-Desk client AB sync)
 		`CREATE TABLE IF NOT EXISTS address_books (
 			username   TEXT NOT NULL,
 			ab_type    TEXT NOT NULL DEFAULT 'legacy',
@@ -254,7 +254,7 @@ func (pg *PostgresDB) Migrate() error {
 		`CREATE INDEX IF NOT EXISTS idx_peer_conn_sess_open
 			ON peer_connection_sessions(host_id, peer_id, ended_at)`,
 
-		// BetterDesk device telemetry snapshots and heartbeat-delivered commands.
+		// MindCore-Desk device telemetry snapshots and heartbeat-delivered commands.
 		`CREATE TABLE IF NOT EXISTS device_telemetry_snapshots (
 			device_id TEXT NOT NULL,
 			kind TEXT NOT NULL,
@@ -350,7 +350,7 @@ func (pg *PostgresDB) Migrate() error {
 		`CREATE INDEX IF NOT EXISTS idx_help_requests_created ON help_requests(created_at)`,
 		`CREATE INDEX IF NOT EXISTS idx_help_requests_org ON help_requests(org_id)`,
 
-		// RustDesk client login sessions (Issue #242 / #284)
+		// MindCore-Desk client login sessions (Issue #242 / #284)
 		clientSessionsPostgresDDL,
 		`CREATE UNIQUE INDEX IF NOT EXISTS idx_client_sessions_hash ON client_sessions(token_hash)`,
 		`CREATE INDEX IF NOT EXISTS idx_client_sessions_user ON client_sessions(user_id)`,
@@ -460,7 +460,7 @@ func (pg *PostgresDB) Migrate() error {
 			updated_by TEXT NOT NULL DEFAULT ''
 		)`,
 
-		// Audit logs (RustDesk client reporting — API-port consolidation Phase A)
+		// Audit logs (MindCore-Desk client reporting — API-port consolidation Phase A)
 		`CREATE TABLE IF NOT EXISTS audit_connections (
 			id BIGSERIAL PRIMARY KEY,
 			host_id TEXT NOT NULL,

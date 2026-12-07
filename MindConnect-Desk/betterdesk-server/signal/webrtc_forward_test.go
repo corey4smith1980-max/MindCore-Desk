@@ -4,13 +4,13 @@ import (
 	"net"
 	"testing"
 
-	"github.com/unitronix/betterdesk-server/config"
-	cryptopkg "github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/config"
+	cryptopkg "github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 )
 
-// Recent RustDesk clients negotiate a WebRTC transport. The rendezvous server
+// Recent MindCore-Desk clients negotiate a WebRTC transport. The rendezvous server
 // must carry the SDP offer/answer and trickle-ICE candidates between peers.
 // A server whose proto drops those fields still lets a new client reach an old
 // one (which never sends them) but breaks new<->new sessions.

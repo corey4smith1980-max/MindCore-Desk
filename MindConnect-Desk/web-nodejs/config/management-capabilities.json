@@ -1,9 +1,9 @@
 {
   "version": 1,
   "services": {
-    "linux": ["betterdesk-server", "betterdesk-console"],
-    "win32": ["BetterDeskServer", "BetterDeskConsole"],
-    "docker": ["betterdesk", "betterdesk-server", "betterdesk-console"]
+    "linux": ["mindcore-desk-server", "mindcore-desk-console"],
+    "win32": ["MindCore-DeskServer", "MindCore-DeskConsole"],
+    "docker": ["mindcore-desk", "mindcore-desk-server", "mindcore-desk-console"]
   },
   "environmentKeys": [
     "PORT",
@@ -18,7 +18,7 @@
     "DATA_DIR",
     "GO_API_PORT",
     "HBBS_API_URL",
-    "BETTERDESK_API_URL",
+    "MINDCORE_DESK_API_URL",
     "SMTP_HOST",
     "SMTP_PORT",
     "SMTP_SECURE",

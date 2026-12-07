@@ -15,7 +15,7 @@ import { readLocalServer } from '@/lib/api/local-server'
 
 export function useAppSocket() {
   const { t } = useI18n()
-  document.title = 'PlainApp'
+  document.title = 'MindCore-Desk'
 
   const wsStatus = ref('')
   const tapPhoneMessage = ref('')

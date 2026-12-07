@@ -13,7 +13,7 @@ test_bounded_go_commands() (
     export GO_COMMAND_KILL_AFTER=1
     set --
     # shellcheck disable=SC1091
-    source "$SCRIPT_ROOT/betterdesk.sh"
+    source "$SCRIPT_ROOT/mindcore-desk.sh"
 
     if ! _run_go_command_bounded "successful test command" 5 sh -c 'exit 0'; then
         fail "successful bounded command returned non-zero"
@@ -41,9 +41,9 @@ test_dirty_native_clone() (
     fake_bin="$temp_dir/bin"
     install_dir="$temp_dir/install"
     repo_dir="$install_dir/source"
-    mkdir -p "$fake_bin" "$repo_dir/.git" "$repo_dir/betterdesk-server/data"
-    printf 'local edit\n' > "$repo_dir/betterdesk.sh"
-    printf 'runtime state\n' > "$repo_dir/betterdesk-server/data/state.txt"
+    mkdir -p "$fake_bin" "$repo_dir/.git" "$repo_dir/mindcore-desk-server/data"
+    printf 'local edit\n' > "$repo_dir/mindcore-desk.sh"
+    printf 'runtime state\n' > "$repo_dir/mindcore-desk-server/data/state.txt"
 
     cat > "$fake_bin/git" <<'FAKE_GIT'
 #!/usr/bin/env bash
@@ -56,7 +56,7 @@ if [ "${1:-}" = "-C" ]; then
             exit 0
             ;;
         status)
-            printf ' M betterdesk.sh\n'
+            printf ' M mindcore-desk.sh\n'
             exit 0
             ;;
         checkout)
@@ -76,8 +76,8 @@ if [ "${1:-}" = "clone" ]; then
         exit 1
     fi
     destination="${!#}"
-    mkdir -p "$destination/.git" "$destination/betterdesk-server"
-    printf '#!/usr/bin/env bash\nexit 0\n' > "$destination/betterdesk.sh"
+    mkdir -p "$destination/.git" "$destination/mindcore-desk-server"
+    printf '#!/usr/bin/env bash\nexit 0\n' > "$destination/mindcore-desk.sh"
     exit 0
 fi
 
@@ -98,8 +98,8 @@ FAKE_ID
     export PATH="$fake_bin:$PATH"
     export INSTALL_DIR="$install_dir"
     export RELAY_SERVERS="127.0.0.1:21117"
-    export BETTERDESK_REPO="example/BetterDesk"
-    export BETTERDESK_BRANCH="dev"
+    export MINDCORE_DESK_REPO="example/MindCore-Desk"
+    export MINDCORE_DESK_BRANCH="dev"
     set --
     # shellcheck disable=SC1091
     source "$SCRIPT_ROOT/install.sh"
@@ -107,7 +107,7 @@ FAKE_ID
     install_native_mode
 
     [ -d "$repo_dir/.git" ] || fail "fresh clone was not installed"
-    [ -f "$repo_dir/betterdesk-server/data/state.txt" ] \
+    [ -f "$repo_dir/mindcore-desk-server/data/state.txt" ] \
         || fail "runtime Go data was not preserved"
     compgen -G "$install_dir/source.backup.*" > /dev/null \
         || fail "dirty source backup was not preserved"
@@ -118,7 +118,7 @@ FAKE_ID
             break
         fi
     done
-    [ -f "$backup_dir/betterdesk.sh" ] || fail "original dirty source was not backed up"
+    [ -f "$backup_dir/mindcore-desk.sh" ] || fail "original dirty source was not backed up"
 
     if (
         export FAKE_GIT_FAIL_CLONE=1

@@ -1,5 +1,5 @@
 /**
- * BetterDesk — shared address book logic for /remote dashboard and session picker.
+ * MindCore-Desk — shared address book logic for /remote dashboard and session picker.
  */
 (function (global) {
     'use strict';
@@ -67,7 +67,7 @@
 
     function deviceTypeIcon(type) {
         switch ((type || '').toLowerCase()) {
-            case 'betterdesk':
+            case 'mindcore-desk':
             case 'desktop': return 'desktop_windows';
             case 'scada': return 'precision_manufacturing';
             case 'iot': return 'sensors';

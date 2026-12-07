@@ -1,5 +1,5 @@
 /**
- * Local cache for generic BetterDesk Support Agent GitHub Releases.
+ * Local cache for generic MindCore-Desk Support Agent GitHub Releases.
  *
  * The console never builds the client in this path. It imports a release,
  * verifies the manifest/checksums, stores it outside the web source tree, and
@@ -17,7 +17,7 @@ const AdmZip = require('adm-zip');
 const nacl = require('tweetnacl');
 const config = require('../config/config');
 
-const DEFAULT_REPO = 'UNITRONIX/BetterDesk-Client';
+const DEFAULT_REPO = 'UNITRONIX/MindCore-Desk-Client';
 const RELEASE_PREFIX = 'support-v';
 const MAX_RELEASE_BYTES = 2 * 1024 * 1024 * 1024;
 // Public half of the protected GitHub Actions release-signing key.
@@ -42,7 +42,7 @@ function root() {
     return path.join(
         config.dataDir || path.join(__dirname, '..', 'data'),
         'modules',
-        'betterdesk-support-releases'
+        'mindcore-desk-support-releases'
     );
 }
 
@@ -51,12 +51,12 @@ function safeName(name) {
 }
 
 function repo() {
-    return String(process.env.BETTERDESK_SUPPORT_RELEASE_REPO || DEFAULT_REPO).trim();
+    return String(process.env.MINDCORE_DESK_SUPPORT_RELEASE_REPO || DEFAULT_REPO).trim();
 }
 
 function signingKeyFingerprint() {
     const publicKey = String(
-        process.env.BETTERDESK_SUPPORT_RELEASE_PUBLIC_KEY || DEFAULT_RELEASE_PUBLIC_KEY
+        process.env.MINDCORE_DESK_SUPPORT_RELEASE_PUBLIC_KEY || DEFAULT_RELEASE_PUBLIC_KEY
     ).trim();
     return crypto.createHash('sha256').update(publicKey).digest('hex').slice(0, 16);
 }
@@ -65,7 +65,7 @@ function githubRequest(url, headers = {}, redirects = 0) {
     return new Promise((resolve, reject) => {
         const request = https.get(url, {
             headers: {
-                'User-Agent': 'BetterDesk-Console-Support-Releases',
+                'User-Agent': 'MindCore-Desk-Console-Support-Releases',
                 Accept: 'application/vnd.github+json',
                 ...headers,
             },
@@ -186,7 +186,7 @@ async function importLatest() {
     const sumsFile = await downloadAsset(sumsAsset);
     const signatureFile = await downloadAsset(signatureAsset);
     const publicKeyText = String(
-        process.env.BETTERDESK_SUPPORT_RELEASE_PUBLIC_KEY || DEFAULT_RELEASE_PUBLIC_KEY
+        process.env.MINDCORE_DESK_SUPPORT_RELEASE_PUBLIC_KEY || DEFAULT_RELEASE_PUBLIC_KEY
     ).trim();
     if (!publicKeyText) throw new Error('generic_agent_release_public_key_missing');
     let signature;
@@ -210,7 +210,7 @@ async function importLatest() {
     }
     const manifest = JSON.parse(manifestFile.body.toString('utf8'));
     if (manifest.schema_version !== 1
-        || manifest.sku !== 'betterdesk-support'
+        || manifest.sku !== 'mindcore-desk-support'
         || manifest.generic !== true
         || manifest.external_config !== false
         || !Array.isArray(manifest.assets)

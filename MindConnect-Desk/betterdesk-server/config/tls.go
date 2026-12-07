@@ -1,4 +1,4 @@
-// Package config — TLS utilities for BetterDesk server.
+// Package config — TLS utilities for MindCore-Desk server.
 // Provides a shared TLS configuration loader and a dual-mode listener that
 // accepts both plain TCP and TLS on the same port (first-byte detection).
 package config
@@ -29,7 +29,7 @@ func LoadTLSConfig(certFile, keyFile string) (*tls.Config, error) {
 }
 
 // tlsRecordTypeHandshake is the first byte of a TLS ClientHello message.
-// Protobuf-encoded RustDesk RendezvousMessage never starts with 0x16,
+// Protobuf-encoded MindCore-Desk RendezvousMessage never starts with 0x16,
 // making this byte reliable for auto-detecting TLS vs. plain connections.
 const tlsRecordTypeHandshake byte = 0x16
 
@@ -60,7 +60,7 @@ func NewTLSOnlyListener(ln net.Listener, cfg *tls.Config) net.Listener {
 }
 
 // dualModePeekTimeout is the maximum time to wait for the client's first byte
-// when detecting TLS vs plain TCP. RustDesk clients that are logged in call
+// when detecting TLS vs plain TCP. MindCore-Desk clients that are logged in call
 // secure_tcp which READs first (waiting for the server's KeyExchange). If we
 // block on Peek indefinitely, we deadlock: server waits for client's first
 // byte, client waits for server's KeyExchange. A short timeout breaks the
@@ -79,7 +79,7 @@ func (d *DualModeListener) Accept() (net.Conn, error) {
 		return nil, err
 	}
 
-	// Set a short deadline for the peek so logged-in RustDesk clients
+	// Set a short deadline for the peek so logged-in MindCore-Desk clients
 	// (which wait for the server's KeyExchange first) don't deadlock.
 	conn.SetReadDeadline(time.Now().Add(dualModePeekTimeout))
 
@@ -92,7 +92,7 @@ func (d *DualModeListener) Accept() (net.Conn, error) {
 
 	if err != nil {
 		// Timeout → client did not send first byte in time.
-		// This is expected for logged-in RustDesk clients that call
+		// This is expected for logged-in MindCore-Desk clients that call
 		// secure_tcp (they read first, waiting for server's KeyExchange).
 		// Return the raw connection so NegotiateSecureTCP can send first.
 		if netErr, ok := err.(net.Error); ok && netErr.Timeout() {

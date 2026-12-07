@@ -1,6 +1,6 @@
 # Web Console
 
-The BetterDesk Web Console is a Node.js (Express.js) management panel accessible at **http://your-server:5000**.
+The MindCore-Desk Web Console is a Node.js (Express.js) management panel accessible at **http://your-server:5000**.
 
 The console ships with **UX 3.5** as its default layout (full-list sidebar + solid topbar — not glass).
 An optional **UX 3.6 beta** groups the sidebar into Devices / Support / People / Activity / Settings and
@@ -15,23 +15,23 @@ The following screenshots show the current UX 3.5 panel in the dark theme and En
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/UNITRONIX/BetterDesk/dev/screenshots/generated/login-dark.png" alt="BetterDesk web console login" width="100%"></td>
-    <td><img src="https://raw.githubusercontent.com/UNITRONIX/BetterDesk/dev/screenshots/generated/dashboard-dark.png" alt="BetterDesk web console dashboard" width="100%"></td>
+    <td><img src="https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/dev/screenshots/generated/login-dark.png" alt="MindCore-Desk web console login" width="100%"></td>
+    <td><img src="https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/dev/screenshots/generated/dashboard-dark.png" alt="MindCore-Desk web console dashboard" width="100%"></td>
   </tr>
   <tr>
     <td align="center">Login</td>
     <td align="center">Dashboard</td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/UNITRONIX/BetterDesk/dev/screenshots/generated/devices-list-dark.png" alt="BetterDesk devices list" width="100%"></td>
-    <td><img src="https://raw.githubusercontent.com/UNITRONIX/BetterDesk/dev/screenshots/generated/device-details-dark.png" alt="BetterDesk device details" width="100%"></td>
+    <td><img src="https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/dev/screenshots/generated/devices-list-dark.png" alt="MindCore-Desk devices list" width="100%"></td>
+    <td><img src="https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/dev/screenshots/generated/device-details-dark.png" alt="MindCore-Desk device details" width="100%"></td>
   </tr>
   <tr>
     <td align="center">Devices</td>
     <td align="center">Device details</td>
   </tr>
   <tr>
-    <td colspan="2"><img src="https://raw.githubusercontent.com/UNITRONIX/BetterDesk/dev/screenshots/generated/settings-updates-dark.png" alt="BetterDesk settings updates" width="100%"></td>
+    <td colspan="2"><img src="https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/dev/screenshots/generated/settings-updates-dark.png" alt="MindCore-Desk settings updates" width="100%"></td>
   </tr>
   <tr>
     <td colspan="2" align="center">Settings → Updates</td>
@@ -54,11 +54,11 @@ OS-style **Desktop Mode** is not loaded anymore. Use UX 3.5 or [[UX 3.6 beta|UX-
 
 ### Device List
 
-The devices page shows all registered RustDesk clients in a responsive table:
+The devices page shows all registered MindCore-Desk clients in a responsive table:
 
 | Column | Description |
 |--------|-------------|
-| **ID** | RustDesk client ID (numeric) |
+| **ID** | MindCore-Desk client ID (numeric) |
 | **Hostname** | Device hostname (from sysinfo) |
 | **Type** | Device type (desktop, server, agent, etc.) |
 | **Platform** | OS (Windows, Linux, macOS, Android, iOS) |
@@ -77,7 +77,7 @@ The devices page shows all registered RustDesk clients in a responsive table:
 | Action | Description |
 |--------|-------------|
 | **Edit** | Change device notes, tags, user assignment |
-| **Connect** | Launch RustDesk connection (URI handler) |
+| **Connect** | Launch MindCore-Desk connection (URI handler) |
 | **Rename** | Change the device ID |
 | **Delete** | Soft-delete the device |
 | **Revoke** | Delete + block ID + disconnect active sessions |
@@ -105,7 +105,7 @@ Click a device row to open the detail panel:
 - Device ID, hostname, platform, version
 - IP address, last online timestamp
 - Tags, notes, user assignment
-- Connect button (RustDesk URI handler)
+- Connect button (MindCore-Desk URI handler)
 
 ### Hardware Tab
 - CPU model, cores, architecture
@@ -132,7 +132,7 @@ Manage console users and roles. See [[User Management|User-Management]] and [[Or
 | **Organizations** | Multi-tenant orgs, members, scoped devices |
 | **Fleet** | Device groups, batch operations, scaling |
 | **Policies** | Access policies, unattended schedules |
-| **BetterDesk Agents** | Incoming-only Support agents (import from BetterDesk-Client) — [[BetterDesk Agents\|Client-Generator]] |
+| **MindCore-Desk Agents** | Incoming-only Support agents (import from MindCore-Desk-Client) — [[MindCore-Desk Agents\|Client-Generator]] |
 | **Help Requests** | End-user support inbox |
 | **Tickets** | Internal ticket tracking |
 | **CDAP Devices / Studio** | IoT device management and widget editor |
@@ -140,7 +140,7 @@ Manage console users and roles. See [[User Management|User-Management]] and [[Or
 | **Security Audit** | Login and API security events |
 | **Server Management** | Go server health, config, API keys |
 | **Settings → Updates** | In-panel updates — [[Panel Updates\|Panel-Updates]] |
-| **Settings → Authentication** | RustDesk client session TTL, OIDC — [[OIDC SSO\|OIDC-SSO]] |
+| **Settings → Authentication** | MindCore-Desk client session TTL, OIDC — [[OIDC SSO\|OIDC-SSO]] |
 
 ---
 
@@ -214,7 +214,7 @@ The console supports **26 languages** (including EN, PL, DE, FR, ES, JA, ZH, ZH-
 3. Update the `meta` section with language info
 4. The language auto-appears in the selector (auto-discovery from `lang/` directory)
 
-See the [Contributing Translations](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/development/CONTRIBUTING_TRANSLATIONS.md) guide for details.
+See the [Contributing Translations](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/development/CONTRIBUTING_TRANSLATIONS.md) guide for details.
 
 ---
 

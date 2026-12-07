@@ -7,7 +7,7 @@ const config = require('../config/config');
 const { upsertEnvKey } = require('../lib/envMerge');
 const updateService = require('./updateService');
 const serverConnectionConfigService = require('./serverConnectionConfigService');
-const { apiClient } = require('./betterdeskApi');
+const { apiClient } = require('./mindcore-deskApi');
 
 const CONSOLE_ROOT = path.join(__dirname, '..');
 const ENV_PATH = path.join(CONSOLE_ROOT, '.env');
@@ -173,7 +173,7 @@ function getClockSettings() {
 
 function isDockerSplitDeployment() {
     return config.isDocker === true
-        && String(process.env.BETTERDESK_DOCKER_LAYOUT || '').trim().toLowerCase() === 'split';
+        && String(process.env.MINDCORE_DESK_DOCKER_LAYOUT || '').trim().toLowerCase() === 'split';
 }
 
 async function getRuntimeClockSettings() {

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Devices Page Styles v2
+ * MindCore-Desk Console - Devices Page Styles v2
  * Responsive: PC (>=1024px) > Tablet (600-1023px) > Phone (<600px)
  */
 
@@ -2214,7 +2214,7 @@ td.column-hidden {
     margin-top: 2px;
 }
 
-/* Access control strategies (RustDesk Pro) — rows used by /strategies.
+/* Access control strategies (MindCore-Desk Pro) — rows used by /strategies.
    The card that framed them lived on the Devices page and is gone; the page
    itself is styled in strategies.css. */
 .strategy-manager-item {

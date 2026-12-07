@@ -1,8 +1,8 @@
-# Sync docs/wiki/ to GitHub Wiki (BetterDesk.wiki.git)
+# Sync docs/wiki/ to GitHub Wiki (MindCore-Desk.wiki.git)
 param(
     [string]$CommitMessage = "Sync wiki from docs/wiki/",
-    [string]$WikiRepo = "https://github.com/UNITRONIX/BetterDesk.wiki.git",
-    [string]$WikiDir = "$env:TEMP\BetterDesk-wiki-sync"
+    [string]$WikiRepo = "https://github.com/UNITRONIX/MindCore-Desk.wiki.git",
+    [string]$WikiDir = "$env:TEMP\MindCore-Desk-wiki-sync"
 )
 
 $ErrorActionPreference = "Stop"

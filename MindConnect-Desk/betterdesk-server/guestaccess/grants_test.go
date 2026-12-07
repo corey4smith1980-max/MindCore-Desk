@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 func newStore(t *testing.T) *Store {

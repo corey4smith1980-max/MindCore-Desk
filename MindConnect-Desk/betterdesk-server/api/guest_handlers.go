@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/guestaccess"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/guestaccess"
 )
 
 func (s *Server) guestAccessStore() *guestaccess.Store {

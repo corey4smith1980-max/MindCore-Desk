@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/timesync"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/timesync"
 )
 
 const (

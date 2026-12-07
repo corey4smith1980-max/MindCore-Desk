@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Key Service
+ * MindCore-Desk Console - Key Service
  * Reads public key and API key from filesystem; resolves live Go key as fallback.
  */
 
@@ -15,12 +15,12 @@ const GO_KEY_CACHE_TTL_MS = 30_000;
 let goKeyCache = { key: null, at: 0 };
 
 /**
- * True when value is a valid RustDesk server public key (base64 → 32 bytes).
+ * True when value is a valid MindCore-Desk server public key (base64 → 32 bytes).
  * Rejects empty values, unresolved env tokens, and obvious placeholders.
  * @param {unknown} value
  * @returns {boolean}
  */
-function isValidRustDeskPublicKey(value) {
+function isValidMindCore-DeskPublicKey(value) {
     if (typeof value !== 'string') return false;
     const key = value.trim();
     if (!key) return false;
@@ -54,7 +54,7 @@ function getPublicKey() {
         }
         const raw = fs.readFileSync(config.pubKeyPath, 'utf8').trim();
         if (!raw) return null;
-        if (!isValidRustDeskPublicKey(raw)) {
+        if (!isValidMindCore-DeskPublicKey(raw)) {
             console.warn(
                 `Public key at ${config.pubKeyPath} is not a valid Ed25519 key ` +
                 `(length=${raw.length}); ignoring for client deploy/config.`
@@ -74,10 +74,10 @@ function getPublicKey() {
  */
 async function fetchPublicKeyFromGo() {
     try {
-        const betterdeskApi = require('./betterdeskApi');
-        const resp = await betterdeskApi.apiClient.get('/server-key', { timeout: 5000 });
+        const mindcore-deskApi = require('./mindcore-deskApi');
+        const resp = await mindcore-deskApi.apiClient.get('/server-key', { timeout: 5000 });
         const key = typeof resp.data?.key === 'string' ? resp.data.key.trim() : '';
-        if (isValidRustDeskPublicKey(key)) {
+        if (isValidMindCore-DeskPublicKey(key)) {
             return key;
         }
         return null;
@@ -156,13 +156,13 @@ function apiUrlForHost(host, useHttps) {
 }
 
 /**
- * RustDesk client config JSON payload: { host, relay, api, key }
+ * MindCore-Desk client config JSON payload: { host, relay, api, key }
  * @param {{ host: string, relay?: string, api?: string } | string} endpointsOrHost
  * @param {{ useHttps?: boolean, publicKey?: string }} [options]
  */
-function buildRustDeskConfigPayload(endpointsOrHost, options = {}) {
+function buildMindCore-DeskConfigPayload(endpointsOrHost, options = {}) {
     const pubKey = options.publicKey !== undefined
-        ? (isValidRustDeskPublicKey(options.publicKey) ? String(options.publicKey).trim() : '')
+        ? (isValidMindCore-DeskPublicKey(options.publicKey) ? String(options.publicKey).trim() : '')
         : (module.exports.getPublicKey() || '');
     const useHttps = options.useHttps ?? conn.defaultUseHttps();
 
@@ -188,22 +188,22 @@ function buildRustDeskConfigPayload(endpointsOrHost, options = {}) {
 }
 
 /**
- * Like buildRustDeskConfigPayload but resolves the live public key (file → Go).
+ * Like buildMindCore-DeskConfigPayload but resolves the live public key (file → Go).
  * @param {{ host: string, relay?: string, api?: string } | string} endpointsOrHost
  * @param {{ useHttps?: boolean, publicKey?: string }} [options]
  */
-async function buildRustDeskConfigPayloadAsync(endpointsOrHost, options = {}) {
+async function buildMindCore-DeskConfigPayloadAsync(endpointsOrHost, options = {}) {
     const publicKey = options.publicKey !== undefined
         ? options.publicKey
         : (await resolvePublicKey()) || '';
-    return buildRustDeskConfigPayload(endpointsOrHost, { ...options, publicKey });
+    return buildMindCore-DeskConfigPayload(endpointsOrHost, { ...options, publicKey });
 }
 
 /**
  * CLI / Import format for `rustdesk.exe --config`: reverse(base64(json)) without padding.
- * Same string as RustDesk Export Server Config / Import Server Config.
+ * Same string as MindCore-Desk Export Server Config / Import Server Config.
  */
-function encodeRustDeskCliConfigString(payload) {
+function encodeMindCore-DeskCliConfigString(payload) {
     const jsonStr = JSON.stringify(payload);
     let b64 = Buffer.from(jsonStr).toString('base64');
     b64 = b64.replace(/=+$/, '');
@@ -212,14 +212,14 @@ function encodeRustDeskCliConfigString(payload) {
 
 /**
  * QR / deep-link format: rustdesk://config/<reversed-deploy-string>
- * Path must match Export/`--config` (not standard base64) so RustDesk ServerConfig.decode works (#368).
+ * Path must match Export/`--config` (not standard base64) so MindCore-Desk ServerConfig.decode works (#368).
  */
-function encodeRustDeskConfigUri(payload) {
-    return `rustdesk://config/${encodeRustDeskCliConfigString(payload)}`;
+function encodeMindCore-DeskConfigUri(payload) {
+    return `rustdesk://config/${encodeMindCore-DeskCliConfigString(payload)}`;
 }
 
 /**
- * Generate QR code containing the RustDesk configuration URI.
+ * Generate QR code containing the MindCore-Desk configuration URI.
  * Format: rustdesk://config/<reversed-deploy-string>
  * @param {{ host: string, relay?: string, api?: string } | string} endpointsOrHost
  */
@@ -230,8 +230,8 @@ async function getServerConfigQR(endpointsOrHost) {
     }
 
     try {
-        const configPayload = await buildRustDeskConfigPayloadAsync(endpointsOrHost, { publicKey: pubKey });
-        const configUri = encodeRustDeskConfigUri(configPayload);
+        const configPayload = await buildMindCore-DeskConfigPayloadAsync(endpointsOrHost, { publicKey: pubKey });
+        const configUri = encodeMindCore-DeskConfigUri(configPayload);
 
         const qrDataUrl = await QRCode.toDataURL(configUri, {
             errorCorrectionLevel: 'M',
@@ -251,12 +251,12 @@ async function getServerConfigQR(endpointsOrHost) {
 }
 
 /**
- * Build the RustDesk client fields operators need to enter manually.
+ * Build the MindCore-Desk client fields operators need to enter manually.
  * Uses validated file key, then live Go /api/server-key as fallback (#340).
  * @param {{ host: string, relay?: string, api?: string } | string} endpointsOrHost
  */
 async function getClientConfig(endpointsOrHost) {
-    const payload = await buildRustDeskConfigPayloadAsync(endpointsOrHost);
+    const payload = await buildMindCore-DeskConfigPayloadAsync(endpointsOrHost);
     const publicKey = payload.key;
 
     return {
@@ -265,8 +265,8 @@ async function getClientConfig(endpointsOrHost) {
         api_url: payload.api,
         public_key: publicKey,
         has_public_key: Boolean(publicKey),
-        deploy_config_string: publicKey ? encodeRustDeskCliConfigString(payload) : '',
-        config_uri: publicKey ? encodeRustDeskConfigUri(payload) : '',
+        deploy_config_string: publicKey ? encodeMindCore-DeskCliConfigString(payload) : '',
+        config_uri: publicKey ? encodeMindCore-DeskConfigUri(payload) : '',
     };
 }
 
@@ -312,7 +312,7 @@ async function getServerConfig() {
 }
 
 module.exports = {
-    isValidRustDeskPublicKey,
+    isValidMindCore-DeskPublicKey,
     getPublicKey,
     resolvePublicKey,
     getApiKey,
@@ -320,10 +320,10 @@ module.exports = {
     getServerConfigQR,
     getClientConfig,
     getServerConfig,
-    buildRustDeskConfigPayload,
-    buildRustDeskConfigPayloadAsync,
-    encodeRustDeskConfigUri,
-    encodeRustDeskCliConfigString,
+    buildMindCore-DeskConfigPayload,
+    buildMindCore-DeskConfigPayloadAsync,
+    encodeMindCore-DeskConfigUri,
+    encodeMindCore-DeskCliConfigString,
     normalizeHostInput,
     apiUrlForHost,
     _resetGoKeyCacheForTests,

@@ -25,16 +25,16 @@ const {
     isAllowedSystemdUnitPath,
 } = require('../lib/linuxSystemdUnitPrivileged');
 
-const SVC_USER = 'betterdesk';
+const SVC_USER = 'mindcore-desk';
 const CONSOLE_PATH = path.join(__dirname, '..');
 const RUSTDESK_PATH = config.keysPath || config.rustdeskDir || '/opt/rustdesk';
-const CONSOLE_SERVICE = 'betterdesk-console';
-const SERVER_SERVICE = 'betterdesk-server';
-const UPDATE_SUDOERS_PATH = '/etc/sudoers.d/betterdesk-console-updates';
-const UPDATE_SUDOERS_MARKER = '# Managed by BetterDesk linux-ensure-console-user.js';
-const PRIVILEGED_HELPER_PATH = '/usr/local/libexec/betterdesk/betterdesk-privileged-update.js';
-const PRIVILEGED_HELPER_SOURCE = path.join(__dirname, 'betterdesk-privileged-update.js');
-const PRIVILEGED_MANIFEST_PATH = '/usr/local/libexec/betterdesk/management-capabilities.json';
+const CONSOLE_SERVICE = 'mindcore-desk-console';
+const SERVER_SERVICE = 'mindcore-desk-server';
+const UPDATE_SUDOERS_PATH = '/etc/sudoers.d/mindcore-desk-console-updates';
+const UPDATE_SUDOERS_MARKER = '# Managed by MindCore-Desk linux-ensure-console-user.js';
+const PRIVILEGED_HELPER_PATH = '/usr/local/libexec/mindcore-desk/mindcore-desk-privileged-update.js';
+const PRIVILEGED_HELPER_SOURCE = path.join(__dirname, 'mindcore-desk-privileged-update.js');
+const PRIVILEGED_MANIFEST_PATH = '/usr/local/libexec/mindcore-desk/management-capabilities.json';
 const PRIVILEGED_MANIFEST_SOURCE = path.join(
     CONSOLE_PATH,
     'config',
@@ -97,7 +97,7 @@ function installPrivilegedUpdateHelper() {
     const desired = fs.readFileSync(PRIVILEGED_HELPER_SOURCE);
     const helperChanged = !current || !current.equals(desired);
     if (helperChanged) {
-        const tmp = path.join(targetDir, `.betterdesk-privileged-update.${process.pid}.tmp`);
+        const tmp = path.join(targetDir, `.mindcore-desk-privileged-update.${process.pid}.tmp`);
         fs.writeFileSync(tmp, desired, { mode: 0o700 });
         fs.chmodSync(tmp, 0o755);
         fs.renameSync(tmp, PRIVILEGED_HELPER_PATH);
@@ -153,7 +153,7 @@ function ensureConsoleUpdateSudoers() {
     if (existing === desired) {
         return { changed: false, reason: 'sudoers already current' };
     }
-    const tmp = `/tmp/betterdesk-console-updates.${Date.now()}.sudoers`;
+    const tmp = `/tmp/mindcore-desk-console-updates.${Date.now()}.sudoers`;
     fs.writeFileSync(tmp, desired, 'utf8');
     runPrivilegedArgv('visudo', ['-cf', tmp]);
     if (isRoot()) {
@@ -233,10 +233,10 @@ function ensureSystemUser() {
         throw new Error(`System user ${SVC_USER} is missing and console cannot create it without root`);
     }
     runPrivilegedArgv('useradd', [
-        '-r', '-s', '/usr/sbin/nologin', '-d', '/var/lib/betterdesk',
-        '-c', 'BetterDesk web console', SVC_USER,
+        '-r', '-s', '/usr/sbin/nologin', '-d', '/var/lib/mindcore-desk',
+        '-c', 'MindCore-Desk web console', SVC_USER,
     ]);
-    runPrivilegedArgv('mkdir', ['-p', '/var/lib/betterdesk']);
+    runPrivilegedArgv('mkdir', ['-p', '/var/lib/mindcore-desk']);
 }
 
 function ensureDataDir() {
@@ -268,8 +268,8 @@ function listSharedGoDataFiles(rustdeskPath) {
     const files = [
         path.join(rustdeskPath, '.api_key'),
         path.join(rustdeskPath, 'id_ed25519.pub'),
-        path.join(rustdeskPath, 'ssl', 'betterdesk.crt'),
-        path.join(rustdeskPath, 'ssl', 'betterdesk.key'),
+        path.join(rustdeskPath, 'ssl', 'mindcore-desk.crt'),
+        path.join(rustdeskPath, 'ssl', 'mindcore-desk.key'),
     ];
     const dbBase = path.join(rustdeskPath, 'db_v2.sqlite3');
     files.push(dbBase);
@@ -434,7 +434,7 @@ function resolveLetsEncryptLiveDir(opts = {}) {
     }
     if (!leLiveDir) {
         leLiveDir = inferLeLiveDirFromCertSan(sslCertPath)
-            || inferLeLiveDirFromCertSan(path.join(RUSTDESK_PATH, 'ssl', 'betterdesk.crt'));
+            || inferLeLiveDirFromCertSan(path.join(RUSTDESK_PATH, 'ssl', 'mindcore-desk.crt'));
     }
     return leLiveDir;
 }
@@ -447,9 +447,9 @@ function resolveLetsEncryptLiveDir(opts = {}) {
 function shouldRedeployLetsEncryptMaterial(opts = {}) {
     if (!isTruthyEnvValue(opts.httpsEnabled)) return false;
     const sslDir = path.join(opts.rustdeskPath || RUSTDESK_PATH, 'ssl');
-    const deployedKey = path.join(sslDir, 'betterdesk.key');
+    const deployedKey = path.join(sslDir, 'mindcore-desk.key');
     const sslKeyPath = opts.sslKeyPath || deployedKey;
-    const sslCertPath = opts.sslCertPath || path.join(sslDir, 'betterdesk.crt');
+    const sslCertPath = opts.sslCertPath || path.join(sslDir, 'mindcore-desk.crt');
     if (sslKeyPath.includes('/etc/letsencrypt/') || sslCertPath.includes('/etc/letsencrypt/')) {
         return true;
     }
@@ -489,7 +489,7 @@ function safeCopyTlsFile(src, dest, runFn = runPrivilegedArgv) {
             runFn('rm', ['-f', dest]);
         }
     }
-    const tmp = `${dest}.betterdesk.${process.pid}.tmp`;
+    const tmp = `${dest}.mindcore-desk.${process.pid}.tmp`;
     runFn('cp', ['-L', src, tmp]);
     runFn('mv', ['-f', tmp, dest]);
 }
@@ -512,8 +512,8 @@ function repairLetsEncryptSslMaterial(opts = {}) {
     }
 
     const sslDir = path.join(rustdeskPath, 'ssl');
-    const deployedCrt = path.join(sslDir, 'betterdesk.crt');
-    const deployedKey = path.join(sslDir, 'betterdesk.key');
+    const deployedCrt = path.join(sslDir, 'mindcore-desk.crt');
+    const deployedKey = path.join(sslDir, 'mindcore-desk.key');
     const sslKeyPath = readEnvFileValue('SSL_KEY_PATH', envPath) || deployedKey;
     const sslCertPath = readEnvFileValue('SSL_CERT_PATH', envPath) || deployedCrt;
     const keyReadable = tlsKeyReadableByConsoleUser(sslKeyPath, svcUser, runFn);
@@ -580,12 +580,12 @@ function fixSharedPermissions() {
         return { ok: false, skipped: true, error: 'root maintenance required for permission sync' };
     }
     try {
-        runPrivilegedArgv('mkdir', ['-p', '/var/lib/betterdesk']);
+        runPrivilegedArgv('mkdir', ['-p', '/var/lib/mindcore-desk']);
         runPrivilegedArgv('mkdir', ['-p', path.join(CONSOLE_PATH, 'data')]);
         runPrivilegedArgv('mkdir', ['-p', path.join(CONSOLE_PATH, 'data', 'go-cache', 'mod')]);
         runPrivilegedArgv('mkdir', ['-p', path.join(CONSOLE_PATH, 'data', 'go-cache', 'build')]);
-        runPrivilegedArgv('mkdir', ['-p', '/var/lib/betterdesk/.npm']);
-        runPrivilegedArgv('chown', ['-R', `${SVC_USER}:${SVC_USER}`, '/var/lib/betterdesk']);
+        runPrivilegedArgv('mkdir', ['-p', '/var/lib/mindcore-desk/.npm']);
+        runPrivilegedArgv('chown', ['-R', `${SVC_USER}:${SVC_USER}`, '/var/lib/mindcore-desk']);
         runPrivilegedArgv('chown', ['-R', `${SVC_USER}:${SVC_USER}`, CONSOLE_PATH]);
 
         for (const step of getSharedGoDataDirPermissionSteps(RUSTDESK_PATH, SVC_USER)) {
@@ -650,7 +650,7 @@ function serviceUserLineIsValid(content) {
 }
 
 /**
- * Replace malformed User= lines (e.g. stdout pollution from ensure_betterdesk_console_user).
+ * Replace malformed User= lines (e.g. stdout pollution from ensure_mindcore-desk_console_user).
  * @param {string} content
  * @param {string} [wantUser]
  * @returns {{ content: string, changed: boolean }}
@@ -749,7 +749,7 @@ function ensureLinuxConsoleServiceUser() {
             }
             if (perm.ok) {
                 result.permissionsOk = true;
-                result.changes.push('permissions synced for betterdesk console user');
+                result.changes.push('permissions synced for mindcore-desk console user');
             } else if (perm.error) {
                 result.fatal = true;
                 result.error = perm.error;
@@ -783,7 +783,7 @@ function ensureLinuxConsoleServiceUser() {
             result.error = access.error || `console user ${SVC_USER} cannot access required directories`;
         }
 
-        // Repair User= / root→betterdesk when permissions are verified.
+        // Repair User= / root→mindcore-desk when permissions are verified.
         if (result.permissionsOk && privileged) {
             const patch = patchServiceUserLine();
             if (patch.changed) {

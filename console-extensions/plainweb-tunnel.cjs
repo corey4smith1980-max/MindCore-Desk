@@ -22,7 +22,7 @@ const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const WebSocket = require('ws');
-const bridge = require('./plainapp-bridge-service.cjs');
+const bridge = require('./mindcore-desk-bridge-service.cjs');
 
 const K_REQ_BODY = 1;
 const K_RES_BODY = 2;
@@ -96,7 +96,7 @@ function createPlainWebTunnel(opts) {
         return new Promise((resolve) => {
             const isTls = Boolean(req.socket && req.socket.encrypted);
             const r = http.request({
-                hostname: '127.0.0.1', port: consolePort, path: '/api/plainapp/web-authz', method: 'GET', timeout: 5000,
+                hostname: '127.0.0.1', port: consolePort, path: '/api/mindcore-desk/web-authz', method: 'GET', timeout: 5000,
                 headers: {
                     cookie: req.headers.cookie || '', host: req.headers.host || '', accept: 'application/json',
                     'user-agent': req.headers['user-agent'] || '', 'x-forwarded-proto': isTls ? 'https' : 'http',
@@ -542,7 +542,7 @@ function createPlainWebTunnel(opts) {
         handleRequest(req, res) {
             const url = String(req.url || '/');
             const p = url.split('?')[0];
-            const isUi = p === '/plainapp-web' || p.startsWith('/plainapp-web/');
+            const isUi = p === '/mindcore-desk-web' || p.startsWith('/mindcore-desk-web/');
             const isIcon = p.startsWith('/ficons/');
             const api = p.startsWith('/plainweb-api/') ? parseApiPath(url) : null;
             if (!isUi && !isIcon && !api && !p.startsWith('/plainweb-api/') && p !== '/plainweb-tunnel') return false;
@@ -555,8 +555,8 @@ function createPlainWebTunnel(opts) {
             if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end(); return true; }
             authorize(req).then((auth) => {
                 if (!auth.ok) return denyHttp(req, res, auth.status);
-                if (p === '/plainapp-web') { res.writeHead(302, { Location: '/plainapp-web/' + (url.includes('?') ? url.slice(url.indexOf('?')) : '') }); return res.end(); }
-                serveStatic(req, res, isIcon ? url : url.slice('/plainapp-web'.length));
+                if (p === '/mindcore-desk-web') { res.writeHead(302, { Location: '/mindcore-desk-web/' + (url.includes('?') ? url.slice(url.indexOf('?')) : '') }); return res.end(); }
+                serveStatic(req, res, isIcon ? url : url.slice('/mindcore-desk-web'.length));
             }).catch(() => denyHttp(req, res, 503));
             return true;
         },

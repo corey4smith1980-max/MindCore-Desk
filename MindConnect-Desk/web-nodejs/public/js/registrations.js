@@ -1,20 +1,20 @@
 /**
- * BetterDesk Console - Registrations Page Script
+ * MindCore-Desk Console - Registrations Page Script
  */
 
 (function () {
     'use strict';
 
-    const _ = window.BetterDesk?.translations
+    const _ = window.MindCore-Desk?.translations
         ? (key) => {
             const keys = key.split('.');
-            let val = window.BetterDesk.translations;
+            let val = window.MindCore-Desk.translations;
             for (const k of keys) { val = val?.[k]; }
             return val || key;
         }
         : (key) => key;
 
-    const csrfToken = window.BetterDesk?.csrfToken || '';
+    const csrfToken = window.MindCore-Desk?.csrfToken || '';
 
     // State
     let currentStatus = '';
@@ -497,7 +497,7 @@
         rejectTargetSource = source || SOURCE_REGISTRATION;
         rejectReasonInput.value = '';
         if (rejectBanCheckbox) rejectBanCheckbox.checked = false;
-        // The ban option only applies to enrollment (stock RustDesk) requests.
+        // The ban option only applies to enrollment (stock MindCore-Desk) requests.
         if (rejectBanGroup) {
             rejectBanGroup.style.display = rejectTargetSource === SOURCE_ENROLLMENT ? '' : 'none';
         }
@@ -647,9 +647,9 @@
     }
 
     function showToast(message, type) {
-        // Use BetterDesk notification system if available
-        if (window.BetterDesk?.notify) {
-            window.BetterDesk.notify(message, type);
+        // Use MindCore-Desk notification system if available
+        if (window.MindCore-Desk?.notify) {
+            window.MindCore-Desk.notify(message, type);
             return;
         }
         // Fallback: use toast container

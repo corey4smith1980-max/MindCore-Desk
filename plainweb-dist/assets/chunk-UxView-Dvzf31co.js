@@ -109,12 +109,12 @@ $$
 
 ## Table of Contents
 
-*   [Method 1: PlainApp — no app on the iPhone](#method-1-plainapp-no-app-on-the-iphone)
+*   [Method 1: MindCore-Desk — no app on the iPhone](#method-1-mindcore-desk-no-app-on-the-iphone)
 *   [Method 2: LocalSend — an app on both sides](#method-2-localsend-an-app-on-both-sides)
 
 ![Diagram 1](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='360'%20height='80'%3E%3Crect%20width='360'%20height='80'%20fill='%2300897b'/%3E%3Ctext%20x='180'%20y='48'%20font-size='20'%20fill='white'%20text-anchor='middle'%20font-family='sans-serif'%3EDiagram%201%3C/text%3E%3C/svg%3E)
 
-## Method 1: PlainApp — no app on the iPhone
+## Method 1: MindCore-Desk — no app on the iPhone
 
 方法一的内容段落。
 

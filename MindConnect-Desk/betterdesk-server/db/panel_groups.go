@@ -12,7 +12,7 @@ package db
 //
 // The method names carry a "Panel" prefix where the read-only PanelSyncStore
 // already used the shorter name with a different return type — the two
-// interfaces coexist on purpose while the RustDesk sync path is unchanged.
+// interfaces coexist on purpose while the MindCore-Desk sync path is unchanged.
 
 // Folder is a panel folder chip (the device list's left rail).
 type Folder struct {

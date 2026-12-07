@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Main Application
+ * MindCore-Desk Console - Main Application
  */
 
 (function() {
@@ -74,8 +74,8 @@
                 document.getElementById('notif-btn')?.setAttribute('aria-expanded', 'false');
             }
         }
-        window.BetterDesk = window.BetterDesk || {};
-        window.BetterDesk.closeAllTopbarPopovers = closeAllTopbarPopovers;
+        window.MindCore-Desk = window.MindCore-Desk || {};
+        window.MindCore-Desk.closeAllTopbarPopovers = closeAllTopbarPopovers;
 
         // Dropdowns
         document.querySelectorAll('.lang-selector').forEach(selector => {
@@ -257,11 +257,11 @@
             // The console is intentionally unavailable during an in-panel
             // restart. Do not create a burst of failed WSS handshakes while
             // systemd/NSSM is bringing the replacement process up.
-            if (window.BetterDesk?.consoleRestarting) return;
+            if (window.MindCore-Desk?.consoleRestarting) return;
             try {
                 ws = new WebSocket(wsUrl);
             } catch (_) {
-                if (window.BetterDesk?.consoleRestarting) return;
+                if (window.MindCore-Desk?.consoleRestarting) return;
                 setTimeout(connect, retryDelay);
                 retryDelay = Math.min(retryDelay * 2, 60000);
                 return;
@@ -288,20 +288,20 @@
                             detail: data,
                         }));
                     }
-                    window.dispatchEvent(new CustomEvent('betterdesk:panel-event', {
+                    window.dispatchEvent(new CustomEvent('mindcore-desk:panel-event', {
                         detail: data,
                     }));
                 } catch (_) {}
             };
 
             ws.onclose = () => {
-                if (window.BetterDesk?.consoleRestarting) return;
+                if (window.MindCore-Desk?.consoleRestarting) return;
                 setTimeout(connect, retryDelay);
                 retryDelay = Math.min(retryDelay * 2, 60000);
             };
 
             ws.onerror = () => {
-                if (window.BetterDesk?.consoleRestarting) return;
+                if (window.MindCore-Desk?.consoleRestarting) return;
                 ws.close();
             };
         }

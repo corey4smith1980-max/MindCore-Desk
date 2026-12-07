@@ -22,7 +22,7 @@
     <string name="fix">பிக்ஸ்</string>
     <string name="security">பாதுகாப்பு</string>
     <string name="http_server_ok">Http சேவையகம் நலமாக பயன்படுகின்றது.</string>
-    <string name="http_server_error">Http சேவையகம் ஆரம்பிக்கப்படவில்லை. MindConnect Desk ஐ மீண்டும் தொடங்கி முயற்சிக்கவும். HTTP அல்லது HTTPS போர்ட்களை பயன்படுகின்ற பிற பயன்பாடுகள் இல்லையெனில் உள்ளிட்ட பிரச்சினைக்கு மேலும் விவரங்களை support@plainapp.app உடைகளுக்கு அனுப்புக.</string>
+    <string name="http_server_error">Http சேவையகம் ஆரம்பிக்கப்படவில்லை. MindConnect Desk ஐ மீண்டும் தொடங்கி முயற்சிக்கவும். HTTP அல்லது HTTPS போர்ட்களை பயன்படுகின்ற பிற பயன்பாடுகள் இல்லையெனில் உள்ளிட்ட பிரச்சினைக்கு மேலும் விவரங்களை support@mindcore-desk.app உடைகளுக்கு அனுப்புக.</string>
     <string name="relaunch_app">புதுப்பிக்க APP</string>
     <string name="require_confirmation">உறுதிப்பார்வை தேவை</string>
     <string name="desktop_access">டெஸ்க்டாப் அணுகல்</string>

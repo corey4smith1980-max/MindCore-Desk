@@ -1,4 +1,4 @@
-# BetterDesk v3.0 — Ultimate Remote & CDAP Solution
+# MindCore-Desk v3.0 — Ultimate Remote & CDAP Solution
 
 > **Version**: 3.0.0  
 > **Codename**: Ultimate  
@@ -8,11 +8,11 @@
 
 ## What's New in v3.0
 
-BetterDesk v3.0 is a major release that transforms BetterDesk from a RustDesk-compatible server into a **complete device management ecosystem**. The key additions are:
+MindCore-Desk v3.0 is a major release that transforms MindCore-Desk from a MindCore-Desk-compatible server into a **complete device management ecosystem**. The key additions are:
 
-1. **CDAP (Custom Device API Protocol)** — A WebSocket-based protocol for connecting IoT devices, SCADA controllers, network equipment, and custom agents to the BetterDesk panel alongside RustDesk clients.
+1. **CDAP (Custom Device API Protocol)** — A WebSocket-based protocol for connecting IoT devices, SCADA controllers, network equipment, and custom agents to the MindCore-Desk panel alongside MindCore-Desk clients.
 
-2. **BetterDesk Minimal Mode** — Server-only installation without the web console, for headless deployments or API-only usage.
+2. **MindCore-Desk Minimal Mode** — Server-only installation without the web console, for headless deployments or API-only usage.
 
 3. **Media Channel** — Binary frame relay for remote desktop sessions between CDAP devices with E2E encryption.
 
@@ -26,10 +26,10 @@ BetterDesk v3.0 is a major release that transforms BetterDesk from a RustDesk-co
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    BetterDesk v3.0 Ecosystem                     │
+│                    MindCore-Desk v3.0 Ecosystem                     │
 │                                                                   │
 │  ┌───────────────────────────────────────────────────────────┐   │
-│  │                  BetterDesk Go Server                      │   │
+│  │                  MindCore-Desk Go Server                      │   │
 │  │                  (single binary)                           │   │
 │  │                                                            │   │
 │  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐ │   │
@@ -48,7 +48,7 @@ BetterDesk v3.0 is a major release that transforms BetterDesk from a RustDesk-co
 │  └───────────────────────────────────────────────────────────┘   │
 │                                                                   │
 │  ┌───────────────────────────────────────────────────────────┐   │
-│  │              BetterDesk Web Console (Node.js)              │   │
+│  │              MindCore-Desk Web Console (Node.js)              │   │
 │  │              Port 5000 (LAN) — proxies to Go :21121       │   │
 │  │                                                            │   │
 │  │  Dashboard │ Devices │ Users │ Automation │ CDAP │ Remote │   │
@@ -56,7 +56,7 @@ BetterDesk v3.0 is a major release that transforms BetterDesk from a RustDesk-co
 │  └───────────────────────────────────────────────────────────┘   │
 │                                                                   │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐   │
-│  │ RustDesk     │  │ CDAP Native  │  │ CDAP Bridges         │   │
+│  │ MindCore-Desk     │  │ CDAP Native  │  │ CDAP Bridges         │   │
 │  │ Clients      │  │ Agent        │  │ (Modbus, SNMP, REST) │   │
 │  │ (Desktop/    │  │ (Desktop +   │  │                      │   │
 │  │  Mobile)     │  │  Management) │  │                      │   │
@@ -73,10 +73,10 @@ Installs Go server + Node.js web console + all features.
 
 ```bash
 # Linux
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 
 # Windows (PowerShell as Administrator)
-.\betterdesk.ps1
+.\mindcore-desk.ps1
 ```
 
 ### Minimal Installation (new in v3.0)
@@ -88,10 +88,10 @@ Installs Go server only — no web console. Ideal for:
 
 ```bash
 # Linux
-sudo ./betterdesk.sh --minimal
+sudo ./mindcore-desk.sh --minimal
 
 # Windows
-.\betterdesk.ps1 -Minimal
+.\mindcore-desk.ps1 -Minimal
 ```
 
 ### Docker
@@ -115,7 +115,7 @@ docker compose build && docker compose up -d
 | 21117 | TCP | Relay server (bidirectional stream) | Full + Minimal |
 | 21118 | WS | WebSocket Signal | Full + Minimal |
 | 21119 | WS | WebSocket Relay | Full + Minimal |
-| 21121 | HTTP | Go API — REST + RustDesk client (consolidated `-api-port`) | Full + Minimal |
+| 21121 | HTTP | Go API — REST + MindCore-Desk client (consolidated `-api-port`) | Full + Minimal |
 | 21122 | WS | CDAP Gateway | Full + Minimal (if enabled) |
 | 5000 | HTTP | Web Console (LAN) | Full only |
 
@@ -123,14 +123,14 @@ docker compose build && docker compose up -d
 
 ## CDAP Overview
 
-The Custom Device API Protocol (CDAP) enables non-RustDesk devices to connect to BetterDesk:
+The Custom Device API Protocol (CDAP) enables non-MindCore-Desk devices to connect to MindCore-Desk:
 
 ### Supported Device Types
 
 | Type | Icon | Use Case |
 |------|------|----------|
-| `rustdesk` | 🖥️ | Standard RustDesk desktop client |
-| `desktop` | 💻 | BetterDesk native agent (remote desktop + management) |
+| `rustdesk` | 🖥️ | Standard MindCore-Desk desktop client |
+| `desktop` | 💻 | MindCore-Desk native agent (remote desktop + management) |
 | `iot` | 📡 | IoT sensors and actuators |
 | `scada` | 🏭 | Industrial controllers (PLC, HMI) |
 | `os_agent` | 🖧 | OS-level system management agent |
@@ -171,7 +171,7 @@ import websockets
 import json
 
 async def connect():
-    uri = "ws://betterdesk.example.com:21122"
+    uri = "ws://mindcore-desk.example.com:21122"
     async with websockets.connect(uri) as ws:
         # Authenticate
         await ws.send(json.dumps({
@@ -232,7 +232,7 @@ asyncio.run(connect())
 
 | Layer | Protocol | Purpose |
 |-------|----------|---------|
-| E2E | NaCl (XSalsa20-Poly1305) | Peer-to-peer encryption (RustDesk + CDAP media) |
+| E2E | NaCl (XSalsa20-Poly1305) | Peer-to-peer encryption (MindCore-Desk + CDAP media) |
 | Transport | TLS 1.3 | Client-server encryption (all ports) |
 | Auth | JWT + PBKDF2 + TOTP | Identity verification |
 | Session | HttpOnly + Secure + SameSite cookies | Web console sessions |
@@ -305,7 +305,7 @@ To enable: Click the monitor icon (🖥️) in the top navigation bar.
 | Server | Go | 1.21+ |
 | Web Console | Node.js + Express.js + EJS | 18+ |
 | Database | SQLite / PostgreSQL | 3.x / 14+ |
-| Protocol | Protobuf (RustDesk wire format) | 3.x |
+| Protocol | Protobuf (MindCore-Desk wire format) | 3.x |
 | CDAP | WebSocket + JSON | 1.0 |
 | Auth | JWT + PBKDF2 + TOTP (otplib) | — |
 | TLS | Go crypto/tls (1.3) | — |

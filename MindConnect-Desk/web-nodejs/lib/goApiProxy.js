@@ -3,7 +3,7 @@
 /**
  * Shared helpers for panel → Go API proxy routes.
  * Validates path segments before building URLs (blocks path-smuggling) while
- * accepting RustDesk peer IDs ([a-zA-Z0-9_-], up to 256 chars).
+ * accepting MindCore-Desk peer IDs ([a-zA-Z0-9_-], up to 256 chars).
  */
 
 const { assertSafeApiId } = require('./goApiPath');

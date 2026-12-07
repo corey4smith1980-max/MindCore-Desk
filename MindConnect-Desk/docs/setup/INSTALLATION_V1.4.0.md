@@ -1,4 +1,4 @@
-# 🚀 BetterDesk Console v1.4.0 - Installation & Update Guide
+# 🚀 MindCore-Desk Console v1.4.0 - Installation & Update Guide
 
 ## 📋 What's New in v1.4.0
 
@@ -40,7 +40,7 @@ sudo ./install-improved.sh
 ```
 
 The installer will:
-1. Install RustDesk HBBS/HBBR servers (if not present)
+1. Install MindCore-Desk HBBS/HBBR servers (if not present)
 2. Install web console with authentication
 3. Create database with auth tables
 4. Generate default admin credentials
@@ -89,7 +89,7 @@ If you prefer manual update:
 
 ```bash
 # 1. Backup
-sudo cp -r /opt/BetterDeskConsole /opt/BetterDeskConsole.backup
+sudo cp -r /opt/MindCore-DeskConsole /opt/MindCore-DeskConsole.backup
 sudo cp /opt/rustdesk/db_v2.sqlite3 /opt/rustdesk/db_v2.sqlite3.backup
 
 # 2. Install dependencies
@@ -97,18 +97,18 @@ sudo pip3 install bcrypt markupsafe --break-system-packages
 
 # 3. Copy new files
 cd /path/to/Rustdesk-FreeConsole
-sudo cp web/auth.py /opt/BetterDeskConsole/
-sudo cp web/app.py /opt/BetterDeskConsole/
-sudo cp web/templates/login.html /opt/BetterDeskConsole/templates/
-sudo cp web/templates/index.html /opt/BetterDeskConsole/templates/
-sudo cp web/static/style.css /opt/BetterDeskConsole/static/
-sudo cp web/static/script.js /opt/BetterDeskConsole/static/
+sudo cp web/auth.py /opt/MindCore-DeskConsole/
+sudo cp web/app.py /opt/MindCore-DeskConsole/
+sudo cp web/templates/login.html /opt/MindCore-DeskConsole/templates/
+sudo cp web/templates/index.html /opt/MindCore-DeskConsole/templates/
+sudo cp web/static/style.css /opt/MindCore-DeskConsole/static/
+sudo cp web/static/script.js /opt/MindCore-DeskConsole/static/
 
 # 4. Run migration
 sudo python3 migrations/v1.4.0_auth_system.py
 
 # 5. Restart service
-sudo systemctl restart betterdesk
+sudo systemctl restart mindcore-desk
 ```
 
 ---
@@ -129,7 +129,7 @@ Password: <randomly-generated-password>
 **⚠️ IMPORTANT:**
 1. **Save these credentials** in a secure location
 2. **Login immediately** and change the password
-3. **Delete credentials file**: `sudo rm /opt/BetterDeskConsole/admin_credentials.txt`
+3. **Delete credentials file**: `sudo rm /opt/MindCore-DeskConsole/admin_credentials.txt`
 
 ### Accessing the Console
 
@@ -151,7 +151,7 @@ ssh -L 8080:localhost:5000 user@your-server
 You can create additional users via Python console:
 
 ```python
-cd /opt/BetterDeskConsole/web
+cd /opt/MindCore-DeskConsole/web
 python3 -c "
 from auth import create_user, ROLE_ADMIN, ROLE_OPERATOR, ROLE_VIEWER
 
@@ -208,7 +208,7 @@ sudo ufw deny 5000
 # Allow only SSH
 sudo ufw allow 22
 
-# Allow RustDesk ports
+# Allow MindCore-Desk ports
 sudo ufw allow 21115:21117/tcp
 sudo ufw allow 21116/udp
 ```
@@ -220,7 +220,7 @@ sudo ufw allow 21116/udp
 sudo cp /opt/rustdesk/db_v2.sqlite3 /backup/db_v2.sqlite3.$(date +%Y%m%d)
 
 # Backup web console
-sudo tar -czf /backup/betterdesk-$(date +%Y%m%d).tar.gz /opt/BetterDeskConsole
+sudo tar -czf /backup/mindcore-desk-$(date +%Y%m%d).tar.gz /opt/MindCore-DeskConsole
 ```
 
 ---
@@ -232,10 +232,10 @@ sudo tar -czf /backup/betterdesk-$(date +%Y%m%d).tar.gz /opt/BetterDeskConsole
 **Problem:** "Invalid username or password"
 
 **Solutions:**
-1. Check credentials file: `sudo cat /opt/BetterDeskConsole/admin_credentials.txt`
+1. Check credentials file: `sudo cat /opt/MindCore-DeskConsole/admin_credentials.txt`
 2. Reset admin password:
    ```python
-   cd /opt/BetterDeskConsole/web
+   cd /opt/MindCore-DeskConsole/web
    python3 -c "
    from auth import reset_password
    reset_password(1, 'NewPassword123')  # User ID 1 is admin
@@ -274,7 +274,7 @@ sudo tar -czf /backup/betterdesk-$(date +%Y%m%d).tar.gz /opt/BetterDeskConsole
 
 **Check logs:**
 ```bash
-sudo journalctl -u betterdesk -n 50 --no-pager
+sudo journalctl -u mindcore-desk -n 50 --no-pager
 ```
 
 **Common issues:**
@@ -312,17 +312,17 @@ If you need to rollback:
 
 ```bash
 # Stop service
-sudo systemctl stop betterdesk
+sudo systemctl stop mindcore-desk
 
 # Restore backup
-sudo rm -rf /opt/BetterDeskConsole
-sudo cp -r /opt/BetterDeskConsole.backup /opt/BetterDeskConsole
+sudo rm -rf /opt/MindCore-DeskConsole
+sudo cp -r /opt/MindCore-DeskConsole.backup /opt/MindCore-DeskConsole
 
 # Restore database
 sudo cp /opt/rustdesk/db_v2.sqlite3.backup /opt/rustdesk/db_v2.sqlite3
 
 # Restart service
-sudo systemctl start betterdesk
+sudo systemctl start mindcore-desk
 ```
 
 ---

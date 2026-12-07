@@ -1,14 +1,14 @@
-# RustDesk Client Generator
+# MindCore-Desk Client Generator
 
 > **Current implementation:** the active panel generator creates incoming-only
-> BetterDesk Support bundles from the pinned BetterDesk-Client source. This
-> historical page describes the retired generic RustDesk/template workflow;
+> MindCore-Desk Support bundles from the pinned MindCore-Desk-Client source. This
+> historical page describes the retired generic MindCore-Desk/template workflow;
 > use [Client-Generator.md](../wiki/Client-Generator.md) for current
 > platforms, provider capabilities, API behaviour and troubleshooting.
 
 ## Overview
 
-The Client Generator is an integrated feature of the BetterDesk Console that allows you to create custom RustDesk clients with pre-configured settings. This eliminates the need for users to manually configure their clients and ensures consistent deployment across your organization.
+The Client Generator is an integrated feature of the MindCore-Desk Console that allows you to create custom MindCore-Desk clients with pre-configured settings. This eliminates the need for users to manually configure their clients and ensures consistent deployment across your organization.
 
 ## Features
 
@@ -78,13 +78,13 @@ The Client Generator is an integrated feature of the BetterDesk Console that all
 ## How to Use
 
 ### 1. Access the Generator
-Navigate to "Client Generator" in the sidebar menu of the BetterDesk Console.
+Navigate to "Client Generator" in the sidebar menu of the MindCore-Desk Console.
 
 ### 2. Select Platform
 Click on the desired platform icon (Windows, Linux, Android, or macOS).
 
 ### 3. Choose Version
-Select the RustDesk version you want to customize.
+Select the MindCore-Desk version you want to customize.
 
 ### 4. Configure Settings
 Fill in the configuration options based on your requirements:
@@ -96,7 +96,7 @@ Fill in the configuration options based on your requirements:
 
 ### 5. Generate Client
 Click the "Generate Custom Client" button. The system will:
-1. Download the base RustDesk client
+1. Download the base MindCore-Desk client
 2. Apply your configuration
 3. Package the customized client
 4. Provide a download link
@@ -108,9 +108,9 @@ Once generation is complete, download the custom client and distribute it to you
 
 ### How It Works
 
-1. **Download Base Client**: The generator fetches the official RustDesk client from GitHub releases.
+1. **Download Base Client**: The generator fetches the official MindCore-Desk client from GitHub releases.
 
-2. **Configuration Injection**: Your settings are converted to RustDesk's configuration format (TOML).
+2. **Configuration Injection**: Your settings are converted to MindCore-Desk's configuration format (TOML).
 
 3. **Client Modification**: The configuration is embedded or packaged with the client.
 
@@ -174,13 +174,13 @@ The current implementation provides basic configuration embedding. For productio
 2. **Version Control**: Keep track of which configurations you've deployed
 3. **Security**: Use strong permanent passwords if enabling this feature
 4. **Permissions**: Only grant minimum necessary permissions
-5. **Updates**: Regularly generate new clients with latest RustDesk versions
+5. **Updates**: Regularly generate new clients with latest MindCore-Desk versions
 
 ## Troubleshooting
 
 ### Generation Fails
 - Check internet connection (required to download base clients)
-- Verify RustDesk version is available on GitHub
+- Verify MindCore-Desk version is available on GitHub
 - Check disk space in `/tmp/`
 
 ### Client Doesn't Connect
@@ -224,9 +224,9 @@ Planned improvements:
 
 ### Native client scope
 
-The current onboarding path uses generated RustDesk packages with BetterDesk
+The current onboarding path uses generated MindCore-Desk packages with MindCore-Desk
 server settings embedded or supplied through the configuration QR/deploy
-string. A separate BetterDesk-native Windows or Android client is not implied
+string. A separate MindCore-Desk-native Windows or Android client is not implied
 by this generator and must be planned as its own product scope.
 
 Before implementation, that scope must define the supported platforms and
@@ -238,10 +238,10 @@ client binary should be introduced through the panel generator.
 ## Support
 
 For issues or questions about the Client Generator:
-1. Check the main BetterDesk Console documentation
-2. Review RustDesk official documentation
+1. Check the main MindCore-Desk Console documentation
+2. Review MindCore-Desk official documentation
 3. Submit issues on the project repository
 
 ## Credits
 
-This generator integrates with [RustDesk](https://github.com/rustdesk/rustdesk), an open-source remote desktop software.
+This generator integrates with [MindCore-Desk](https://github.com/rustdesk/rustdesk), an open-source remote desktop software.

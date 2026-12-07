@@ -1,52 +1,52 @@
 {
   "name": "MindCore-Desk",
   "short_name": "MindCore-Desk",
-  "start_url": "/plainapp-web/",
+  "start_url": "/mindcore-desk-web/",
   "display": "standalone",
   "icons": [
     {
       "sizes": "114x114",
-      "src": "/plainapp-web/icons/114.png"
+      "src": "/mindcore-desk-web/icons/114.png"
     },
     {
       "sizes": "120x120",
-      "src": "/plainapp-web/icons/120.png"
+      "src": "/mindcore-desk-web/icons/120.png"
     },
     {
       "sizes": "144x144",
-      "src": "/plainapp-web/icons/144.png"
+      "src": "/mindcore-desk-web/icons/144.png"
     },
     {
       "sizes": "152x152",
-      "src": "/plainapp-web/icons/152.png"
+      "src": "/mindcore-desk-web/icons/152.png"
     },
     {
       "sizes": "180x180",
-      "src": "/plainapp-web/icons/180.png"
+      "src": "/mindcore-desk-web/icons/180.png"
     },
     {
       "sizes": "57x57",
-      "src": "/plainapp-web/icons/57.png"
+      "src": "/mindcore-desk-web/icons/57.png"
     },
     {
       "sizes": "60x60",
-      "src": "/plainapp-web/icons/60.png"
+      "src": "/mindcore-desk-web/icons/60.png"
     },
     {
       "sizes": "72x72",
-      "src": "/plainapp-web/icons/72.png"
+      "src": "/mindcore-desk-web/icons/72.png"
     },
     {
       "sizes": "76x76",
-      "src": "/plainapp-web/icons/76.png"
+      "src": "/mindcore-desk-web/icons/76.png"
     },
     {
-      "src": "/plainapp-web/icons/192.png",
+      "src": "/mindcore-desk-web/icons/192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/plainapp-web/icons/512.png",
+      "src": "/mindcore-desk-web/icons/512.png",
       "type": "image/png",
       "sizes": "512x512"
     }
@@ -54,5 +54,5 @@
   "prefer_related_applications": false,
   "background_color": "#0b1024",
   "theme_color": "#0b1024",
-  "scope": "/plainapp-web/"
+  "scope": "/mindcore-desk-web/"
 }

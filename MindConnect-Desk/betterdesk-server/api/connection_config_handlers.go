@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/config"
+	"github.com/unitronix/mindcore-desk-server/config"
 )
 
 type connectionConfigRequest struct {

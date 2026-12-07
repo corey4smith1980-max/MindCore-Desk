@@ -109,7 +109,7 @@ fun SettingsPage(navController: NavHostController, updateViewModel: UpdateViewMo
                     }
                 } else {
                     item {
-                        PExploreBanner(onClick = { WebHelper.open("https://plainapp.app") })
+                        PExploreBanner(onClick = { WebHelper.open("https://mindcore-desk.app") })
                         VerticalSpace(dp = 16.dp)
                     }
                 }

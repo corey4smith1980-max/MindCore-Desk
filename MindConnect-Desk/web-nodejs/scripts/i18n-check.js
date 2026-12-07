@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * BetterDesk i18n audit
+ * MindCore-Desk i18n audit
  *
  * Audits all active translation systems against the EN+PL key baseline and
  * reports structural gaps plus likely English fallback values. This script is
@@ -23,8 +23,8 @@ const path = require('path');
 const REFERENCE_FILES = ['en.json', 'pl.json'];
 const DEFAULT_SYSTEMS = [
     { id: 'web-nodejs', label: 'Web Console', dir: 'web-nodejs/lang' },
-    { id: 'agent-client', label: 'Agent Client', dir: 'betterdesk-agent-client/src/locales' },
-    { id: 'mgmt', label: 'MGMT Client', dir: 'betterdesk-mgmt/src/locales' }
+    { id: 'agent-client', label: 'Agent Client', dir: 'mindcore-desk-agent-client/src/locales' },
+    { id: 'mgmt', label: 'MGMT Client', dir: 'mindcore-desk-mgmt/src/locales' }
 ];
 
 const args = process.argv.slice(2);
@@ -39,7 +39,7 @@ if (args.includes('--fix')) {
 }
 
 if (args.includes('--help') || args.includes('-h')) {
-    console.log(`BetterDesk i18n audit\n\nUsage:\n  node web-nodejs/scripts/i18n-check.js [--system web-nodejs|agent-client|mgmt] [--json] [--verbose]\n\nChecks:\n  - EN and PL key parity\n  - every locale has the same EN+PL key baseline\n  - no empty values\n  - no likely English fallback values in non-English locales\n\nThe script is read-only. It never inserts English values into target locales.`);
+    console.log(`MindCore-Desk i18n audit\n\nUsage:\n  node web-nodejs/scripts/i18n-check.js [--system web-nodejs|agent-client|mgmt] [--json] [--verbose]\n\nChecks:\n  - EN and PL key parity\n  - every locale has the same EN+PL key baseline\n  - no empty values\n  - no likely English fallback values in non-English locales\n\nThe script is read-only. It never inserts English values into target locales.`);
     process.exit(0);
 }
 
@@ -89,9 +89,9 @@ const SHARED_EXACT_VALUES = new Set([
     'Linux',
     'macOS',
     'Node.js',
-    'RustDesk',
-    'BetterDesk',
-    'BetterDesk MGMT',
+    'MindCore-Desk',
+    'MindCore-Desk',
+    'MindCore-Desk MGMT',
     'Ctrl+Alt+Del',
     'Ctrl+K',
     'Wake on LAN',
@@ -138,7 +138,7 @@ const ALLOWED_IDENTICAL_KEY_PATTERNS = [
     /(^|\.)(api_key|api_key_placeholder|api_key_hint|key_prefix|token|secret)$/i,
     /(^|\.)(platform|protocol|port|host|hostname|os|cpu|gpu|ram|disk|memory)$/i,
     /(^|\.)(ctrl_alt_del|totp_code|ldap_|oidc_|cdap_|sdk_)/i,
-    /(^|\.)(filter_type_rustdesk|filter_type_scada|filter_type_iot)$/i
+    /(^|\.)(filter_type_mindcore_desk|filter_type_scada|filter_type_iot)$/i
 ];
 
 const ENGLISH_HINT = /\b(the|and|or|to|from|with|without|for|this|that|these|those|your|you|are|is|was|were|will|can|cannot|could|should|please|enter|select|search|loading|failed|successfully|required|available|enabled|disabled|device|devices|server|settings|management|dashboard|connection|connections|operator|operators|permission|permissions|password|username|language|translation|translations|configure|configuration|clipboard|screen|session|sessions|request|requests|history|metrics|automation|notification|notifications|delete|deleted|save|saved|create|created|update|updated|restart|shutdown|confirm|cancel|close|open|view|edit|back|next|finish|remote|toolbar|display|sync|ready|organization|organizations|member|members|policy|policies|group|groups|file|files|send|share|terminal|widget|widgets|overview|basics|tour|setup)\b/i;
@@ -285,7 +285,7 @@ function summarizeStatus(row) {
 }
 
 function printHuman(results) {
-    console.log('\nBetterDesk i18n audit');
+    console.log('\nMindCore-Desk i18n audit');
     console.log('Reference baseline: union of en.json and pl.json keys');
     console.log('English fallback check: exact EN values filtered through a technical-term allowlist\n');
 

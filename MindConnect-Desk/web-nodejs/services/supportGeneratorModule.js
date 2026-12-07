@@ -1,8 +1,8 @@
 /**
- * BetterDesk Support Generator module install gate.
+ * MindCore-Desk Support Generator module install gate.
  *
- * Downloads portable desktop templates from BetterDesk-Client GitHub Releases
- * into `{dataDir}/modules/betterdesk-support-generator/` and tracks install state.
+ * Downloads portable desktop templates from MindCore-Desk-Client GitHub Releases
+ * into `{dataDir}/modules/mindcore-desk-support-generator/` and tracks install state.
  */
 
 'use strict';
@@ -16,8 +16,8 @@ const https = require('https');
 
 const config = require('../config/config');
 
-const MODULE_ID = 'betterdesk-support-generator';
-const DEFAULT_CLIENT_REPO = 'UNITRONIX/BetterDesk-Client';
+const MODULE_ID = 'mindcore-desk-support-generator';
+const DEFAULT_CLIENT_REPO = 'UNITRONIX/MindCore-Desk-Client';
 const STATE_STATUSES = new Set(['not_installed', 'downloading', 'ready', 'error']);
 const SIGNING_SEED_NAME = 'custom-client-signing.seed';
 const MIN_BINARY_SIZE = 32 * 1024;
@@ -157,7 +157,7 @@ function validateTemplates(root) {
 }
 
 function clientRepo() {
-    return String(process.env.BETTERDESK_CLIENT_REPO || DEFAULT_CLIENT_REPO).trim()
+    return String(process.env.MINDCORE_DESK_CLIENT_REPO || DEFAULT_CLIENT_REPO).trim()
         || DEFAULT_CLIENT_REPO;
 }
 
@@ -221,7 +221,7 @@ function templatesExist() {
     }
 }
 
-/** True when at least one platform tree contains a BetterDesk desktop binary. */
+/** True when at least one platform tree contains a MindCore-Desk desktop binary. */
 function templatesHaveBinaries() {
     const root = templatesDir();
     return templatesExist() && fs.existsSync(root);
@@ -337,11 +337,11 @@ function assertAllowedGithubFetchUrl(raw) {
 
 function _githubHeaders(accept) {
     const headers = {
-        'User-Agent': 'BetterDesk-Console-Generator',
+        'User-Agent': 'MindCore-Desk-Console-Generator',
         Accept: accept || 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
     };
-    const token = String(process.env.BETTERDESK_GITHUB_TOKEN || process.env.GITHUB_TOKEN || '').trim();
+    const token = String(process.env.MINDCORE_DESK_GITHUB_TOKEN || process.env.GITHUB_TOKEN || '').trim();
     if (token) headers.Authorization = `Bearer ${token}`;
     return headers;
 }
@@ -414,7 +414,7 @@ async function _resolveRelease(targetRepo, preferredTag) {
     const apiBase = `https://api.github.com/repos/${targetRepo}/releases`;
     const envTag = String(
         preferredTag
-        || process.env.BETTERDESK_CLIENT_RELEASE_TAG
+        || process.env.MINDCORE_DESK_CLIENT_RELEASE_TAG
         || ''
     ).trim();
 
@@ -445,8 +445,8 @@ async function _resolveRelease(targetRepo, preferredTag) {
         const err = new Error(
             `No GitHub releases found for ${targetRepo}. `
             + 'Publish a release with generator-templates-*.tar.gz '
-            + '(workflow betterdesk-desktop-release.yml, tag desktop/*), '
-            + 'or set BETTERDESK_CLIENT_RELEASE_TAG.'
+            + '(workflow mindcore-desk-desktop-release.yml, tag desktop/*), '
+            + 'or set MINDCORE_DESK_CLIENT_RELEASE_TAG.'
         );
         err.code = 'no_release';
         throw err;
@@ -458,7 +458,7 @@ async function _resolveRelease(targetRepo, preferredTag) {
 
     const err = new Error(
         `No generator-templates-*.tar.gz found in the last ${list.length} releases of ${targetRepo}. `
-        + 'Run Client CI workflow betterdesk-desktop-release.yml or attach the archive to a release.'
+        + 'Run Client CI workflow mindcore-desk-desktop-release.yml or attach the archive to a release.'
     );
     err.code = 'no_template_asset';
     throw err;
@@ -582,7 +582,7 @@ async function _installArchive(archivePath, version) {
  */
 async function copySigningSeedIfPresent() {
     await ensureModuleDir();
-    const fromEnv = String(process.env.BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED || '').trim();
+    const fromEnv = String(process.env.MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED || '').trim();
     if (fromEnv) {
         const value = fromEnv.replace(/\s+/g, '');
         if (!/^[A-Za-z0-9+/]+={0,2}$/.test(value) || Buffer.from(value, 'base64').length !== 32) {
@@ -594,7 +594,7 @@ async function copySigningSeedIfPresent() {
     const candidates = [
         path.join(config.dataDir || path.join(__dirname, '..', 'data'), SIGNING_SEED_NAME),
         path.join(__dirname, '..', SIGNING_SEED_NAME),
-        path.join(__dirname, '..', '..', 'res', 'betterdesk', SIGNING_SEED_NAME),
+        path.join(__dirname, '..', '..', 'res', 'mindcore-desk', SIGNING_SEED_NAME),
         path.join(process.cwd(), SIGNING_SEED_NAME),
     ];
     for (const src of candidates) {
@@ -618,7 +618,7 @@ function _pickTemplateAsset(assets) {
 }
 
 /**
- * Download generator templates from BetterDesk-Client releases and extract them.
+ * Download generator templates from MindCore-Desk-Client releases and extract them.
  * @param {{ repo?: string, tag?: string }} [opts]
  */
 async function installFromGitHub({ repo, tag } = {}) {
@@ -730,7 +730,7 @@ function getSigningSeedBase64() {
     if (fs.existsSync(signingSeedPath())) {
         return fs.readFileSync(signingSeedPath(), 'utf8').trim();
     }
-    const fromEnv = String(process.env.BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED || '').trim();
+    const fromEnv = String(process.env.MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED || '').trim();
     return fromEnv || '';
 }
 

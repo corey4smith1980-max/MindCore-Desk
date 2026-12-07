@@ -1,6 +1,6 @@
 # Contributor licensing and provenance
 
-BetterDesk is distributed under AGPL-3.0 as described in
+MindCore-Desk is distributed under AGPL-3.0 as described in
 [`LICENSE`](../../LICENSE). This document records the maintainer policy for
 contributions; it is not legal advice.
 
@@ -42,7 +42,7 @@ When an external patch is not accepted directly:
    invariants, and independently written test vectors.
 2. The implementation role receives that specification, not the external
    patch, source-derived comments, copied tests, or generated artifacts.
-3. The implementation is written independently against the BetterDesk
+3. The implementation is written independently against the MindCore-Desk
    architecture and reviewed for provenance before merge.
 4. The external reporter is credited for the report, design input, or test
    scenario only when that is what they supplied.
@@ -55,7 +55,7 @@ clean-room implementation.
 ## AGPL obligations
 
 This policy does not add proprietary restrictions to AGPL-covered code.
-Conveyed BetterDesk modifications must preserve the applicable AGPL notices,
+Conveyed MindCore-Desk modifications must preserve the applicable AGPL notices,
 source availability, and remote-network source offer requirements. A
 commercial grant or dual license may be offered only for material whose
 copyright and third-party permissions UNITRONIX actually controls.

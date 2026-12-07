@@ -304,7 +304,7 @@ function getAppearanceModel(brandingInput = null) {
     }
     return {
         version: '2.0',
-        type: 'betterdesk-appearance',
+        type: 'mindcore-desk-appearance',
         revision: getBrandingRevision(),
         identity: {
             appName: branding.appName,
@@ -777,7 +777,7 @@ async function listProfiles() {
 async function createProfile(name, description = '', brandingData = null) {
     const trimmed = String(name || '').trim().substring(0, 80);
     if (!trimmed) throw new Error('Profile name is required');
-    const preset = brandingData && brandingData.type === 'betterdesk-theme'
+    const preset = brandingData && brandingData.type === 'mindcore-desk-theme'
         ? brandingData
         : exportPreset();
     return db.createBrandingProfile(trimmed, String(description || '').substring(0, 200), preset);
@@ -796,7 +796,7 @@ async function updateProfile(id, updates = {}) {
         ? String(updates.description).substring(0, 200)
         : (profile.description || '');
     const data = updates.branding
-        ? { version: '1.0', type: 'betterdesk-theme', branding: updates.branding }
+        ? { version: '1.0', type: 'mindcore-desk-theme', branding: updates.branding }
         : JSON.parse(profile.data);
     await db.updateBrandingProfile(id, name, description, data);
 }
@@ -964,7 +964,7 @@ function generateThemeCss() {
     css += `html { color-scheme: ${themeMode === 'light' ? 'light' : 'dark'}; }\n`;
 
     // Semantic aliases consumed by newer UI and legacy components that use
-    // --color-* names instead of the original BetterDesk token names.
+    // --color-* names instead of the original MindCore-Desk token names.
     css += generateSemanticAliasCss({ ...branding, themeMode, colors });
 
     // Glass surface tokens (light mode uses light glass base when unset)
@@ -1268,7 +1268,7 @@ function getPublicAppearance() {
     return {
         version: '2.0',
         revision: getBrandingRevision(),
-        product: 'betterdesk-appearance',
+        product: 'mindcore-desk-appearance',
         identity: {
             appName: appearance.identity.appName || 'MindCore-Desk',
             appDescription: appearance.identity.appDescription || '',
@@ -1387,7 +1387,7 @@ function exportPreset() {
     const branding = getBranding();
     return {
         version: '2.0',
-        type: 'betterdesk-theme',
+        type: 'mindcore-desk-theme',
         appearance: getAppearanceModel(branding),
         // Keep the flat shape in exports so older panels can still import most
         // fields without understanding the v2 appearance model.
@@ -1401,7 +1401,7 @@ function exportPreset() {
  * @returns {boolean} Success
  */
 async function importPreset(preset) {
-    if (!preset || preset.type !== 'betterdesk-theme' || (!preset.branding && !preset.appearance)) {
+    if (!preset || preset.type !== 'mindcore-desk-theme' || (!preset.branding && !preset.appearance)) {
         return false;
     }
     

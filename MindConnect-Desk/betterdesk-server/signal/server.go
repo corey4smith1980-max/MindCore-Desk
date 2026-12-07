@@ -1,4 +1,4 @@
-// Package signal implements the BetterDesk signal server (hbbs equivalent).
+// Package signal implements the MindCore-Desk signal server (hbbs equivalent).
 // It handles device registration, hole punching, NAT tests, and online queries
 // over UDP, TCP, and WebSocket transports.
 package signal
@@ -16,18 +16,18 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/billing"
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/peer"
-	"github.com/unitronix/betterdesk-server/policy"
-	pb "github.com/unitronix/betterdesk-server/proto"
-	"github.com/unitronix/betterdesk-server/ratelimit"
-	"github.com/unitronix/betterdesk-server/security"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/billing"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/policy"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/security"
 	"google.golang.org/protobuf/encoding/protowire"
 	"google.golang.org/protobuf/proto"
 )
@@ -45,7 +45,7 @@ type tcpPunchConn struct {
 }
 
 // pendingUUID tracks a relay session correlation for RelayResponse forwarding
-// (#399). Some RustDesk clients omit the UUID in RelayResponse; others omit
+// (#399). Some MindCore-Desk clients omit the UUID in RelayResponse; others omit
 // initiator identity. We store both so the reverse path does not fall back to
 // unsafe FindByIP on shared NAT.
 type pendingUUID struct {
@@ -790,7 +790,7 @@ func unknownProtobufFieldNumbers(b []byte) []int32 {
 // (decoded from RelayResponse.SocketAddr) and forwards the message.
 //
 // In Rust hbbs, send_to_tcp_sync removes the sink and drops it (closing the
-// write-half).  However, RustDesk clients may not handle a half-closed TCP
+// write-half).  However, MindCore-Desk clients may not handle a half-closed TCP
 // connection gracefully — they can interpret the FIN as an error instead of
 // cleanly reading the response and proceeding to relay.  So we keep the
 // connection open and let it time out naturally via the handleTCPConn read loop
@@ -921,7 +921,7 @@ func (s *Server) serveNAT() {
 }
 
 // handleNATConn handles a single NAT test / online query connection.
-// Uses raw protobuf (no framing header) matching RustDesk's FramedStream/BytesCodec.
+// Uses raw protobuf (no framing header) matching MindCore-Desk's FramedStream/BytesCodec.
 func (s *Server) handleNATConn(conn net.Conn) {
 	defer conn.Close()
 
@@ -1133,7 +1133,7 @@ func (s *Server) sendUDP(msg *pb.RendezvousMessage, addr *net.UDPAddr) bool {
 }
 
 // pendingRelayKey isolates a target's relay session by the initiator endpoint.
-// RustDesk's socket_addr is the only stable correlation field available from
+// MindCore-Desk's socket_addr is the only stable correlation field available from
 // old clients that omit the UUID in RelayResponse.
 func pendingRelayKey(targetID string, initiatorAddr *net.UDPAddr) string {
 	if initiatorAddr == nil {

@@ -1,8 +1,8 @@
-# 🚀 BetterDesk Docker Quick Start
+# 🚀 MindCore-Desk Docker Quick Start
 
-Get BetterDesk running in **30 seconds** with pre-built images from GitHub Container Registry (ghcr.io).
+Get MindCore-Desk running in **30 seconds** with pre-built images from GitHub Container Registry (ghcr.io).
 
-Versioned tags match [CHANGELOG.md](../../CHANGELOG.md) and git releases (e.g. `3.0.0`, git tag `v3.0.0`). The quick-start compose file defaults to the current release; override with `BETTERDESK_IMAGE_TAG`.
+Versioned tags match [CHANGELOG.md](../../CHANGELOG.md) and git releases (e.g. `3.0.0`, git tag `v3.0.0`). The quick-start compose file defaults to the current release; override with `MINDCORE_DESK_IMAGE_TAG`.
 
 ## Prerequisites
 
@@ -14,10 +14,10 @@ Versioned tags match [CHANGELOG.md](../../CHANGELOG.md) and git releases (e.g. `
 
 ### One-line installer (automated)
 
-Fully automated: installs Docker if missing, downloads the **official all-in-one** compose + image (`ghcr.io/unitronix/betterdesk`), auto-detects relay IP, configures firewall, waits for health checks, prints credentials.
+Fully automated: installs Docker if missing, downloads the **official all-in-one** compose + image (`ghcr.io/unitronix/mindcore-desk`), auto-detects relay IP, configures firewall, waits for health checks, prints credentials.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/install.sh | sudo bash
 ```
 
 **Common variants:**
@@ -39,32 +39,32 @@ curl -fsSL .../install.sh | sudo bash -s -- --uninstall
 curl -fsSL .../install.sh | sudo bash -s -- --uninstall --purge
 ```
 
-Files are stored under `/opt/betterdesk/docker/` (`docker-compose.yml`, `.env`).
+Files are stored under `/opt/mindcore-desk/docker/` (`docker-compose.yml`, `.env`).
 
 ### Quick Start (3 Commands) — official single container
 
 ```bash
 # 1. Download docker-compose file
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.yml -o docker-compose.yml
 
 # 2. Pull pinned image and start (default tag matches VERSION in repo)
 docker compose pull
 docker compose up -d
 
 # 3. Get admin password
-docker compose exec betterdesk betterdesk-show-admin-credentials
+docker compose exec mindcore-desk mindcore-desk-show-admin-credentials
 ```
 
 **Done!** Open **http://localhost:5000** (plain HTTP — not `https://`) and log in with `admin` / (password from step 3). The default image does not terminate TLS on port 5000; using `https://…:5000` often yields Firefox `SSL_ERROR_RX_RECORD_TOO_LONG` — see [DOCKER_TROUBLESHOOTING.md](DOCKER_TROUBLESHOOTING.md#problem-browser-shows-ssl_error_rx_record_too_long-or-chrome-err_ssl_protocol_error).
 
-If `cat /opt/rustdesk/.admin_credentials` returns **Permission denied**, use `betterdesk-show-admin-credentials` above (or `docker compose exec -u betterdesk betterdesk …`) — see [DOCKER_TROUBLESHOOTING.md](DOCKER_TROUBLESHOOTING.md#problem-permission-denied-reading-admin_credentials).
+If `cat /opt/rustdesk/.admin_credentials` returns **Permission denied**, use `mindcore-desk-show-admin-credentials` above (or `docker compose exec -u mindcore-desk mindcore-desk …`) — see [DOCKER_TROUBLESHOOTING.md](DOCKER_TROUBLESHOOTING.md#problem-permission-denied-reading-admin_credentials).
 
 ### Legacy split layout (two images)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.yml -o docker-compose.yml
 docker compose pull && docker compose up -d
-docker compose exec console betterdesk-show-admin-credentials
+docker compose exec console mindcore-desk-show-admin-credentials
 ```
 
 Split layout uses API port **21114**; the official single container uses **21121**.
@@ -76,28 +76,28 @@ Split layout uses API port **21114**; the official single container uses **21121
 | Compose file | Images | How to update |
 |--------------|--------|----------------|
 | `docker-compose.quick.single.yml` / `docker-compose.quick.yml` | `ghcr.io/unitronix/…` | `docker compose pull && docker compose up -d` |
-| `docker-compose.yml` / `docker-compose.single.yml` | `betterdesk-*:local` (`pull_policy: never`) | `git pull` then `docker compose up -d --build` |
+| `docker-compose.yml` / `docker-compose.single.yml` | `mindcore-desk-*:local` (`pull_policy: never`) | `git pull` then `docker compose up -d --build` |
 
-`docker compose pull` on a source-build compose **does nothing useful** for BetterDesk — local tags are never pulled from a registry. If you cloned the repo and built locally, always rebuild after `git pull`. Discussion reports of “I pulled but still see an old reject” usually mean this mismatch (see [initiator_token_rejected](DOCKER_TROUBLESHOOTING.md#problem-logged-in-client-fails-with-initiator_token_rejected)).
+`docker compose pull` on a source-build compose **does nothing useful** for MindCore-Desk — local tags are never pulled from a registry. If you cloned the repo and built locally, always rebuild after `git pull`. Discussion reports of “I pulled but still see an old reject” usually mean this mismatch (see [initiator_token_rejected](DOCKER_TROUBLESHOOTING.md#problem-logged-in-client-fails-with-initiator_token_rejected)).
 
 ### Pin or change image version
 
 ```bash
 # Explicit release version (recommended for production — matches install.sh / compose default)
-export BETTERDESK_IMAGE_TAG=3.5.182
+export MINDCORE_DESK_IMAGE_TAG=3.5.182
 docker compose pull && docker compose up -d
 
 # Development channel (GHCR :dev)
-export BETTERDESK_IMAGE_TAG=dev
+export MINDCORE_DESK_IMAGE_TAG=dev
 docker compose pull && docker compose up -d
 
 # Rolling tip of the last successful *stable* GHCR publish (release / main)
 # Not the same as “newest CHANGELOG line” until that release’s images are published
-export BETTERDESK_IMAGE_TAG=latest
+export MINDCORE_DESK_IMAGE_TAG=latest
 docker compose pull && docker compose up -d
 ```
 
-Browse tags: GitHub repo → **Packages** → `betterdesk` (official), or legacy `betterdesk-server` / `betterdesk-console`, or [releases](https://github.com/UNITRONIX/BetterDesk/releases).
+Browse tags: GitHub repo → **Packages** → `mindcore-desk` (official), or legacy `mindcore-desk-server` / `mindcore-desk-console`, or [releases](https://github.com/UNITRONIX/MindCore-Desk/releases).
 
 ---
 
@@ -107,11 +107,11 @@ Browse tags: GitHub repo → **Packages** → `betterdesk` (official), or legacy
 |------|-------------|
 | 21116 TCP/UDP | Signal server (device registration) |
 | 21117 | Relay server (connections) |
-| 21118 / 21119 | Native RustDesk WebSocket signal / relay |
-| 21121 | HTTP Client API (RustDesk login, AB, REST) |
+| 21118 / 21119 | Native MindCore-Desk WebSocket signal / relay |
+| 21121 | HTTP Client API (MindCore-Desk login, AB, REST) |
 | 5000 | Web management panel only — **not** the Client API |
 
-Legacy **split** layout: Go Client API on **21114**; Node may expose a **21121** compat proxy → Go. Point the RustDesk client **API Server** at `:21114` (split) or `:21121` (single), never at panel `:5000`.
+Legacy **split** layout: Go Client API on **21114**; Node may expose a **21121** compat proxy → Go. Point the MindCore-Desk client **API Server** at `:21114` (split) or `:21121` (single), never at panel `:5000`.
 
 ### Client settings (Docker + reverse proxy)
 
@@ -127,7 +127,7 @@ Do **not** set `TLS_API=Y` / `TLS_SIGNAL=Y` / `TLS_RELAY=Y` on the Go container 
 
 ### Relay Address for Docker Hosts
 
-If clients can register but remote sessions fail with `Failed to connect via relay server`, set the relay address that clients can actually reach. In Docker quick images, the server may see its internal container address, which is not reachable from RustDesk clients.
+If clients can register but remote sessions fail with `Failed to connect via relay server`, set the relay address that clients can actually reach. In Docker quick images, the server may see its internal container address, which is not reachable from MindCore-Desk clients.
 
 ```bash
 # Public server
@@ -175,9 +175,9 @@ container (issue #385).
 
 | Image | `:dev` platforms | Notes |
 |-------|------------------|-------|
-| `ghcr.io/unitronix/betterdesk` (AIO) | amd64 + arm64 | Native ARM runners; ARM phase runs after amd64 (#476) |
-| `betterdesk-server` / `betterdesk-console` | amd64 + arm64 | Same publish pipeline |
-| `betterdesk` `latest` / release tags | amd64 + arm64 | Stable channel |
+| `ghcr.io/unitronix/mindcore-desk` (AIO) | amd64 + arm64 | Native ARM runners; ARM phase runs after amd64 (#476) |
+| `mindcore-desk-server` / `mindcore-desk-console` | amd64 + arm64 | Same publish pipeline |
+| `mindcore-desk` `latest` / release tags | amd64 + arm64 | Stable channel |
 
 CI builds **amd64 first**, then **ARM**. If an ARM job fails, GHCR may briefly
 publish **amd64-only** tags (with an Actions warning) until the next green ARM
@@ -192,15 +192,15 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: betterdesk
-      POSTGRES_USER: betterdesk
+      POSTGRES_DB: mindcore-desk
+      POSTGRES_USER: mindcore-desk
       POSTGRES_PASSWORD: secretpassword
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
   server:
     environment:
-      - DB_URL=postgres://betterdesk:secretpassword@postgres:5432/betterdesk
+      - DB_URL=postgres://mindcore-desk:secretpassword@postgres:5432/mindcore-desk
     depends_on:
       - postgres
 
@@ -219,7 +219,7 @@ Quick self-signed cert:
 mkdir -p certs
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -keyout certs/key.pem -out certs/cert.pem \
-  -subj "/CN=betterdesk.local"
+  -subj "/CN=mindcore-desk.local"
 ```
 
 ---
@@ -232,13 +232,13 @@ docker compose pull
 docker compose up -d
 
 # Move to a newer release after it is published on ghcr.io
-export BETTERDESK_IMAGE_TAG=<new-version>   # e.g. 3.0.0-beta or 3.0.0
+export MINDCORE_DESK_IMAGE_TAG=<new-version>   # e.g. 3.0.0-beta or 3.0.0
 docker compose pull && docker compose up -d
 ```
 
 **Stable vs development channel:** Settings → Updates → Update channel does **not** switch GHCR images. Change the image tag instead:
 
-| Channel | Typical `BETTERDESK_IMAGE_TAG` |
+| Channel | Typical `MINDCORE_DESK_IMAGE_TAG` |
 |---------|--------------------------------|
 | Stable (`main`) | **Pin a release semver** (e.g. `3.5.65` — compose / `install.sh` default). Optional: `latest` = last successful stable image publish on GHCR (may lag a git release until CI publishes). |
 | Development (`dev`) | `dev` |
@@ -258,7 +258,7 @@ docker compose down -v  # -v removes volumes (data)
 docker compose ps
 
 # Logs (single container)
-docker compose logs betterdesk
+docker compose logs mindcore-desk
 
 # Health check (single container)
 curl http://localhost:21121/api/health
@@ -281,7 +281,7 @@ docker network create -d macvlan \
 
 export MACVLAN_IPV4=192.168.1.51
 export RELAY_SERVERS=${MACVLAN_IPV4}:21117
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.macvlan.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.macvlan.yml -o docker-compose.yml
 docker compose pull && docker compose up -d
 ```
 
@@ -300,8 +300,8 @@ If you customized an older quick-start file before **3.0.0**, apply these change
 | Console `DB_PATH` | `/app/data/db_v2.sqlite3` |
 | Server `AUTH_DB_PATH` | `/app/data/auth.db` only for legacy panel sync |
 | Server volume | `console-data:/app/data:ro` |
-| `network_mode: service:server` | Use `127.0.0.1` in `BETTERDESK_API_URL`, `WS_HBBS_HOST`, `WS_HBBR_HOST` (Docker DNS is unavailable) |
-| Image tag | Pin `BETTERDESK_IMAGE_TAG` (e.g. `3.2.14`), not unversioned `latest` |
+| `network_mode: service:server` | Use `127.0.0.1` in `MINDCORE_DESK_API_URL`, `WS_HBBS_HOST`, `WS_HBBR_HOST` (Docker DNS is unavailable) |
+| Image tag | Pin `MINDCORE_DESK_IMAGE_TAG` (e.g. `3.2.14`), not unversioned `latest` |
 
 **Symptom:** server logs look healthy but the console never starts — check `docker compose ps -a` and `docker compose logs console`. The usual cause is `depends_on: service_healthy` while the server healthcheck is disabled.
 
@@ -378,9 +378,9 @@ docker compose -f docker-compose.yml up -d --build
 
 ---
 
-## 📝 RustDesk Client Configuration
+## 📝 MindCore-Desk Client Configuration
 
-Configure your RustDesk clients with:
+Configure your MindCore-Desk clients with:
 
 | Setting | Value |
 |---------|-------|
@@ -391,4 +391,4 @@ Configure your RustDesk clients with:
 
 Or scan the QR code from the web console Settings page.
 
-For a public hostname that differs from the Docker service name (`betterdesk-server` / `127.0.0.1`), configure **Settings → Public client endpoints** (persisted on the `console-data` volume) or set `PUBLIC_*` in compose — see [Public Client Endpoints](#public-client-endpoints-survive-container-recreate).
+For a public hostname that differs from the Docker service name (`mindcore-desk-server` / `127.0.0.1`), configure **Settings → Public client endpoints** (persisted on the `console-data` volume) or set `PUBLIC_*` in compose — see [Public Client Endpoints](#public-client-endpoints-survive-container-recreate).

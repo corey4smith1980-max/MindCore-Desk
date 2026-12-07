@@ -3,11 +3,11 @@ package signal
 import (
 	"testing"
 
-	pb "github.com/unitronix/betterdesk-server/proto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
-func TestRustDesk15RelayFieldsRoundTrip(t *testing.T) {
+func TestMindCore-Desk15RelayFieldsRoundTrip(t *testing.T) {
 	in := &pb.RequestRelay{
 		Id:         "TARGET",
 		Uuid:       "relay-uuid",

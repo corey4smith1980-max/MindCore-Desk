@@ -9,7 +9,7 @@ import { updateDocumentTitle } from '@/plugins/router'
 /**
  * Locale switcher.
  *
- * Mirrors plainapp-app's `useLocaleSwitch`: keeps a `switchingLocale` ref that
+ * Mirrors mindcore-desk-app's `useLocaleSwitch`: keeps a `switchingLocale` ref that
  * the header overlay reads, awaits the async locale chunk load, and only
  * resolves after the message map is registered with vue-i18n.
  */

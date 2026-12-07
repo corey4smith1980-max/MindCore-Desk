@@ -1,11 +1,11 @@
 /**
- * BetterDesk RdClient — encrypted credential storage (browser).
+ * MindCore-Desk RdClient — encrypted credential storage (browser).
  * Passwords are stored in IndexedDB with AES-GCM (Web Crypto); never plaintext in localStorage.
  */
 var RdClientSecureStore = (function () {
     'use strict';
 
-    var DB_NAME = 'betterdesk-rdclient';
+    var DB_NAME = 'mindcore-desk-rdclient';
     var DB_VERSION = 2;
     var STORE = 'vault';
     var KEY_ID = 'device-key';

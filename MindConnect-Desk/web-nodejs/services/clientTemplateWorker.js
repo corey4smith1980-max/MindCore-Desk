@@ -33,7 +33,7 @@ const {
 } = require('../lib/generatorBuildTypes');
 
 const ARTIFACT_ROOT = process.env.AGENT_ARTIFACT_DIR
-    || path.join(config.dataDir || '/opt/BetterDeskConsole/data', 'agent-builds');
+    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'agent-builds');
 const WORK_ROOT = path.join(
     config.dataDir || path.join(__dirname, '..', 'data'),
     'build-cache',
@@ -43,7 +43,7 @@ const POLL_INTERVAL_MS = parseInt(process.env.AGENT_BUILD_POLL_MS || '5000', 10)
 const BUILD_COOLDOWN_MS = parseInt(process.env.AGENT_BUILD_COOLDOWN_MS || '1000', 10);
 const IS_WINDOWS = process.platform === 'win32';
 const EMBEDDED_MODE = String(
-    process.env.BETTERDESK_CLIENT_GENERATOR_MODE || 'download'
+    process.env.MINDCORE_DESK_CLIENT_GENERATOR_MODE || 'download'
 ).trim().toLowerCase() === 'embedded';
 
 let _pollHandle = null;
@@ -54,7 +54,7 @@ let _startupReady = false;
 
 function _isSupportProduct(row) {
     const pt = normalizeProductType(row?.product_type);
-    return pt === PRODUCT_TYPES.BETTERDESK_SUPPORT;
+    return pt === PRODUCT_TYPES.MINDCORE_DESK_SUPPORT;
 }
 
 function _parseBranding(raw) {
@@ -192,7 +192,7 @@ function _hostPlatformKey() {
 async function enqueueBuildsForHash(brandingHash, { force = false, platforms: onlyPlatforms = null } = {}) {
     if (!brandingHash) throw new Error('brandingHash required');
     if (EMBEDDED_MODE && !clientBuilder.isReady()) {
-        throw _buildError('betterdesk_client_builder_not_ready');
+        throw _buildError('mindcore-desk_client_builder_not_ready');
     }
     if (!EMBEDDED_MODE && !supportModule.isReady()) {
         throw _buildError('support_generator_module_not_ready');
@@ -235,7 +235,7 @@ async function enqueueBuildsForHash(brandingHash, { force = false, platforms: on
 async function rebuildBundleById(bundleId, { platforms: onlyPlatforms = null } = {}) {
     const row = await db.getAgentBundle(bundleId);
     if (!row) return { success: false, error: 'not_found' };
-    if (!_isSupportProduct(row)) return { success: false, error: 'not_betterdesk_support' };
+    if (!_isSupportProduct(row)) return { success: false, error: 'not_mindcore-desk_support' };
     if (!row.branding_hash) return { success: false, error: 'missing_hash' };
     const platforms = _filterPlatforms(onlyPlatforms);
     await enqueueBuildsForHash(row.branding_hash, { force: true, platforms });
@@ -250,7 +250,7 @@ async function rebuildBundleById(bundleId, { platforms: onlyPlatforms = null } =
 async function rebuildAllForClientRevision(clientCommit, { force = false } = {}) {
     const commit = String(clientCommit || '').trim();
     if (!/^[a-f0-9]{40}$/i.test(commit)) {
-        throw new Error('betterdesk_client_commit_invalid');
+        throw new Error('mindcore-desk_client_commit_invalid');
     }
     const bundles = await db.listAgentBundles();
     const queued = [];
@@ -637,7 +637,7 @@ function _templateHasBinary(stageDir, platform) {
     if (p === 'macos') {
         if (_findDirEnding(stageDir, '.app')) return true;
     }
-    const names = new Set(['betterdesk.exe', 'rustdesk.exe', 'betterdesk', 'rustdesk']);
+    const names = new Set(['mindcore-desk.exe', 'rustdesk.exe', 'mindcore-desk', 'rustdesk']);
     const stack = [stageDir];
     while (stack.length) {
         const dir = stack.pop();
@@ -676,12 +676,12 @@ async function _runOne(buildRow) {
         const templateDir = supportModule.resolveTemplateDir(buildRow.platform, buildRow.arch);
         if (!templateDir) throw new Error(`template_missing:${key}`);
 
-        const stageDir = path.join(workDir, `betterdesk-support-${buildRow.platform}-${buildRow.arch}`);
+        const stageDir = path.join(workDir, `mindcore-desk-support-${buildRow.platform}-${buildRow.arch}`);
         await _copyDir(templateDir, stageDir);
 
         if (!_templateHasBinary(stageDir, buildRow.platform)) {
             throw new Error(
-                `template_missing_binary:${key} — installed templates are a stub without betterdesk.exe / binary. `
+                `template_missing_binary:${key} — installed templates are a stub without mindcore-desk.exe / binary. `
                 + 'Publish a full MindCore-Desk Client release '
                 + 'with generator-templates containing desktop binaries, then reinstall the module.'
             );
@@ -713,7 +713,7 @@ async function _runOne(buildRow) {
         }
 
         const ext = buildRow.platform === 'windows' ? 'zip' : 'tar.gz';
-        const artifactName = `betterdesk-support-${buildRow.branding_hash.slice(0, 12)}-${buildRow.platform}-${buildRow.arch}.${ext}`;
+        const artifactName = `mindcore-desk-support-${buildRow.branding_hash.slice(0, 12)}-${buildRow.platform}-${buildRow.arch}.${ext}`;
         const artifactPath = path.join(ARTIFACT_ROOT, artifactName);
         await _packArtifact(stageDir, artifactPath, buildRow.platform);
 
@@ -853,7 +853,7 @@ async function _validateEmbeddedManifest(outputDir, buildRow, requiredPlatforms 
     } catch (err) {
         throw new Error(`embedded_manifest_invalid:${err.message || String(err)}`);
     }
-    if (manifest.schema_version !== 1 || manifest.sku !== 'betterdesk-support') {
+    if (manifest.schema_version !== 1 || manifest.sku !== 'mindcore-desk-support') {
         throw new Error('embedded_manifest_contract_invalid');
     }
     if (manifest.external_config !== false) {
@@ -949,7 +949,7 @@ async function _runEmbeddedOne(buildRow) {
         }
         const result = await clientBuilder.runBuild({
             schema_version: 1,
-            product_sku: 'betterdesk-support',
+            product_sku: 'mindcore-desk-support',
             generationId,
             clientCommit: buildRow._bundle?.client_commit || null,
             configFingerprint: buildRow._bundle?.config_fingerprint || null,
@@ -1000,7 +1000,7 @@ async function _runEmbeddedOne(buildRow) {
             const ext = _artifactExtension(platform.platform, platform.format).slice(1);
             const artifactPath = path.join(
                 ARTIFACT_ROOT,
-                `betterdesk-support-${buildRow.branding_hash.slice(0, 12)}-${platform.platform}-${platform.arch}.${ext}`
+                `mindcore-desk-support-${buildRow.branding_hash.slice(0, 12)}-${platform.platform}-${platform.arch}.${ext}`
             );
             const temporaryArtifact = `${artifactPath}.tmp-${process.pid}-${Date.now()}`;
             await fsp.copyFile(sourceArtifact, temporaryArtifact);

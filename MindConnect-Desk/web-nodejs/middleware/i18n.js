@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - i18n Middleware
+ * MindCore-Desk Console - i18n Middleware
  * Injects translation function and language info into templates
  */
 
@@ -45,13 +45,13 @@ function i18nMiddleware(req, res, next) {
     // Language detection priority:
     // 1. URL query param ?lang=xx
     // 2. Authenticated user preference
-    // 3. Cookie betterdesk_lang
+    // 3. Cookie mindcore-desk_lang
     // 4. Accept-Language header
     // 5. Default language
     
     let lang = req.query.lang
         || req.session?.user?.preferred_language
-        || req.cookies?.betterdesk_lang
+        || req.cookies?.mindcore-desk_lang
         || parseAcceptLanguage(req.headers['accept-language'])
         || config.defaultLanguage;
     
@@ -62,7 +62,7 @@ function i18nMiddleware(req, res, next) {
     
     // Set language cookie if from query param
     if (req.query.lang && manager.hasLanguage(req.query.lang)) {
-        res.cookie('betterdesk_lang', req.query.lang, {
+        res.cookie('mindcore-desk_lang', req.query.lang, {
             maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
             httpOnly: false,
             sameSite: 'lax'

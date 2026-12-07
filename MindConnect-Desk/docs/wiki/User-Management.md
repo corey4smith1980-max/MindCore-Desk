@@ -1,6 +1,6 @@
 # User Management
 
-BetterDesk uses a **granular RBAC** system with server-level roles, optional **organization scoping**, and **28 permissions**. For multi-tenant deployments see [[Organizations and RBAC|Organizations-and-RBAC]].
+MindCore-Desk uses a **granular RBAC** system with server-level roles, optional **organization scoping**, and **28 permissions**. For multi-tenant deployments see [[Organizations and RBAC|Organizations-and-RBAC]].
 
 ---
 
@@ -14,7 +14,7 @@ BetterDesk uses a **granular RBAC** system with server-level roles, optional **o
 | **global_admin** | Users & orgs | Cross-org user/device management — no server settings |
 | **operator** | Day-to-day | Connect, edit devices, chat, CDAP commands |
 | **viewer** | Read-only | Dashboards and device list |
-| **pro** | None (API only) | RustDesk Pro / automation via Client API |
+| **pro** | None (API only) | MindCore-Desk Pro / automation via Client API |
 
 ### Role hierarchy (simplified)
 
@@ -63,13 +63,13 @@ Custom overrides are stored in the `role_permissions` table (grant or revoke ind
 
 ```bash
 # Linux
-sudo ./betterdesk.sh   # option 6 — Reset admin password
+sudo ./mindcore-desk.sh   # option 6 — Reset admin password
 
 # Windows
-.\betterdesk.ps1       # option 6
+.\mindcore-desk.ps1       # option 6
 
 # Manual (Node.js console)
-cd /opt/BetterDeskConsole
+cd /opt/MindCore-DeskConsole
 node reset-password.js
 ```
 
@@ -99,7 +99,7 @@ Enter username/password, then the 6-digit TOTP code (30-second window with toler
 
 ## LDAP / Active Directory
 
-Directory authentication for the web console and RustDesk desktop client. Configure under **Settings → Authentication → LDAP**. See [[LDAP / Active Directory|LDAP-AD]] for AD setup, group→role mapping, and client login steps.
+Directory authentication for the web console and MindCore-Desk desktop client. Configure under **Settings → Authentication → LDAP**. See [[LDAP / Active Directory|LDAP-AD]] for AD setup, group→role mapping, and client login steps.
 
 ---
 
@@ -133,9 +133,9 @@ See [[API Reference|API-Reference]] for all endpoints.
 - Session regeneration on login (fixation protection)
 - Configurable timeout in **Settings**
 
-### RustDesk client sessions
+### MindCore-Desk client sessions
 - DB-backed tokens (default **7 days**, sliding renewal, max **30 days**)
-- Configure under **Settings → Authentication → RustDesk clients**
+- Configure under **Settings → Authentication → MindCore-Desk clients**
 
 ### Password policy
 - Minimum 6 characters, bcrypt hashing

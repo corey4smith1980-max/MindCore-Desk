@@ -2,11 +2,11 @@
 'use strict';
 
 /**
- * Privileged read/write for BetterDesk systemd unit files.
+ * Privileged read/write for MindCore-Desk systemd unit files.
  * Invoked via passwordless sudo from the panel update service.
  *
  * Stdin JSON:
- *   { "action": "read", "path": "/etc/systemd/system/betterdesk-server.service" }
+ *   { "action": "read", "path": "/etc/systemd/system/mindcore-desk-server.service" }
  *   { "action": "write", "path": "...", "content": "..." }
  *
  * Or `--check` to verify the caller can run this script via sudo (exit 0).
@@ -60,7 +60,7 @@ function runAction(payload) {
         if (typeof payload.content !== 'string') {
             throw new Error('Write payload requires string content');
         }
-        const tmp = `${unitPath}.betterdesk.${Date.now()}.tmp`;
+        const tmp = `${unitPath}.mindcore-desk.${Date.now()}.tmp`;
         fs.writeFileSync(tmp, payload.content, { encoding: 'utf8', mode: 0o644 });
         fs.renameSync(tmp, unitPath);
         process.stdout.write(JSON.stringify({ success: true, path: unitPath }));

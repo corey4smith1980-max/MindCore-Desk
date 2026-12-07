@@ -1,6 +1,6 @@
 /**
- * BetterDesk Console - Server Entry Point
- * Professional Web Management Panel for RustDesk Server
+ * MindCore-Desk Console - Server Entry Point
+ * Professional Web Management Panel for MindCore-Desk Server
  * 
  * @author UNITRONIX
  * @version 2.1.0
@@ -49,7 +49,7 @@ const userSync = require('./services/userSync');
 const { initWsProxy } = require('./services/wsRelay');
 const { initBdRelay } = require('./services/bdRelay');
 const { initChatRelay } = require('./services/chatRelay');
-const { apiClient: goApiClient } = require('./services/betterdeskApi');
+const { apiClient: goApiClient } = require('./services/mindcore-deskApi');
 const { initRemoteRelay } = require('./services/remoteRelay');
 const { initCdapTerminalProxy } = require('./services/cdapTerminalProxy');
 const { initServerTerminalProxy } = require('./services/serverTerminalProxy');
@@ -104,7 +104,7 @@ try {
 // Security headers (Helmet)
 app.use(securityMiddleware);
 
-// CORS for BetterDesk desktop clients (Tauri webview origins)
+// CORS for MindCore-Desk desktop clients (Tauri webview origins)
 app.use('/api/', (req, res, next) => {
     const origin = req.headers.origin || '';
     const allowed = [
@@ -134,10 +134,10 @@ app.use(cookieParser());
 // Use a different cookie name in HTTP mode to avoid collision with stale
 // Secure cookies left over from a previous HTTPS configuration (Issue #82).
 //
-// Store sessions in the selected BetterDesk database. This makes logout,
+// Store sessions in the selected MindCore-Desk database. This makes logout,
 // password/role changes and process restarts enforceable without another
 // hidden auth database.
-const SESSION_COOKIE = config.httpsEnabled ? 'betterdesk.sid' : 'bd.sid';
+const SESSION_COOKIE = config.httpsEnabled ? 'mindcore-desk.sid' : 'bd.sid';
 const persistentSessionStore = new DatabaseSessionStore({
     config,
     ttlMs: config.sessionMaxAge,
@@ -180,7 +180,7 @@ app.use((req, res, next) => {
         panelSessionService.endCurrentSession(req, reason).finally(() => {
             req.session.destroy(() => {
                 res.clearCookie(SESSION_COOKIE);
-                res.clearCookie('betterdesk.sid');
+                res.clearCookie('mindcore-desk.sid');
                 res.clearCookie('bd.sid');
                 const wantsJson = req.path.startsWith('/api/')
                     || (req.get('accept') || '').includes('application/json');
@@ -263,12 +263,12 @@ app.use('/api/panel', widgetLimiter);
 app.use('/api/desktop/layout', panelPreferenceLimiter);
 app.use('/api/', apiLimiter);
 
-// RustDesk Client API — mounted BEFORE CSRF because desktop clients use Bearer
+// MindCore-Desk Client API — mounted BEFORE CSRF because desktop clients use Bearer
 // token auth, not cookie-based CSRF.  These routes are also served on the
 // dedicated WAN-facing port (21121) with additional hardening.
 app.use(rustdeskApiRoutes);
 
-// BetterDesk Desktop Client API — device-facing endpoints use Bearer tokens
+// MindCore-Desk Desktop Client API — device-facing endpoints use Bearer tokens
 // (the initial registration endpoint is the only X-Device-Id compatibility
 // path), not browser CSRF cookies.
 app.use('/api/bd', bdApiRoutes);
@@ -290,7 +290,7 @@ app.use((req, res, next) => {
     // layer uses instead of hand-rolling it per template.
     res.locals.escapeHtml = escapeHtml;
     // Shell choice is resolved once (lib/uiShell.js) so SSR markup, CSS/JS
-    // includes and window.BetterDesk.uiShell cannot disagree. UX 3.5 is the
+    // includes and window.MindCore-Desk.uiShell cannot disagree. UX 3.5 is the
     // default; UX 3.6 is an opt-in beta. Unknown values (including the removed
     // `classic` shell) fall back to the default instead of erroring.
     res.locals.uiShell = resolveShell(req);
@@ -465,7 +465,7 @@ app.use((err, req, res, next) => {
  * These variables (TLS_CERT, TLS_KEY) are read exclusively by the Go server.
  * The Node.js console uses SSL_CERT_PATH / SSL_KEY_PATH instead.
  * Silently ignoring them causes issue #104 — port 21121 stays HTTP while the
- * RustDesk client expects HTTPS, producing InvalidContentType errors.
+ * MindCore-Desk client expects HTTPS, producing InvalidContentType errors.
  */
 function warnGoTlsEnvVars() {
     const hasTlsCert = !!process.env.TLS_CERT;
@@ -489,7 +489,7 @@ function warnGoTlsEnvVars() {
         console.warn('  │                                                     │');
         if (!hasSslCertPath && !hasSslKeyPath) {
             console.warn('  │  ❌ SSL_CERT_PATH and SSL_KEY_PATH are NOT set.    │');
-            console.warn('  │     Port 21121 (RustDesk Client API) is HTTP.     │');
+            console.warn('  │     Port 21121 (MindCore-Desk Client API) is HTTP.     │');
             console.warn('  │     Clients connecting via HTTPS will fail with   │');
             console.warn('  │     InvalidContentType errors.                    │');
         } else {
@@ -542,7 +542,7 @@ function attachPlainHttpTlsHint(server, port) {
         if (!looksLikePlainHttp || !socket || socket.destroyed) return;
 
         const body = JSON.stringify({
-            error: `RustDesk Client API on port ${port} requires HTTPS. Use https://<server>:${port}.`
+            error: `MindCore-Desk Client API on port ${port} requires HTTPS. Use https://<server>:${port}.`
         });
         const response = [
             'HTTP/1.1 400 Bad Request',
@@ -559,11 +559,11 @@ function attachPlainHttpTlsHint(server, port) {
         } catch (_) {
             socket.destroy();
         }
-        console.warn(`RustDesk API: rejected plain HTTP on HTTPS port ${port}`);
+        console.warn(`MindCore-Desk API: rejected plain HTTP on HTTPS port ${port}`);
     });
 }
 
-function shouldUseRustDeskApiTls(sslOptions) {
+function shouldUseMindCore-DeskApiTls(sslOptions) {
     const mode = String(config.rustdeskApiTls || 'auto').toLowerCase();
     if (mode === 'false' || mode === '0' || mode === 'off' || mode === 'http') return false;
     if (mode === 'true' || mode === '1' || mode === 'on' || mode === 'https') return !!sslOptions;
@@ -698,7 +698,7 @@ async function startServer() {
         // Initialize WebSocket proxy for remote desktop client
         initWsProxy(server, sessionMiddleware);
 
-        // Initialize BetterDesk native relay (WebSocket)
+        // Initialize MindCore-Desk native relay (WebSocket)
         initBdRelay(server);
 
         // Initialize Chat relay (WebSocket — agent ↔ operator, persistent via Go API)
@@ -726,8 +726,8 @@ async function startServer() {
         initRemoteTargetGateway(server, sessionMiddleware);
 
         // Initialize real-time device status push (Go event bus → browser)
-        initDeviceStatusPush(server, sessionMiddleware, config.betterdeskApiUrl, config.betterdeskApiKey);
-        initHelpRequestEmailService(config.betterdeskApiUrl, config.betterdeskApiKey);
+        initDeviceStatusPush(server, sessionMiddleware, config.mindcore-deskApiUrl, config.mindcore-deskApiKey);
+        initHelpRequestEmailService(config.mindcore-deskApiUrl, config.mindcore-deskApiKey);
 
         // Panel section catalog: Go is the source of truth (strangler stage P3).
         // The bundled copy in lib/panelAccessCatalog.js stays as the fallback
@@ -754,27 +754,27 @@ async function startServer() {
         // Defer build workers until after listen + event-bus WS connect settle
         // (#353): toolchain/DB work racing native addon init can abort Node 24.
         setImmediate(() => {
-            // BetterDesk Support Generator — local embedded Client builder.
+            // MindCore-Desk Support Generator — local embedded Client builder.
             // Disabled when AGENT_BUILD_WORKER=off.
             if (process.env.AGENT_BUILD_WORKER !== 'off') {
                 try {
                     const clientTemplateWorker = require('./services/clientTemplateWorker');
                     clientTemplateWorker.startWorker();
                     if (String(
-                        process.env.BETTERDESK_CLIENT_GENERATOR_MODE || 'download'
+                        process.env.MINDCORE_DESK_CLIENT_GENERATOR_MODE || 'download'
                     ).trim().toLowerCase() === 'embedded') {
                         const clientBuilder = require('./services/clientBuilderService');
                         clientBuilder.syncAndQueueRebuilds()
                             .then((result) => {
                                 if (result.queued) {
                                     console.log(
-                                        `[server] BetterDesk-Client ${result.sha} changed; `
+                                        `[server] MindCore-Desk-Client ${result.sha} changed; `
                                         + 'embedded Support rebuild queued'
                                     );
                                 }
                             })
                             .catch((err) => {
-                                console.warn('[server] BetterDesk-Client sync/rebuild deferred:', err.message);
+                                console.warn('[server] MindCore-Desk-Client sync/rebuild deferred:', err.message);
                             });
                     }
                 } catch (err) {
@@ -783,11 +783,11 @@ async function startServer() {
             }
         });
         
-        // ============ RustDesk Client API (WAN :21121 → Go :21114 proxy) ============
+        // ============ MindCore-Desk Client API (WAN :21121 → Go :21114 proxy) ============
         let apiServer = null;
         if (config.apiEnabled) {
-            apiServer = startRustDeskApiServer();
-        } else if (config.serverBackend === 'betterdesk') {
+            apiServer = startMindCore-DeskApiServer();
+        } else if (config.serverBackend === 'mindcore-desk') {
             console.log(`  ║   Client API: disabled — use :${config.apiPort} proxy or Go :${config.goApiPort}`.padEnd(53) + '║');
         }
         
@@ -882,14 +882,14 @@ async function startServer() {
 }
 
 /**
- * Start the dedicated RustDesk Client API server on a separate port.
+ * Start the dedicated MindCore-Desk Client API server on a separate port.
  * This is a minimal, hardened Express app with only 4 endpoints.
  * Designed for WAN/internet exposure with aggressive security.
  */
-function startRustDeskApiServer() {
+function startMindCore-DeskApiServer() {
     const apiApp = express();
     const { goApiProxy, getGoApiOrigin } = require('./middleware/goApiProxy');
-    const useGoProxy = config.apiProxyToGo && config.serverBackend === 'betterdesk';
+    const useGoProxy = config.apiProxyToGo && config.serverBackend === 'mindcore-desk';
 
     // Trust proxy (use same configuration as main app — TRUST_PROXY env var)
     apiApp.set('trust proxy', trustProxy);
@@ -907,7 +907,7 @@ function startRustDeskApiServer() {
         // /api/group* → Go (JWT from /api/login). Node requireAuth only accepts 64-char auth.db tokens.
         apiApp.use(goApiProxy);
     } else {
-        // Legacy: Node implements RustDesk API locally (SQLite-era deployments)
+        // Legacy: Node implements MindCore-Desk API locally (SQLite-era deployments)
         apiApp.use(express.json({ limit: '64kb', strict: true }));
         apiApp.use('/', rustdeskApiRoutes);
         const registrationRoutes = require('./routes/registration.routes');
@@ -915,7 +915,7 @@ function startRustDeskApiServer() {
     }
 
     // Catch-all for any unmatched routes (should not reach here due to pathWhitelist).
-    // We log every miss so missing RustDesk client compatibility endpoints are
+    // We log every miss so missing MindCore-Desk client compatibility endpoints are
     // easy to spot in operations.  Diagnostics suggestion credit:
     // progloto (PR #81).
     apiApp.use((req, res) => {
@@ -928,23 +928,23 @@ function startRustDeskApiServer() {
     // Error handler — never leak internal errors
     apiApp.use((err, req, res, next) => {
         if (err.type === 'entity.parse.failed') {
-            console.warn('RustDesk API: JSON parse error from', req.socket?.remoteAddress);
+            console.warn('MindCore-Desk API: JSON parse error from', req.socket?.remoteAddress);
             return res.status(400).json({ error: 'Invalid JSON' });
         }
         if (err.type === 'entity.too.large') {
             return res.status(413).json({ error: 'Request too large' });
         }
-        console.error('RustDesk API error:', err.message);
+        console.error('MindCore-Desk API error:', err.message);
         res.status(500).json({ error: 'Server error' });
     });
 
-    // Start HTTP or HTTPS server for RustDesk Client API. By default TLS is used
+    // Start HTTP or HTTPS server for MindCore-Desk Client API. By default TLS is used
     // when certs are available, but self-signed deployments may set
-    // RUSTDESK_API_TLS=false because stock RustDesk clients cannot trust a
+    // RUSTDESK_API_TLS=false because stock MindCore-Desk clients cannot trust a
     // private CA here. Keep that exception explicit: it affects only :21121.
     let apiServerInstance;
     const sslOptions = loadSslCertificates();
-    const useApiTls = shouldUseRustDeskApiTls(sslOptions);
+    const useApiTls = shouldUseMindCore-DeskApiTls(sslOptions);
     if (useApiTls) {
         apiServerInstance = https.createServer(sslOptions, apiApp);
         attachPlainHttpTlsHint(apiServerInstance, config.apiPort);
@@ -954,7 +954,7 @@ function startRustDeskApiServer() {
             console.warn(`WARNING: SSL certs configured but invalid — API running insecure HTTP on :${config.apiPort}`);
         }
         if (sslOptions && String(config.rustdeskApiTls || '').toLowerCase() === 'false') {
-            console.warn(`WARNING: RUSTDESK_API_TLS=false — RustDesk Client API is HTTP on :${config.apiPort}. Use only behind a trusted network/VPN or with a low-privilege account.`);
+            console.warn(`WARNING: RUSTDESK_API_TLS=false — MindCore-Desk Client API is HTTP on :${config.apiPort}. Use only behind a trusted network/VPN or with a low-privilege account.`);
         }
         apiServerInstance = http.createServer(apiApp);
     }
@@ -965,13 +965,13 @@ function startRustDeskApiServer() {
             console.error(`  ║   Hint: Check if hbbs uses the same port, or`.padEnd(53) + '║');
             console.error(`  ║   set API_PORT env var (default: 21121)`.padEnd(53) + '║');
             console.log('  ║                                                  ║');
-            console.error(`WARNING: RustDesk Client API could not start on port ${config.apiPort}`);
+            console.error(`WARNING: MindCore-Desk Client API could not start on port ${config.apiPort}`);
             console.error('Likely cause: hbbs API is on the same port. Client API default is 21121.');
             console.error('The admin panel continues to run normally on port ' + config.port);
             return; // Don't crash — let the panel continue running
         }
         if (err.code === 'EACCES') {
-            console.error(`WARNING: RustDesk Client API could not bind port ${config.apiPort} (permission denied)`);
+            console.error(`WARNING: MindCore-Desk Client API could not bind port ${config.apiPort} (permission denied)`);
             console.error('Ports below 1024 require root or CAP_NET_BIND_SERVICE — set API_PORT to a high port.');
             return;
         }
@@ -1000,17 +1000,17 @@ function startRustDeskApiServer() {
  */
 function printStartupBanner(protocol, port) {
     const sslStatus = config.httpsEnabled ? '🔒 HTTPS' : '🔓 HTTP';
-    // API port 21121 can use a separate TLS mode for RustDesk client compatibility.
+    // API port 21121 can use a separate TLS mode for MindCore-Desk client compatibility.
     const apiHasCerts = config.sslCertPath && config.sslKeyPath && 
                         fs.existsSync(config.sslCertPath) && fs.existsSync(config.sslKeyPath);
-    const apiProtocol = shouldUseRustDeskApiTls(apiHasCerts ? {} : null) ? 'HTTPS' : 'HTTP';
+    const apiProtocol = shouldUseMindCore-DeskApiTls(apiHasCerts ? {} : null) ? 'HTTPS' : 'HTTP';
     const apiStatus = config.apiEnabled ? `✅ Port ${config.apiPort} (${apiProtocol})` : '❌ Disabled';
     const panelUrl = `${protocol}://${config.host}:${port}`;
-    const goApiUrl = redactUrlForLog(config.betterdeskApiUrl || process.env.BETTERDESK_API_URL || 'http://localhost:21114/api');
+    const goApiUrl = redactUrlForLog(config.mindcore-deskApiUrl || process.env.MINDCORE_DESK_API_URL || 'http://localhost:21114/api');
     console.log('');
     console.log('  ╔══════════════════════════════════════════════════╗');
     console.log('  ║                                                  ║');
-    console.log('  ║   🖥️  BetterDesk Console v' + config.appVersion.padEnd(23) + '  ║');
+    console.log('  ║   🖥️  MindCore-Desk Console v' + config.appVersion.padEnd(23) + '  ║');
     console.log('  ║                                                  ║');
     console.log('  ╠══════════════════════════════════════════════════╣');
     console.log('  ║                                                  ║');
@@ -1039,8 +1039,8 @@ function printStartupBanner(protocol, port) {
     }
 
     if (config.isProduction && config.host === '0.0.0.0' && !config.httpsEnabled) {
-        const betterdeskApi = require('./services/betterdeskApi');
-        betterdeskApi.getEnrollmentMode().then((result) => {
+        const mindcore-deskApi = require('./services/mindcore-deskApi');
+        mindcore-deskApi.getEnrollmentMode().then((result) => {
             const mode = (result && result.data && (result.data.mode || result.data)) || 'open';
             if (String(mode).toLowerCase() === 'open') {
                 console.log('  ⛔ ERROR [SECURITY]: Production panel on 0.0.0.0 without HTTPS and enrollment=open.');
@@ -1075,7 +1075,7 @@ function printStartupBanner(protocol, port) {
         console.log('');
     }
 
-    // H-04 (audit 2026-04-10): unconditional banner when the RustDesk client
+    // H-04 (audit 2026-04-10): unconditional banner when the MindCore-Desk client
     // API TOTP bypass is enabled, regardless of acknowledgement — the bypass
     // weakens 2FA on the WAN-facing :21121 endpoint and operators MUST be
     // aware of it on every restart.
@@ -1083,11 +1083,11 @@ function printStartupBanner(protocol, port) {
         if (!config.rustdeskApiDisableTotpAck) {
             console.log('  ⛔  ERROR  [SECURITY]: RUSTDESK_API_DISABLE_TOTP=true but ACK flag is missing.');
             console.log('     The bypass is IGNORED. Set RUSTDESK_API_DISABLE_TOTP_ACKNOWLEDGED=true');
-            console.log('     to confirm you accept disabling 2FA on the RustDesk client login.');
+            console.log('     to confirm you accept disabling 2FA on the MindCore-Desk client login.');
             console.log('');
         } else {
-            console.log('  ⚠️  WARNING [SECURITY]: TOTP is DISABLED on the RustDesk client API (:21121).');
-            console.log('     RustDesk desktop clients can log in with username+password only.');
+            console.log('  ⚠️  WARNING [SECURITY]: TOTP is DISABLED on the MindCore-Desk client API (:21121).');
+            console.log('     MindCore-Desk desktop clients can log in with username+password only.');
             console.log('     The web panel still enforces 2FA independently.');
             console.log('');
         }

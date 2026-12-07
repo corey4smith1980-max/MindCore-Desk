@@ -57,7 +57,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-  base: '/plainapp-web/',
+  base: '/mindcore-desk-web/',
   css: {
     preprocessorOptions: {
       scss: {

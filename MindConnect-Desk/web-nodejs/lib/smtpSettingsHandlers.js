@@ -62,7 +62,7 @@ async function putSmtpSettings(req, res) {
             secure: !!secure,
             user: user || '',
             pass: resolvedPass,
-            from: from || 'betterdesk@localhost',
+            from: from || 'mindcore-desk@localhost',
             alert_email: alert_email ? String(alert_email).trim() : '',
             tlsVerify: tlsVerify !== undefined ? !!tlsVerify : undefined,
         };

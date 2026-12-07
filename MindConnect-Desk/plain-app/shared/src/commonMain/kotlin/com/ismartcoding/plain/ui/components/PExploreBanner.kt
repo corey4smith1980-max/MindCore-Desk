@@ -21,7 +21,7 @@ fun PExploreBanner(
         tag = stringResource(Res.string.official),
         title = stringResource(Res.string.official_website_title),
         description = stringResource(Res.string.official_website_desc),
-        buttonText = "plainapp.app",
+        buttonText = "mindcore-desk.app",
         onClick = onClick,
         tagIcon = UiRes.drawable.ui_drawable_link,
         buttonIcon = UiRes.drawable.ui_drawable_square_arrow_out_up_right,

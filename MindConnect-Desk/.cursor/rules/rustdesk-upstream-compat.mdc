@@ -1,4 +1,4 @@
-# RustDesk upstream compatibility reviews
+# MindCore-Desk upstream compatibility reviews
 
 When a GitHub Issue is labeled **`Next Updates`** + **`compatibility`**, or its body contains `rustdesk-upstream-watch:`:
 

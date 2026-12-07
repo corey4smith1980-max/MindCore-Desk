@@ -1,17 +1,17 @@
-# Commercialization — desktop client / stock RustDesk
+# Commercialization — desktop client / stock MindCore-Desk
 
-Billable sessions are created on the **BetterDesk server** for every connection that
+Billable sessions are created on the **MindCore-Desk server** for every connection that
 uses this server’s signal/relay (`PrepareRelay` → `ActivateRelay` → `EndRelay`),
 regardless of client SKU.
 
-## Stock RustDesk
+## Stock MindCore-Desk
 
 - No in-client work-report UI.
 - When `BILLING_REQUIRE_WORK_REPORT` is enabled, ended sessions stay
   `pending_report` until an operator completes the report in
   **Commercialization → Sessions → Complete report**.
 
-## BetterDesk-Client (Flutter / UNITRONIX/BetterDesk-Client)
+## MindCore-Desk-Client (Flutter / UNITRONIX/MindCore-Desk-Client)
 
 Target UX (same model as Web Remote):
 
@@ -20,7 +20,7 @@ Target UX (same model as Web Remote):
 3. If the app closes without submit: leave the same `billing_sessions` row as
    `pending_report` (no duplicate). Operator finishes it in the panel Sessions tab.
 
-### Panel / API hooks (already on BetterDesk server)
+### Panel / API hooks (already on MindCore-Desk server)
 
 | Method | Path | Purpose |
 |--------|------|---------|
@@ -29,4 +29,4 @@ Target UX (same model as Web Remote):
 | POST | `/api/billing/sessions/{id}/report` | `{ summary, category?, ticket_ref? }` |
 
 Client builds should call these with the operator token used for Client API auth.
-Implementation lives in the BetterDesk-Client repository (not this monorepo).
+Implementation lives in the MindCore-Desk-Client repository (not this monorepo).

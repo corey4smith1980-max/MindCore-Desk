@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/auth"
 )
 
 func (g *Gateway) handleControlWS(w http.ResponseWriter, r *http.Request) {

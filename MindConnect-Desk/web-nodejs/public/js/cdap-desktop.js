@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — CDAP Remote Desktop Widget
+ * MindCore-Desk Console — CDAP Remote Desktop Widget
  * Provides interactive remote desktop access to CDAP devices via WebSocket.
  * Renders screen frames on canvas and relays mouse/keyboard input.
  * Supports: clipboard sync, custom cursors, quality reporting, codec
@@ -18,7 +18,7 @@
         return div.innerHTML;
     }
 
-    // ── Mouse encoding (matching RustDesk mask format) ───────────────────
+    // ── Mouse encoding (matching MindCore-Desk mask format) ───────────────────
 
     const MOUSE_TYPE_DOWN  = 1;
     const MOUSE_TYPE_UP    = 2;
@@ -1077,7 +1077,7 @@
         if (session.overlay) {
             session.overlay.classList.remove('hidden');
             session.overlay.querySelector('span:last-child').textContent =
-                window.BetterDesk?.t?.('cdap.disconnected') || 'Disconnected';
+                window.MindCore-Desk?.t?.('cdap.disconnected') || 'Disconnected';
         }
         // Reset cursor
         if (session.canvas) session.canvas.style.cursor = 'default';

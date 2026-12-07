@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Desktop Login Screen (Phase 46)
+ * MindCore-Desk Console — Desktop Login Screen (Phase 46)
  * Windows 11-style full-screen login with lock screen, TOTP 2FA, and multi-user selector.
  */
 
@@ -35,7 +35,7 @@
             }
         } catch (_) { /* ignore */ }
 
-        if (!expired && window.BetterDesk && window.BetterDesk.sessionExpired) {
+        if (!expired && window.MindCore-Desk && window.MindCore-Desk.sessionExpired) {
             expired = true;
         }
         if (!expired) return;
@@ -165,7 +165,7 @@
 
         if (!form) return;
 
-        var csrfToken = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        var csrfToken = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
         // Password toggle
         if (passwordToggle && passwordInput) {
@@ -289,7 +289,7 @@
 
         if (!form) return;
 
-        var csrfToken = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        var csrfToken = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
         // Digit input navigation + auto-submit on 6th digit
         var digits = form.querySelectorAll('.dl-totp-digit');
@@ -397,7 +397,7 @@
     function renderUserChips(users) {
         var container = document.getElementById('dl-users');
         if (!container) return;
-        var list = users || (window.BetterDesk && window.BetterDesk.users) || [];
+        var list = users || (window.MindCore-Desk && window.MindCore-Desk.users) || [];
         if (!list.length) {
             container.innerHTML = '';
             return;
@@ -478,9 +478,9 @@
     // ============ Helpers ============
 
     function _t(key) {
-        if (window.BetterDesk && window.BetterDesk.translations) {
+        if (window.MindCore-Desk && window.MindCore-Desk.translations) {
             var keys = key.split('.');
-            var val = window.BetterDesk.translations;
+            var val = window.MindCore-Desk.translations;
             for (var i = 0; i < keys.length; i++) {
                 if (val && typeof val === 'object') val = val[keys[i]];
                 else return key;

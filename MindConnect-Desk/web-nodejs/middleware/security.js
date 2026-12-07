@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Security Middleware
+ * MindCore-Desk Console - Security Middleware
  * Configures Helmet and custom security headers
  */
 

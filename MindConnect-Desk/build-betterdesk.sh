@@ -1,16 +1,16 @@
 #!/bin/bash
 # =============================================================================
-# BetterDesk Server - Interactive Build Script
+# MindCore-Desk Server - Interactive Build Script
 # =============================================================================
-# This script automates building BetterDesk enhanced binaries from source.
-# It handles downloading RustDesk sources, applying BetterDesk modifications,
+# This script automates building MindCore-Desk enhanced binaries from source.
+# It handles downloading MindCore-Desk sources, applying MindCore-Desk modifications,
 # and compiling the final binaries.
 #
 # Usage:
-#   ./build-betterdesk.sh              # Interactive mode
-#   ./build-betterdesk.sh --auto       # Non-interactive (use defaults)
-#   ./build-betterdesk.sh --clean      # Clean build directory
-#   ./build-betterdesk.sh --help       # Show help
+#   ./build-mindcore-desk.sh              # Interactive mode
+#   ./build-mindcore-desk.sh --auto       # Non-interactive (use defaults)
+#   ./build-mindcore-desk.sh --clean      # Clean build directory
+#   ./build-mindcore-desk.sh --help       # Show help
 #
 # Requirements:
 #   - Rust toolchain (rustup)
@@ -28,7 +28,7 @@ BUILD_DIR="$SCRIPT_DIR/build"
 PATCHES_DIR="$SCRIPT_DIR/hbbs-patch-v2/src"
 OUTPUT_DIR="$SCRIPT_DIR/hbbs-patch-v2"
 
-# Default RustDesk version (tag-based)
+# Default MindCore-Desk version (tag-based)
 DEFAULT_RUSTDESK_VERSION="1.1.14"
 RUSTDESK_REPO="https://github.com/rustdesk/rustdesk-server.git"
 
@@ -66,14 +66,14 @@ print_info() { echo -e "${BLUE}ℹ${NC} $1"; }
 print_step() { echo -e "${CYAN}→${NC} $1"; }
 
 show_help() {
-    echo "BetterDesk Server - Build Script"
+    echo "MindCore-Desk Server - Build Script"
     echo ""
     echo "Usage: $0 [OPTIONS]"
     echo ""
     echo "Options:"
     echo "  --auto          Non-interactive mode (use default settings)"
     echo "  --clean         Clean build directory and exit"
-    echo "  --version VER   Specify RustDesk version (default: $DEFAULT_RUSTDESK_VERSION)"
+    echo "  --version VER   Specify MindCore-Desk version (default: $DEFAULT_RUSTDESK_VERSION)"
     echo "  --platform PLT  Target platform: linux-x64, linux-arm64, windows-x64"
     echo "  --help          Show this help message"
     echo ""
@@ -170,8 +170,8 @@ check_dependencies() {
 interactive_config() {
     print_header "Build Configuration"
     
-    # Select RustDesk version
-    echo -e "${BOLD}Available RustDesk versions:${NC}"
+    # Select MindCore-Desk version
+    echo -e "${BOLD}Available MindCore-Desk versions:${NC}"
     echo "  1) 1.1.14 (stable, recommended)"
     echo "  2) 1.1.13 (older stable)"
     echo "  3) Custom (enter version)"
@@ -191,7 +191,7 @@ interactive_config() {
         esac
     fi
     
-    print_success "Selected RustDesk version: $RUSTDESK_VERSION"
+    print_success "Selected MindCore-Desk version: $RUSTDESK_VERSION"
     echo ""
     
     # Select target platform
@@ -219,7 +219,7 @@ interactive_config() {
     # Confirm
     if [ "$AUTO_MODE" = false ]; then
         echo -e "${BOLD}Build Summary:${NC}"
-        echo "  RustDesk Version: $RUSTDESK_VERSION"
+        echo "  MindCore-Desk Version: $RUSTDESK_VERSION"
         echo "  Target Platform:  $TARGET_PLATFORM"
         echo "  Build Directory:  $BUILD_DIR"
         echo "  Output Directory: $OUTPUT_DIR"
@@ -233,11 +233,11 @@ interactive_config() {
 }
 
 # =============================================================================
-# Download RustDesk Sources
+# Download MindCore-Desk Sources
 # =============================================================================
 
 download_rustdesk() {
-    print_header "Downloading RustDesk Server Sources"
+    print_header "Downloading MindCore-Desk Server Sources"
     
     local source_dir="$BUILD_DIR/rustdesk-server-$RUSTDESK_VERSION"
     
@@ -269,15 +269,15 @@ download_rustdesk() {
     print_step "Initializing submodules..."
     git submodule update --init --recursive
     
-    print_success "RustDesk sources downloaded successfully"
+    print_success "MindCore-Desk sources downloaded successfully"
 }
 
 # =============================================================================
-# Apply BetterDesk Modifications
+# Apply MindCore-Desk Modifications
 # =============================================================================
 
 apply_modifications() {
-    print_header "Applying BetterDesk Modifications"
+    print_header "Applying MindCore-Desk Modifications"
     
     local source_dir="$BUILD_DIR/rustdesk-server-$RUSTDESK_VERSION"
     
@@ -299,7 +299,7 @@ apply_modifications() {
         "rendezvous_server_core.rs"
     )
     
-    print_step "Copying BetterDesk modifications..."
+    print_step "Copying MindCore-Desk modifications..."
     
     for file in "${patch_files[@]}"; do
         if [ -f "$PATCHES_DIR/$file" ]; then
@@ -324,7 +324,7 @@ apply_modifications() {
     done
     
     # Update Cargo.toml to include new dependencies
-    print_step "Updating Cargo.toml with BetterDesk dependencies..."
+    print_step "Updating Cargo.toml with MindCore-Desk dependencies..."
     
     # Check if we need to add axum dependency
     if ! grep -q "axum" Cargo.toml; then
@@ -332,7 +332,7 @@ apply_modifications() {
         
         # Add dependencies before [features] or at end of [dependencies]
         sed -i '/^\[dependencies\]/a \
-# BetterDesk HTTP API dependencies\
+# MindCore-Desk HTTP API dependencies\
 axum = { version = "0.5", features = ["ws"] }\
 chrono = { version = "0.4", features = ["serde"] }' Cargo.toml
         
@@ -341,7 +341,7 @@ chrono = { version = "0.4", features = ["serde"] }' Cargo.toml
         print_info "Cargo.toml already has required dependencies"
     fi
     
-    print_success "BetterDesk modifications applied successfully"
+    print_success "MindCore-Desk modifications applied successfully"
 }
 
 # =============================================================================
@@ -349,7 +349,7 @@ chrono = { version = "0.4", features = ["serde"] }' Cargo.toml
 # =============================================================================
 
 build_binaries() {
-    print_header "Building BetterDesk Binaries"
+    print_header "Building MindCore-Desk Binaries"
     
     local source_dir="$BUILD_DIR/rustdesk-server-$RUSTDESK_VERSION"
     cd "$source_dir"
@@ -428,11 +428,11 @@ generate_checksums() {
     local date_now=$(date +"%Y-%m-%d %H:%M:%S")
     
     cat > "$checksums_file" << EOF
-# BetterDesk Server - Binary Checksums
+# MindCore-Desk Server - Binary Checksums
 
 Generated: $date_now
-RustDesk Base Version: $RUSTDESK_VERSION
-BetterDesk Version: 2.0.0
+MindCore-Desk Base Version: $RUSTDESK_VERSION
+MindCore-Desk Version: 2.0.0
 
 ## SHA256 Checksums
 
@@ -511,8 +511,8 @@ main() {
     # Banner
     echo ""
     echo -e "${CYAN}╔══════════════════════════════════════════════════════════╗${NC}"
-    echo -e "${CYAN}║${NC}     ${BOLD}BetterDesk Server - Build from Source${NC}               ${CYAN}║${NC}"
-    echo -e "${CYAN}║${NC}     Enhanced RustDesk with HTTP API & Management       ${CYAN}║${NC}"
+    echo -e "${CYAN}║${NC}     ${BOLD}MindCore-Desk Server - Build from Source${NC}               ${CYAN}║${NC}"
+    echo -e "${CYAN}║${NC}     Enhanced MindCore-Desk with HTTP API & Management       ${CYAN}║${NC}"
     echo -e "${CYAN}╚══════════════════════════════════════════════════════════╝${NC}"
     echo ""
     
@@ -527,7 +527,7 @@ main() {
     # Final message
     print_header "Build Complete!"
     
-    echo -e "${GREEN}BetterDesk binaries have been built successfully!${NC}"
+    echo -e "${GREEN}MindCore-Desk binaries have been built successfully!${NC}"
     echo ""
     echo "Output location: $OUTPUT_DIR"
     echo ""

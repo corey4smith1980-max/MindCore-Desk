@@ -156,7 +156,7 @@ fun HomePage(
                     }
                     VerticalSpace(16.dp)
                     PCard(modifier = Modifier.padding(horizontal = PlainTheme.PAGE_HORIZONTAL_MARGIN)) {
-                        PlainAppServiceSection(
+                        MindCore-DeskServiceSection(
                             supportsBackgroundService = supportsBackgroundService,
                             errorMessage = httpServerError.ifEmpty { httpServerResourcesError }.ifEmpty { foregroundServiceError },
                             onRetry = if (httpServerError.isNotEmpty() || httpServerResourcesError.isNotEmpty()) {

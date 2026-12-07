@@ -24,7 +24,7 @@ async function ensureFolderMirrorGroup(db, folder) {
     const payload = {
         guid,
         name: folder.name,
-        note: 'BetterDesk folder access scope',
+        note: 'MindCore-Desk folder access scope',
         source_type: 'manual',
         tag_filter: ''
     };

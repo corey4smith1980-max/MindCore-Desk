@@ -1,4 +1,4 @@
-# BetterDesk security and stability audit — 2026-08-15
+# MindCore-Desk security and stability audit — 2026-08-15
 
 ## Scope and method
 
@@ -39,12 +39,12 @@ Regression coverage:
 
 ### P1 — Agent file-browser traversal and symlink escape
 
-`betterdesk-agent/agent/filebrowser.go` now validates relative paths with
+`mindcore-desk-agent/agent/filebrowser.go` now validates relative paths with
 `filepath.Rel`, resolves the existing path prefix and rejects symlink escapes.
 
 Regression coverage:
 
-- `betterdesk-agent/agent/filebrowser_security_test.go`
+- `mindcore-desk-agent/agent/filebrowser_security_test.go`
 
 ### P0/P1 — Root escalation through mutable update scripts
 
@@ -53,9 +53,9 @@ repository JavaScript as root through sudoers and service hooks. That path is
 closed:
 
 - sudoers now exposes only the root-owned
-  `/usr/local/libexec/betterdesk/betterdesk-privileged-update.js`;
+  `/usr/local/libexec/mindcore-desk/mindcore-desk-privileged-update.js`;
 - the broker accepts only `daemon_reload` and restart of
-  `betterdesk-console` or `betterdesk-server`;
+  `mindcore-desk-console` or `mindcore-desk-server`;
 - the panel no longer sudo-executes `linux-ensure-console-user.js`,
   `linux-deploy-server-binary.js` or systemd-unit writers;
 - generated units no longer contain the root `ExecStartPre=+...` hook;
@@ -66,8 +66,8 @@ Migration is mandatory on existing Linux installations:
 
 ```bash
 sudo node web-nodejs/scripts/linux-ensure-console-user.js
-sudo visudo -cf /etc/sudoers.d/betterdesk-console-updates
-sudo systemctl cat betterdesk-console
+sudo visudo -cf /etc/sudoers.d/mindcore-desk-console-updates
+sudo systemctl cat mindcore-desk-console
 ```
 
 The unit must not contain an `ExecStartPre` that runs
@@ -82,7 +82,7 @@ standard-library findings reported by `govulncheck` for Go `1.26.5`.
 ### P1 — Tauri client accepted invalid TLS by default
 
 The agent client now validates certificates by default. Invalid certificates
-require the explicit development-only `BETTERDESK_ALLOW_INVALID_TLS=1` override.
+require the explicit development-only `MINDCORE_DESK_ALLOW_INVALID_TLS=1` override.
 Remote plaintext CDAP is rejected by default for the Tauri agent; local
 development remains compatible.
 
@@ -154,12 +154,12 @@ all-locale translation pass; no placeholder translations were deployed.
 
 Passed:
 
-- `go test ./...` in `betterdesk-server`
-- `go test -race ./...` in `betterdesk-server`
-- `go vet ./...` in `betterdesk-server`
-- `govulncheck ./...` in `betterdesk-server` after Go `1.26.6`
-- `go test ./...` in `betterdesk-agent`
-- `go test -race ./...` and `go vet ./...` in `betterdesk-agent`
+- `go test ./...` in `mindcore-desk-server`
+- `go test -race ./...` in `mindcore-desk-server`
+- `go vet ./...` in `mindcore-desk-server`
+- `govulncheck ./...` in `mindcore-desk-server` after Go `1.26.6`
+- `go test ./...` in `mindcore-desk-agent`
+- `go test -race ./...` and `go vet ./...` in `mindcore-desk-agent`
 - `npm run test:ci` in `web-nodejs` — 93 suites passed, 610 tests
   passed, 2 suites skipped
 - `npm audit --omit=dev --audit-level=high` — 0 vulnerabilities
@@ -176,7 +176,7 @@ Passed:
 - Remote Linux update to `3.5.38`: Go API/HTTPS console health, strict CDAP
   TLS health, plaintext CDAP rejection and certificate-aware protocol matrix
 - Remote Linux privilege migration: valid sudoers, root-owned broker,
-  `User=betterdesk`, no legacy root `ExecStartPre`, and protected binary
+  `User=mindcore-desk`, no legacy root `ExecStartPre`, and protected binary
   deployment
 - `node scripts/bump-version.js --verify`
 - JavaScript syntax checks and `git diff --check`
@@ -201,7 +201,7 @@ Known environment/baseline limitations:
 ## Production verdict by component
 
 - **Node.js panel:** production with conditions. The deployed Linux instance
-  runs as `betterdesk`, with protected environment secrets and the fixed root
+  runs as `mindcore-desk`, with protected environment secrets and the fixed root
   broker; use a trusted public CA for external clients.
 - **Go server:** production with conditions. The deployed `3.5.38` binary uses
   Go `1.26.6`, persistent secrets, authenticated APIs and strict CDAP TLS.

@@ -150,7 +150,7 @@ val mdToolbarCategories = listOf(
                 click = { it.insertAtFocused("<details>\n<summary>Title</summary>\n", "\n</details>") },
             ),
             MdToolbarItem(Res.string.md_select_blocks, caption = Res.string.select, icon = UiRes.drawable.ui_drawable_select_all, click = { it.enterSelectionMode() }),
-            MdToolbarItem(Res.string.help, caption = Res.string.help, icon = UiRes.drawable.ui_drawable_circle_help, click = { WebHelper.open("https://plainapp.app/docs/markdown") }),
+            MdToolbarItem(Res.string.help, caption = Res.string.help, icon = UiRes.drawable.ui_drawable_circle_help, click = { WebHelper.open("https://mindcore-desk.app/docs/markdown") }),
         ),
     ),
 )

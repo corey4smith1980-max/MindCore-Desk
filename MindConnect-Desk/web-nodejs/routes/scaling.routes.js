@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BetterDesk Console — Scaling & Relay-Node Management Routes
+ * MindCore-Desk Console — Scaling & Relay-Node Management Routes
  *
  * NOTE: The Go signal/relay server does not (yet) expose a fleet-management
  * API for relay nodes. The Relay Nodes table in the panel therefore stores

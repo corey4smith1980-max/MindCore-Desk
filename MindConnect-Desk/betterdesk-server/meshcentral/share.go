@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/audit"
 )
 
 // MeshShareGrant is a time-limited guest desktop link for a mesh agent peer.

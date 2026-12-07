@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Agents info + legacy Support Generator APIs
+ * MindCore-Desk Console — Agents info + legacy Support Generator APIs
  *
  * Provides:
  *   - Agents info page (/agents); /generator redirects here
@@ -26,12 +26,12 @@ const config = require('../config/config');
 const brandingService = require('../services/brandingService');
 const clientConfigHost = require('../services/clientConfigHost');
 const installerBuilder = require('../services/installerBuilder');
-const { PRODUCT_TYPES, normalizeProductType, isBetterDeskSupportBundle } = require('../lib/generatorBuildTypes');
+const { PRODUCT_TYPES, normalizeProductType, isMindCore-DeskSupportBundle } = require('../lib/generatorBuildTypes');
 const { resolveConfinedMulterPath } = require('../lib/multerCleanup');
-// Default is download-only (signed BetterDesk-Client GitHub releases).
-// Set BETTERDESK_CLIENT_GENERATOR_MODE=embedded only for maintainer local builds.
+// Default is download-only (signed MindCore-Desk-Client GitHub releases).
+// Set MINDCORE_DESK_CLIENT_GENERATOR_MODE=embedded only for maintainer local builds.
 const EMBEDDED_MODE = String(
-    process.env.BETTERDESK_CLIENT_GENERATOR_MODE || 'download'
+    process.env.MINDCORE_DESK_CLIENT_GENERATOR_MODE || 'download'
 ).trim().toLowerCase() === 'embedded';
 const moduleUpload = multer({
     storage: multer.diskStorage({
@@ -72,7 +72,7 @@ function serializeBundle(row) {
         branding:        publicBrandingView(parseBranding(row.branding)),
         branding_hash:   row.branding_hash,
         revoked:         !!row.revoked,
-        legacy:          !isBetterDeskSupportBundle(row),
+        legacy:          !isMindCore-DeskSupportBundle(row),
         download_count:  Number(row.download_count || 0),
         created_at:      row.created_at,
         updated_at:      row.updated_at,
@@ -93,7 +93,7 @@ function generatorReady() {
 
 function generatorNotReadyError() {
     return EMBEDDED_MODE
-        ? 'betterdesk_client_builder_not_ready'
+        ? 'mindcore-desk_client_builder_not_ready'
         : 'module_not_ready';
 }
 
@@ -103,7 +103,7 @@ function generatorBuildErrorKey(code) {
         unsupported_platform: 'unsupported_platform',
         local_builder_no_supported_targets: 'no_supported_targets',
         local_builder_toolchain_missing: 'toolchain_missing',
-        betterdesk_client_builder_not_ready: 'validation_failed',
+        mindcore-desk_client_builder_not_ready: 'validation_failed',
         support_generator_module_not_ready: 'validation_failed',
     };
     return keys[code] ? `generator.errors.${keys[code]}` : 'errors.bad_request';
@@ -183,7 +183,7 @@ async function resolveBundleSlug({ preferred, name, fallbackId, excludeBundleId 
 }
 
 /**
- * Prepare the signed server profile for BetterDesk Support embedded builds.
+ * Prepare the signed server profile for MindCore-Desk Support embedded builds.
  * Branding colors/logos are not embedded in the binary — Client Branding API
  * supplies runtime appearance.
  */
@@ -209,13 +209,13 @@ async function finalizeSupportBranding(input) {
     branding.use_https = useHttps;
     branding.public_key = pubKey;
     branding.server_key = pubKey;
-    branding.app_name = String(branding.app_name || branding.company_name || 'BetterDesk Support Agent').trim()
-        || 'BetterDesk Support Agent';
+    branding.app_name = String(branding.app_name || branding.company_name || 'MindCore-Desk Support Agent').trim()
+        || 'MindCore-Desk Support Agent';
     branding.company_name = String(branding.company_name || branding.app_name).trim();
     branding.product_name = branding.app_name;
     branding.disable_settings = branding.disable_settings !== false;
-    branding.sku = 'betterdesk-support';
-    branding.generator_kind = 'betterdesk-support';
+    branding.sku = 'mindcore-desk-support';
+    branding.generator_kind = 'mindcore-desk-support';
     branding.generator_version = 2;
     branding.server = {
         address: omitPort ? `${scheme}://${host}` : `${scheme}://${host}:${apiPort}`,
@@ -316,7 +316,7 @@ function isPublicAndroidArtifact(name) {
 }
 
 function isPublicWindowsArtifact(name) {
-    return /^(betterdesk|MindCore-Desk)-[A-Za-z0-9._+-]+\.(exe|msi)$/i.test(name);
+    return /^(mindcore-desk|MindCore-Desk)-[A-Za-z0-9._+-]+\.(exe|msi)$/i.test(name);
 }
 
 function hostedDownloadsDir() {
@@ -341,7 +341,7 @@ router.get('/downloads/:filename', (req, res, next) => {
     const oneclick = installerBuilder.hostedOneclick();
     const expected = oneclick && oneclick.filename
         ? oneclick.filename
-        : 'betterdesk-1.5.0-x86_64-oneclick.exe';
+        : 'mindcore-desk-1.5.0-x86_64-oneclick.exe';
     if (requested === expected) {
         if (!oneclick || !oneclick.available || !oneclick.path) {
             return res.status(404).json({
@@ -591,7 +591,7 @@ router.get('/api/generator/bundles', requireAuth, requireAdmin, async (req, res)
         const rows = await db.listAgentBundles({ includeRevoked });
         const filtered = includeLegacy
             ? rows
-            : (rows || []).filter(isBetterDeskSupportBundle);
+            : (rows || []).filter(isMindCore-DeskSupportBundle);
         res.json({ success: true, data: { bundles: filtered.map(serializeBundle) } });
     } catch (err) {
         console.error('[generator] list bundles error:', err);
@@ -623,7 +623,7 @@ router.get('/api/generator/defaults', requireAuth, requireAdmin, async (req, res
             use_https: conn.defaultUseHttps(),
             api_port: conn.defaultApiPort(),
             public_key: (await keyService.resolvePublicKey()) || '',
-            app_name: 'BetterDesk Support Agent',
+            app_name: 'MindCore-Desk Support Agent',
         },
     });
 });
@@ -639,7 +639,7 @@ router.post('/api/generator/bundles', requireAuth, requireAdmin, async (req, res
         if (!name) {
             return res.status(400).json({ success: false, error: req.t('generator.errors.name_required') });
         }
-        const productType = PRODUCT_TYPES.BETTERDESK_SUPPORT;
+        const productType = PRODUCT_TYPES.MINDCORE_DESK_SUPPORT;
         const { valid, errors, normalized: base } = bundleService.validateBranding(req.body.branding || {});
         if (!valid) {
             return res.status(400).json({ success: false, error: req.t('generator.errors.validation_failed'), errors, details: errors });

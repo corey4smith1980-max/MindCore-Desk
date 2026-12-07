@@ -1,6 +1,6 @@
 # Chat E2E encryption
 
-Panel chat can encrypt messages so the BetterDesk server only relays ciphertext. Peers derive keys with ECDH; payloads use AES-256-GCM.
+Panel chat can encrypt messages so the MindCore-Desk server only relays ciphertext. Peers derive keys with ECDH; payloads use AES-256-GCM.
 
 **For operators:** enable chat in the console / client features you already use; open firewall paths your deployment needs; verify both sides show encrypted chat working. You do not need the crypto details below to run production.
 

@@ -1,11 +1,11 @@
 /**
- * BetterDesk Console - Accessibility Preferences
+ * MindCore-Desk Console - Accessibility Preferences
  */
 
 (function() {
     'use strict';
 
-    const STORAGE_KEY = 'betterdesk_accessibility_v1';
+    const STORAGE_KEY = 'mindcore-desk_accessibility_v1';
     const DEFAULTS = Object.freeze({
         fontScale: 100,
         lineHeight: 1.5,

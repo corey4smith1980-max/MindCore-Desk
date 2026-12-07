@@ -1,5 +1,5 @@
 // Auth handlers implement user authentication, user management,
-// API key management, and TOTP 2FA endpoints for the BetterDesk API.
+// API key management, and TOTP 2FA endpoints for the MindCore-Desk API.
 package api
 
 import (
@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // Context keys for authenticated request metadata.
@@ -466,7 +466,7 @@ func (s *Server) handleAuthMe(w http.ResponseWriter, r *http.Request) {
 // handleListUsers returns all users without sensitive fields.
 // GET /api/users
 func (s *Server) handleListUsers(w http.ResponseWriter, r *http.Request) {
-	// Detect RustDesk client group model request: sends ?accessible&status=1
+	// Detect MindCore-Desk client group model request: sends ?accessible&status=1
 	// and expects {total,data} envelope with UserPayload format.
 	if r.URL.Query().Has("accessible") || r.URL.Query().Has("pageSize") {
 		s.handleClientUsersList(w, r)
@@ -508,7 +508,7 @@ func (s *Server) handleListUsers(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleClientUsersList returns users in the {total,data} envelope format
-// expected by the RustDesk Flutter client's group model (UserPayload format).
+// expected by the MindCore-Desk Flutter client's group model (UserPayload format).
 //
 // Issue #138 (2.3): Only return users that have at least one device assigned
 // (peer.User matches username). Users without devices create misleading sidebar
@@ -535,7 +535,7 @@ func (s *Server) handleClientUsersList(w http.ResponseWriter, r *http.Request) {
 	result := make([]map[string]any, 0, len(users))
 	for _, u := range users {
 		// Skip users that have no devices assigned — they create empty
-		// sidebar entries in the RustDesk client (Issue #138 point 2.3)
+		// sidebar entries in the MindCore-Desk client (Issue #138 point 2.3)
 		if !usersWithDevices[u.Username] {
 			continue
 		}
@@ -563,19 +563,19 @@ func (s *Server) handleClientUsersList(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleUsersWithClientFallback detects RustDesk client requests (with
+// handleUsersWithClientFallback detects MindCore-Desk client requests (with
 // ?accessible or ?pageSize) and returns the current user without requiring
 // user.view permission. This prevents the client's group pull from failing
 // for operator users. Admin panel requests fall through to the full
 // permission-protected list handler.
 // Issue #138: _getUsers() failure causes _getPeers() to never run.
 func (s *Server) handleUsersWithClientFallback(w http.ResponseWriter, r *http.Request) {
-	// RustDesk client sends ?accessible=&status=1&pageSize=100
+	// MindCore-Desk client sends ?accessible=&status=1&pageSize=100
 	if r.URL.Query().Has("accessible") || r.URL.Query().Has("pageSize") {
 		username := getUsernameFromCtx(r)
 		role := getRoleFromCtx(r)
 
-		// Pro accounts activate RustDesk PRO only — no device inventory sidebar.
+		// Pro accounts activate MindCore-Desk PRO only — no device inventory sidebar.
 		if auth.IsProRole(role) {
 			writeJSON(w, http.StatusOK, map[string]any{
 				"total": 0,
@@ -937,7 +937,7 @@ func (s *Server) handleSetupTOTP(w http.ResponseWriter, r *http.Request) {
 
 	writeJSON(w, http.StatusOK, map[string]any{
 		"secret": secret,
-		"uri":    auth.TOTPUri(secret, "BetterDesk", user.Username),
+		"uri":    auth.TOTPUri(secret, "MindCore-Desk", user.Username),
 	})
 }
 
@@ -1191,7 +1191,7 @@ func (s *Server) authenticateRequest(r *http.Request) (username, role string, ok
 		return claim.Subject, role, true
 	}
 
-	// 1. Bearer token — opaque client session (RustDesk desktop) or JWT (panel/API)
+	// 1. Bearer token — opaque client session (MindCore-Desk desktop) or JWT (panel/API)
 	if bearer := r.Header.Get("Authorization"); len(bearer) > 7 && strings.EqualFold(bearer[:7], "Bearer ") {
 		token := strings.TrimSpace(bearer[7:])
 		if isOpaqueClientToken(token) {

@@ -4,7 +4,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-printf '%s\n' "Checking local BetterDesk gate prerequisites..."
+printf '%s\n' "Checking local MindCore-Desk gate prerequisites..."
 if command -v node >/dev/null 2>&1; then
     node scripts/local-gate.js --preflight-only
 elif command -v node.exe >/dev/null 2>&1; then

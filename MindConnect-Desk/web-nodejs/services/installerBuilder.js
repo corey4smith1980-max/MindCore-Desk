@@ -1,6 +1,6 @@
 /**
  * Custom Installer Builder — generate unattended install commands and
- * shell scripts that apply a permanent MindCore-Desk / RustDesk server config.
+ * shell scripts that apply a permanent MindCore-Desk / MindCore-Desk server config.
  *
  * This does not compile or code-sign MSI/EXE packages. It references
  * prebuilt artifacts and injects ID / relay / API / key (and an optional
@@ -20,9 +20,9 @@ const DEFAULT_ID_SERVER = '104.207.90.103';
 const DEFAULT_RELAY_SERVER = '104.207.90.103';
 const DEFAULT_API_URL = 'http://104.207.90.103:21121';
 const DEFAULT_SERVER_KEY = 'ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo=';
-const DEFAULT_MSI_NAME = 'betterdesk-1.5.0-x86_64.msi';
-const DEFAULT_EXE_NAME = 'betterdesk-1.5.0-x86_64.exe';
-const DEFAULT_ONECLICK_NAME = 'betterdesk-1.5.0-x86_64-oneclick.exe';
+const DEFAULT_MSI_NAME = 'mindcore-desk-1.5.0-x86_64.msi';
+const DEFAULT_EXE_NAME = 'mindcore-desk-1.5.0-x86_64.exe';
+const DEFAULT_ONECLICK_NAME = 'mindcore-desk-1.5.0-x86_64-oneclick.exe';
 
 const PLATFORMS = ['windows-msi', 'windows-exe', 'linux-shell', 'macos-shell'];
 
@@ -43,7 +43,7 @@ function downloadLinks() {
         || 'https://github.com/corey4smith1980-max/MindConnect-Client/actions';
     const releasesUrl = env('MINDCONNECT_CLIENT_RELEASES_URL')
         || 'https://github.com/corey4smith1980-max/MindConnect-Client/releases';
-    const upstreamReleases = 'https://github.com/UNITRONIX/BetterDesk-Client/releases';
+    const upstreamReleases = 'https://github.com/UNITRONIX/MindCore-Desk-Client/releases';
     return {
         actionsUrl,
         releasesUrl,
@@ -146,7 +146,7 @@ function hostedOneclick() {
 async function getDefaults(req) {
     let endpoints = { host: '', relay: '', api: '' };
     try {
-        endpoints = clientConfigHost.resolveRustDeskEndpoints(req);
+        endpoints = clientConfigHost.resolveMindCore-DeskEndpoints(req);
     } catch (_) {
         // fall through to env / baked defaults
     }
@@ -160,24 +160,24 @@ async function getDefaults(req) {
         idServer: firstNonEmpty(
             endpoints.host,
             env('PUBLIC_SERVER_ID'),
-            env('BETTERDESK_ID_SERVER'),
+            env('MINDCORE_DESK_ID_SERVER'),
             DEFAULT_ID_SERVER
         ),
         relayServer: firstNonEmpty(
             endpoints.relay,
             env('PUBLIC_RELAY_SERVER'),
-            env('BETTERDESK_RELAY_SERVER'),
+            env('MINDCORE_DESK_RELAY_SERVER'),
             DEFAULT_RELAY_SERVER
         ),
         apiUrl: firstNonEmpty(
             endpoints.api,
             env('PUBLIC_API_URL'),
-            env('BETTERDESK_API_URL'),
+            env('MINDCORE_DESK_API_URL'),
             DEFAULT_API_URL
         ),
         serverKey: firstNonEmpty(
             env('PUBLIC_SERVER_KEY'),
-            env('BETTERDESK_SERVER_KEY'),
+            env('MINDCORE_DESK_SERVER_KEY'),
             pubKey,
             DEFAULT_SERVER_KEY
         ),
@@ -224,7 +224,7 @@ function validateInput(body = {}) {
         err.code = 'fields_required';
         throw err;
     }
-    if (serverKey && !keyService.isValidRustDeskPublicKey(serverKey)) {
+    if (serverKey && !keyService.isValidMindCore-DeskPublicKey(serverKey)) {
         const err = new Error('invalid_server_key');
         err.code = 'invalid_server_key';
         throw err;
@@ -264,11 +264,11 @@ function unixInstallScript(opts, osName) {
     const links = downloadLinks();
     const packageUrl = osName === 'macos' ? links.macosPackageUrl : links.linuxPackageUrl;
     const confRust = osName === 'macos'
-        ? '$HOME/Library/Preferences/RustDesk/RustDesk2.toml'
-        : '${HOME}/.config/rustdesk/RustDesk2.toml';
+        ? '$HOME/Library/Preferences/MindCore-Desk/MindCore-Desk2.toml'
+        : '${HOME}/.config/rustdesk/MindCore-Desk2.toml';
     const confBetter = osName === 'macos'
-        ? '$HOME/Library/Preferences/BetterDesk/BetterDesk2.toml'
-        : '${HOME}/.config/betterdesk/BetterDesk2.toml';
+        ? '$HOME/Library/Preferences/MindCore-Desk/MindCore-Desk2.toml'
+        : '${HOME}/.config/mindcore-desk/MindCore-Desk2.toml';
 
     const passwordBlock = permanentPassword
         ? [
@@ -288,8 +288,8 @@ function unixInstallScript(opts, osName) {
         ].join('\n')
         : [
             'if command -v systemctl >/dev/null 2>&1; then',
-            '  if systemctl list-unit-files --type=service 2>/dev/null | grep -Eq "^(rustdesk|betterdesk)\\.service"; then',
-            '    systemctl enable --now rustdesk.service 2>/dev/null || systemctl enable --now betterdesk.service 2>/dev/null || true',
+            '  if systemctl list-unit-files --type=service 2>/dev/null | grep -Eq "^(rustdesk|mindcore-desk)\\.service"; then',
+            '    systemctl enable --now rustdesk.service 2>/dev/null || systemctl enable --now mindcore-desk.service 2>/dev/null || true',
             '  else',
             '    "$BIN" --service >/dev/null 2>&1 || true',
             '  fi',
@@ -300,14 +300,14 @@ function unixInstallScript(opts, osName) {
 
     const extraBins = osName === 'macos'
         ? [
-            '  /Applications/BetterDesk.app/Contents/MacOS/BetterDesk',
-            '  /Applications/RustDesk.app/Contents/MacOS/RustDesk',
+            '  /Applications/MindCore-Desk.app/Contents/MacOS/MindCore-Desk',
+            '  /Applications/MindCore-Desk.app/Contents/MacOS/MindCore-Desk',
             '  /Applications/MindConnect.app/Contents/MacOS/MindConnect',
         ].join('\n')
         : [
-            '  /usr/bin/betterdesk',
+            '  /usr/bin/mindcore-desk',
             '  /usr/bin/rustdesk',
-            '  /usr/share/betterdesk/betterdesk',
+            '  /usr/share/mindcore-desk/mindcore-desk',
             '  /usr/share/rustdesk/rustdesk',
         ].join('\n');
 
@@ -332,7 +332,7 @@ PACKAGE_HINT=${shellSingleQuote(packageUrl || links.actionsUrl)}
 
 resolve_bin() {
   local c p
-  for c in betterdesk rustdesk mindconnect-desk mindconnect; do
+  for c in mindcore-desk rustdesk mindconnect-desk mindconnect; do
     if command -v "\$c" >/dev/null 2>&1; then
       command -v "\$c"
       return 0
@@ -349,7 +349,7 @@ ${extraBins}; do
 }
 
 if ! BIN=\$(resolve_bin); then
-  echo "No MindCore-Desk / RustDesk binary was found on this system."
+  echo "No MindCore-Desk / MindCore-Desk binary was found on this system."
   echo "Download a prebuilt ${osName} package from:"
   echo "  \$PACKAGE_HINT"
   echo "Install that package, then re-run this script."
@@ -434,14 +434,14 @@ $ErrorActionPreference = 'Stop'
 ${installBlock}
 
 $candidates = @(
-  (Join-Path $env:ProgramFiles 'BetterDesk\\betterdesk.exe'),
-  (Join-Path $env:ProgramFiles 'RustDesk\\rustdesk.exe'),
+  (Join-Path $env:ProgramFiles 'MindCore-Desk\\mindcore-desk.exe'),
+  (Join-Path $env:ProgramFiles 'MindCore-Desk\\rustdesk.exe'),
   (Join-Path $env:ProgramFiles 'MindConnect\\mindconnect.exe')
 )
 $Bin = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $Bin) { throw 'Client binary not found under Program Files after install.' }
 
-# Deploy string = reverse(base64(json of host/relay/api/key)), same as RustDesk --config
+# Deploy string = reverse(base64(json of host/relay/api/key)), same as MindCore-Desk --config
 Start-Process -FilePath $Bin -ArgumentList @('--config', ${powershellSingleQuote(deployString)}) -Wait -NoNewWindow
 ${passwordLine}
 
@@ -452,13 +452,13 @@ Write-Host "Keep this script private if it includes a permanent password."
 
 function build(input) {
     const cfg = validateInput(input);
-    const payload = keyService.buildRustDeskConfigPayload({
+    const payload = keyService.buildMindCore-DeskConfigPayload({
         host: cfg.idServer,
         relay: cfg.relayServer,
         api: cfg.apiUrl,
     }, { publicKey: cfg.serverKey, useHttps: String(cfg.apiUrl).startsWith('https://') });
-    const deployString = keyService.encodeRustDeskCliConfigString(payload);
-    const configUri = keyService.encodeRustDeskConfigUri(payload);
+    const deployString = keyService.encodeMindCore-DeskCliConfigString(payload);
+    const configUri = keyService.encodeMindCore-DeskConfigUri(payload);
     const overrideSettings = buildSupportCustomTxt({
         appName: 'MindConnect Agent',
         host: cfg.idServer,
@@ -485,9 +485,9 @@ function build(input) {
     const msiexecCommand = msiexecParts.join(' ');
 
     const exeInstall = `${links.exeFilename} --silent-install`;
-    const exeConfig = `"%ProgramFiles%\\BetterDesk\\betterdesk.exe" --config ${powershellSingleQuote(deployString)}`
+    const exeConfig = `"%ProgramFiles%\\MindCore-Desk\\mindcore-desk.exe" --config ${powershellSingleQuote(deployString)}`
         + (hasPassword
-            ? `\r\n"%ProgramFiles%\\BetterDesk\\betterdesk.exe" --password ${powershellSingleQuote(cfg.permanentPassword)}`
+            ? `\r\n"%ProgramFiles%\\MindCore-Desk\\mindcore-desk.exe" --password ${powershellSingleQuote(cfg.permanentPassword)}`
             : '');
 
     const script = cfg.platform === 'windows-msi' || cfg.platform === 'windows-exe'
@@ -622,13 +622,13 @@ function windowsCmdScript({
     lines.push(
         '',
         'set "BIN="',
-        'if exist "%ProgramFiles%\\BetterDesk\\betterdesk.exe" set "BIN=%ProgramFiles%\\BetterDesk\\betterdesk.exe"',
-        'if not defined BIN if exist "%ProgramFiles%\\RustDesk\\rustdesk.exe" set "BIN=%ProgramFiles%\\RustDesk\\rustdesk.exe"',
-        'if not defined BIN if exist "%ProgramFiles(x86)%\\BetterDesk\\betterdesk.exe" set "BIN=%ProgramFiles(x86)%\\BetterDesk\\betterdesk.exe"',
-        'if not defined BIN if exist "%ProgramFiles(x86)%\\RustDesk\\rustdesk.exe" set "BIN=%ProgramFiles(x86)%\\RustDesk\\rustdesk.exe"',
+        'if exist "%ProgramFiles%\\MindCore-Desk\\mindcore-desk.exe" set "BIN=%ProgramFiles%\\MindCore-Desk\\mindcore-desk.exe"',
+        'if not defined BIN if exist "%ProgramFiles%\\MindCore-Desk\\rustdesk.exe" set "BIN=%ProgramFiles%\\MindCore-Desk\\rustdesk.exe"',
+        'if not defined BIN if exist "%ProgramFiles(x86)%\\MindCore-Desk\\mindcore-desk.exe" set "BIN=%ProgramFiles(x86)%\\MindCore-Desk\\mindcore-desk.exe"',
+        'if not defined BIN if exist "%ProgramFiles(x86)%\\MindCore-Desk\\rustdesk.exe" set "BIN=%ProgramFiles(x86)%\\MindCore-Desk\\rustdesk.exe"',
         '',
         'if not defined BIN (',
-        '  echo The agent was installed, but betterdesk.exe was not found in Program Files.',
+        '  echo The agent was installed, but mindcore-desk.exe was not found in Program Files.',
         '  echo Apply the server config manually if the host does not appear in the console.',
         '  pause',
         '  exit /b 0',

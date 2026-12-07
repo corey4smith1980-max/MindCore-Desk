@@ -1,4 +1,4 @@
-// Package peer provides a concurrent in-memory peer map for the BetterDesk signal server.
+// Package peer provides a concurrent in-memory peer map for the MindCore-Desk signal server.
 // It tracks connected peers, their addresses, heartbeats, and NAT types.
 // The status tracking system uses a 4-tier model:
 //
@@ -50,7 +50,7 @@ const (
 
 // Entry represents a single connected peer in the signal server's memory.
 type Entry struct {
-	ID        string       // RustDesk device ID (e.g., "ABC123456")
+	ID        string       // MindCore-Desk device ID (e.g., "ABC123456")
 	UUID      []byte       // Device installation UUID
 	PK        []byte       // Ed25519 public key (32 bytes)
 	IP        string       // Last known IP:port
@@ -67,7 +67,7 @@ type Entry struct {
 	Version   string       // Client version string
 
 	// RelayServer is the relay endpoint this peer itself advertised (from
-	// PunchHoleSent). Recent RustDesk clients validate an incoming relay
+	// PunchHoleSent). Recent MindCore-Desk clients validate an incoming relay
 	// request against their own configured relay with check_port(..., RELAY_PORT)
 	// and silently drop a mismatch, so forwarding the peer's own spelling is
 	// what makes a relay pair complete.

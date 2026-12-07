@@ -48,7 +48,7 @@ function requestEndpoint(rawUrl, options = {}) {
             method: 'GET',
             timeout: options.timeoutMs || 5000,
             rejectUnauthorized: options.insecure === true ? false : true,
-            headers: { 'User-Agent': 'BetterDesk-Installer-Protocol-Check/1' },
+            headers: { 'User-Agent': 'MindCore-Desk-Installer-Protocol-Check/1' },
         }, (response) => {
             let body = '';
             const certificate = response.socket?.getPeerCertificate?.(true) || null;

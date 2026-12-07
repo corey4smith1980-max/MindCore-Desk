@@ -1,5 +1,5 @@
 # =============================================================================
-# BetterDesk — automatic patch version bump on dev branch
+# MindCore-Desk — automatic patch version bump on dev branch
 # =============================================================================
 # Every push to dev (except version-bump commits) bumps product version +0.0.1
 # across Tier 1/2 files via scripts/bump-version.js.

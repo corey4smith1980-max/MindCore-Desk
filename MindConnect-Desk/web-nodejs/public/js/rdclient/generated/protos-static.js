@@ -3,7 +3,7 @@
     'use strict';
     var $protobuf = global.protobuf;
     if (!$protobuf) {
-        throw new Error('BetterDeskProtos requires global protobuf (load vendor/protobuf.min.js first)');
+        throw new Error('MindCore-DeskProtos requires global protobuf (load vendor/protobuf.min.js first)');
     }
 // Common aliases
 var $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.util;
@@ -44859,5 +44859,5 @@ $root.hbb = (function() {
 
     return hbb;
 })();
-    global.BetterDeskProtos = $root;
+    global.MindCore-DeskProtos = $root;
 })(typeof window !== 'undefined' ? window : globalThis);

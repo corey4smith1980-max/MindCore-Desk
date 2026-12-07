@@ -1,5 +1,5 @@
 # =============================================================================
-# BetterDesk — Official Quick Start (Single Container, MACVLAN / shared LAN IP)
+# MindCore-Desk — Official Quick Start (Single Container, MACVLAN / shared LAN IP)
 # =============================================================================
 # Use when the stack must appear on your LAN with a dedicated IP (macvlan),
 # not via host port mappings. All services run in one container on MACVLAN_IPV4.
@@ -16,27 +16,27 @@
 # Usage:
 #   export MACVLAN_IPV4=192.168.1.51
 #   export RELAY_SERVERS=${MACVLAN_IPV4}:21117
-#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.macvlan.yml -o docker-compose.yml
+#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.macvlan.yml -o docker-compose.yml
 #   docker compose pull && docker compose up -d
 #
 # Web console: http://MACVLAN_IPV4:5000
-# RustDesk client API: http://MACVLAN_IPV4:21121
+# MindCore-Desk client API: http://MACVLAN_IPV4:21121
 # Admin password:
-#   docker compose exec betterdesk betterdesk-show-admin-credentials
+#   docker compose exec mindcore-desk mindcore-desk-show-admin-credentials
 #
 # Legacy split layout: docker-compose.quick.macvlan.yml
 #
 # Image tag (aligned with CHANGELOG / git tag):
-#   Default: 3.3.112  |  Rolling: BETTERDESK_IMAGE_TAG=latest
+#   Default: 3.3.112  |  Rolling: MINDCORE_DESK_IMAGE_TAG=latest
 # =============================================================================
 
 services:
-  betterdesk:
-    image: ghcr.io/unitronix/betterdesk:${BETTERDESK_IMAGE_TAG:-3.5.272}
-    container_name: betterdesk
-    hostname: betterdesk
+  mindcore-desk:
+    image: ghcr.io/unitronix/mindcore-desk:${MINDCORE_DESK_IMAGE_TAG:-3.5.272}
+    container_name: mindcore-desk
+    hostname: mindcore-desk
     volumes:
-      - betterdesk-data:/opt/rustdesk
+      - mindcore-desk-data:/opt/rustdesk
       - console-data:/app/data
     environment:
       - NODE_ENV=production
@@ -47,15 +47,15 @@ services:
       - API_HOST=0.0.0.0
       - API_ENABLED=false
       - ENCRYPTED_ONLY=1
-      - SERVER_BACKEND=betterdesk
+      - SERVER_BACKEND=mindcore-desk
       - HBBS_API_URL=http://127.0.0.1:21121/api
-      - BETTERDESK_API_URL=http://127.0.0.1:21121/api
+      - MINDCORE_DESK_API_URL=http://127.0.0.1:21121/api
       - RUSTDESK_PATH=/opt/rustdesk
       - DATA_DIR=/app/data
-      - BETTERDESK_CLIENT_REPO=${BETTERDESK_CLIENT_REPO:-UNITRONIX/BetterDesk-Client}
-      - BETTERDESK_CLIENT_RELEASE_TAG=${BETTERDESK_CLIENT_RELEASE_TAG:-}
-      - BETTERDESK_GITHUB_TOKEN=${BETTERDESK_GITHUB_TOKEN:-}
-      - BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=${BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED:-}
+      - MINDCORE_DESK_CLIENT_REPO=${MINDCORE_DESK_CLIENT_REPO:-UNITRONIX/MindCore-Desk-Client}
+      - MINDCORE_DESK_CLIENT_RELEASE_TAG=${MINDCORE_DESK_CLIENT_RELEASE_TAG:-}
+      - MINDCORE_DESK_GITHUB_TOKEN=${MINDCORE_DESK_GITHUB_TOKEN:-}
+      - MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED=${MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED:-}
       - AGENT_ARTIFACT_DIR=/app/data/agent-builds
       - AGENT_BUILD_WORKER=${AGENT_BUILD_WORKER:-on}
       - AGENT_BUILD_POLL_MS=${AGENT_BUILD_POLL_MS:-5000}
@@ -64,12 +64,12 @@ services:
       - PUB_KEY_PATH=/opt/rustdesk/id_ed25519.pub
       - API_KEY_PATH=/opt/rustdesk/.api_key
       - DOCKER=true
-      # Optional: map betterdesk to host bind-mount owner (Synology etc.). Default 10001.
+      # Optional: map mindcore-desk to host bind-mount owner (Synology etc.). Default 10001.
       - PUID=${PUID:-10001}
       - PGID=${PGID:-10001}
-      - BETTERDESK_UPDATE_MODE=image
-      - BETTERDESK_DOCKER_LAYOUT=single
-      - BETTERDESK_IMAGE_TAG=${BETTERDESK_IMAGE_TAG:-3.5.272}
+      - MINDCORE_DESK_UPDATE_MODE=image
+      - MINDCORE_DESK_DOCKER_LAYOUT=single
+      - MINDCORE_DESK_IMAGE_TAG=${MINDCORE_DESK_IMAGE_TAG:-3.5.272}
       - AUTH_DB_PATH=/app/data/auth.db
       # Do NOT comment these out — host ADMIN_PASSWORD only reaches the container when mapped (issue #385).
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
@@ -108,7 +108,7 @@ networks:
     external: true
 
 volumes:
-  betterdesk-data:
-    name: betterdesk-data
+  mindcore-desk-data:
+    name: mindcore-desk-data
   console-data:
-    name: betterdesk-console-data
+    name: mindcore-desk-console-data

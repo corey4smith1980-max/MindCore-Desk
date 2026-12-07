@@ -4,13 +4,13 @@ Guide for operators who need **limited device visibility**, **Web Client access*
 
 ## Terminology
 
-| BetterDesk role | Use for |
+| MindCore-Desk role | Use for |
 |-----------------|---------|
 | **Remote Operator** (`operator`) | End users who connect remotely, use Web Client, change own password |
 | **Viewer** (`viewer`) | Read-only monitoring (no Web Client) |
-| **Pro License** (`pro`) | RustDesk desktop API / license activation only — **no web panel** |
+| **Pro License** (`pro`) | MindCore-Desk desktop API / license activation only — **no web panel** |
 
-RustDesk Pro **client features** are controlled separately via **strategy assignments**, not the `pro` role.
+MindCore-Desk Pro **client features** are controlled separately via **strategy assignments**, not the `pro` role.
 
 ## Recipe: scoped remote user
 
@@ -19,7 +19,7 @@ RustDesk Pro **client features** are controlled separately via **strategy assign
 3. **Restrict folder ACL**: edit folder → allowed users and/or allowed user groups.
 4. **Create user** with role **Remote Operator**.
 5. Assign **user groups**, **folders**, and/or **direct devices** in the user form.
-6. Optional: assign a **RustDesk Pro strategy** on the same form for Pro client features.
+6. Optional: assign a **MindCore-Desk Pro strategy** on the same form for Pro client features.
 
 ## Default visibility modes
 
@@ -32,10 +32,10 @@ RustDesk Pro **client features** are controlled separately via **strategy assign
 
 - **Password**: Remote Operator / Viewer → Settings → Change password (local accounts).
 - **Web Client**: requires **Remote Operator** (`device.connect` permission).
-- **Peer password**: device-group / folder ACL only limits **which machines appear** in the address book. Connecting still requires the target’s RustDesk permanent/temporary password (or on-screen approve). BetterDesk login does not bypass that peer handshake — see [Discussion #285](https://github.com/UNITRONIX/BetterDesk/discussions/285).
+- **Peer password**: device-group / folder ACL only limits **which machines appear** in the address book. Connecting still requires the target’s MindCore-Desk permanent/temporary password (or on-screen approve). MindCore-Desk login does not bypass that peer handshake — see [Discussion #285](https://github.com/UNITRONIX/MindCore-Desk/discussions/285).
 
 ## Related
 
 - [RBAC Phase 52](RBAC_PHASE52.md)
 - GitHub discussion #227
-- [GitHub discussion #285](https://github.com/UNITRONIX/BetterDesk/discussions/285) — login/groups vs peer password
+- [GitHub discussion #285](https://github.com/UNITRONIX/MindCore-Desk/discussions/285) — login/groups vs peer password

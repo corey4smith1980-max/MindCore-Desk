@@ -12,10 +12,10 @@ object UrlHelper {
     }
 
     fun getPolicyUrl(): String {
-        return "https://plainapp.app/privacy"
+        return "https://mindcore-desk.app/privacy"
     }
 
     fun getTermsUrl(): String {
-        return "https://plainapp.app/terms"
+        return "https://mindcore-desk.app/terms"
     }
 }

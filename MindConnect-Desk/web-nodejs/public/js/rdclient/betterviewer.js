@@ -1,7 +1,7 @@
 /**
- * BetterViewer — BetterDesk browser remote desktop (MNG_KVM protocol, AGPL-3.0).
+ * BetterViewer — MindCore-Desk browser remote desktop (MNG_KVM protocol, AGPL-3.0).
  * SPDX-License-Identifier: AGPL-3.0-only
- * Copyright (c) BetterDesk contributors
+ * Copyright (c) MindCore-Desk contributors
  */
 (function (global) {
     'use strict';

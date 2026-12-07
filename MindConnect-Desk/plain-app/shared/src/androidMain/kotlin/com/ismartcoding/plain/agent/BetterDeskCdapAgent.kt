@@ -79,9 +79,9 @@ import java.util.concurrent.atomic.AtomicBoolean
  * maintains a persistent cdap-v1 WebSocket session to the configured MindConnect Desk
  * server, and bridges telemetry, clipboard, files, screen capture, and touch.
  */
-object BetterDeskCdapAgent {
+object MindCore-DeskCdapAgent {
     private const val TAG = "MEscrowDeskAgent"
-    private const val PREFS_NAME = "betterdesk_agent_identity"
+    private const val PREFS_NAME = "mindcore-desk_agent_identity"
     private const val KEY_DEVICE_ID = "device_id"
     private const val KEY_UUID = "device_uuid"
     private const val KEY_PRIV_B64 = "ed25519_priv_b64"
@@ -150,7 +150,7 @@ object BetterDeskCdapAgent {
             it.copy(
                 supported = true,
                 deviceId = identity.deviceId,
-                serverEndpoint = BetterDeskAgentConfig.idServer,
+                serverEndpoint = MindCore-DeskAgentConfig.idServer,
                 accessibilityEnabled = PlainAccessibilityService.isEnabled(appCtx),
                 projectionActive = mediaProjectionRef != null,
             )
@@ -247,7 +247,7 @@ object BetterDeskCdapAgent {
             it.copy(
                 supported = true,
                 deviceId = identity.deviceId,
-                serverEndpoint = BetterDeskAgentConfig.idServer,
+                serverEndpoint = MindCore-DeskAgentConfig.idServer,
                 accessibilityEnabled = PlainAccessibilityService.isEnabled(appCtx),
                 projectionActive = mediaProjectionRef != null,
             )
@@ -256,7 +256,7 @@ object BetterDeskCdapAgent {
 
     /**
      * Attaches a MediaProjection for live JPEG frame streaming over CDAP
-     * without requiring the stock RustDesk app.
+     * without requiring the stock MindCore-Desk app.
      */
     fun attachMediaProjection(projection: MediaProjection?, fromAgentService: Boolean = false) {
         if (projection == null && !fromAgentService && projectionFromAgentService) {
@@ -307,7 +307,7 @@ object BetterDeskCdapAgent {
 
     private fun ensureEnrolled(context: Context, identity: AgentIdentity): String? {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        val serverFingerprint = "${BetterDeskAgentConfig.apiUrl}|${BetterDeskAgentConfig.serverPublicKey}"
+        val serverFingerprint = "${MindCore-DeskAgentConfig.apiUrl}|${MindCore-DeskAgentConfig.serverPublicKey}"
         val savedFingerprint = prefs.getString(KEY_SERVER_FINGERPRINT, null)
         if (savedFingerprint != null && savedFingerprint != serverFingerprint) {
             prefs.edit().remove(KEY_DEVICE_TOKEN).apply()
@@ -316,7 +316,7 @@ object BetterDeskCdapAgent {
         if (!cachedToken.isNullOrBlank() && savedFingerprint == serverFingerprint) return cachedToken
 
         val path = "/api/devices/register"
-        val url = "${BetterDeskAgentConfig.apiUrl}$path"
+        val url = "${MindCore-DeskAgentConfig.apiUrl}$path"
         val timestamp = DateTimeFormatter.ISO_INSTANT.format(Instant.now().atOffset(ZoneOffset.UTC))
         val nonce = UUID.randomUUID().toString()
         val payloadToSign = "bd-enrollment-v1\nPOST\n$path\n${identity.deviceId}\n${identity.publicKeyB64}\n$timestamp\n$nonce"
@@ -329,7 +329,7 @@ object BetterDeskCdapAgent {
         _uiState.update {
             it.copy(
                 connectionState = AgentConnectionState.ENROLLING,
-                statusMessage = "Enrolling with ${BetterDeskAgentConfig.idServer}",
+                statusMessage = "Enrolling with ${MindCore-DeskAgentConfig.idServer}",
             )
         }
 
@@ -338,8 +338,8 @@ object BetterDeskCdapAgent {
             put("uuid", identity.uuid)
             put("hostname", "${Build.MANUFACTURER} ${Build.MODEL}".trim())
             put("platform", "android")
-            put("version", BetterDeskAgentConfig.appVersion)
-            put("device_type", "betterdesk")
+            put("version", MindCore-DeskAgentConfig.appVersion)
+            put("device_type", "mindcore-desk")
             put("tags", "android,mescrowdesk")
             put("public_key", identity.publicKeyB64)
         }.toString()
@@ -372,7 +372,7 @@ object BetterDeskCdapAgent {
                     .putString(KEY_DEVICE_TOKEN, token)
                     .putString(KEY_SERVER_FINGERPRINT, serverFingerprint)
                     .apply()
-                LogCat.d("$TAG: enrolled device ${identity.deviceId} against ${BetterDeskAgentConfig.idServer}")
+                LogCat.d("$TAG: enrolled device ${identity.deviceId} against ${MindCore-DeskAgentConfig.idServer}")
                 return token
             }
             LogCat.w("$TAG: enrollment status=$status (token present=${token.isNotBlank()})")
@@ -391,11 +391,11 @@ object BetterDeskCdapAgent {
         _uiState.update {
             it.copy(
                 connectionState = AgentConnectionState.CONNECTING,
-                statusMessage = "Connecting to ${BetterDeskAgentConfig.idServer}",
+                statusMessage = "Connecting to ${MindCore-DeskAgentConfig.idServer}",
             )
         }
         val request = Request.Builder()
-            .url(BetterDeskAgentConfig.cdapWsUrl)
+            .url(MindCore-DeskAgentConfig.cdapWsUrl)
             .header("Sec-WebSocket-Protocol", "cdap-v1")
             .build()
 
@@ -406,7 +406,7 @@ object BetterDeskCdapAgent {
                     put("method", "device_token")
                     put("device_id", identity.deviceId)
                     put("token", deviceToken)
-                    put("client_version", BetterDeskAgentConfig.appVersion)
+                    put("client_version", MindCore-DeskAgentConfig.appVersion)
                 }
                 sendEnvelope(webSocket, "auth", authPayload)
             }
@@ -491,7 +491,7 @@ object BetterDeskCdapAgent {
                 _uiState.update {
                     it.copy(
                         connectionState = AgentConnectionState.ONLINE,
-                        statusMessage = "Connected to ${BetterDeskAgentConfig.idServer}",
+                        statusMessage = "Connected to ${MindCore-DeskAgentConfig.idServer}",
                         accessibilityEnabled = PlainAccessibilityService.isEnabled(context),
                         projectionActive = mediaProjectionRef != null,
                     )
@@ -519,8 +519,8 @@ object BetterDeskCdapAgent {
             "file_write" -> handleFileWrite(ws, payload)
             "file_delete" -> handleFileDelete(ws, payload)
 
-            "plainapp_graphql" -> handlePlainAppGraphql(ws, payload)
-            "plainapp_rpc" -> handlePlainAppRpc(context, ws, payload)
+            "mindcore-desk_graphql" -> handleMindCore-DeskGraphql(ws, payload)
+            "mindcore-desk_rpc" -> handleMindCore-DeskRpc(context, ws, payload)
 
             "desktop_start" -> handleDesktopStart(context, ws, payload)
             "desktop_input" -> handleDesktopInput(context, payload)
@@ -545,10 +545,10 @@ object BetterDeskCdapAgent {
             })
             put("bridge", buildJsonObject {
                 put("name", "MEscrowDesk Android Agent")
-                put("version", BetterDeskAgentConfig.appVersion)
+                put("version", MindCore-DeskAgentConfig.appVersion)
                 put("protocol", "cdap-v1")
-                put("target_host", BetterDeskAgentConfig.idServer)
-                put("target_port", BetterDeskAgentConfig.idPort)
+                put("target_host", MindCore-DeskAgentConfig.idServer)
+                put("target_port", MindCore-DeskAgentConfig.idPort)
             })
             put("capabilities", buildJsonArray {
                 add(JsonPrimitive("telemetry"))
@@ -608,21 +608,21 @@ object BetterDeskCdapAgent {
                     put("type", "text")
                     put("label", "ID / Relay Server")
                     put("group", "Agent")
-                    put("value", "${BetterDeskAgentConfig.idServer}:${BetterDeskAgentConfig.idPort}")
+                    put("value", "${MindCore-DeskAgentConfig.idServer}:${MindCore-DeskAgentConfig.idPort}")
                     put("readonly", true)
                 })
                 add(buildJsonObject {
-                    put("id", "plainapp_graphql")
+                    put("id", "mindcore-desk_graphql")
                     put("type", "text")
-                    put("label", "PlainApp GraphQL Bridge")
-                    put("group", "PlainApp")
+                    put("label", "MindCore-Desk GraphQL Bridge")
+                    put("group", "MindCore-Desk")
                     put("value", "ready")
                 })
                 add(buildJsonObject {
-                    put("id", "plainapp_rpc")
+                    put("id", "mindcore-desk_rpc")
                     put("type", "text")
-                    put("label", "PlainApp RPC Bridge")
-                    put("group", "PlainApp")
+                    put("label", "MindCore-Desk RPC Bridge")
+                    put("group", "MindCore-Desk")
                     put("value", "ready")
                 })
             })
@@ -670,7 +670,7 @@ object BetterDeskCdapAgent {
                         put("storage_pct", diskPct.toInt())
                         put("accessibility_ready", accessibilityReady)
                         put("screen_share_ready", projectionReady)
-                        put("server_endpoint", "${BetterDeskAgentConfig.idServer}:${BetterDeskAgentConfig.idPort}")
+                        put("server_endpoint", "${MindCore-DeskAgentConfig.idServer}:${MindCore-DeskAgentConfig.idPort}")
                     })
                 }
                 sendEnvelope(ws, "heartbeat", hb)
@@ -686,8 +686,8 @@ object BetterDeskCdapAgent {
         val cmdValue = payload["value"] as? JsonObject
 
         when (widgetId) {
-            "plainapp_graphql" -> {
-                val resultObj = executePlainAppGraphqlObject(cmdValue ?: buildJsonObject {})
+            "mindcore-desk_graphql" -> {
+                val resultObj = executeMindCore-DeskGraphqlObject(cmdValue ?: buildJsonObject {})
                 sendEnvelope(ws, "command_response", buildJsonObject {
                     put("command_id", commandId)
                     put("status", "ok")
@@ -696,10 +696,10 @@ object BetterDeskCdapAgent {
                 return
             }
 
-            "plainapp_rpc" -> {
+            "mindcore-desk_rpc" -> {
                 val method = cmdValue?.get("method")?.jsonPrimitive?.content.orEmpty()
                 val params = cmdValue?.get("params") as? JsonObject ?: buildJsonObject {}
-                val rpcResult = executePlainAppRpcObject(context, method, params)
+                val rpcResult = executeMindCore-DeskRpcObject(context, method, params)
                 sendEnvelope(ws, "command_response", buildJsonObject {
                     put("command_id", commandId)
                     put("status", "ok")
@@ -983,7 +983,7 @@ object BetterDeskCdapAgent {
         })
     }
 
-    private fun executePlainAppGraphqlObject(payload: JsonObject): JsonObject {
+    private fun executeMindCore-DeskGraphqlObject(payload: JsonObject): JsonObject {
         val query = payload["query"]?.jsonPrimitive?.content.orEmpty()
         val variables = payload["variables"] as? JsonObject
         val reqJson = buildJsonObject {
@@ -1004,7 +1004,7 @@ object BetterDeskCdapAgent {
         }
     }
 
-    private fun executePlainAppRpcObject(context: Context, method: String, params: JsonObject): JsonObject {
+    private fun executeMindCore-DeskRpcObject(context: Context, method: String, params: JsonObject): JsonObject {
         return buildJsonObject {
             put("method", method)
             when (method) {
@@ -1057,24 +1057,24 @@ object BetterDeskCdapAgent {
         }
     }
 
-    private fun handlePlainAppGraphql(ws: WebSocket, payload: JsonObject) {
+    private fun handleMindCore-DeskGraphql(ws: WebSocket, payload: JsonObject) {
         val requestId = payload["request_id"]?.jsonPrimitive?.content.orEmpty()
-        val resultObj = executePlainAppGraphqlObject(payload)
-        sendEnvelope(ws, "plainapp_graphql_response", buildJsonObject {
+        val resultObj = executeMindCore-DeskGraphqlObject(payload)
+        sendEnvelope(ws, "mindcore-desk_graphql_response", buildJsonObject {
             put("request_id", requestId)
             put("result", resultObj)
         })
     }
 
-    private fun handlePlainAppRpc(context: Context, ws: WebSocket, payload: JsonObject) {
+    private fun handleMindCore-DeskRpc(context: Context, ws: WebSocket, payload: JsonObject) {
         val requestId = payload["request_id"]?.jsonPrimitive?.content.orEmpty()
         val method = payload["method"]?.jsonPrimitive?.content.orEmpty()
         val params = payload["params"] as? JsonObject ?: buildJsonObject {}
         val resp = buildJsonObject {
             put("request_id", requestId)
-            executePlainAppRpcObject(context, method, params).forEach { (k, v) -> put(k, v) }
+            executeMindCore-DeskRpcObject(context, method, params).forEach { (k, v) -> put(k, v) }
         }
-        sendEnvelope(ws, "plainapp_rpc_response", resp)
+        sendEnvelope(ws, "mindcore-desk_rpc_response", resp)
     }
 
     private fun sendEnvelope(ws: WebSocket, type: String, payload: JsonObject) {

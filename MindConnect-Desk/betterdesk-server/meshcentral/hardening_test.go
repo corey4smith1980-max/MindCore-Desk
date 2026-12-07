@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/config"
+	"github.com/unitronix/mindcore-desk-server/config"
 )
 
 func TestClientIPHonorsForwardedHeaderOnlyForTrustedProxy(t *testing.T) {

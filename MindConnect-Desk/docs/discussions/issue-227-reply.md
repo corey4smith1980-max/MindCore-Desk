@@ -4,7 +4,7 @@
 
 Hi — thanks for raising this, it helped us spot a naming mix-up that trips people up often.
 
-**Short version:** In BetterDesk, the panel role called **Pro** is *not* what most people mean by a “Pro end user”. It’s a special **license/API-only** account (RustDesk desktop client, no web panel). If you want someone who can log into the console, change their password, use the Web Client, and only see *their* machines — that’s a **Remote Operator**, not `pro`.
+**Short version:** In MindCore-Desk, the panel role called **Pro** is *not* what most people mean by a “Pro end user”. It’s a special **license/API-only** account (MindCore-Desk desktop client, no web panel). If you want someone who can log into the console, change their password, use the Web Client, and only see *their* machines — that’s a **Remote Operator**, not `pro`.
 
 ### What already works today
 
@@ -21,15 +21,15 @@ For a typical “remote user with limited visibility”:
 
 On the next update (via **Settings → Updates**):
 
-- **User Management:** assign **folders**, **direct devices**, and an optional **RustDesk Pro strategy** per user — all in one place.
+- **User Management:** assign **folders**, **direct devices**, and an optional **MindCore-Desk Pro strategy** per user — all in one place.
 - Clearer role names in the UI: **Remote Operator** vs **Pro License (client API only)**.
 - Optional **restricted default visibility** in Settings (for servers that want “see nothing until explicitly granted” instead of “see everything until ACL is set”).
 
-Docs for operators: [Scoped remote user recipe](https://github.com/UNITRONIX/BetterDesk/blob/dev/docs/features/SCOPED_REMOTE_USER.md)
+Docs for operators: [Scoped remote user recipe](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/docs/features/SCOPED_REMOTE_USER.md)
 
 ### When to use the `pro` role
 
-Keep **`pro`** for accounts that only need to **activate RustDesk Pro** through the desktop client API — not for normal staff who should use the web console.
+Keep **`pro`** for accounts that only need to **activate MindCore-Desk Pro** through the desktop client API — not for normal staff who should use the web console.
 
 ---
 

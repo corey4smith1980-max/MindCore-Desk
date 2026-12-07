@@ -1,4 +1,4 @@
-BetterDesk self-hosted Material Symbols (Apache-2.0)
+MindCore-Desk self-hosted Material Symbols (Apache-2.0)
 Upstream: https://github.com/google/material-design-icons (variablefont / Google Fonts CSS API)
 License: Apache License 2.0
 Generated: 2026-11-11T14:12:43.360Z

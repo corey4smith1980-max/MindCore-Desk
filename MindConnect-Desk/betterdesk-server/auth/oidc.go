@@ -1,4 +1,4 @@
-// Package auth — OIDC/OAuth2 authentication provider for BetterDesk server.
+// Package auth — OIDC/OAuth2 authentication provider for MindCore-Desk server.
 //
 // Supports OpenID Connect Authorization Code Flow with:
 //   - Auto-discovery via .well-known/openid-configuration
@@ -36,8 +36,8 @@ type OIDCConfig struct {
 	IssuerURL           string `json:"issuer_url"`            // e.g. "https://accounts.google.com"
 	ClientID            string `json:"client_id"`             // OAuth2 client ID
 	ClientSecret        string `json:"client_secret"`         // OAuth2 client secret
-	RedirectURL         string `json:"redirect_url"`          // e.g. "https://betterdesk.example.com/api/auth/oidc/callback"
-	PanelURL            string `json:"panel_url"`             // e.g. "https://betterdesk.example.com" (Node console origin)
+	RedirectURL         string `json:"redirect_url"`          // e.g. "https://mindcore-desk.example.com/api/auth/oidc/callback"
+	PanelURL            string `json:"panel_url"`             // e.g. "https://mindcore-desk.example.com" (Node console origin)
 	Scopes              string `json:"scopes"`                // space-separated, default "openid profile email"
 	UsePKCE             bool   `json:"use_pkce"`              // enable PKCE (S256)
 	AutoDiscovery       bool   `json:"auto_discovery"`        // use .well-known/openid-configuration
@@ -57,7 +57,7 @@ type OIDCConfig struct {
 // OIDC flow kinds stored in OAuth state.
 const (
 	OIDCFlowPanel  = "panel"  // web console login
-	OIDCFlowClient = "client" // stock RustDesk desktop client
+	OIDCFlowClient = "client" // stock MindCore-Desk desktop client
 )
 
 // OIDCResult represents the outcome of an OIDC authentication.
@@ -99,7 +99,7 @@ type oidcState struct {
 	DeviceType   string
 }
 
-// ClientOIDCPending tracks a RustDesk desktop OIDC login until auth-query consumes it.
+// ClientOIDCPending tracks a MindCore-Desk desktop OIDC login until auth-query consumes it.
 type ClientOIDCPending struct {
 	ClientID   string
 	ClientUUID string
@@ -157,7 +157,7 @@ type OIDCProvider struct {
 	discovery     *oidcDiscovery
 	states        map[string]*oidcState         // state → oidcState
 	codes         map[string]*oidcAuthCode      // one-time auth codes for panel exchange
-	clientPending map[string]*ClientOIDCPending // state/code → RustDesk client OIDC pending
+	clientPending map[string]*ClientOIDCPending // state/code → MindCore-Desk client OIDC pending
 	client        *http.Client
 	stop          chan struct{}
 	stopOnce      sync.Once
@@ -364,14 +364,14 @@ func (p *OIDCProvider) BuildAuthURL(returnURL string) (string, string, error) {
 	})
 }
 
-// ClientDeviceInfo is device metadata from the RustDesk desktop client.
+// ClientDeviceInfo is device metadata from the MindCore-Desk desktop client.
 type ClientDeviceInfo struct {
 	Name string
 	OS   string
 	Type string
 }
 
-// BuildClientAuthURL starts OIDC for the stock RustDesk desktop client.
+// BuildClientAuthURL starts OIDC for the stock MindCore-Desk desktop client.
 // The returned code is the OAuth state value; the client polls auth-query with it.
 func (p *OIDCProvider) BuildClientAuthURL(clientID, clientUUID string, device ClientDeviceInfo) (authURL, code string, err error) {
 	authURL, code, err = p.buildAuthURL(oidcState{
@@ -685,7 +685,7 @@ func (p *OIDCProvider) fetchUserInfo(ctx context.Context, accessToken string) (m
 	return claims, nil
 }
 
-// resolveRole maps OIDC groups to a BetterDesk role using the configured group-role map.
+// resolveRole maps OIDC groups to a MindCore-Desk role using the configured group-role map.
 func (p *OIDCProvider) resolveRole(groups []string) string {
 	role, _ := p.resolveRoleWithSource(groups)
 	return role
@@ -759,7 +759,7 @@ func (p *OIDCProvider) cleanupStates() {
 	}
 }
 
-// CompleteClientPending marks a RustDesk client OIDC poll code as authenticated.
+// CompleteClientPending marks a MindCore-Desk client OIDC poll code as authenticated.
 func (p *OIDCProvider) CompleteClientPending(code string, userID int64, username, role string) bool {
 	if code == "" || username == "" {
 		return false
@@ -828,7 +828,7 @@ func (p *OIDCProvider) FailClientPending(code string) {
 	p.mu.Unlock()
 }
 
-// ClientLoginOptionToken returns the login-options string stock RustDesk expects (oidc/<name>).
+// ClientLoginOptionToken returns the login-options string stock MindCore-Desk expects (oidc/<name>).
 func (p *OIDCProvider) ClientLoginOptionToken() string {
 	name := strings.TrimSpace(p.GetDisplayName())
 	if name == "" {

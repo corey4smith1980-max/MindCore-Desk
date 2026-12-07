@@ -1,11 +1,11 @@
-// RustDesk Client API handlers.
-// Provides RustDesk-compatible endpoints on the Go server's consolidated API port
-// (default :21121, overridable via -api-port / API_PORT). When the RustDesk client
+// MindCore-Desk Client API handlers.
+// Provides MindCore-Desk-compatible endpoints on the Go server's consolidated API port
+// (default :21121, overridable via -api-port / API_PORT). When the MindCore-Desk client
 // has no explicit API Server URL, it may fall back to signal_port - 2 (21114).
 //
 // Endpoints:
 //
-//	POST /api/login          — RustDesk-compatible login (username/password + TOTP)
+//	POST /api/login          — MindCore-Desk-compatible login (username/password + TOTP)
 //	GET  /api/login-options   — Available authentication methods
 //	POST /api/logout          — Invalidate session (no-op for stateless JWT)
 //	GET  /api/currentUser     — Get current user info (Bearer token required)
@@ -26,9 +26,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // tfaSession holds temporary state for a two-factor auth flow in progress.
@@ -60,24 +60,24 @@ type clientHeartbeatRequest struct {
 	PolicyError        string          `json:"policy_error"`
 	Telemetry          json.RawMessage `json:"telemetry"`
 	TelemetryEnvelope  json.RawMessage `json:"telemetry_envelope"`
-	BetterDeskEnvelope json.RawMessage `json:"betterdesk_envelope"`
+	MindCore-DeskEnvelope json.RawMessage `json:"mindcore-desk_envelope"`
 }
 
-func classifyBetterDeskDevice(productSKU, connMode string) string {
+func classifyMindCore-DeskDevice(productSKU, connMode string) string {
 	switch productSKU {
-	case "betterdesk-support":
-		return "betterdesk-support"
-	case "betterdesk-desktop":
+	case "mindcore-desk-support":
+		return "mindcore-desk-support"
+	case "mindcore-desk-desktop":
 		// Incoming-only is a reversible desktop policy, not a Support Agent.
-		return "betterdesk"
+		return "mindcore-desk"
 	}
 	if connMode == "incoming-only" {
-		return "betterdesk-support"
+		return "mindcore-desk-support"
 	}
 	if productSKU == "" {
 		return ""
 	}
-	return "betterdesk"
+	return "mindcore-desk"
 }
 
 // tfaSessionStore is a concurrency-safe in-memory store for pending 2FA sessions.
@@ -123,8 +123,8 @@ func (s *tfaSessionStore) take(secret string) *tfaSession {
 	return sess
 }
 
-// rustdeskUserPayload builds a user object in the format the RustDesk client expects.
-// RustDesk 1.4.x requires `info` (UserInfo) with no serde default — omitting it makes
+// rustdeskUserPayload builds a user object in the format the MindCore-Desk client expects.
+// MindCore-Desk 1.4.x requires `info` (UserInfo) with no serde default — omitting it makes
 // auth-query success JSON fail to deserialize, so the client stays on "Waiting account auth" (#326).
 func rustdeskUserPayload(username, role string) map[string]any {
 	return map[string]any{
@@ -139,7 +139,7 @@ func rustdeskUserPayload(username, role string) map[string]any {
 	}
 }
 
-// handleClientLogin processes RustDesk desktop client login requests.
+// handleClientLogin processes MindCore-Desk desktop client login requests.
 // POST /api/login
 //
 // Request body (initial login):
@@ -158,7 +158,7 @@ func rustdeskUserPayload(username, role string) map[string]any {
 //
 //	{ "type": "email_check", "tfa_type": "tfa_check", "secret": "hex..." }
 //
-// RustDesk 1.4.7+ expects email_check + tfa_type tfa_check (not type tfa_check).
+// MindCore-Desk 1.4.7+ expects email_check + tfa_type tfa_check (not type tfa_check).
 func (s *Server) handleClientLogin(w http.ResponseWriter, r *http.Request) {
 	clientIP := s.remoteIP(r)
 
@@ -173,8 +173,8 @@ func (s *Server) handleClientLogin(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Username         string `json:"username"`
 		Password         string `json:"password"`
-		ID               string `json:"id"`   // RustDesk device ID
-		UUID             string `json:"uuid"` // RustDesk device UUID
+		ID               string `json:"id"`   // MindCore-Desk device ID
+		UUID             string `json:"uuid"` // MindCore-Desk device UUID
 		Type             string `json:"type"` // "account" or "email_code"
 		VerificationCode string `json:"verificationCode"`
 		TfaCode          string `json:"tfaCode"`
@@ -288,7 +288,7 @@ func (s *Server) handleClientLogin(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleClientTFAVerify completes the TOTP step for a RustDesk client login.
+// handleClientTFAVerify completes the TOTP step for a MindCore-Desk client login.
 func (s *Server) handleClientTFAVerify(w http.ResponseWriter, clientIP, totpCode, secret string) {
 	sess := s.clientTFASessions.take(secret)
 	if sess == nil {
@@ -341,7 +341,7 @@ func (s *Server) handleClientTFAVerify(w http.ResponseWriter, clientIP, totpCode
 
 // handleClientLoginOptions returns available authentication methods.
 // GET /api/login-options
-// Stock RustDesk expects [""] for password plus "oidc/<name>" entries when SSO is enabled.
+// Stock MindCore-Desk expects [""] for password plus "oidc/<name>" entries when SSO is enabled.
 func (s *Server) handleClientLoginOptions(w http.ResponseWriter, r *http.Request) {
 	opts := []string{""}
 	if s.oidcProvider != nil && s.oidcProvider.IsEnabled() {
@@ -350,7 +350,7 @@ func (s *Server) handleClientLoginOptions(w http.ResponseWriter, r *http.Request
 	writeJSON(w, http.StatusOK, opts)
 }
 
-// handleClientLogout handles logout for RustDesk clients.
+// handleClientLogout handles logout for MindCore-Desk clients.
 // POST /api/logout
 func (s *Server) handleClientLogout(w http.ResponseWriter, r *http.Request) {
 	s.revokeClientSessionToken(bearerTokenFromRequest(r))
@@ -373,9 +373,9 @@ type clientAbPostBody struct {
 	Data json.RawMessage `json:"data"`
 }
 
-// decodeClientAbPostBody parses RustDesk legacy address book POST envelopes.
+// decodeClientAbPostBody parses MindCore-Desk legacy address book POST envelopes.
 // emptyBody is true when the client sent no JSON (Content-Length: 0), which
-// RustDesk 1.4.x uses for /api/ab/personal legacy-mode probing.
+// MindCore-Desk 1.4.x uses for /api/ab/personal legacy-mode probing.
 func decodeClientAbPostBody(r *http.Request, endpoint, username string) (clientAbPostBody, bool, error) {
 	var body clientAbPostBody
 	err := json.NewDecoder(r.Body).Decode(&body)
@@ -419,7 +419,7 @@ func normalizeAddressBookResponse(data string) string {
 	return data
 }
 
-// handleClientAddressBook handles address book get/set for RustDesk clients.
+// handleClientAddressBook handles address book get/set for MindCore-Desk clients.
 // GET /api/ab — get legacy address book
 // POST /api/ab — update legacy address book
 func (s *Server) handleClientAddressBook(w http.ResponseWriter, r *http.Request) {
@@ -443,7 +443,7 @@ func (s *Server) handleClientAddressBook(w http.ResponseWriter, r *http.Request)
 		if !auth.IsProRole(role) {
 			// Merge admin-set tags from peers table into AB (#76 TAG sync)
 			data = s.mergeAdminTagsIntoAB(data)
-			// RustDesk legacy AB reads tags from GET /api/ab (not /api/ab/tags).
+			// MindCore-Desk legacy AB reads tags from GET /api/ab (not /api/ab/tags).
 			data = s.syncServerTagsIntoAddressBook(data, r, username, role)
 		}
 		// Enforce device-group / folder ACL on Address Book peers (org merge + stale entries).
@@ -515,7 +515,7 @@ func (s *Server) handleClientAddressBookPersonal(w http.ResponseWriter, r *http.
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid request body"})
 			return
 		}
-		// RustDesk 1.4.7 probes with an empty POST body; legacy servers return 404 (PR #14813).
+		// MindCore-Desk 1.4.7 probes with an empty POST body; legacy servers return 404 (PR #14813).
 		if emptyBody || !abDataFieldPresent(body.Data) {
 			http.NotFound(w, r)
 			return
@@ -634,7 +634,7 @@ func (s *Server) syncAddressBookTagsToPeers(username, role, abType, data string)
 // This implements TAG sync (Issue #76) and sysinfo enrichment (Issue #138).
 //
 // IMPORTANT: We use map[string]any for the top-level AB object to preserve
-// ALL fields (including tag_colors, rule, etc.) that the RustDesk client
+// ALL fields (including tag_colors, rule, etc.) that the MindCore-Desk client
 // sends/expects.  A typed struct would silently drop unknown fields on
 // re-serialization, causing "type 'String' is not a subtype of type 'int'"
 // errors in the Dart client when tag_colors disappears.
@@ -842,7 +842,7 @@ func (s *Server) handleClientAddressBookTags(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	writeJSON(w, http.StatusOK, map[string]any{"data": s.collectRustDeskTags(r, username, role)})
+	writeJSON(w, http.StatusOK, map[string]any{"data": s.collectMindCore-DeskTags(r, username, role)})
 }
 
 // handleClientGroupList returns panel device groups and folders (auth.db) for /api/group.
@@ -856,12 +856,12 @@ func (s *Server) handleClientGroupList(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	built := s.buildRustDeskDeviceGroups(r)
+	built := s.buildMindCore-DeskDeviceGroups(r)
 	accessibleOnly := strings.Contains(r.URL.Path, "/device-group")
 	payload := make([]map[string]any, 0, len(built))
 	for i, g := range built {
 		if accessibleOnly {
-			// RustDesk GroupModel (/api/device-group/accessible) reads "name" only.
+			// MindCore-Desk GroupModel (/api/device-group/accessible) reads "name" only.
 			payload = append(payload, rustDeskAccessibleDeviceGroupPayload(g, i))
 		} else {
 			payload = append(payload, rustDeskGroupPayload(g, i))
@@ -876,8 +876,8 @@ func (s *Server) handleClientGroupList(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleClientGroupPeers returns all registered peers in the {total,data,msg}
-// envelope expected by RustDesk PRO Flutter clients.  Peers are enriched with
-// hostname, platform, and username from the peers table so the RustDesk client
+// envelope expected by MindCore-Desk PRO Flutter clients.  Peers are enriched with
+// hostname, platform, and username from the peers table so the MindCore-Desk client
 // can display OS icons and system names.
 //
 // GET /api/peers/list
@@ -889,7 +889,7 @@ func (s *Server) handleClientGroupPeers(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	data, total := s.buildRustDeskPeerList(r)
+	data, total := s.buildMindCore-DeskPeerList(r)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"total": total,
 		"data":  data,
@@ -897,7 +897,7 @@ func (s *Server) handleClientGroupPeers(w http.ResponseWriter, r *http.Request) 
 	})
 }
 
-// handleClientHeartbeat accepts heartbeat pings from RustDesk clients.
+// handleClientHeartbeat accepts heartbeat pings from MindCore-Desk clients.
 // POST /api/heartbeat
 // Request:  { "id": "DEVICE_ID", "uuid": "...", "modified_at": 0, ... }
 // Response: { "modified_at": <i64 ms>, "strategy"?: { "config_options": {...} }, "sysinfo"?: true }
@@ -937,16 +937,16 @@ func (s *Server) handleClientHeartbeat(w http.ResponseWriter, r *http.Request) {
 	}
 	var responsePublicKey *[32]byte
 	envelopeVerified := false
-	if len(body.BetterDeskEnvelope) > 0 {
-		opened, err := s.openTelemetryEnvelope(deviceID, body.BetterDeskEnvelope)
+	if len(body.MindCore-DeskEnvelope) > 0 {
+		opened, err := s.openTelemetryEnvelope(deviceID, body.MindCore-DeskEnvelope)
 		if err != nil {
-			log.Printf("[api] BetterDesk heartbeat envelope rejected for %s: %v", deviceID, err)
+			log.Printf("[api] MindCore-Desk heartbeat envelope rejected for %s: %v", deviceID, err)
 			writeJSON(w, http.StatusOK, map[string]any{"modified_at": s.clientBrandingModifiedAt()})
 			return
 		}
 		var inner clientHeartbeatRequest
 		if err := json.Unmarshal(opened.Payload, &inner); err != nil || (inner.ID != "" && inner.ID != deviceID) {
-			log.Printf("[api] BetterDesk heartbeat payload rejected for %s", deviceID)
+			log.Printf("[api] MindCore-Desk heartbeat payload rejected for %s", deviceID)
 			writeJSON(w, http.StatusOK, map[string]any{"modified_at": s.clientBrandingModifiedAt()})
 			return
 		}
@@ -970,7 +970,7 @@ func (s *Server) handleClientHeartbeat(w http.ResponseWriter, r *http.Request) {
 	}
 	// Update peer status to ONLINE
 	_ = s.db.UpdatePeerStatus(deviceID, "ONLINE", clientIP, "heartbeat")
-	// HTTP heartbeats are also a liveness signal for BetterDesk clients that
+	// HTTP heartbeats are also a liveness signal for MindCore-Desk clients that
 	// do not maintain a UDP/WebSocket signal connection. Refresh the in-memory
 	// peer map so the signal heartbeat cleaner does not mark them offline again.
 	s.peers.TouchHeartbeat(deviceID)
@@ -1001,15 +1001,15 @@ func (s *Server) handleClientHeartbeat(w http.ResponseWriter, r *http.Request) {
 		resp["sysinfo"] = true
 	}
 
-	// Support Agent branding is fetched through BetterDesk's richer API. Do not
-	// push generic RustDesk config_options to an incoming-only client: those
+	// Support Agent branding is fetched through MindCore-Desk's richer API. Do not
+	// push generic MindCore-Desk config_options to an incoming-only client: those
 	// options can contain connection or lockdown settings that conflict with
 	// its signed profile. Connection mode itself is never placed here.
 	strategyOptions := s.clientStrategyConfigOptions(deviceID)
 	if (body.ModifiedAt != serverModifiedAt || len(strategyOptions) > 0) && !s.withholdClientStrategy(deviceID, body, peer.DeviceType, envelopeVerified) {
 		branding := s.loadBrandingConfig()
-		opts := mergeRustDeskStrategyOptions(
-			branding.Profiles.RustDesk.ConfigOptions,
+		opts := mergeMindCore-DeskStrategyOptions(
+			branding.Profiles.MindCore-Desk.ConfigOptions,
 			strategyOptions,
 		)
 		if len(opts) > 0 {
@@ -1045,7 +1045,7 @@ var rustDeskStrategyOptionKeys = map[string]struct{}{
 
 // clientStrategyConfigOptions resolves the direct peer strategy used by the
 // heartbeat. User/group policy is compiled into the same strategy permission
-// shape by the panel, while this path remains safe for stock RustDesk clients.
+// shape by the panel, while this path remains safe for stock MindCore-Desk clients.
 func (s *Server) clientStrategyConfigOptions(deviceID string) map[string]string {
 	out := map[string]string{}
 	if s == nil || s.db == nil {
@@ -1114,7 +1114,7 @@ func normalizeStrategyOptionValue(value any) (string, bool) {
 	return "", false
 }
 
-func mergeRustDeskStrategyOptions(branding, strategy map[string]string) map[string]string {
+func mergeMindCore-DeskStrategyOptions(branding, strategy map[string]string) map[string]string {
 	out := make(map[string]string, len(branding)+len(strategy))
 	for key, value := range branding {
 		out[key] = value
@@ -1140,7 +1140,7 @@ func (s *Server) clientBrandingModifiedAt() int64 {
 	return 1
 }
 
-// handleClientSysinfo receives hardware/software info from RustDesk clients.
+// handleClientSysinfo receives hardware/software info from MindCore-Desk clients.
 // POST /api/sysinfo
 // Request:  { "id": "DEVICE_ID", "hostname": "...", "platform": "...", "os": "...", "version": "..." ... }
 // Response: plain text "SYSINFO_UPDATED" (activates PRO mode in client),
@@ -1195,7 +1195,7 @@ func (s *Server) handleClientSysinfo(w http.ResponseWriter, r *http.Request) {
 	}
 	s.classifyPeerFromClient(deviceID, body.ProductSKU, body.ConnMode, false)
 
-	// Use platform or os field (RustDesk client may send either)
+	// Use platform or os field (MindCore-Desk client may send either)
 	osValue := body.Platform
 	if osValue == "" {
 		osValue = body.OS

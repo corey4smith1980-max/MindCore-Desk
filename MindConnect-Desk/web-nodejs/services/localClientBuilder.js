@@ -2,7 +2,7 @@
  * Local MindCore-Desk Client build provider.
  *
  * Invoked by clientBuilderService with one request JSON path. The source
- * tree is always the runtime snapshot outside the BetterDesk checkout.
+ * tree is always the runtime snapshot outside the MindCore-Desk checkout.
  * This provider never builds or publishes the full client profile: it
  * requires the signed Support payload and passes it to Cargo through the
  * compile-time environment.
@@ -19,8 +19,8 @@ const AdmZip = require('adm-zip');
 
 const IS_WINDOWS = process.platform === 'win32';
 const requestPath = path.resolve(process.argv[2] || '');
-const sourceDir = path.resolve(process.env.BETTERDESK_CLIENT_SOURCE_DIR || '');
-const outputDir = path.resolve(process.env.BETTERDESK_CLIENT_OUTPUT_DIR || '');
+const sourceDir = path.resolve(process.env.MINDCORE_DESK_CLIENT_SOURCE_DIR || '');
+const outputDir = path.resolve(process.env.MINDCORE_DESK_CLIENT_OUTPUT_DIR || '');
 
 function executableNames(name) {
     if (!IS_WINDOWS || /\.(exe|bat|cmd)$/i.test(name)) return [name];
@@ -35,18 +35,18 @@ function candidatePaths(name, root) {
 function toolPath(name, configured) {
     const configuredCandidate = configured ? [configured] : [];
     const roots = [
-        process.env.BETTERDESK_CLIENT_TOOLCHAIN_BIN,
+        process.env.MINDCORE_DESK_CLIENT_TOOLCHAIN_BIN,
         ...(IS_WINDOWS
             ? [
-                process.env.BETTERDESK_CLIENT_TOOLCHAIN_ROOT
-                    ? path.join(process.env.BETTERDESK_CLIENT_TOOLCHAIN_ROOT, 'bin')
+                process.env.MINDCORE_DESK_CLIENT_TOOLCHAIN_ROOT
+                    ? path.join(process.env.MINDCORE_DESK_CLIENT_TOOLCHAIN_ROOT, 'bin')
                     : '',
                 'C:\\tools\\flutter-3.24.5\\bin',
                 'C:\\tools\\LLVM-15.0.6\\bin',
             ]
             : [
-                '/opt/betterdesk-toolchain/bin',
-                '/opt/betterdesk-toolchain/cargo/bin',
+                '/opt/mindcore-desk-toolchain/bin',
+                '/opt/mindcore-desk-toolchain/cargo/bin',
                 '/opt/flutter-3.24.5/bin',
             ]),
         ...(process.env.PATH || '')
@@ -73,11 +73,11 @@ function resolveVcpkgRoot() {
 }
 
 function buildEnvironment() {
-    const cargo = toolPath('cargo', process.env.BETTERDESK_CLIENT_CARGO);
-    const flutter = toolPath('flutter', process.env.BETTERDESK_CLIENT_FLUTTER);
+    const cargo = toolPath('cargo', process.env.MINDCORE_DESK_CLIENT_CARGO);
+    const flutter = toolPath('flutter', process.env.MINDCORE_DESK_CLIENT_FLUTTER);
     const python = toolPath(
         IS_WINDOWS ? 'python' : 'python3',
-        process.env.BETTERDESK_CLIENT_PYTHON
+        process.env.MINDCORE_DESK_CLIENT_PYTHON
     );
     if (!cargo) throw new Error('local_builder_toolchain_missing:cargo');
     if (!flutter) throw new Error('local_builder_toolchain_missing:flutter');
@@ -94,14 +94,14 @@ function buildEnvironment() {
     const dartDir = path.join(flutterDir, 'cache', 'dart-sdk', 'bin');
     const pubCache = process.env.PUB_CACHE
         || path.join(
-            process.env.BETTERDESK_CLIENT_TOOLCHAIN_ROOT
-                || (IS_WINDOWS ? 'C:\\ProgramData\\BetterDesk\\toolchain' : '/opt/betterdesk-toolchain'),
+            process.env.MINDCORE_DESK_CLIENT_TOOLCHAIN_ROOT
+                || (IS_WINDOWS ? 'C:\\ProgramData\\MindCore-Desk\\toolchain' : '/opt/mindcore-desk-toolchain'),
             'flutter-pub-cache'
         );
     const pubBin = path.join(pubCache, 'bin');
     const configuredLibclang = String(process.env.LIBCLANG_PATH || '').trim();
     const defaultLibclang = IS_WINDOWS
-        ? path.join(process.env.BETTERDESK_CLIENT_LLVM_ROOT || 'C:\\tools\\LLVM-15.0.6', 'bin')
+        ? path.join(process.env.MINDCORE_DESK_CLIENT_LLVM_ROOT || 'C:\\tools\\LLVM-15.0.6', 'bin')
         : (fs.existsSync('/usr/lib/llvm-18/lib') ? '/usr/lib/llvm-18/lib' : '');
     const configuredLibclangReady = IS_WINDOWS
         ? fs.existsSync(path.join(configuredLibclang, 'libclang.dll'))
@@ -116,7 +116,7 @@ function buildEnvironment() {
         ...process.env,
         VCPKG_ROOT: vcpkgRoot,
         PUB_CACHE: pubCache,
-        BETTERDESK_CLIENT_PYTHON: python,
+        MINDCORE_DESK_CLIENT_PYTHON: python,
         ...(libclangPath ? { LIBCLANG_PATH: libclangPath } : {}),
         PATH: [
             binDir,
@@ -127,7 +127,7 @@ function buildEnvironment() {
             pubBin,
             process.env.PATH || '',
         ].filter(Boolean).join(path.delimiter),
-        BETTERDESK_CLIENT_SUPPORT_BUILD: '1',
+        MINDCORE_DESK_CLIENT_SUPPORT_BUILD: '1',
     };
 }
 
@@ -136,18 +136,18 @@ async function ensureFlutterRustBridge(sourceDir, environment) {
     const bridgeDart = path.join(sourceDir, 'flutter', 'lib', 'generated_bridge.dart');
     if (fs.existsSync(bridgeRust) && fs.existsSync(bridgeDart)) return;
 
-    const codegenRoot = process.env.BETTERDESK_CLIENT_BRIDGE_CODEGEN_ROOT
+    const codegenRoot = process.env.MINDCORE_DESK_CLIENT_BRIDGE_CODEGEN_ROOT
         || path.join(
-            process.env.BETTERDESK_CLIENT_TOOLCHAIN_ROOT
-                || (IS_WINDOWS ? 'C:\\ProgramData\\BetterDesk\\toolchain' : '/opt/betterdesk-toolchain'),
+            process.env.MINDCORE_DESK_CLIENT_TOOLCHAIN_ROOT
+                || (IS_WINDOWS ? 'C:\\ProgramData\\MindCore-Desk\\toolchain' : '/opt/mindcore-desk-toolchain'),
             'bridge-codegen'
         );
     const codegen = toolPath(
         'flutter_rust_bridge_codegen',
         path.join(codegenRoot, 'bin', 'flutter_rust_bridge_codegen')
     );
-    const cargo = toolPath('cargo', environment.BETTERDESK_CLIENT_CARGO);
-    const flutter = toolPath('flutter', environment.BETTERDESK_CLIENT_FLUTTER);
+    const cargo = toolPath('cargo', environment.MINDCORE_DESK_CLIENT_CARGO);
+    const flutter = toolPath('flutter', environment.MINDCORE_DESK_CLIENT_FLUTTER);
     const dart = toolPath('dart', path.join(path.dirname(flutter), 'cache', 'dart-sdk', 'bin', 'dart'));
     await fsp.mkdir(codegenRoot, { recursive: true });
     if (!fs.existsSync(codegen)) {
@@ -201,7 +201,7 @@ async function ensureFlutterRustBridge(sourceDir, environment) {
 async function ensureBuildCapacity() {
     const minimumMb = Math.max(
         512,
-        Number.parseInt(process.env.BETTERDESK_CLIENT_BUILD_MIN_FREE_MB || '3072', 10)
+        Number.parseInt(process.env.MINDCORE_DESK_CLIENT_BUILD_MIN_FREE_MB || '3072', 10)
     );
     let stats;
     try {
@@ -237,11 +237,11 @@ async function ensureBuildCapacity() {
 
 async function loadVisualStudioEnvironment(environment) {
     if (!IS_WINDOWS) return environment;
-    const vsDevCmd = environment.BETTERDESK_CLIENT_VSDEVCMD
-        || process.env.BETTERDESK_CLIENT_VSDEVCMD;
+    const vsDevCmd = environment.MINDCORE_DESK_CLIENT_VSDEVCMD
+        || process.env.MINDCORE_DESK_CLIENT_VSDEVCMD;
     if (!vsDevCmd) return environment;
     if (!fs.existsSync(vsDevCmd)) {
-        throw new Error('local_builder_toolchain_invalid:BETTERDESK_CLIENT_VSDEVCMD');
+        throw new Error('local_builder_toolchain_invalid:MINDCORE_DESK_CLIENT_VSDEVCMD');
     }
     const arch = hostTarget().arch === 'arm64' ? 'arm64' : 'x64';
     const command = `call ${path.basename(vsDevCmd)} -arch=${arch} -host_arch=${arch} && set`;
@@ -272,7 +272,7 @@ async function loadVisualStudioEnvironment(environment) {
         ...environment,
         ...visualStudioEnvironment,
         // VsDevCmd may expose an unrelated MSYS libclang. Keep the pinned
-        // LLVM/vcpkg/tool paths selected by the BetterDesk provider.
+        // LLVM/vcpkg/tool paths selected by the MindCore-Desk provider.
         ...(environment.LIBCLANG_PATH ? { LIBCLANG_PATH: environment.LIBCLANG_PATH } : {}),
         ...(environment.VCPKG_ROOT ? { VCPKG_ROOT: environment.VCPKG_ROOT } : {}),
         ...(environment.PUB_CACHE ? { PUB_CACHE: environment.PUB_CACHE } : {}),
@@ -312,9 +312,9 @@ function linuxPackageFormats() {
 
 function localToolchainStatus() {
     const missing = [];
-    if (!toolPath('cargo', process.env.BETTERDESK_CLIENT_CARGO)) missing.push('cargo');
-    if (!toolPath('flutter', process.env.BETTERDESK_CLIENT_FLUTTER)) missing.push('flutter');
-    if (!toolPath(IS_WINDOWS ? 'python' : 'python3', process.env.BETTERDESK_CLIENT_PYTHON)) {
+    if (!toolPath('cargo', process.env.MINDCORE_DESK_CLIENT_CARGO)) missing.push('cargo');
+    if (!toolPath('flutter', process.env.MINDCORE_DESK_CLIENT_FLUTTER)) missing.push('flutter');
+    if (!toolPath(IS_WINDOWS ? 'python' : 'python3', process.env.MINDCORE_DESK_CLIENT_PYTHON)) {
         missing.push('python');
     }
     const vcpkgRoot = resolveVcpkgRoot();
@@ -324,16 +324,16 @@ function localToolchainStatus() {
         missing.push('VCPKG_ROOT');
     }
     if (IS_WINDOWS) {
-        const vsDevCmd = process.env.BETTERDESK_CLIENT_VSDEVCMD;
+        const vsDevCmd = process.env.MINDCORE_DESK_CLIENT_VSDEVCMD;
         const msvcAvailable = Boolean(
-            toolPath('cl', process.env.BETTERDESK_CLIENT_CL)
+            toolPath('cl', process.env.MINDCORE_DESK_CLIENT_CL)
             || process.env.VCINSTALLDIR
             || process.env.VSINSTALLDIR
             || (vsDevCmd && fs.existsSync(vsDevCmd))
         );
         if (!msvcAvailable) missing.push('msvc');
         const sdkRoots = [
-            process.env.BETTERDESK_CLIENT_WINDOWS_SDK_DIR,
+            process.env.MINDCORE_DESK_CLIENT_WINDOWS_SDK_DIR,
             process.env.WindowsSdkDir,
             process.env['ProgramFiles(x86)']
                 ? path.join(process.env['ProgramFiles(x86)'], 'Windows Kits', '10')
@@ -345,7 +345,7 @@ function localToolchainStatus() {
         if (!sdkRoots.some((root) => fs.existsSync(path.join(root, 'Include')))) {
             missing.push('windows-sdk');
         }
-        const llvmRoot = process.env.BETTERDESK_CLIENT_LLVM_ROOT
+        const llvmRoot = process.env.MINDCORE_DESK_CLIENT_LLVM_ROOT
             || (process.env.ProgramFiles ? path.join(process.env.ProgramFiles, 'LLVM') : '');
         const llvmBins = [
             process.env.LIBCLANG_PATH,
@@ -466,12 +466,12 @@ async function packageLinuxDeb(request, target, bundle) {
     const root = path.join(outputDir, 'packages', `${bundle.targetName}-deb`);
     await fsp.rm(root, { recursive: true, force: true });
     await fsp.mkdir(path.join(root, 'DEBIAN'), { recursive: true });
-    await fsp.mkdir(path.join(root, 'opt', 'betterdesk-support'), { recursive: true });
-    await fsp.cp(path.join(bundle.stage, 'bundle'), path.join(root, 'opt', 'betterdesk-support'), { recursive: true });
+    await fsp.mkdir(path.join(root, 'opt', 'mindcore-desk-support'), { recursive: true });
+    await fsp.cp(path.join(bundle.stage, 'bundle'), path.join(root, 'opt', 'mindcore-desk-support'), { recursive: true });
     await fsp.mkdir(path.join(root, 'usr', 'bin'), { recursive: true });
-    await fsp.symlink('/opt/betterdesk-support/betterdesk', path.join(root, 'usr', 'bin', 'betterdesk'));
+    await fsp.symlink('/opt/mindcore-desk-support/mindcore-desk', path.join(root, 'usr', 'bin', 'mindcore-desk'));
     await fsp.writeFile(path.join(root, 'DEBIAN', 'control'), [
-        'Package: betterdesk-support',
+        'Package: mindcore-desk-support',
         `Version: ${packageVersion(request)}`,
         `Architecture: ${target.arch === 'arm64' ? 'arm64' : 'amd64'}`,
         'Section: net',
@@ -483,7 +483,7 @@ async function packageLinuxDeb(request, target, bundle) {
     ].join('\n'));
     const artifact = path.join(
         outputDir,
-        `betterdesk-support-${request.generationId}-linux-${bundle.arch}.deb`
+        `mindcore-desk-support-${request.generationId}-linux-${bundle.arch}.deb`
     );
     const result = await run('dpkg-deb', ['--build', root, artifact], { env: process.env });
     if (result.code !== 0) throw new Error(`local_builder_deb_failed:${result.stderr.slice(-2000)}`);
@@ -500,7 +500,7 @@ async function packageLinuxRpm(request, target, bundle) {
     await fsp.cp(bundle.stage, path.join(sourceDirForRpm, 'bundle'), { recursive: true });
     const version = packageVersion(request);
     const spec = [
-        'Name: betterdesk-support',
+        'Name: mindcore-desk-support',
         `Version: ${version}`,
         'Release: 1',
         'Summary: MindCore-Desk Support client',
@@ -511,19 +511,19 @@ async function packageLinuxRpm(request, target, bundle) {
         '%prep',
         '%build',
         '%install',
-        'mkdir -p %{buildroot}/opt/betterdesk-support',
-        'cp -a %{_sourcedir}/bundle/bundle/. %{buildroot}/opt/betterdesk-support/',
+        'mkdir -p %{buildroot}/opt/mindcore-desk-support',
+        'cp -a %{_sourcedir}/bundle/bundle/. %{buildroot}/opt/mindcore-desk-support/',
         'mkdir -p %{buildroot}/usr/bin',
-        'ln -s /opt/betterdesk-support/betterdesk %{buildroot}/usr/bin/betterdesk',
+        'ln -s /opt/mindcore-desk-support/mindcore-desk %{buildroot}/usr/bin/mindcore-desk',
         '%files',
-        '/opt/betterdesk-support',
-        '/usr/bin/betterdesk',
+        '/opt/mindcore-desk-support',
+        '/usr/bin/mindcore-desk',
         '%changelog',
         '* Mon Oct 05 2026 MindCore <support@mindcore.network> - 0.0.0-1',
         '- Build signed MindCore-Desk Support client.',
         '',
     ].join('\n');
-    const specPath = path.join(specDir, 'betterdesk-support.spec');
+    const specPath = path.join(specDir, 'mindcore-desk-support.spec');
     await fsp.writeFile(specPath, spec);
     const result = await run('rpmbuild', [
         '--define', `_topdir ${top}`,
@@ -534,9 +534,9 @@ async function packageLinuxRpm(request, target, bundle) {
     const rpmArch = target.arch === 'arm64' ? 'aarch64' : 'x86_64';
     const artifact = path.join(
         outputDir,
-        `betterdesk-support-${request.generationId}-linux-${bundle.arch}.rpm`
+        `mindcore-desk-support-${request.generationId}-linux-${bundle.arch}.rpm`
     );
-    const built = path.join(top, 'RPMS', rpmArch, `betterdesk-support-${version}-1.${rpmArch}.rpm`);
+    const built = path.join(top, 'RPMS', rpmArch, `mindcore-desk-support-${version}-1.${rpmArch}.rpm`);
     if (!fs.existsSync(built)) throw new Error(`local_builder_rpm_output_missing:${built}`);
     await fsp.rename(built, artifact);
     return artifact;
@@ -545,21 +545,21 @@ async function packageLinuxRpm(request, target, bundle) {
 async function packageLinuxArch(request, target, bundle) {
     const root = path.join(outputDir, 'packages', `${bundle.targetName}-arch`);
     await fsp.rm(root, { recursive: true, force: true });
-    await fsp.mkdir(path.join(root, 'opt', 'betterdesk-support'), { recursive: true });
+    await fsp.mkdir(path.join(root, 'opt', 'mindcore-desk-support'), { recursive: true });
     await fsp.cp(
         path.join(bundle.stage, 'bundle'),
-        path.join(root, 'opt', 'betterdesk-support'),
+        path.join(root, 'opt', 'mindcore-desk-support'),
         { recursive: true }
     );
     await fsp.mkdir(path.join(root, 'usr', 'bin'), { recursive: true });
-    await fsp.symlink('/opt/betterdesk-support/betterdesk', path.join(root, 'usr', 'bin', 'betterdesk'));
+    await fsp.symlink('/opt/mindcore-desk-support/mindcore-desk', path.join(root, 'usr', 'bin', 'mindcore-desk'));
     const arch = target.arch === 'arm64' ? 'aarch64' : 'x86_64';
     await fsp.writeFile(path.join(root, '.PKGINFO'), [
-        'pkgname = betterdesk-support',
-        'pkgbase = betterdesk-support',
+        'pkgname = mindcore-desk-support',
+        'pkgbase = mindcore-desk-support',
         'pkgver = 0.0.0-1',
         'pkgdesc = MindCore-Desk Support client',
-        'url = https://betterdesk.eu',
+        'url = https://mindcore-desk.eu',
         'builddate = 1791158400',
         'packager = MindCore',
         `arch = ${arch}`,
@@ -567,7 +567,7 @@ async function packageLinuxArch(request, target, bundle) {
     ].join('\n'));
     const artifact = path.join(
         outputDir,
-        `betterdesk-support-${request.generationId}-linux-${bundle.arch}.pkg.tar.zst`
+        `mindcore-desk-support-${request.generationId}-linux-${bundle.arch}.pkg.tar.zst`
     );
     const result = await run('tar', ['--zstd', '-cf', artifact, '.'], {
         cwd: root,
@@ -599,7 +599,7 @@ async function packageTarget(request, target) {
         assertNoExternalConfig(stage);
         const zipPath = path.join(
             outputDir,
-            `betterdesk-support-${request.generationId}-${targetName}.zip`
+            `mindcore-desk-support-${request.generationId}-${targetName}.zip`
         );
         const zip = new AdmZip();
         zip.addLocalFolder(stage, targetName);
@@ -611,7 +611,7 @@ async function packageTarget(request, target) {
     if (target.platform === 'linux') {
         const linuxBundleCandidates = [
             path.join(sourceDir, 'flutter', 'build', 'linux', target.arch, 'release', 'bundle'),
-            // BetterDesk-Client's build.py currently uses the Flutter x64
+            // MindCore-Desk-Client's build.py currently uses the Flutter x64
             // directory name for Linux even when the native host is ARM64.
             path.join(sourceDir, 'flutter', 'build', 'linux', 'x64', 'release', 'bundle'),
         ];
@@ -641,7 +641,7 @@ async function packageTarget(request, target) {
     assertNoExternalConfig(stage);
     const archivePath = path.join(
         outputDir,
-        `betterdesk-support-${request.generationId}-${targetName}.tar.gz`
+        `mindcore-desk-support-${request.generationId}-${targetName}.tar.gz`
     );
     const result = await run('tar', ['-czf', archivePath, targetName], {
         cwd: path.dirname(stage),
@@ -657,7 +657,7 @@ async function main() {
     }
     const requestText = (await fsp.readFile(requestPath, 'utf8')).replace(/^\uFEFF/, '');
     const request = JSON.parse(requestText);
-    if (request.product_sku !== 'betterdesk-support' || !request.signed_config_b64) {
+    if (request.product_sku !== 'mindcore-desk-support' || !request.signed_config_b64) {
         throw new Error('local_builder_support_payload_required');
     }
     if (!Array.isArray(request.targets) || request.targets.length === 0) {
@@ -685,17 +685,17 @@ async function main() {
     let toolchainEnv = buildEnvironment();
     toolchainEnv = await loadVisualStudioEnvironment(toolchainEnv);
     const progress = (percent, phase) => {
-        console.log(`BETTERDESK_BUILD_PROGRESS|${percent}|${phase}`);
+        console.log(`MINDCORE_DESK_BUILD_PROGRESS|${percent}|${phase}`);
     };
     progress(5, 'preparing');
     await ensureFlutterRustBridge(sourceDir, toolchainEnv);
     const python = toolPath(
         IS_WINDOWS ? 'python' : 'python3',
-        toolchainEnv.BETTERDESK_CLIENT_PYTHON
+        toolchainEnv.MINDCORE_DESK_CLIENT_PYTHON
     );
     const args = ['build.py', '--flutter'];
     if (
-        String(process.env.BETTERDESK_CLIENT_BUILD_HWCODEC || '').trim().toLowerCase() === 'on'
+        String(process.env.MINDCORE_DESK_CLIENT_BUILD_HWCODEC || '').trim().toLowerCase() === 'on'
         && toolchainEnv.VCPKG_ROOT
     ) {
         args.push('--hwcodec');
@@ -706,8 +706,8 @@ async function main() {
         cwd: sourceDir,
         env: {
             ...toolchainEnv,
-            BETTERDESK_SUPPORT_CONFIG_B64: request.signed_config_b64,
-            BETTERDESK_FORCE_LOCAL_CARGO_TARGET: '1',
+            MINDCORE_DESK_SUPPORT_CONFIG_B64: request.signed_config_b64,
+            MINDCORE_DESK_FORCE_LOCAL_CARGO_TARGET: '1',
         },
     });
     if (build.code !== 0) {
@@ -721,7 +721,7 @@ async function main() {
     progress(94, 'verifying');
     const manifest = {
         schema_version: 1,
-        sku: 'betterdesk-support',
+        sku: 'mindcore-desk-support',
         generation_id: request.generationId,
         client_commit: request.clientCommit || null,
         external_config: false,
@@ -733,7 +733,7 @@ async function main() {
             arch: providerArch(target.arch),
             format: target.format || 'portable',
         }))),
-        builder: 'betterdesk-local',
+        builder: 'mindcore-desk-local',
     };
     await fsp.writeFile(
         path.join(outputDir, 'manifest.json'),

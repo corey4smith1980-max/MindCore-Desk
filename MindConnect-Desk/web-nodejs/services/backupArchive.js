@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Backup Archive Helper
+ * MindCore-Desk Console - Backup Archive Helper
  *
  * Zero-dependency tar (ustar) writer/reader plus gzip via the built-in zlib
  * module. Used by backupService.js to bundle a full disaster-recovery backup

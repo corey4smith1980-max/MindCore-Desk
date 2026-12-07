@@ -3,7 +3,7 @@
 > **Version**: 1.0.0  
 > **Status**: Draft (planning only — no implementation yet)  
 > **Created**: 2026-06-09  
-> **Depends on**: [BETTERDESK_v3_OVERVIEW.md](BETTERDESK_v3_OVERVIEW.md), [CDAP_PROTOCOL.md](CDAP_PROTOCOL.md), [REMOTE_CLIENT_UNIFICATION_PLAN.md](../REMOTE_CLIENT_UNIFICATION_PLAN.md)  
+> **Depends on**: [MINDCORE_DESK_v3_OVERVIEW.md](MINDCORE_DESK_v3_OVERVIEW.md), [CDAP_PROTOCOL.md](CDAP_PROTOCOL.md), [REMOTE_CLIENT_UNIFICATION_PLAN.md](../REMOTE_CLIENT_UNIFICATION_PLAN.md)  
 > **Upstream reference**: [MeshCentral](https://github.com/Ylianst/MeshCentral) (Apache-2.0), target pin **1.2.x**
 
 ---
@@ -16,7 +16,7 @@
 4. [Architecture Decisions](#architecture-decisions)
 5. [Protocol Contract](#protocol-contract)
 6. [Target Architecture](#target-architecture)
-7. [Integration with BetterDesk](#integration-with-betterdesk)
+7. [Integration with MindCore-Desk](#integration-with-mindcore-desk)
 8. [Implementation Phases](#implementation-phases)
 9. [Feature Gap Analysis](#feature-gap-analysis)
 10. [File-Level Change Map](#file-level-change-map)
@@ -30,25 +30,25 @@
 
 ## Overview
 
-BetterDesk v3 is a multi-protocol device management ecosystem:
+MindCore-Desk v3 is a multi-protocol device management ecosystem:
 
 | Protocol | Endpoint clients | Transport |
 |----------|------------------|-----------|
-| **RustDesk** | RustDesk desktop/mobile clients | Signal `:21116`, relay `:21117`, Client API |
+| **MindCore-Desk** | MindCore-Desk desktop/mobile clients | Signal `:21116`, relay `:21117`, Client API |
 | **CDAP** | Native agent, bridges (Modbus, SNMP, REST) | WebSocket `:21122/cdap` |
 | **MeshCentral (planned)** | Standard MeshAgent binaries | WebSocket `/agent.ashx`, `/meshrelay.ashx`, `/control.ashx` |
 
 This document defines a **native MeshCentral compatibility layer** built into:
 
-- **`betterdesk-server`** (Go) — protocol gateway, relay, agent registry
+- **`mindcore-desk-server`** (Go) — protocol gateway, relay, agent registry
 - **`web-nodejs`** (panel) — unified inventory, remote viewer, `.msh` generator
 
-The layer is **not a fork** of MeshCentral. It reimplements the **wire protocol contract** that MeshAgent expects, while mapping devices into BetterDesk's existing `peers` table, RBAC, audit, and panel UI.
+The layer is **not a fork** of MeshCentral. It reimplements the **wire protocol contract** that MeshAgent expects, while mapping devices into MindCore-Desk's existing `peers` table, RBAC, audit, and panel UI.
 
 ### Core principle
 
 > **One server, one inventory, three client ecosystems.**  
-> RustDesk clients, CDAP agents, and MeshAgents coexist in the same BetterDesk deployment. Operators use one panel; endpoints use the client best suited to their environment.
+> MindCore-Desk clients, CDAP agents, and MeshAgents coexist in the same MindCore-Desk deployment. Operators use one panel; endpoints use the client best suited to their environment.
 
 ---
 
@@ -56,24 +56,24 @@ The layer is **not a fork** of MeshCentral. It reimplements the **wire protocol 
 
 ### Goals
 
-- Allow **unmodified MeshAgent** binaries to register and stay connected to BetterDesk (via repointed `.msh` config).
-- Enable **remote desktop (KVM)** sessions from the BetterDesk panel (`/remote/:id`) using a third transport (`mesh`).
+- Allow **unmodified MeshAgent** binaries to register and stay connected to MindCore-Desk (via repointed `.msh` config).
+- Enable **remote desktop (KVM)** sessions from the MindCore-Desk panel (`/remote/:id`) using a third transport (`mesh`).
 - Expose MeshAgent devices in the device list with `device_type: mesh_agent` and live `mesh_connected` status.
 - **Consolidate ports** — serve MC endpoints on the same HTTPS/API listener as Go REST (no dedicated MC port).
-- Provide a **community onboarding path**: deploy MeshAgent today without waiting for the native BetterDesk minimal agent.
-- Identify MeshCentral features missing in BetterDesk and plan improvements that benefit all transports.
+- Provide a **community onboarding path**: deploy MeshAgent today without waiting for the native MindCore-Desk minimal agent.
+- Identify MeshCentral features missing in MindCore-Desk and plan improvements that benefit all transports.
 
 ### Non-Goals (initial releases)
 
 - Forking or embedding the full MeshCentral Node.js server.
-- Protocol-level interoperability between MeshAgent KVM and RustDesk relay (no video transcoding bridge).
+- Protocol-level interoperability between MeshAgent KVM and MindCore-Desk relay (no video transcoding bridge).
 - Intel AMT / CIRA (`:4433` MPS stack) in MVP.
-- Replacing or pausing development of `betterdesk-agent`, `betterdesk-agent-client`, or `betterdesk-mgmt`.
+- Replacing or pausing development of `mindcore-desk-agent`, `mindcore-desk-agent-client`, or `mindcore-desk-mgmt`.
 - Full MeshCentral web UI replication.
 
 ### Accepted constraint
 
-MeshAgent **cannot** provide remote desktop without **MeshCore** — JavaScript pushed by the server after the binary handshake. BetterDesk ships **BetterCore** (`bettercore.js`, embedded in `betterdesk-server`) and **BetterViewer** (`betterviewer.js`, panel static JS). No upstream MeshCentral JavaScript is vendored in the repository.
+MeshAgent **cannot** provide remote desktop without **MeshCore** — JavaScript pushed by the server after the binary handshake. MindCore-Desk ships **BetterCore** (`bettercore.js`, embedded in `mindcore-desk-server`) and **BetterViewer** (`betterviewer.js`, panel static JS). No upstream MeshCentral JavaScript is vendored in the repository.
 
 ---
 
@@ -81,19 +81,19 @@ MeshAgent **cannot** provide remote desktop without **MeshCore** — JavaScript 
 
 ### Why add MeshCentral compatibility?
 
-1. **Proven endpoint client** — MeshAgent is mature, cross-platform, and widely deployed. It offers an immediate managed-endpoint story for operators migrating from MeshCentral or evaluating BetterDesk.
-2. **Reduces pressure on minimal client roadmap** — While `betterdesk-agent` and MGMT client mature, the community can use MeshAgent as an interim managed endpoint.
-3. **Technological combine** — BetterDesk becomes a single control plane for RustDesk + CDAP + MeshCentral fleets.
-4. **Feature borrowing** — MeshCentral's RMM patterns (run commands, mesh groups, session recording, port relay) inform BetterDesk improvements across all transports.
+1. **Proven endpoint client** — MeshAgent is mature, cross-platform, and widely deployed. It offers an immediate managed-endpoint story for operators migrating from MeshCentral or evaluating MindCore-Desk.
+2. **Reduces pressure on minimal client roadmap** — While `mindcore-desk-agent` and MGMT client mature, the community can use MeshAgent as an interim managed endpoint.
+3. **Technological combine** — MindCore-Desk becomes a single control plane for MindCore-Desk + CDAP + MeshCentral fleets.
+4. **Feature borrowing** — MeshCentral's RMM patterns (run commands, mesh groups, session recording, port relay) inform MindCore-Desk improvements across all transports.
 
-### Relationship to native BetterDesk agents
+### Relationship to native MindCore-Desk agents
 
 | Path | Role | Status |
 |------|------|--------|
 | **MeshAgent + MC compat layer** | Community / migration / interim managed endpoint | Planned (this document) |
-| **betterdesk-agent (CDAP)** | Native agent with CDAP widgets, DataGuard, supervised access | Active roadmap |
-| **betterdesk-mgmt** | Operator standalone client | Active roadmap |
-| **RustDesk client** | Standard remote desktop | Production |
+| **mindcore-desk-agent (CDAP)** | Native agent with CDAP widgets, DataGuard, supervised access | Active roadmap |
+| **mindcore-desk-mgmt** | Operator standalone client | Active roadmap |
+| **MindCore-Desk client** | Standard remote desktop | Production |
 
 Development of native agents **continues in parallel**. MC compat is an optional module (`MESH_ENABLED`), not a replacement strategy.
 
@@ -103,7 +103,7 @@ Development of native agents **continues in parallel**. MC compat is an optional
 
 ### AD-1: Native protocol package in Go (not Node.js)
 
-**Decision**: Implement the MC compatibility layer as `betterdesk-server/meshcentral/`, following the CDAP gateway pattern (`cdap/gateway.go`).
+**Decision**: Implement the MC compatibility layer as `mindcore-desk-server/meshcentral/`, following the CDAP gateway pattern (`cdap/gateway.go`).
 
 **Rationale**: Agent connections and relay piping are performance-sensitive and long-lived. Go already hosts auth, DB, audit, and CDAP. A Node.js implementation would duplicate security-critical relay logic.
 
@@ -120,7 +120,7 @@ MeshAgent  →  wss://operator-host:5443/agent.ashx     (panel proxy → Go)
 
 ### AD-3: Unified peer model
 
-**Decision**: MeshAgent nodes map to `db.Peer` rows with `device_type = "mesh_agent"`. MeshCentral `nodeid` (cert-hash based) stored as metadata; BetterDesk `peers.id` remains the panel primary key.
+**Decision**: MeshAgent nodes map to `db.Peer` rows with `device_type = "mesh_agent"`. MeshCentral `nodeid` (cert-hash based) stored as metadata; MindCore-Desk `peers.id` remains the panel primary key.
 
 **Rationale**: Reuses existing device list, folders, tags, RBAC, enrollment, and audit. Same pattern as CDAP registration in `cdap/handler.go`.
 
@@ -128,7 +128,7 @@ MeshAgent  →  wss://operator-host:5443/agent.ashx     (panel proxy → Go)
 
 **Decision**: Support `linked_peer_id` between `mesh_agent` and `rustdesk` / `os_agent` peers on the same host (auto-link by hostname + user, manual link in panel).
 
-**Rationale**: Hybrid deployments run MeshAgent alongside RustDesk or CDAP agent on the same machine. Documented in [CDAP_PROTOCOL.md — Device Linking](CDAP_PROTOCOL.md#device-linking).
+**Rationale**: Hybrid deployments run MeshAgent alongside MindCore-Desk or CDAP agent on the same machine. Documented in [CDAP_PROTOCOL.md — Device Linking](CDAP_PROTOCOL.md#device-linking).
 
 ### AD-5: Third web remote transport
 
@@ -137,14 +137,14 @@ MeshAgent  →  wss://operator-host:5443/agent.ashx     (panel proxy → Go)
 ```
 device_type=mesh_agent && mesh_connected  →  transport=mesh
 device_type=os_agent || cdap_connected    →  transport=cdap
-else                                      →  transport=rd (RustDesk)
+else                                      →  transport=rd (MindCore-Desk)
 ```
 
 **Rationale**: Aligns with [REMOTE_CLIENT_UNIFICATION_PLAN.md](../REMOTE_CLIENT_UNIFICATION_PLAN.md) — one URL `/remote/:id`, pluggable transports.
 
 ### AD-6: Pinned upstream version
 
-**Decision**: Mesh interoperability uses real MeshAgent binaries against BetterDesk **BetterCore** and **BetterViewer** (AGPL). Interop tests run against MeshAgent 1.2.x agents.
+**Decision**: Mesh interoperability uses real MeshAgent binaries against MindCore-Desk **BetterCore** and **BetterViewer** (AGPL). Interop tests run against MeshAgent 1.2.x agents.
 
 **Rationale**: MC protocol is largely undocumented; behavior is reverse-engineered from source. Pinning limits breakage from upstream changes.
 
@@ -152,7 +152,7 @@ else                                      →  transport=rd (RustDesk)
 
 **Decision**: `MESH_ENABLED=Y` by default on full and minimal installs; operators set `MESH_ENABLED=N` to disable the module.
 
-**Rationale**: MeshAgent/BetterCore is part of the BetterDesk product surface; installers and panel updates inject the env var automatically.
+**Rationale**: MeshAgent/BetterCore is part of the MindCore-Desk product surface; installers and panel updates inject the env var automatically.
 
 ---
 
@@ -197,10 +197,10 @@ MeshName=Lab Computers
 MeshType=2
 MeshID=0xA1B2C3D4...                # 96 hex chars (SHA-384 group id); MeshAgent also accepts 64 hex
 ServerID=D99362D5ED8BA...          # SHA-384 of agent-server cert pubkey
-MeshServer=wss://betterdesk.example.com/agent.ashx
+MeshServer=wss://mindcore-desk.example.com/agent.ashx
 ```
 
-BetterDesk panel generates `.msh` with a stable per-group `MeshID` (96 hex) and correct `ServerID` from `GET /api/mesh/server-id`. MeshAgent rejects shorter placeholders (`bad size`).
+MindCore-Desk panel generates `.msh` with a stable per-group `MeshID` (96 hex) and correct `ServerID` from `GET /api/mesh/server-id`. MeshAgent rejects shorter placeholders (`bad size`).
 
 ### Relay session flow
 
@@ -223,12 +223,12 @@ BetterDesk panel generates `.msh` with a stable per-group `MeshID` (96 hex) and 
 
 ### KVM binary protocol (`p=2`)
 
-Documented MNG_KVM command families (BetterDesk `betterviewer.js`):
+Documented MNG_KVM command families (MindCore-Desk `betterviewer.js`):
 
 - **Agent → Browser**: JPEG tiles, screen size, display list, cursor, input lock, keyboard LED state.
 - **Browser → Agent**: key/mouse/touch input, compression/scaling, display selection, Ctrl+Alt+Del.
 
-Initial implementation: **opaque binary forward** through relay (no transcoding). Browser uses the native BetterDesk MNG_KVM viewer.
+Initial implementation: **opaque binary forward** through relay (no transcoding). Browser uses the native MindCore-Desk MNG_KVM viewer.
 
 ---
 
@@ -237,12 +237,12 @@ Initial implementation: **opaque binary forward** through relay (no transcoding)
 ```mermaid
 flowchart TB
   subgraph clients [Endpoint clients]
-    RD[RustDesk Client]
+    RD[MindCore-Desk Client]
     MA[MeshAgent]
     CDAP_A[CDAP Agent / Bridges]
   end
 
-  subgraph go [betterdesk-server]
+  subgraph go [mindcore-desk-server]
     API["/api/* REST + Client API"]
     AG["/agent.ashx"]
     REL["/meshrelay.ashx"]
@@ -274,7 +274,7 @@ flowchart TB
   REM -->|"transport=mesh"| MESH_R
 ```
 
-### Go package layout: `betterdesk-server/meshcentral/`
+### Go package layout: `mindcore-desk-server/meshcentral/`
 
 | Module | Responsibility |
 |--------|----------------|
@@ -286,7 +286,7 @@ flowchart TB
 | `meshcore.go` | Embed and serve BetterCore |
 | `kvm.go` | MNG_KVM `p=2` relay / viewer bridge |
 | `registry.go` | `nodeid` → `peers.id`, `device_type=mesh_agent` |
-| `groups.go` | Mesh groups → BetterDesk folders / device groups |
+| `groups.go` | Mesh groups → MindCore-Desk folders / device groups |
 
 ### Configuration (`config.Config`)
 
@@ -298,7 +298,7 @@ MeshAgentCertFile  string // agent-server RSA cert (NOT web TLS cert)
 
 ---
 
-## Integration with BetterDesk
+## Integration with MindCore-Desk
 
 ### Peer registration
 
@@ -342,7 +342,7 @@ if (forced === 'mesh' || forced === 'cdap' || forced === 'rd') {
 
 New browser adapter: `public/js/rdclient/mesh-adapter.js` — same surface as `cdap-adapter.js` (unified events: `videoFrame`, `cursorUpdate`, `ready`, `end`, `error`).
 
-### Mesh groups → BetterDesk folders
+### Mesh groups → MindCore-Desk folders
 
 MeshCentral device groups ("meshes") map to existing folder / org structures:
 
@@ -359,7 +359,7 @@ MeshCentral device groups ("meshes") map to existing folder / org structures:
 
 - This document (finalized after review).
 - AGPL assets: **BetterCore** / **BetterViewer** (`bettercore.js`, `betterviewer.js`; see `meshcentral/assets/NOTICE`).
-- Docker-based interop test: real MeshAgent → test BetterDesk server.
+- Docker-based interop test: real MeshAgent → test MindCore-Desk server.
 - `go test` scaffolding for handshake and relay token matching.
 
 **Acceptance criteria:**
@@ -384,7 +384,7 @@ MeshCentral device groups ("meshes") map to existing folder / org structures:
 
 **Deploy:**
 
-- `MESH_ENABLED` in `envMerge.js`, `betterdesk.sh` / `betterdesk.ps1`.
+- `MESH_ENABLED` in `envMerge.js`, `mindcore-desk.sh` / `mindcore-desk.ps1`.
 - No new firewall port.
 
 **Acceptance criteria:**
@@ -407,23 +407,23 @@ MeshCentral device groups ("meshes") map to existing folder / org structures:
 
 **Gold-standard acceptance:**
 
-- Operator opens MeshAgent desktop from BetterDesk `/remote/:id`, **or**
-- MeshCentral web viewer works against BetterDesk server (interop proof).
+- Operator opens MeshAgent desktop from MindCore-Desk `/remote/:id`, **or**
+- MeshCentral web viewer works against MindCore-Desk server (interop proof).
 
 ### Phase 3 — Operator operations (≈4–6 weeks)
 
-- `/control.ashx`: auth (`x-meshauth` + BetterDesk JWT bridge), `nodes` push, `runcommands`, `authcookie`.
+- `/control.ashx`: auth (`x-meshauth` + MindCore-Desk JWT bridge), `nodes` push, `runcommands`, `authcookie`.
 - Panel actions: run command, terminal entry point, file browser entry point (RBAC-gated).
 - meshctrl subset: `listdevices`, `runcommand`, `devicepower` (WoL bridges to existing `POST /api/peers/{id}/wol`).
 - Audit events: `mesh_session_start`, `mesh_runcommand`, `mesh_session_end`.
 
-### Phase 4+ — Extended features & BetterDesk improvements (ongoing)
+### Phase 4+ — Extended features & MindCore-Desk improvements (ongoing)
 
 See [Feature Gap Analysis](#feature-gap-analysis). Includes terminal (`p=1`), files (`p=5`), unified session recording, port-forward UI, remote exec API, desktop multiplexing.
 
 ### Phase 5 — Client ecosystem strategy (documentation + panel UX)
 
-- Document community path: MeshAgent → BetterDesk `.msh`.
+- Document community path: MeshAgent → MindCore-Desk `.msh`.
 - Continue [AGENT_CLIENT_ROADMAP_2026-05-27.md](../AGENT_CLIENT_ROADMAP_2026-05-27.md) without pause.
 - Future MGMT client: fourth transport `mesh` in device list.
 - `linked_peer_id` UX for hybrid hosts.
@@ -432,9 +432,9 @@ See [Feature Gap Analysis](#feature-gap-analysis). Includes terminal (`p=1`), fi
 
 ## Feature Gap Analysis
 
-MeshCentral features that BetterDesk lacks or implements differently — opportunities to improve the whole product:
+MeshCentral features that MindCore-Desk lacks or implements differently — opportunities to improve the whole product:
 
-| MeshCentral feature | BetterDesk today | Status |
+| MeshCentral feature | MindCore-Desk today | Status |
 |---------------------|------------------|--------|
 | Remote terminal (`p=1`) | Mesh relay + panel modal | **Done** |
 | Remote files (`p=5`) | Mesh relay + panel / remote files panel | **Done** |
@@ -451,7 +451,7 @@ MeshCentral features that BetterDesk lacks or implements differently — opportu
 | Granular mesh rights (bitfield) | `mesh.terminal` / `mesh.files` / `mesh.power` permissions | **Partial** |
 | meshctrl automation | REST — see [MESH_REST_AUTOMATION.md](../features/MESH_REST_AUTOMATION.md) | **Done** (BD-native) |
 
-### What BetterDesk already has (no MC borrow needed)
+### What MindCore-Desk already has (no MC borrow needed)
 
 - Wake-on-LAN (`POST /api/peers/{id}/wol`) — mesh wake falls back to WoL via `linked_peer_id` / telemetry MAC.
 - JWT + TOTP 2FA — map to MC `x-meshauth` with token third field.
@@ -467,29 +467,29 @@ MeshCentral features that BetterDesk lacks or implements differently — opportu
 
 | Path | Purpose |
 |------|---------|
-| `betterdesk-server/meshcentral/gateway.go` | Main gateway |
-| `betterdesk-server/meshcentral/agent_ws.go` | Agent WebSocket handler |
-| `betterdesk-server/meshcentral/relay_ws.go` | Relay WebSocket handler |
-| `betterdesk-server/meshcentral/control_ws.go` | Control WebSocket handler |
-| `betterdesk-server/meshcentral/auth.go` | Certificates, cookies |
-| `betterdesk-server/meshcentral/meshcore.go` | Asset serving |
-| `betterdesk-server/meshcentral/kvm.go` | KVM relay |
-| `betterdesk-server/meshcentral/registry.go` | Peer mapping |
-| `betterdesk-server/meshcentral/groups.go` | Mesh groups |
-| `betterdesk-server/meshcentral/assets/` | BetterCore + BetterViewer JS |
-| `betterdesk-server/meshcentral/*_test.go` | Unit + interop tests |
-| `betterdesk-server/api/mesh_handlers.go` | REST helpers (`/api/mesh/*`) |
+| `mindcore-desk-server/meshcentral/gateway.go` | Main gateway |
+| `mindcore-desk-server/meshcentral/agent_ws.go` | Agent WebSocket handler |
+| `mindcore-desk-server/meshcentral/relay_ws.go` | Relay WebSocket handler |
+| `mindcore-desk-server/meshcentral/control_ws.go` | Control WebSocket handler |
+| `mindcore-desk-server/meshcentral/auth.go` | Certificates, cookies |
+| `mindcore-desk-server/meshcentral/meshcore.go` | Asset serving |
+| `mindcore-desk-server/meshcentral/kvm.go` | KVM relay |
+| `mindcore-desk-server/meshcentral/registry.go` | Peer mapping |
+| `mindcore-desk-server/meshcentral/groups.go` | Mesh groups |
+| `mindcore-desk-server/meshcentral/assets/` | BetterCore + BetterViewer JS |
+| `mindcore-desk-server/meshcentral/*_test.go` | Unit + interop tests |
+| `mindcore-desk-server/api/mesh_handlers.go` | REST helpers (`/api/mesh/*`) |
 
 ### Modified files (Go)
 
 | Path | Change |
 |------|--------|
-| `betterdesk-server/main.go` | Start mesh gateway, `SetMeshGateway` |
-| `betterdesk-server/config/config.go` | `MeshCentralEnabled`, cert paths, version pin |
-| `betterdesk-server/api/server.go` | Register `.ashx` routes, `mesh_connected` enrichment |
-| `betterdesk-server/db/sqlite.go` | Optional `mesh_node_id`, `mesh_group_id` columns |
-| `betterdesk-server/db/postgres.go` | Same migrations |
-| `betterdesk-server/audit/logger.go` | MC audit action types |
+| `mindcore-desk-server/main.go` | Start mesh gateway, `SetMeshGateway` |
+| `mindcore-desk-server/config/config.go` | `MeshCentralEnabled`, cert paths, version pin |
+| `mindcore-desk-server/api/server.go` | Register `.ashx` routes, `mesh_connected` enrichment |
+| `mindcore-desk-server/db/sqlite.go` | Optional `mesh_node_id`, `mesh_group_id` columns |
+| `mindcore-desk-server/db/postgres.go` | Same migrations |
+| `mindcore-desk-server/audit/logger.go` | MC audit action types |
 
 ### New files (panel)
 
@@ -515,7 +515,7 @@ MeshCentral features that BetterDesk lacks or implements differently — opportu
 
 | Path | Change |
 |------|--------|
-| `betterdesk.sh` / `betterdesk.ps1` | Env defaults, no extra port |
+| `mindcore-desk.sh` / `mindcore-desk.ps1` | Env defaults, no extra port |
 | `CHANGELOG.md` | User-visible feature entry |
 | GitHub issue | Label `Next Updates`, verify steps |
 
@@ -531,7 +531,7 @@ Must be satisfied before production enablement:
 | SHA-384 pinning (`ServerID`) | Validated on every agent connect |
 | Rate limit on `/agent.ashx` WS upgrade | Follow `cdap/gateway.go` IP limiter pattern |
 | Relay cookie encryption + replay resistance | Unit tests modeled on `bd_mgmt_handlers_test.go` |
-| RBAC mapping | MC rights bitfield → BetterDesk roles (`viewer` / `operator` / `admin`) |
+| RBAC mapping | MC rights bitfield → MindCore-Desk roles (`viewer` / `operator` / `admin`) |
 | Audit without KVM payload logging | Log session metadata only, never raw frames |
 | Optional module default off | `MESH_ENABLED=N` on minimal installs |
 | TLS | Reuse Go API TLS; panel proxy only over HTTPS |
@@ -542,10 +542,10 @@ Must be satisfied before production enablement:
 
 | Test | Expected result |
 |------|-----------------|
-| MeshAgent + generated `.msh` → BetterDesk | Device online, `device_type=mesh_agent` |
+| MeshAgent + generated `.msh` → MindCore-Desk | Device online, `device_type=mesh_agent` |
 | `GET /api/peers/{id}` | `mesh_connected: true` when agent connected |
 | Panel `/remote/:id` on mesh device | KVM session established |
-| Same host: MeshAgent + RustDesk peer | `linked_peer_id` links records |
+| Same host: MeshAgent + MindCore-Desk peer | `linked_peer_id` links records |
 | Panel update (Settings → Updates) | Module deploys without manual steps |
 | `go test ./meshcentral/...` | Handshake, relay match, cookie auth pass |
 | Security regression | Rate limit blocks WS upgrade flood |
@@ -582,12 +582,12 @@ No new ports. Ensure reverse proxy routes:
 2. Admin creates device group (mesh) or uses default.
 3. Admin downloads `.msh` or invite link.
 4. Install MeshAgent on endpoint with generated config.
-5. Device appears in BetterDesk device list.
+5. Device appears in MindCore-Desk device list.
 6. Operator connects via Web Remote.
 
 ### Update path
 
-Ships via built-in panel updater (`updateService.js`) and `betterdesk.sh` / `betterdesk.ps1` — same as other `betterdesk-server/` and `web-nodejs/` changes per [betterdesk-update-flow.md](../important/betterdesk-update-flow.md).
+Ships via built-in panel updater (`updateService.js`) and `mindcore-desk.sh` / `mindcore-desk.ps1` — same as other `mindcore-desk-server/` and `web-nodejs/` changes per [mindcore-desk-update-flow.md](../important/mindcore-desk-update-flow.md).
 
 ---
 
@@ -614,7 +614,7 @@ Ships via built-in panel updater (`updateService.js`) and `betterdesk.sh` / `bet
 | 3 | ≈4–6 weeks | `control.ashx`, runcommands, audit |
 | 4+ | Ongoing | Terminal, files, recording, port map, AMT |
 
-**MVP (Phases 0–2): ≈3–4 months** — MeshAgent as a working managed endpoint on BetterDesk without building a native minimal client first.
+**MVP (Phases 0–2): ≈3–4 months** — MeshAgent as a working managed endpoint on MindCore-Desk without building a native minimal client first.
 
 ---
 
@@ -623,7 +623,7 @@ Ships via built-in panel updater (`updateService.js`) and `betterdesk.sh` / `bet
 - [MeshCentral GitHub](https://github.com/Ylianst/MeshCentral)
 - [MeshCentral Design & Architecture](https://docs.meshcentral.com/design/)
 - [MeshCtrl documentation](https://docs.meshcentral.com/meshctrl/)
-- [BetterDesk v3 Overview](BETTERDESK_v3_OVERVIEW.md)
+- [MindCore-Desk v3 Overview](MINDCORE_DESK_v3_OVERVIEW.md)
 - [CDAP Protocol](CDAP_PROTOCOL.md)
 - [Remote Client Unification Plan](../REMOTE_CLIENT_UNIFICATION_PLAN.md)
 - [Agent Client Roadmap](../AGENT_CLIENT_ROADMAP_2026-05-27.md)

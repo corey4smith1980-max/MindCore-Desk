@@ -2,7 +2,7 @@ package config
 
 import "time"
 
-// Protocol constants matching RustDesk client expectations.
+// Protocol constants matching MindCore-Desk client expectations.
 const (
 	// Registration and heartbeat timeouts
 	RegTimeout        = 30 * time.Second // Mark peer offline after no heartbeat

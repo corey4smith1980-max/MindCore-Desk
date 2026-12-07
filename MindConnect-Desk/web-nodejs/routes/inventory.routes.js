@@ -1,8 +1,8 @@
 /**
- * BetterDesk Console — Inventory & Telemetry API Routes
+ * MindCore-Desk Console — Inventory & Telemetry API Routes
  *
  * Receives hardware/software inventory and lightweight telemetry
- * data from BetterDesk desktop agents.  Data is persisted to the
+ * data from MindCore-Desk desktop agents.  Data is persisted to the
  * database via dbAdapter (SQLite or PostgreSQL).
  *
  * Endpoints:
@@ -22,7 +22,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../services/database');
 const { getAdapter } = require('../services/dbAdapter');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 const { requireAuth, requirePermission } = require('../middleware/auth');
 
 // ---------------------------------------------------------------------------
@@ -253,7 +253,7 @@ router.get('/', requireAuth, requirePermission('device.view'), async (req, res) 
         } else {
             // Fallback: populate from Go server peer list when no agent inventory exists
             try {
-                const peers = await betterdeskApi.getAllPeers();
+                const peers = await mindcore-deskApi.getAllPeers();
                 const peerList = Array.isArray(peers) ? peers : (peers?.data || []);
                 devices = peerList.map(p => ({
                     device_id: p.id,

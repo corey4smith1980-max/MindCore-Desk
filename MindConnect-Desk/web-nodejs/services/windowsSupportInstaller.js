@@ -13,7 +13,7 @@ $ErrorActionPreference = 'Stop'
 $profileInstallsService = __INSTALL_SERVICE__
 $profileAutostarts = __AUTOSTART__
 $app = @(
-    (Join-Path $PSScriptRoot 'betterdesk.exe'),
+    (Join-Path $PSScriptRoot 'mindcore-desk.exe'),
     (Join-Path $PSScriptRoot 'rustdesk.exe')
 ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 
@@ -88,14 +88,14 @@ function buildWindowsSupportInstallerScript({ installService = false, autostart 
 
 async function writeWindowsSupportInstallers(stageDir, options = {}) {
     const script = buildWindowsSupportInstallerScript(options);
-    await fsp.writeFile(path.join(stageDir, 'Install-BetterDesk.ps1'), script, 'utf8');
-    await fsp.writeFile(path.join(stageDir, 'Uninstall-BetterDesk.ps1'), script, 'utf8');
+    await fsp.writeFile(path.join(stageDir, 'Install-MindCore-Desk.ps1'), script, 'utf8');
+    await fsp.writeFile(path.join(stageDir, 'Uninstall-MindCore-Desk.ps1'), script, 'utf8');
 }
 
 function hasWindowsSupportInstallers(stageDir) {
     return [
-        'Install-BetterDesk.ps1',
-        'Uninstall-BetterDesk.ps1',
+        'Install-MindCore-Desk.ps1',
+        'Uninstall-MindCore-Desk.ps1',
     ].every((name) => fs.existsSync(path.join(stageDir, name)));
 }
 

@@ -28,7 +28,7 @@ if [ ! -f "$auth_path" ]; then
         retries=$((retries + 1))
     done
     if [ ! -f "$auth_path" ]; then
-        echo "WARN: panel auth.db not found — RustDesk folders/groups may be unavailable"
+        echo "WARN: panel auth.db not found — MindCore-Desk folders/groups may be unavailable"
     else
         echo "Panel auth.db ready: $auth_path"
     fi

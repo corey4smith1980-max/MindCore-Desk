@@ -15,7 +15,7 @@ const MESH_PATHS = new Set([
 ]);
 
 function goWsBase() {
-    const base = config.betterdeskApiUrl || `http://127.0.0.1:${config.goApiPort || 21114}/api`;
+    const base = config.mindcore-deskApiUrl || `http://127.0.0.1:${config.goApiPort || 21114}/api`;
     return base.replace(/^http/, 'ws').replace(/\/api\/?$/, '');
 }
 

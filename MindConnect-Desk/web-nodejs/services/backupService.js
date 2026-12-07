@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Backup & Restore Service
+ * MindCore-Desk Console - Backup & Restore Service
  *
  * Creates/restores JSON snapshots of console configuration:
  *   - Console settings (key/value pairs)
@@ -10,7 +10,7 @@
  *   - Address books
  *   - Go server peers + blocklist + config (fetched via REST when available)
  *
- * Archive format: single JSON file (*.betterdesk-backup.json)
+ * Archive format: single JSON file (*.mindcore-desk-backup.json)
  */
 
 const db = require('./database');
@@ -25,7 +25,7 @@ const archive = require('./backupArchive');
 const BACKUP_FORMAT_VERSION = 1;
 
 // Full disaster-recovery archive format identifier + version
-const FULL_BACKUP_FORMAT = 'betterdesk-full-backup';
+const FULL_BACKUP_FORMAT = 'mindcore-desk-full-backup';
 const FULL_BACKUP_VERSION = 1;
 
 // ========================== Export ========================================
@@ -51,12 +51,12 @@ async function createBackup() {
 
     // --- Go server data (best-effort) ---
     let goServer = null;
-    if (serverBackend.isBetterDesk()) {
+    if (serverBackend.isMindCore-Desk()) {
         goServer = await fetchGoServerData();
     }
 
     return {
-        _format: 'betterdesk-backup',
+        _format: 'mindcore-desk-backup',
         _version: BACKUP_FORMAT_VERSION,
         _created: timestamp,
         _console_version: config.appVersion,
@@ -76,17 +76,17 @@ async function createBackup() {
 }
 
 /**
- * Fetch data from BetterDesk Go server via REST API.
+ * Fetch data from MindCore-Desk Go server via REST API.
  * Non-critical — returns null on failure.
  */
 async function fetchGoServerData() {
     try {
-        const betterdeskApi = require('./betterdeskApi');
+        const mindcore-deskApi = require('./mindcore-deskApi');
         const [peersRes, blocklistRes, auditRes, healthRes] = await Promise.all([
-            betterdeskApi.getAllPeers().catch(() => []),
-            betterdeskApi.getBlocklist().catch(() => []),
-            betterdeskApi.getAuditEvents(500).catch(() => []),
-            betterdeskApi.getHealth().catch(() => ({}))
+            mindcore-deskApi.getAllPeers().catch(() => []),
+            mindcore-deskApi.getBlocklist().catch(() => []),
+            mindcore-deskApi.getAuditEvents(500).catch(() => []),
+            mindcore-deskApi.getHealth().catch(() => ({}))
         ]);
 
         return {
@@ -114,7 +114,7 @@ function validateBackup(data) {
         errors.push('Invalid backup file: not a JSON object');
         return { valid: false, errors };
     }
-    if (data._format !== 'betterdesk-backup') {
+    if (data._format !== 'mindcore-desk-backup') {
         errors.push('Invalid backup file: missing or wrong _format field');
     }
     if (typeof data._version !== 'number' || data._version > BACKUP_FORMAT_VERSION) {
@@ -384,7 +384,7 @@ function addDirIfExists(entries, archivePrefix, dirPath, present) {
  */
 function buildRecoveryReadme(manifest) {
     return [
-        'BetterDesk Console — Full Disaster-Recovery Backup',
+        'MindCore-Desk Console — Full Disaster-Recovery Backup',
         '==================================================',
         '',
         `Created:          ${manifest._created}`,
@@ -398,7 +398,7 @@ function buildRecoveryReadme(manifest) {
         '',
         'How to restore on a fresh machine',
         '---------------------------------',
-        '1. Install BetterDesk using the ALL-IN-ONE installer (betterdesk.sh / .ps1).',
+        '1. Install MindCore-Desk using the ALL-IN-ONE installer (mindcore-desk.sh / .ps1).',
         '2. Stop the console and Go server services.',
         '3. Open the web console Settings page and use "Restore from backup",',
         '   OR extract this archive manually with: tar -xzf <backup>.tar.gz',
@@ -440,7 +440,7 @@ async function createFullBackup() {
 
     // --- Go server data (best-effort, informational) ---
     let goServer = null;
-    if (await serverBackend.isBetterDesk()) {
+    if (await serverBackend.isMindCore-Desk()) {
         goServer = await fetchGoServerData();
     }
     if (goServer) {
@@ -474,7 +474,7 @@ async function createFullBackup() {
 
     const buffer = archive.createTarGz(entries);
     const dateStr = timestamp.slice(0, 19).replace(/[:T]/g, '-');
-    return { buffer, filename: `betterdesk-backup-${dateStr}.tar.gz` };
+    return { buffer, filename: `mindcore-desk-backup-${dateStr}.tar.gz` };
 }
 
 /**
@@ -500,7 +500,7 @@ function validateFullBackup(buffer) {
         return { valid: false, errors: [`manifest.json is not valid JSON: ${err.message}`], manifest: null };
     }
     if (manifest._format !== FULL_BACKUP_FORMAT) {
-        errors.push('Archive is not a BetterDesk full backup (wrong _format)');
+        errors.push('Archive is not a MindCore-Desk full backup (wrong _format)');
     }
     if (typeof manifest._version !== 'number' || manifest._version > FULL_BACKUP_VERSION) {
         errors.push(`Unsupported full-backup version: ${manifest._version}`);

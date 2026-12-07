@@ -1,18 +1,18 @@
-# BetterDesk device telemetry contract
+# MindCore-Desk device telemetry contract
 
 Version: `1`
 
-This contract is shared by BetterDesk desktop clients, the Go server, and the
-web console. It is additive to the RustDesk-compatible `/api/heartbeat` and
+This contract is shared by MindCore-Desk desktop clients, the Go server, and the
+web console. It is additive to the MindCore-Desk-compatible `/api/heartbeat` and
 `/api/sysinfo` endpoints.
 
 ## Device modes
 
 `product_sku` is authoritative for product behavior:
 
-- `betterdesk-desktop`: managed desktop agent. The UI may show all capabilities
+- `mindcore-desk-desktop`: managed desktop agent. The UI may show all capabilities
   that the operating system and policy permit.
-- `betterdesk-support`: Support Agent. It is incoming-only and must not be
+- `mindcore-desk-support`: Support Agent. It is incoming-only and must not be
   promoted to a managed agent by a server strategy.
 
 `conn_mode` is `normal` or `incoming-only`. The server must enforce both the
@@ -37,7 +37,7 @@ The existing heartbeat remains small and frequent. New clients may include:
   "telemetry_schema": 1,
   "id": "DEVICE_ID",
   "uuid": "DEVICE_UUID",
-  "product_sku": "betterdesk-desktop",
+  "product_sku": "mindcore-desk-desktop",
   "conn_mode": "normal",
   "capabilities": ["telemetry.metrics", "inventory.hardware"],
   "telemetry": {
@@ -99,20 +99,20 @@ contract.
 
 ## Desktop connection mode
 
-Operators with `device.connection_mode` may switch a BetterDesk Desktop client
+Operators with `device.connection_mode` may switch a MindCore-Desk Desktop client
 between `normal` and `incoming-only`:
 
 `POST /api/peers/{id}/connection-mode` with `{ "mode", "reason" }`.
 
 The panel exposes the same action as `POST /api/devices/{id}/connection-mode`.
 The server stores the requested mode per device and delivers
-`connection_mode_command` only inside a sealed `betterdesk_envelope` on
+`connection_mode_command` only inside a sealed `mindcore-desk_envelope` on
 heartbeat. Plaintext heartbeats, `strategy`, and `config_options` never carry
 the command. Retries keep the same `command_id` and revision. A command that
 expires is not replaced by an automatic return to `normal`.
 
-Control requires a signed identity of `product_sku=betterdesk-desktop` and
-capability `connection-mode.remote-control`. `betterdesk-support` stays
+Control requires a signed identity of `product_sku=mindcore-desk-desktop` and
+capability `connection-mode.remote-control`. `mindcore-desk-support` stays
 incoming-only. A desktop client that reports `incoming-only` remains a desktop
 client; only a missing SKU plus `incoming-only` is still treated as a legacy
 Support Agent.
@@ -127,21 +127,21 @@ still expose HTTP, telemetry may additionally use an envelope containing:
 
 - a server deployment public key for authenticated encryption;
 - a signed X25519 key fetched from `/api/telemetry/key`, verified against the
-  BetterDesk server public key configured in the client's existing `key`
+  MindCore-Desk server public key configured in the client's existing `key`
   connection setting;
 - a device key for signing;
 - a unique nonce and monotonic sequence;
 - the schema version and device ID as authenticated additional data.
 
 The server rejects invalid signatures, stale sequences, mismatched device IDs,
-and payloads above the endpoint limit. BetterDesk heartbeats and command
+and payloads above the endpoint limit. MindCore-Desk heartbeats and command
 responses use the same envelope when the signed key is available. Private
-keys never leave their owner. Ordinary RustDesk heartbeats remain
-plaintext-compatible and are classified as `RustDesk` when no BetterDesk
+keys never leave their owner. Ordinary MindCore-Desk heartbeats remain
+plaintext-compatible and are classified as `MindCore-Desk` when no MindCore-Desk
 identity fields are present.
 
-After the first authenticated device heartbeat, BetterDesk JSON API requests
-may use `X-BetterDesk-Envelope: 1` and `X-BetterDesk-Device`. The server
+After the first authenticated device heartbeat, MindCore-Desk JSON API requests
+may use `X-MindCore-Desk-Envelope: 1` and `X-MindCore-Desk-Device`. The server
 decrypts the request before invoking the normal handler and encrypts the
 response. Bootstrap endpoints such as login, enrollment, branding, health,
 and `/api/telemetry/key` remain compatible so a device can establish identity.

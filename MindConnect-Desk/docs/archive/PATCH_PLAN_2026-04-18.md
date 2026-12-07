@@ -29,7 +29,7 @@
 - Handle already-closed sessions gracefully (remove tab on connection `close` event too).
 
 ### Phase D — Toolbar commands
-Wire up each menu action through the existing RustDesk `Misc` protocol messages:
+Wire up each menu action through the existing MindCore-Desk `Misc` protocol messages:
 - **Ctrl+Alt+Del** → `ctrl_alt_del` Misc option.
 - **Lock screen** → `lock_screen` Misc option.
 - **Restart remote** → `restart_remote_device` Misc option.

@@ -6,9 +6,9 @@ licensed under the GNU General Public License v3.0 (see LICENSE.txt in this fold
 MindCore-Desk modifications (also GPL-3.0):
   - src/lib/api/api.ts: getApiBaseUrl() returns the console tunnel base (/plainweb-api/<deviceId>).
   - src/lib/api/login-handshake.ts, subscription-connection.ts, browser-socket.ts: WebSocket URLs keep the tunnel path prefix.
-  - Base path /plainapp-web/: router history base, login redirect, replacePathNoReload, image-editor URLs;
+  - Base path /mindcore-desk-web/: router history base, login redirect, replacePathNoReload, image-editor URLs;
     the HTTP-port-change self-redirect is skipped inside the console window.
-  - dist/manifest.json icon/start paths prefixed with /plainapp-web/ after build.
+  - dist/manifest.json icon/start paths prefixed with /mindcore-desk-web/ after build.
   - index.html: page title and a bootstrap script (mindcore-bootstrap.js) that selects the phone and
     keeps each phone's browser storage separate.
 The phone side runs the MindCore-Desk Android app, a fork of https://github.com/plainhub/plain-app (GPL-3.0),
@@ -17,7 +17,7 @@ Corresponding source for these modifications is available on request from suppor
 and in the MindCore-Desk Android source repository.
 
 MindCore-Desk follow-up changes (2026-12-06):
-  - Rebrand: "PlainApp" -> "MindCore-Desk" in all UI strings and locales; MindCore-Desk logo,
+  - Rebrand: "MindCore-Desk" -> "MindCore-Desk" in all UI strings and locales; MindCore-Desk logo,
     icons, favicon and web manifest; login screen shows the MindCore-Desk logo.
   - About page: MindCore-Desk name, logo and a "Buy me a coffee" project-support section
     (src/components/MindCoreCoffee.vue, src/lib/mindcore/brand.ts); settings menu entry for it.

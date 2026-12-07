@@ -90,7 +90,7 @@ function validateDestinationPath(destinationPath) {
     }
     const projectRoot = path.resolve(__dirname, '..');
     if (resolved === projectRoot || resolved.startsWith(projectRoot + path.sep)) {
-        throw new Error('The BetterDesk application directory cannot be used as a backup destination');
+        throw new Error('The MindCore-Desk application directory cannot be used as a backup destination');
     }
     return resolved;
 }
@@ -139,7 +139,7 @@ function sha256(buffer) {
 function listArchives(destination) {
     try {
         return fs.readdirSync(destination)
-            .filter((name) => /^betterdesk-backup-.*\.tar\.gz$/.test(name))
+            .filter((name) => /^mindcore-desk-backup-.*\.tar\.gz$/.test(name))
             .map((name) => {
                 const fullPath = path.join(destination, name);
                 const stat = fs.statSync(fullPath);
@@ -249,8 +249,8 @@ function stop() {
 async function testDestination(value) {
     const destination = resolveDestination(value);
     fs.mkdirSync(destination, { recursive: true });
-    const probe = path.join(destination, `.betterdesk-backup-probe-${process.pid}-${Date.now()}`);
-    fs.writeFileSync(probe, 'BetterDesk backup destination test\n', { flag: 'wx', mode: 0o600 });
+    const probe = path.join(destination, `.mindcore-desk-backup-probe-${process.pid}-${Date.now()}`);
+    fs.writeFileSync(probe, 'MindCore-Desk backup destination test\n', { flag: 'wx', mode: 0o600 });
     fs.rmSync(probe, { force: true });
     return { valid: true, destination };
 }

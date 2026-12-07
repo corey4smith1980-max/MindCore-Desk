@@ -6,7 +6,7 @@ alwaysApply: true
 
 # web-nodejs i18n — all locales required
 
-When adding or changing translation keys in the BetterDesk Node.js console panel:
+When adding or changing translation keys in the MindCore-Desk Node.js console panel:
 
 1. **Update every locale file** in `web-nodejs/lang/*.json` (26 languages: ar, cs, da, de, en, es, fi, fr, hi, hu, id, it, ja, ko, nb, nl, pl, pt, ro, sv, th, tr, uk, vi, zh, zh-TW).
 2. Use `web-nodejs/lang/en.json` as the **source of truth** for new key names and structure.

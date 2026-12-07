@@ -377,11 +377,11 @@ async function proxyTerminal(req, res, command) {
                 `Terminal command on ${deviceId}: ${String(command).substring(0, 200)}`,
                 req.ip || null);
         } catch (_) { /* audit must not block */ }
-        // Prefer betterdesk/serverBackend agent proxy if the live install exposes it.
+        // Prefer mindcore-desk/serverBackend agent proxy if the live install exposes it.
         try {
-            const betterdeskApi = require('../services/betterdeskApi');
-            if (betterdeskApi && typeof betterdeskApi.agentRequest === 'function') {
-                result = await betterdeskApi.agentRequest(deviceId, 'terminal.execute', { command }, 30000);
+            const mindcore-deskApi = require('../services/mindcore-deskApi');
+            if (mindcore-deskApi && typeof mindcore-deskApi.agentRequest === 'function') {
+                result = await mindcore-deskApi.agentRequest(deviceId, 'terminal.execute', { command }, 30000);
                 proxied = true;
             }
         } catch (err) {

@@ -1,13 +1,13 @@
 # API Reference
 
-BetterDesk exposes two HTTP APIs on the Go server:
+MindCore-Desk exposes two HTTP APIs on the Go server:
 
 | Port | Role |
 |------|------|
 | **21114** | Admin REST API (panel, automation; often bound to localhost) |
-| **21121** | RustDesk **Client API** (login, address book, heartbeat) |
+| **21121** | MindCore-Desk **Client API** (login, address book, heartbeat) |
 
-On some installs the Node console still listens on **21121** as a **compat reverse-proxy** to Go. Handlers live in Go (`client_api_handlers.go`). Point RustDesk **API Server** at `:21121` (with `http://` or `https://`).
+On some installs the Node console still listens on **21121** as a **compat reverse-proxy** to Go. Handlers live in Go (`client_api_handlers.go`). Point MindCore-Desk **API Server** at `:21121` (with `http://` or `https://`).
 
 ---
 
@@ -19,7 +19,7 @@ On some installs the Node console still listens on **21121** as a **compat rever
 X-API-Key: <your-api-key>
 ```
 
-Used by the panel talking to Go. Key file is typically `/opt/betterdesk/.api_key`.
+Used by the panel talking to Go. Key file is typically `/opt/mindcore-desk/.api_key`.
 
 ### JWT (user / client)
 
@@ -86,7 +86,7 @@ curl -X POST http://your-server:21114/api/peers/RECEPTION01/wol \
   -d '{"mac": "AA:BB:CC:DD:EE:FF"}'
 ```
 
-WoL only reaches hosts on the **same LAN** as the BetterDesk server (magic packet broadcast).
+WoL only reaches hosts on the **same LAN** as the MindCore-Desk server (magic packet broadcast).
 
 ### Config / audit / health
 
@@ -122,7 +122,7 @@ Filters include `peer_online`, `peer_registered`, `config_changed`.
 
 Base URL: `http://your-server:21121/api`
 
-RustDesk desktop/mobile use this port for login and AB sync.
+MindCore-Desk desktop/mobile use this port for login and AB sync.
 
 ### Auth
 
@@ -143,7 +143,7 @@ curl -X POST http://your-server:21121/api/login \
   -d '{"username": "operator1", "password": "secret"}'
 ```
 
-Success returns `access_token`. If 2FA is needed, the response type indicates TOTP — complete login with the code on the same endpoint (stock RustDesk clients handle this UI).
+Success returns `access_token`. If 2FA is needed, the response type indicates TOTP — complete login with the code on the same endpoint (stock MindCore-Desk clients handle this UI).
 
 ### Also on 21121
 
@@ -183,4 +183,4 @@ Login is rate-limited (about 5/min per IP).
 - [[User Management|User-Management]]
 - [[Unattended Access and WoL|Unattended-and-WoL]]
 - [[CDAP]]
-- [CDAP API in repo](https://github.com/UNITRONIX/BetterDesk/blob/dev/docs/cdap/API_REFERENCE.md)
+- [CDAP API in repo](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/docs/cdap/API_REFERENCE.md)

@@ -70,7 +70,7 @@ function canonicalPayload(manifest) {
         .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 
     const lines = [
-        'betterdesk-update-manifest-v1',
+        'mindcore-desk-update-manifest-v1',
         `owner=${String(manifest?.owner || '')}`,
         `repo=${String(manifest?.repo || '')}`,
         `branch=${String(manifest?.branch || '')}`,

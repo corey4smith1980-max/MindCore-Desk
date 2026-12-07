@@ -12,7 +12,7 @@
  *
  * Usage in EJS:
  *   <script nonce="<%= cspNonce %>">
- *     window.BetterDesk = { branding: <%- safeJsonScript(branding) %> };
+ *     window.MindCore-Desk = { branding: <%- safeJsonScript(branding) %> };
  *   </script>
  */
 

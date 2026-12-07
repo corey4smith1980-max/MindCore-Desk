@@ -14,12 +14,12 @@ import { createRequire } from 'module';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DESK_DIR = fs.existsSync(path.join(__dirname, 'MindConnect-Desk', 'web-nodejs', 'server.js'))
   ? path.join(__dirname, 'MindConnect-Desk')
-  : path.join(__dirname, 'BetterDesk');
+  : path.join(__dirname, 'MindCore-Desk');
 const WEB_NODEJS_DIR = path.join(DESK_DIR, 'web-nodejs');
-const SERVER_SOURCE_DIR = path.join(DESK_DIR, 'betterdesk-server');
+const SERVER_SOURCE_DIR = path.join(DESK_DIR, 'mindcore-desk-server');
 const BIN_SERVER = fs.existsSync(path.join(__dirname, 'bin', 'mindconnect-desk-server'))
   ? path.join(__dirname, 'bin', 'mindconnect-desk-server')
-  : path.join(__dirname, 'bin', 'betterdesk-server');
+  : path.join(__dirname, 'bin', 'mindcore-desk-server');
 const RUNTIME_DIR = path.join(__dirname, 'runtime-data');
 const RUSTDESK_DIR = path.join(RUNTIME_DIR, 'rustdesk');
 const CONSOLE_DATA_DIR = path.join(RUNTIME_DIR, 'console');
@@ -420,10 +420,10 @@ function startConsoleServer() {
     TRUSTED_PROXIES: cleanEnvHost(process.env.TRUSTED_PROXIES) || '127.0.0.1/32,::1/128',
     HTTPS_ENABLED: 'false',
     API_ENABLED: 'false',
-    SERVER_BACKEND: 'betterdesk',
+    SERVER_BACKEND: 'mindcore-desk',
     HBBS_API_URL: `http://127.0.0.1:${GO_API_PORT}/api`,
-    BETTERDESK_API_URL: `http://127.0.0.1:${GO_API_PORT}/api`,
-    BETTERDESK_API_KEY: apiKey,
+    MINDCORE_DESK_API_URL: `http://127.0.0.1:${GO_API_PORT}/api`,
+    MINDCORE_DESK_API_KEY: apiKey,
     HBBS_API_KEY: apiKey,
     GO_API_PORT: String(GO_API_PORT),
     KEYS_PATH: RUSTDESK_DIR,
@@ -445,12 +445,12 @@ function startConsoleServer() {
     CDAP_PORT: String(CDAP_PORT),
     CDAP_TLS: cleanEnvHost(process.env.CDAP_TLS) || 'N',
     CDAP_TLS_REQUIRED: cleanEnvHost(process.env.CDAP_TLS_REQUIRED) || 'N',
-    BETTERDESK_ID_SERVER: cleanEnvHost(process.env.BETTERDESK_ID_SERVER) || publicServerId,
-    BETTERDESK_ID_PORT: cleanEnvHost(process.env.BETTERDESK_ID_PORT) || String(SIGNAL_PORT),
-    BETTERDESK_RELAY_SERVER: cleanEnvHost(process.env.BETTERDESK_RELAY_SERVER) || publicRelayServer,
-    BETTERDESK_RELAY_PORT: cleanEnvHost(process.env.BETTERDESK_RELAY_PORT) || String(RELAY_PORT),
-    BETTERDESK_CDAP_WS_URL: cleanEnvHost(process.env.BETTERDESK_CDAP_WS_URL) || publicCdapWsUrl(),
-    BETTERDESK_SERVER_KEY: cleanEnvHost(process.env.BETTERDESK_SERVER_KEY) || pubKey,
+    MINDCORE_DESK_ID_SERVER: cleanEnvHost(process.env.MINDCORE_DESK_ID_SERVER) || publicServerId,
+    MINDCORE_DESK_ID_PORT: cleanEnvHost(process.env.MINDCORE_DESK_ID_PORT) || String(SIGNAL_PORT),
+    MINDCORE_DESK_RELAY_SERVER: cleanEnvHost(process.env.MINDCORE_DESK_RELAY_SERVER) || publicRelayServer,
+    MINDCORE_DESK_RELAY_PORT: cleanEnvHost(process.env.MINDCORE_DESK_RELAY_PORT) || String(RELAY_PORT),
+    MINDCORE_DESK_CDAP_WS_URL: cleanEnvHost(process.env.MINDCORE_DESK_CDAP_WS_URL) || publicCdapWsUrl(),
+    MINDCORE_DESK_SERVER_KEY: cleanEnvHost(process.env.MINDCORE_DESK_SERVER_KEY) || pubKey,
     ENROLLMENT_MODE: enrollmentMode,
     WS_ALLOWED_ORIGINS: wsAllowedOrigins(),
     ADMIN_PANEL_HOST: adminPanelHostName(),
@@ -467,7 +467,7 @@ function startConsoleServer() {
   };
 
   console.log(`[MindConnect Desk] Starting MindConnect Desk console with MindConnect Desk extensions on 127.0.0.1:${CONSOLE_INTERNAL_PORT}...`);
-  const hookFile = path.join(__dirname, 'console-extensions', 'plainapp-console-hook.cjs');
+  const hookFile = path.join(__dirname, 'console-extensions', 'mindcore-desk-console-hook.cjs');
   const spawnArgs = fs.existsSync(hookFile) ? ['-r', hookFile, 'server.js'] : ['server.js'];
   consoleProc = spawn(process.execPath, spawnArgs, {
     cwd: WEB_NODEJS_DIR,

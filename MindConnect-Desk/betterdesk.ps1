@@ -1,7 +1,7 @@
 #Requires -RunAsAdministrator
 <#
 .SYNOPSIS
-    BetterDesk Console Manager v3.5.272 - All-in-One Interactive Tool for Windows
+    MindCore-Desk Console Manager v3.5.272 - All-in-One Interactive Tool for Windows
 
 .DESCRIPTION
     Features:
@@ -19,7 +19,7 @@
       - Enhanced service management with health verification
       - Port conflict detection
       - Fixed ban system (device-specific, not IP-based)
-      - RustDesk Client API (login, address book sync)
+      - MindCore-Desk Client API (login, address book sync)
       - TOTP Two-Factor Authentication
       - SSL/TLS certificate configuration
       - PostgreSQL database support
@@ -64,36 +64,36 @@
     run under low-privilege per-service virtual accounts (privilege separation).
 
 .PARAMETER CheckPermissions
-    Report whether BetterDesk can update files, change configuration and control services.
+    Report whether MindCore-Desk can update files, change configuration and control services.
 
 .PARAMETER RepairPermissions
-    Repair BetterDesk ACLs and recheck management capabilities.
+    Repair MindCore-Desk ACLs and recheck management capabilities.
 
 .PARAMETER SetConfig
     Apply one or more allowlisted .env settings as KEY=VALUE.
 
 .EXAMPLE
-    .\betterdesk.ps1
+    .\mindcore-desk.ps1
     Interactive mode
 
 .EXAMPLE
-    .\betterdesk.ps1 -Auto
+    .\mindcore-desk.ps1 -Auto
     Automatic installation with Node.js console and SQLite
 
 .EXAMPLE
-    .\betterdesk.ps1 -Auto -PostgreSQL
+    .\mindcore-desk.ps1 -Auto -PostgreSQL
     Automatic installation with PostgreSQL
 
 .EXAMPLE
-    .\betterdesk.ps1 -Auto -RelayMode local
+    .\mindcore-desk.ps1 -Auto -RelayMode local
     Automatic LAN-only installation (relay uses the server's local IP)
 
 .EXAMPLE
-    .\betterdesk.ps1 -Auto -RelayServers 203.0.113.10
+    .\mindcore-desk.ps1 -Auto -RelayServers 203.0.113.10
     Automatic installation with a fixed public relay address
 
 .EXAMPLE
-    .\betterdesk.ps1 -SkipVerify
+    .\mindcore-desk.ps1 -SkipVerify
     Skip binary verification
 #>
 
@@ -137,9 +137,9 @@ $script:MANAGED_CONFIG_CHANGES = @($SetConfig)
 
 # Privilege separation (default). The installer needs Administrator, but the
 # services run under low-privilege per-service virtual accounts (NT SERVICE\...)
-# instead of LocalSystem. Use -RunAsRoot or BETTERDESK_RUN_AS_ROOT=1 to keep the
+# instead of LocalSystem. Use -RunAsRoot or MINDCORE_DESK_RUN_AS_ROOT=1 to keep the
 # legacy behavior of running services as LocalSystem.
-$script:RUN_AS_ROOT = $RunAsRoot -or ($env:BETTERDESK_RUN_AS_ROOT -eq "1") -or ($env:BETTERDESK_RUN_AS_ROOT -eq "true")
+$script:RUN_AS_ROOT = $RunAsRoot -or ($env:MINDCORE_DESK_RUN_AS_ROOT -eq "1") -or ($env:MINDCORE_DESK_RUN_AS_ROOT -eq "true")
 
 # Console type preference
 $script:PREFERRED_CONSOLE_TYPE = "nodejs"  # Always Node.js (Flask removed in v2.3.0)
@@ -151,9 +151,9 @@ if ($Flask) {
 # Database configuration
 $script:USE_POSTGRESQL = $PostgreSQL -or ($env:USE_POSTGRESQL -eq "true")
 $script:POSTGRESQL_URI = if ($PgUri) { $PgUri } elseif ($env:POSTGRESQL_URI) { $env:POSTGRESQL_URI } else { "" }
-$script:POSTGRESQL_USER = if ($env:POSTGRESQL_USER) { $env:POSTGRESQL_USER } else { "betterdesk" }
+$script:POSTGRESQL_USER = if ($env:POSTGRESQL_USER) { $env:POSTGRESQL_USER } else { "mindcore-desk" }
 $script:POSTGRESQL_PASS = if ($env:POSTGRESQL_PASS) { $env:POSTGRESQL_PASS } else { "" }
-$script:POSTGRESQL_DB = if ($env:POSTGRESQL_DB) { $env:POSTGRESQL_DB } else { "betterdesk" }
+$script:POSTGRESQL_DB = if ($env:POSTGRESQL_DB) { $env:POSTGRESQL_DB } else { "mindcore-desk" }
 $script:POSTGRESQL_HOST = if ($env:POSTGRESQL_HOST) { $env:POSTGRESQL_HOST } else { "localhost" }
 $script:POSTGRESQL_PORT = if ($env:POSTGRESQL_PORT) { $env:POSTGRESQL_PORT } else { "5432" }
 
@@ -168,8 +168,8 @@ if ($script:RELAY_MODE -eq "wan") { $script:RELAY_MODE = "public" }
 $script:RELAY_SERVERS = if ($RelayServers) { $RelayServers } elseif ($env:RELAY_SERVERS) { $env:RELAY_SERVERS } else { "" }
 
 # Go server configuration
-$script:GO_SERVER_SOURCE = Join-Path $script:ScriptDir "betterdesk-server"
-# Must match the toolchain pinned in betterdesk-server/go.mod.
+$script:GO_SERVER_SOURCE = Join-Path $script:ScriptDir "mindcore-desk-server"
+# Must match the toolchain pinned in mindcore-desk-server/go.mod.
 $script:GO_MIN_VERSION = "1.26.9"
 $script:GO_DOWNLOAD_VERSION = "1.26.9"
 # Legacy Rust checksums (deprecated, kept for migration purposes)
@@ -177,9 +177,9 @@ $script:HBBS_WINDOWS_X86_64_SHA256 = "B790FA44CAC7482A057ED322412F6D178FB33F3B05
 $script:HBBR_WINDOWS_X86_64_SHA256 = "368C71E8D3AEF4C5C65177FBBBB99EA045661697A89CB7C2A703759C575E8E9F"
 
 # Default paths
-$script:RUSTDESK_PATH = if ($env:RUSTDESK_PATH) { $env:RUSTDESK_PATH } else { "C:\BetterDesk" }
-$script:CONSOLE_PATH = if ($env:CONSOLE_PATH) { $env:CONSOLE_PATH } else { "C:\BetterDeskConsole" }
-$script:BACKUP_DIR = if ($env:BACKUP_DIR) { $env:BACKUP_DIR } else { "C:\BetterDesk-Backups" }
+$script:RUSTDESK_PATH = if ($env:RUSTDESK_PATH) { $env:RUSTDESK_PATH } else { "C:\MindCore-Desk" }
+$script:CONSOLE_PATH = if ($env:CONSOLE_PATH) { $env:CONSOLE_PATH } else { "C:\MindCore-DeskConsole" }
+$script:BACKUP_DIR = if ($env:BACKUP_DIR) { $env:BACKUP_DIR } else { "C:\MindCore-Desk-Backups" }
 $script:DB_PATH = "$script:RUSTDESK_PATH\db_v2.sqlite3"
 
 # API configuration
@@ -190,24 +190,24 @@ $script:STORE_ADMIN_CREDENTIALS = ($env:STORE_ADMIN_CREDENTIALS -eq "true")
 
 # Common installation paths to search
 $script:COMMON_RUSTDESK_PATHS = @(
-    "C:\BetterDesk",
-    "C:\RustDesk",
-    "C:\Program Files\BetterDesk",
-    "C:\Program Files\RustDesk",
-    "$env:LOCALAPPDATA\BetterDesk"
+    "C:\MindCore-Desk",
+    "C:\MindCore-Desk",
+    "C:\Program Files\MindCore-Desk",
+    "C:\Program Files\MindCore-Desk",
+    "$env:LOCALAPPDATA\MindCore-Desk"
 )
 
 $script:COMMON_CONSOLE_PATHS = @(
-    "C:\BetterDeskConsole",
-    "C:\Program Files\BetterDeskConsole",
-    "$env:LOCALAPPDATA\BetterDeskConsole"
+    "C:\MindCore-DeskConsole",
+    "C:\Program Files\MindCore-DeskConsole",
+    "$env:LOCALAPPDATA\MindCore-DeskConsole"
 )
 
 # Service names
-$script:SERVER_SERVICE = "BetterDeskServer"    # Go server (replaces HBBS + HBBR)
-$script:HBBS_SERVICE = "BetterDeskSignal"      # Legacy Rust signal
-$script:HBBR_SERVICE = "BetterDeskRelay"       # Legacy Rust relay
-$script:CONSOLE_SERVICE = "BetterDeskConsole"
+$script:SERVER_SERVICE = "MindCore-DeskServer"    # Go server (replaces HBBS + HBBR)
+$script:HBBS_SERVICE = "MindCore-DeskSignal"      # Legacy Rust signal
+$script:HBBR_SERVICE = "MindCore-DeskRelay"       # Legacy Rust relay
+$script:CONSOLE_SERVICE = "MindCore-DeskConsole"
 
 # Status variables
 $script:INSTALL_STATUS = "none"
@@ -223,7 +223,7 @@ $script:SERVER_TYPE = "none"    # none, go, rust
 # stays $false for UPDATE/REPAIR so existing installs keep their current policy.
 $script:FRESH_INSTALL = $false
 # Logging
-$script:LOG_FILE = "$env:TEMP\betterdesk_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
+$script:LOG_FILE = "$env:TEMP\mindcore-desk_$(Get-Date -Format 'yyyyMMdd_HHmmss').log"
 
 #===============================================================================
 # Helper Functions
@@ -323,25 +323,25 @@ function Invoke-ManagementCli {
         Print-Error "Management capability tool or Node.js is unavailable"
         return $false
     }
-    $oldConsolePath = $env:BETTERDESK_CONSOLE_PATH
-    $oldServerPath = $env:BETTERDESK_PATH
+    $oldConsolePath = $env:MINDCORE_DESK_CONSOLE_PATH
+    $oldServerPath = $env:MINDCORE_DESK_PATH
     $oldDataDir = $env:DATA_DIR
-    $env:BETTERDESK_CONSOLE_PATH = $script:CONSOLE_PATH
-    $env:BETTERDESK_PATH = $script:RUSTDESK_PATH
+    $env:MINDCORE_DESK_CONSOLE_PATH = $script:CONSOLE_PATH
+    $env:MINDCORE_DESK_PATH = $script:RUSTDESK_PATH
     $env:DATA_DIR = Join-Path $script:CONSOLE_PATH "data"
     & $node.Source $cli $Action @Arguments
     $ok = ($LASTEXITCODE -eq 0)
-    $env:BETTERDESK_CONSOLE_PATH = $oldConsolePath
-    $env:BETTERDESK_PATH = $oldServerPath
+    $env:MINDCORE_DESK_CONSOLE_PATH = $oldConsolePath
+    $env:MINDCORE_DESK_PATH = $oldServerPath
     $env:DATA_DIR = $oldDataDir
     return $ok
 }
 
 function Test-ManagementCapabilities {
-    Print-Step "Checking BetterDesk management capabilities..."
+    Print-Step "Checking MindCore-Desk management capabilities..."
     $ok = Invoke-ManagementCli -Action "check"
     if ($ok) {
-        Print-Success "BetterDesk management capabilities are ready"
+        Print-Success "MindCore-Desk management capabilities are ready"
     } else {
         Print-Warning "One or more management capabilities are blocked; see the report above"
     }
@@ -349,7 +349,7 @@ function Test-ManagementCapabilities {
 }
 
 function Repair-ManagementPermissions {
-    Print-Step "Repairing BetterDesk management permissions..."
+    Print-Step "Repairing MindCore-Desk management permissions..."
     foreach ($path in @($script:RUSTDESK_PATH, $script:CONSOLE_PATH)) {
         if (Test-Path $path) {
             & icacls $path /inheritance:e /grant "Administrators:(OI)(CI)F" /grant "SYSTEM:(OI)(CI)F" /T /C /Q 2>$null | Out-Null
@@ -358,20 +358,20 @@ function Repair-ManagementPermissions {
         }
     }
     if (Test-Path $script:CONSOLE_PATH) {
-        & icacls $script:CONSOLE_PATH /grant "NT SERVICE\BetterDeskConsole:(OI)(CI)M" /T /C /Q 2>$null | Out-Null
+        & icacls $script:CONSOLE_PATH /grant "NT SERVICE\MindCore-DeskConsole:(OI)(CI)M" /T /C /Q 2>$null | Out-Null
     }
     if (Test-Path $script:RUSTDESK_PATH) {
-        & icacls $script:RUSTDESK_PATH /grant "NT SERVICE\BetterDeskServer:(OI)(CI)M" /T /C /Q 2>$null | Out-Null
+        & icacls $script:RUSTDESK_PATH /grant "NT SERVICE\MindCore-DeskServer:(OI)(CI)M" /T /C /Q 2>$null | Out-Null
     }
     $generatorRoot = Join-Path $script:CONSOLE_PATH "data"
     foreach ($path in @(
-        (Join-Path $generatorRoot "modules\betterdesk-support-generator"),
+        (Join-Path $generatorRoot "modules\mindcore-desk-support-generator"),
         (Join-Path $generatorRoot "agent-builds"),
         (Join-Path $generatorRoot "build-cache\support-templates"),
         (Join-Path $generatorRoot ".generator-uploads")
     )) {
         New-Item -ItemType Directory -Path $path -Force | Out-Null
-        & icacls $path /inheritance:e /grant "NT SERVICE\BetterDeskConsole:(OI)(CI)M" /grant "SYSTEM:(OI)(CI)F" /T /C /Q 2>$null | Out-Null
+        & icacls $path /inheritance:e /grant "NT SERVICE\MindCore-DeskConsole:(OI)(CI)M" /grant "SYSTEM:(OI)(CI)F" /T /C /Q 2>$null | Out-Null
     }
     foreach ($path in @(
         (Join-Path $script:CONSOLE_PATH ".env"),
@@ -379,12 +379,12 @@ function Repair-ManagementPermissions {
         (Join-Path $script:RUSTDESK_PATH "db_v2.sqlite3")
     )) {
         if (Test-Path $path) {
-            & icacls $path /inheritance:r /grant:r "Administrators:F" "SYSTEM:F" "NT SERVICE\BetterDeskConsole:R" 2>$null | Out-Null
+            & icacls $path /inheritance:r /grant:r "Administrators:F" "SYSTEM:F" "NT SERVICE\MindCore-DeskConsole:R" 2>$null | Out-Null
         }
     }
-    $seed = Join-Path $generatorRoot "modules\betterdesk-support-generator\custom-client-signing.seed"
+    $seed = Join-Path $generatorRoot "modules\mindcore-desk-support-generator\custom-client-signing.seed"
     if (Test-Path $seed) {
-        & icacls $seed /inheritance:r /grant:r "SYSTEM:F" "NT SERVICE\BetterDeskConsole:R" 2>$null | Out-Null
+        & icacls $seed /inheritance:r /grant:r "SYSTEM:F" "NT SERVICE\MindCore-DeskConsole:R" 2>$null | Out-Null
     }
     Test-ManagementCapabilities | Out-Null
 }
@@ -394,7 +394,7 @@ function Set-ManagedConfiguration {
         Print-Error "No allowlisted configuration changes supplied"
         return $false
     }
-    Print-Step "Applying allowlisted BetterDesk configuration..."
+    Print-Step "Applying allowlisted MindCore-Desk configuration..."
     if (-not (Invoke-ManagementCli -Action "set" -Arguments $script:MANAGED_CONFIG_CHANGES)) {
         return $false
     }
@@ -427,7 +427,7 @@ $script:TUI_RESULT = -1
 $script:MENU_CHOICE = ''
 
 function Test-TuiAvailable {
-    if ($env:BETTERDESK_CLASSIC_MENU -eq '1') { return $false }
+    if ($env:MINDCORE_DESK_CLASSIC_MENU -eq '1') { return $false }
     if ($script:AUTO_MODE) { return $false }
     try {
         if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return $false }
@@ -548,7 +548,7 @@ function Invoke-MenuChoose {
 }
 
 function Get-PublicIP {
-    # Prefer IPv4 endpoints first: many RustDesk clients cannot use IPv6-only relay.
+    # Prefer IPv4 endpoints first: many MindCore-Desk clients cannot use IPv6-only relay.
     $endpoints = @(
         "https://ipv4.icanhazip.com",
         "https://ifconfig.me/ip",
@@ -674,7 +674,7 @@ function Detect-Installation {
     # Check paths and binary type
     if (Test-Path $script:RUSTDESK_PATH) {
         # Check for Go server first
-        if (Test-Path "$script:RUSTDESK_PATH\betterdesk-server.exe") {
+        if (Test-Path "$script:RUSTDESK_PATH\mindcore-desk-server.exe") {
             $script:BINARIES_OK = $true
             $script:SERVER_TYPE = "go"
             $script:INSTALL_STATUS = "partial"
@@ -834,7 +834,7 @@ function Merge-ConsoleEnv {
     if (-not (Test-Path $substScript)) {
         $substScript = Join-Path $script:ScriptDir "web-nodejs\scripts\write-installer-env-subst.js"
     }
-    $substFile = Join-Path $env:TEMP "betterdesk-env-subst-$PID.json"
+    $substFile = Join-Path $env:TEMP "mindcore-desk-env-subst-$PID.json"
 
     $env:BD_SUBST_RUSTDESK_DIR = $script:RUSTDESK_PATH
     $env:BD_SUBST_PUB_KEY_PATH = Join-Path $script:RUSTDESK_PATH "id_ed25519.pub"
@@ -845,14 +845,14 @@ function Merge-ConsoleEnv {
     $env:BD_SUBST_DATA_DIR = $dataDir
     $env:BD_SUBST_GO_API_PORT = [string]$goPort
     $env:BD_SUBST_HBBS_API_URL = "http://localhost:${goPort}/api"
-    $env:BD_SUBST_BETTERDESK_API_URL = "http://localhost:${goPort}/api"
+    $env:BD_SUBST_MINDCORE_DESK_API_URL = "http://localhost:${goPort}/api"
     $env:BD_SUBST_API_PORT = [string]$clientPort
     $env:BD_SUBST_DEFAULT_ADMIN_PASSWORD = [string]$adminPassword
     $env:BD_SUBST_SESSION_SECRET = [string]$sessionSecret
     $env:BD_SUBST_REMOTE_TARGET_VAULT_KEY = [string]$remoteTargetVaultKey
     $env:BD_SUBST_GUACD_ADDRESS = "127.0.0.1:4822"
-    $env:BD_SUBST_SSL_CERT_PATH = Join-Path $sslDir "betterdesk.crt"
-    $env:BD_SUBST_SSL_KEY_PATH = Join-Path $sslDir "betterdesk.key"
+    $env:BD_SUBST_SSL_CERT_PATH = Join-Path $sslDir "mindcore-desk.crt"
+    $env:BD_SUBST_SSL_KEY_PATH = Join-Path $sslDir "mindcore-desk.key"
 
     if (-not (Test-Path $substScript)) {
         Print-Error "write-installer-env-subst.js not found"
@@ -891,10 +891,10 @@ function Auto-DetectPaths {
     
     # Check configured path first - Go server or legacy Rust
     if ($script:RUSTDESK_PATH -and (Test-Path $script:RUSTDESK_PATH)) {
-        if ((Test-Path "$script:RUSTDESK_PATH\betterdesk-server.exe") -or 
+        if ((Test-Path "$script:RUSTDESK_PATH\mindcore-desk-server.exe") -or 
             (Test-Path "$script:RUSTDESK_PATH\hbbs.exe") -or 
             (Test-Path "$script:RUSTDESK_PATH\hbbs-v8-api.exe")) {
-            Print-Info "Using configured RustDesk path: $script:RUSTDESK_PATH"
+            Print-Info "Using configured MindCore-Desk path: $script:RUSTDESK_PATH"
             $found = $true
         }
     }
@@ -903,11 +903,11 @@ function Auto-DetectPaths {
     if (-not $found) {
         foreach ($path in $script:COMMON_RUSTDESK_PATHS) {
             if ((Test-Path $path) -and 
-                ((Test-Path "$path\betterdesk-server.exe") -or 
+                ((Test-Path "$path\mindcore-desk-server.exe") -or 
                  (Test-Path "$path\hbbs.exe") -or 
                  (Test-Path "$path\hbbs-v8-api.exe"))) {
                 $script:RUSTDESK_PATH = $path
-                Print-Success "Detected RustDesk installation: $script:RUSTDESK_PATH"
+                Print-Success "Detected MindCore-Desk installation: $script:RUSTDESK_PATH"
                 $found = $true
                 break
             }
@@ -916,7 +916,7 @@ function Auto-DetectPaths {
     
     # Default path for new installations
     if (-not $found) {
-        $script:RUSTDESK_PATH = "C:\BetterDesk"
+        $script:RUSTDESK_PATH = "C:\MindCore-Desk"
         Print-Info "No installation detected. Default path: $script:RUSTDESK_PATH"
     }
     
@@ -944,7 +944,7 @@ function Auto-DetectPaths {
     }
     
     if (-not $consoleFound) {
-        $script:CONSOLE_PATH = "C:\BetterDeskConsole"
+        $script:CONSOLE_PATH = "C:\MindCore-DeskConsole"
     }
     
     # Update DB_PATH
@@ -963,7 +963,7 @@ function Print-Status {
     
     Write-Host "=== Configured Paths ===" -ForegroundColor White
     Write-Host ""
-    Write-Host "  RustDesk:     " -NoNewline; Write-Host $script:RUSTDESK_PATH -ForegroundColor Cyan
+    Write-Host "  MindCore-Desk:     " -NoNewline; Write-Host $script:RUSTDESK_PATH -ForegroundColor Cyan
     Write-Host "  Console:      " -NoNewline; Write-Host $script:CONSOLE_PATH -ForegroundColor Cyan
     Write-Host "  Database:     " -NoNewline; Write-Host $script:DB_PATH -ForegroundColor Cyan
     Write-Host ""
@@ -1007,15 +1007,15 @@ function Print-Status {
     # Check if using Go server or legacy Rust
     if ($script:SERVER_RUNNING -or $script:SERVER_TYPE -eq "go") {
         if ($script:SERVER_RUNNING) {
-            Write-Host "  BetterDesk Server (Go): " -NoNewline; Write-Host "* Active (Signal + Relay + API)" -ForegroundColor Green
+            Write-Host "  MindCore-Desk Server (Go): " -NoNewline; Write-Host "* Active (Signal + Relay + API)" -ForegroundColor Green
         } else {
             # Check service state for better diagnostics
             $svc = Get-Service -Name $script:SERVER_SERVICE -ErrorAction SilentlyContinue
             if ($svc -and $svc.Status -eq 'Stopped') {
-                Write-Host "  BetterDesk Server (Go): " -NoNewline; Write-Host "o Stopped" -ForegroundColor Red
+                Write-Host "  MindCore-Desk Server (Go): " -NoNewline; Write-Host "o Stopped" -ForegroundColor Red
                 Write-Host "    Hint: Check logs at $script:RUSTDESK_PATH\logs\server_error.log" -ForegroundColor Yellow
             } else {
-                Write-Host "  BetterDesk Server (Go): " -NoNewline; Write-Host "o Inactive" -ForegroundColor Red
+                Write-Host "  MindCore-Desk Server (Go): " -NoNewline; Write-Host "o Inactive" -ForegroundColor Red
             }
         }
     } else {
@@ -1146,7 +1146,7 @@ function Install-Golang {
 }
 
 function Compile-GoServer {
-    Print-Step "Compiling BetterDesk Go Server..."
+    Print-Step "Compiling MindCore-Desk Go Server..."
     
     if (-not (Test-Path $script:GO_SERVER_SOURCE)) {
         Print-Error "Go server source not found at: $script:GO_SERVER_SOURCE"
@@ -1164,14 +1164,14 @@ function Compile-GoServer {
     $env:GOOS = "windows"
     $env:GOARCH = "amd64"
     
-    & go build -ldflags="-s -w" -o "betterdesk-server.exe" . 2>&1 | ForEach-Object { Write-Host "  $_" }
+    & go build -ldflags="-s -w" -o "mindcore-desk-server.exe" . 2>&1 | ForEach-Object { Write-Host "  $_" }
     
     Set-Location $currentDir
     
-    $outputBinary = Join-Path $script:GO_SERVER_SOURCE "betterdesk-server.exe"
+    $outputBinary = Join-Path $script:GO_SERVER_SOURCE "mindcore-desk-server.exe"
     if (Test-Path $outputBinary) {
         $size = [math]::Round((Get-Item $outputBinary).Length / 1MB, 2)
-        Print-Success "Build successful: betterdesk-server.exe ($size MB)"
+        Print-Success "Build successful: mindcore-desk-server.exe ($size MB)"
         return $true
     } else {
         Print-Error "Build failed - binary not created"
@@ -1213,7 +1213,7 @@ function Verify-BinaryChecksum {
 function Verify-GoBinary {
     Print-Step "Verifying Go server binary..."
     
-    $goBinary = Join-Path $script:GO_SERVER_SOURCE "betterdesk-server.exe"
+    $goBinary = Join-Path $script:GO_SERVER_SOURCE "mindcore-desk-server.exe"
     
     if (-not (Test-Path $goBinary)) {
         Print-Error "Go binary not found: $goBinary"
@@ -1225,7 +1225,7 @@ function Verify-GoBinary {
         $peHeader = [System.IO.File]::ReadAllBytes($goBinary)[0..1]
         if ($peHeader[0] -eq 0x4D -and $peHeader[1] -eq 0x5A) {  # MZ header
             $size = [math]::Round((Get-Item $goBinary).Length / 1MB, 2)
-            Print-Success "Go binary valid: betterdesk-server.exe ($size MB)"
+            Print-Success "Go binary valid: mindcore-desk-server.exe ($size MB)"
             return $true
         }
     } catch {
@@ -1238,7 +1238,7 @@ function Verify-GoBinary {
 }
 
 function Verify-Binaries {
-    Print-Step "Verifying BetterDesk binaries..."
+    Print-Step "Verifying MindCore-Desk binaries..."
     
     if ($script:SKIP_VERIFY) {
         Print-Warning "Verification skipped (-SkipVerify)"
@@ -1246,7 +1246,7 @@ function Verify-Binaries {
     }
     
     # Check for Go binary first
-    $goBinary = Join-Path $script:GO_SERVER_SOURCE "betterdesk-server.exe"
+    $goBinary = Join-Path $script:GO_SERVER_SOURCE "mindcore-desk-server.exe"
     
     if (Test-Path $goBinary) {
         return Verify-GoBinary
@@ -1439,7 +1439,7 @@ function Choose-DatabaseType {
 }
 
 function Setup-PostgreSQLDatabase {
-    Print-Step "Setting up PostgreSQL database for BetterDesk..."
+    Print-Step "Setting up PostgreSQL database for MindCore-Desk..."
     
     # Generate password if not set
     if ([string]::IsNullOrEmpty($script:POSTGRESQL_PASS)) {
@@ -1473,7 +1473,7 @@ function Migrate-SQLiteToPostgreSQL {
     # Find migration binary
     $migrateBin = $null
     $migratePaths = @(
-        (Join-Path $script:ScriptDir "betterdesk-server\tools\migrate\migrate.exe"),
+        (Join-Path $script:ScriptDir "mindcore-desk-server\tools\migrate\migrate.exe"),
         (Join-Path $script:ScriptDir "tools\migrate\migrate.exe")
     )
     
@@ -1632,7 +1632,7 @@ function Install-NodeJsConsole {
         if ($script:STORE_ADMIN_CREDENTIALS -and $isFresh -and $nodejsAdminPassword) {
             $credsFile = Join-Path $dataDir ".admin_credentials"
             $timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
-            @("Admin Username: admin", "Admin Password: $nodejsAdminPassword", "Generated by: BetterDesk installer", "Timestamp: $timestamp") | Out-File -FilePath $credsFile -Encoding UTF8
+            @("Admin Username: admin", "Admin Password: $nodejsAdminPassword", "Generated by: MindCore-Desk installer", "Timestamp: $timestamp") | Out-File -FilePath $credsFile -Encoding UTF8
         }
         
         $script:CONSOLE_TYPE = "nodejs"
@@ -1717,7 +1717,7 @@ function Install-Binaries {
         [switch]$ForceRecompile
     )
     
-    Print-Step "Installing BetterDesk Go Server..."
+    Print-Step "Installing MindCore-Desk Go Server..."
     
     # Create directory
     if (-not (Test-Path $script:RUSTDESK_PATH)) {
@@ -1725,7 +1725,7 @@ function Install-Binaries {
     }
     
     # Check for Go server binary
-    $goBinaryPath = Join-Path $script:GO_SERVER_SOURCE "betterdesk-server.exe"
+    $goBinaryPath = Join-Path $script:GO_SERVER_SOURCE "mindcore-desk-server.exe"
     $needCompile = $false
     
     if (-not (Test-Path $goBinaryPath)) {
@@ -1780,13 +1780,13 @@ function Install-Binaries {
     Stop-ScheduledTask -TaskName $script:HBBR_SERVICE -ErrorAction SilentlyContinue
     
     # Kill any remaining processes
-    Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
     Get-Process -Name "hbbs" -ErrorAction SilentlyContinue | Stop-Process -Force
     Get-Process -Name "hbbr" -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 2
     
     # Target path
-    $serverTarget = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+    $serverTarget = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
     
     # Verify file is not locked
     if (Test-Path $serverTarget) {
@@ -1796,15 +1796,15 @@ function Install-Binaries {
         } catch {
             Print-Warning "File $serverTarget is still locked, waiting..."
             Start-Sleep -Seconds 3
-            Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
+            Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
         }
     }
     
     # Copy binary
     Copy-Item -Path $goBinaryPath -Destination $serverTarget -Force
-    Print-Success "Installed betterdesk-server.exe (Go: signal + relay + API)"
+    Print-Success "Installed mindcore-desk-server.exe (Go: signal + relay + API)"
     
-    Print-Success "BetterDesk Go Server v$script:VERSION installed"
+    Print-Success "MindCore-Desk Go Server v$script:VERSION installed"
     return $true
 }
 
@@ -1820,9 +1820,9 @@ function Update-EnvForTLS {
         $content = $content -replace 'HTTPS_ENABLED=.*', 'HTTPS_ENABLED=true'
         $content = $content -replace 'SSL_CERT_PATH=.*', "SSL_CERT_PATH=$CertPath"
         $content = $content -replace 'SSL_KEY_PATH=.*', "SSL_KEY_PATH=$KeyPath"
-        # Internal Go API URLs must stay HTTP for RustDesk client compatibility.
+        # Internal Go API URLs must stay HTTP for MindCore-Desk client compatibility.
         $content = $content -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-        $content = $content -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+        $content = $content -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
         if ($content -match 'NODE_EXTRA_CA_CERTS=') {
             $content = $content -replace 'NODE_EXTRA_CA_CERTS=.*', "NODE_EXTRA_CA_CERTS=$CertPath"
         } else {
@@ -1837,8 +1837,8 @@ function Generate-SSLCertificates {
     Print-Step "Generating self-signed TLS certificates..."
     
     $sslDir = Join-Path $script:RUSTDESK_PATH "ssl"
-    $certPath = Join-Path $sslDir "betterdesk.crt"
-    $keyPath = Join-Path $sslDir "betterdesk.key"
+    $certPath = Join-Path $sslDir "mindcore-desk.crt"
+    $keyPath = Join-Path $sslDir "mindcore-desk.key"
     
     # Skip if certificates already exist
     if ((Test-Path $certPath) -and (Test-Path $keyPath)) {
@@ -1860,22 +1860,22 @@ function Generate-SSLCertificates {
             -NotAfter (Get-Date).AddYears(3) `
             -KeyAlgorithm RSA `
             -KeyLength 2048 `
-            -FriendlyName "BetterDesk Server" `
+            -FriendlyName "MindCore-Desk Server" `
             -TextExtension @("2.5.29.17={text}DNS=localhost&IPAddress=$serverIP&IPAddress=127.0.0.1")
         
         # Export certificate (public)
-        Export-Certificate -Cert $cert -FilePath "$sslDir\betterdesk.cer" -Type CERT | Out-Null
+        Export-Certificate -Cert $cert -FilePath "$sslDir\mindcore-desk.cer" -Type CERT | Out-Null
         
         # Export PFX then convert to PEM using openssl if available
-        $pfxPath = Join-Path $sslDir "betterdesk.pfx"
-        $securePassword = ConvertTo-SecureString -String "betterdesk-temp" -Force -AsPlainText
+        $pfxPath = Join-Path $sslDir "mindcore-desk.pfx"
+        $securePassword = ConvertTo-SecureString -String "mindcore-desk-temp" -Force -AsPlainText
         Export-PfxCertificate -Cert $cert -FilePath $pfxPath -Password $securePassword | Out-Null
         
         # Check if openssl is available for PEM conversion
         $opensslCmd = Get-Command openssl -ErrorAction SilentlyContinue
         if ($opensslCmd) {
-            & openssl pkcs12 -in $pfxPath -out $certPath -clcerts -nokeys -passin "pass:betterdesk-temp" 2>$null
-            & openssl pkcs12 -in $pfxPath -out $keyPath -nocerts -nodes -passin "pass:betterdesk-temp" 2>$null
+            & openssl pkcs12 -in $pfxPath -out $certPath -clcerts -nokeys -passin "pass:mindcore-desk-temp" 2>$null
+            & openssl pkcs12 -in $pfxPath -out $keyPath -nocerts -nodes -passin "pass:mindcore-desk-temp" 2>$null
             Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
         } else {
             # Keep PFX format for Windows (Go server can use it)
@@ -1905,7 +1905,7 @@ function Generate-SSLCertificates {
                 & openssl req -x509 -nodes -days 1095 -newkey rsa:2048 `
                     -keyout $keyPath `
                     -out $certPath `
-                    -subj "/CN=$serverIP/O=BetterDesk/C=US" `
+                    -subj "/CN=$serverIP/O=MindCore-Desk/C=US" `
                     -addext "subjectAltName=IP:$serverIP,IP:127.0.0.1,DNS:localhost" 2>$null
                 
                 if ((Test-Path $certPath) -and (Test-Path $keyPath)) {
@@ -1982,7 +1982,7 @@ function Patch-ServiceDefinitions {
             if ($envRaw) {
                 $cleanEnv = $envRaw `
                     -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost' `
-                    -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+                    -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
                 if ($cleanEnv -ne $envRaw) {
                     & $nssmExe set $svc AppEnvironmentExtra $cleanEnv | Out-Null
                     Print-Info "Patched $svc AppEnvironmentExtra (Go API URLs stay HTTP)"
@@ -2118,8 +2118,8 @@ function Setup-Services {
     & $nssm remove $script:CONSOLE_SERVICE confirm 2>$null
     
     # Remove legacy Flask API service (deprecated in v2.3.0)
-    & $nssm stop "BetterDeskAPI" 2>$null
-    & $nssm remove "BetterDeskAPI" confirm 2>$null
+    & $nssm stop "MindCore-DeskAPI" 2>$null
+    & $nssm remove "MindCore-DeskAPI" confirm 2>$null
     
     Start-Sleep -Seconds 2
     
@@ -2135,8 +2135,8 @@ function Setup-Services {
         Print-Info "Generated API key for console-server communication"
     }
     
-    # BetterDesk Go Server (single binary: signal + relay + API)
-    $serverExe = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+    # MindCore-Desk Go Server (single binary: signal + relay + API)
+    $serverExe = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
     $signalRateLimit = if ($env:SIGNAL_RATE_LIMIT_PER_IP) { $env:SIGNAL_RATE_LIMIT_PER_IP } else { "20" }
     if ($signalRateLimit -notmatch '^\d+$') {
         Print-Warning "Invalid SIGNAL_RATE_LIMIT_PER_IP='$signalRateLimit'; using 20"
@@ -2167,26 +2167,26 @@ function Setup-Services {
     
     # Add TLS flags if certificates exist
     $sslDir = Join-Path $script:RUSTDESK_PATH "ssl"
-    $certPath = Join-Path $sslDir "betterdesk.crt"
-    $keyPath = Join-Path $sslDir "betterdesk.key"
+    $certPath = Join-Path $sslDir "mindcore-desk.crt"
+    $keyPath = Join-Path $sslDir "mindcore-desk.key"
     $apiScheme = "http"
     $tlsIsSelfSigned = $false
     if ((Test-Path $certPath) -and (Test-Path $keyPath)) {
         # Check if certificate is self-signed
         try {
             $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($certPath)
-            $tlsIsSelfSigned = ($cert.Issuer -eq $cert.Subject) -or ($cert.Subject -like "*O=BetterDesk*")
+            $tlsIsSelfSigned = ($cert.Issuer -eq $cert.Subject) -or ($cert.Subject -like "*O=MindCore-Desk*")
             $cert.Dispose()
         } catch {
             $tlsIsSelfSigned = $true
         }
         
         # Enable TLS on signal/relay for client encryption.
-        # API port (21121) MUST stay HTTP -- RustDesk desktop clients always send
+        # API port (21121) MUST stay HTTP -- MindCore-Desk desktop clients always send
         # plain HTTP to signal_port-2 and do not support HTTPS for API endpoints.
         $serverArgs += " -tls-cert `"$certPath`" -tls-key `"$keyPath`" -tls-signal -tls-relay"
         
-        # RustDesk clients always send HTTP to API port. API stays HTTP for all cert types.
+        # MindCore-Desk clients always send HTTP to API port. API stays HTTP for all cert types.
         if (-not $tlsIsSelfSigned) {
             $apiScheme = "http"
             Print-Info "TLS: Enabled for signal/relay (proper certificate, API stays HTTP)"
@@ -2200,8 +2200,8 @@ function Setup-Services {
     
     & $nssm install $script:SERVER_SERVICE $serverExe $serverArgs
     & $nssm set $script:SERVER_SERVICE AppDirectory $script:RUSTDESK_PATH
-    & $nssm set $script:SERVER_SERVICE DisplayName "BetterDesk Go Server v$script:VERSION"
-    & $nssm set $script:SERVER_SERVICE Description "BetterDesk Go Server (Signal + Relay + API)"
+    & $nssm set $script:SERVER_SERVICE DisplayName "MindCore-Desk Go Server v$script:VERSION"
+    & $nssm set $script:SERVER_SERVICE Description "MindCore-Desk Go Server (Signal + Relay + API)"
     & $nssm set $script:SERVER_SERVICE Start SERVICE_AUTO_START
     & $nssm set $script:SERVER_SERVICE AppStdout "$script:RUSTDESK_PATH\logs\server.log"
     & $nssm set $script:SERVER_SERVICE AppStderr "$script:RUSTDESK_PATH\logs\server_error.log"
@@ -2212,7 +2212,7 @@ function Setup-Services {
     $serverEnvExtra = @("DB_URL=$dbValue")
     if ($adminPass) { $serverEnvExtra += "INIT_ADMIN_PASS=$adminPass" }
     if ($connModeEnv) { $serverEnvExtra += $connModeEnv }
-    # New installs default to "managed" enrollment so stock RustDesk clients are
+    # New installs default to "managed" enrollment so stock MindCore-Desk clients are
     # queued for operator approval. Existing installs are left untouched.
     if ($script:FRESH_INSTALL) { $serverEnvExtra += "ENROLLMENT_MODE=managed" }
     $serverEnvExtra += "MESH_ENABLED=Y"
@@ -2221,7 +2221,7 @@ function Setup-Services {
     # Privilege separation: drop the Go server to its low-privilege virtual account.
     Set-ServiceLeastPrivilege -ServiceName $script:SERVER_SERVICE -NssmPath $nssm -Paths @($script:RUSTDESK_PATH)
     
-    Print-Success "Created BetterDesk Go Server service"
+    Print-Success "Created MindCore-Desk Go Server service"
     
     # Console Service (Web Interface) - Node.js only
     if ($script:CONSOLE_TYPE -eq "nodejs") {
@@ -2231,8 +2231,8 @@ function Setup-Services {
         
         & $nssm install $script:CONSOLE_SERVICE $nodeExe $serverJs
         & $nssm set $script:CONSOLE_SERVICE AppDirectory $script:CONSOLE_PATH
-        & $nssm set $script:CONSOLE_SERVICE DisplayName "BetterDesk Web Console (Node.js)"
-        & $nssm set $script:CONSOLE_SERVICE Description "BetterDesk Web Management Console - Node.js"
+        & $nssm set $script:CONSOLE_SERVICE DisplayName "MindCore-Desk Web Console (Node.js)"
+        & $nssm set $script:CONSOLE_SERVICE Description "MindCore-Desk Web Management Console - Node.js"
         & $nssm set $script:CONSOLE_SERVICE Start SERVICE_AUTO_START
         $envExtra = @(
             "NODE_ENV=production",
@@ -2244,8 +2244,8 @@ function Setup-Services {
             "PUB_KEY_PATH=$script:RUSTDESK_PATH\id_ed25519.pub",
             "API_KEY_PATH=$script:RUSTDESK_PATH\.api_key",
             "HBBS_API_URL=${apiScheme}://localhost:$($script:API_PORT)/api",
-            "BETTERDESK_API_URL=${apiScheme}://localhost:$($script:API_PORT)/api",
-            "SERVER_BACKEND=betterdesk",
+            "MINDCORE_DESK_API_URL=${apiScheme}://localhost:$($script:API_PORT)/api",
+            "SERVER_BACKEND=mindcore-desk",
             "PORT=5000",
             "HOST=0.0.0.0",
             "API_HOST=0.0.0.0"
@@ -2333,8 +2333,8 @@ function Setup-ScheduledTasks {
     Unregister-ScheduledTask -TaskName $script:HBBR_SERVICE -Confirm:$false -ErrorAction SilentlyContinue
     Unregister-ScheduledTask -TaskName $script:CONSOLE_SERVICE -Confirm:$false -ErrorAction SilentlyContinue
     
-    # BetterDesk Go Server Task
-    $serverExe = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+    # MindCore-Desk Go Server Task
+    $serverExe = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
     $signalRateLimit = if ($env:SIGNAL_RATE_LIMIT_PER_IP) { $env:SIGNAL_RATE_LIMIT_PER_IP } else { "20" }
     if ($signalRateLimit -notmatch '^\d+$') {
         Print-Warning "Invalid SIGNAL_RATE_LIMIT_PER_IP='$signalRateLimit'; using 20"
@@ -2364,13 +2364,13 @@ function Setup-ScheduledTasks {
     
     # Add TLS flags if certificates exist
     $sslDir = Join-Path $script:RUSTDESK_PATH "ssl"
-    $certPath = Join-Path $sslDir "betterdesk.crt"
-    $keyPath = Join-Path $sslDir "betterdesk.key"
+    $certPath = Join-Path $sslDir "mindcore-desk.crt"
+    $keyPath = Join-Path $sslDir "mindcore-desk.key"
     $tlsIsSelfSigned = $false
     if ((Test-Path $certPath) -and (Test-Path $keyPath)) {
         try {
             $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2($certPath)
-            $tlsIsSelfSigned = ($cert.Issuer -eq $cert.Subject) -or ($cert.Subject -like "*O=BetterDesk*")
+            $tlsIsSelfSigned = ($cert.Issuer -eq $cert.Subject) -or ($cert.Subject -like "*O=MindCore-Desk*")
             $cert.Dispose()
         } catch {
             $tlsIsSelfSigned = $true
@@ -2387,7 +2387,7 @@ function Setup-ScheduledTasks {
     # Secrets (DB_URL / INIT_ADMIN_PASS) are injected via a launcher script that
     # is restricted to Administrators/SYSTEM, never via the task action arguments
     # (which are visible in Task Scheduler and the process command line).
-    $serverLauncher = Join-Path $script:RUSTDESK_PATH "start-betterdesk-server.cmd"
+    $serverLauncher = Join-Path $script:RUSTDESK_PATH "start-mindcore-desk-server.cmd"
     $launcherLines = @("@echo off")
     $launcherLines += "set `"DB_URL=$dbValue`""
     if ($adminPass) { $launcherLines += "set `"INIT_ADMIN_PASS=$adminPass`"" }
@@ -2404,7 +2404,7 @@ function Setup-ScheduledTasks {
     $serverTrigger = New-ScheduledTaskTrigger -AtStartup
     $serverPrincipal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
     $serverSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
-    Register-ScheduledTask -TaskName $script:SERVER_SERVICE -Action $serverAction -Trigger $serverTrigger -Principal $serverPrincipal -Settings $serverSettings -Description "BetterDesk Go Server (Signal + Relay + API)" | Out-Null
+    Register-ScheduledTask -TaskName $script:SERVER_SERVICE -Action $serverAction -Trigger $serverTrigger -Principal $serverPrincipal -Settings $serverSettings -Description "MindCore-Desk Go Server (Signal + Relay + API)" | Out-Null
     
     # Console Task - Node.js
     if ($script:CONSOLE_TYPE -eq "nodejs") {
@@ -2412,7 +2412,7 @@ function Setup-ScheduledTasks {
         if (-not $nodeExe) { $nodeExe = "node.exe" }
         $serverJs = Join-Path $script:CONSOLE_PATH "server.js"
         $consoleAction = New-ScheduledTaskAction -Execute $nodeExe -Argument $serverJs -WorkingDirectory $script:CONSOLE_PATH
-        $consoleDesc = "BetterDesk Web Console (Node.js)"
+        $consoleDesc = "MindCore-Desk Web Console (Node.js)"
         Print-Info "Creating Node.js console task"
     }
     
@@ -2672,11 +2672,11 @@ function Stop-AllServices {
     Stop-ScheduledTask -TaskName $script:CONSOLE_SERVICE -ErrorAction SilentlyContinue
     
     # Kill processes directly (Go server + legacy)
-    Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
     Get-Process -Name "hbbs" -ErrorAction SilentlyContinue | Stop-Process -Force
     Get-Process -Name "hbbr" -ErrorAction SilentlyContinue | Stop-Process -Force
     Get-Process -Name "node" -ErrorAction SilentlyContinue | Where-Object {
-        $_.MainModule.FileName -like "*betterdesk*" -or $_.CommandLine -like "*server.js*"
+        $_.MainModule.FileName -like "*mindcore-desk*" -or $_.CommandLine -like "*server.js*"
     } | Stop-Process -Force -ErrorAction SilentlyContinue
     
     Start-Sleep -Seconds 2
@@ -2707,11 +2707,11 @@ function Test-ServiceHealth {
     )
     
     # Check if process is running
-    $processName = if ($ServiceName -eq $script:SERVER_SERVICE) { "betterdesk-server" }
+    $processName = if ($ServiceName -eq $script:SERVER_SERVICE) { "mindcore-desk-server" }
                    elseif ($ServiceName -match "Signal") { "hbbs" }
                    elseif ($ServiceName -match "Relay") { "hbbr" }
                    elseif ($ServiceName -eq $script:CONSOLE_SERVICE) { "node" }
-                   else { "betterdesk-server" }
+                   else { "mindcore-desk-server" }
     
     $process = Get-Process -Name $processName -ErrorAction SilentlyContinue
     
@@ -2770,12 +2770,12 @@ function Start-ServicesWithVerification {
     $hasErrors = $false
     
     # Check ports first
-    if (-not (Test-PortAvailable -Port 21116 -ServiceName "betterdesk-server")) {
+    if (-not (Test-PortAvailable -Port 21116 -ServiceName "mindcore-desk-server")) {
         Print-Error "Port 21116 (ID server) not available"
         $hasErrors = $true
     }
     
-    if (-not (Test-PortAvailable -Port 21117 -ServiceName "betterdesk-server")) {
+    if (-not (Test-PortAvailable -Port 21117 -ServiceName "mindcore-desk-server")) {
         Print-Error "Port 21117 (relay) not available"  
         $hasErrors = $true
     }
@@ -2814,10 +2814,10 @@ function Start-ServicesWithVerification {
     Start-Sleep -Seconds 3
     
     if (-not (Test-ServiceHealth -ServiceName $script:SERVER_SERVICE -ExpectedPort 21116 -TimeoutSeconds 10)) {
-        Print-Error "Failed to start BetterDesk server"
+        Print-Error "Failed to start MindCore-Desk server"
         return $false
     }
-    Print-Success "BetterDesk server started and healthy (signal + relay + API)"
+    Print-Success "MindCore-Desk server started and healthy (signal + relay + API)"
     
     # Inject shared API key into Go server database for Node.js <-> Go communication
     $apiKeyPath = Join-Path $script:RUSTDESK_PATH ".api_key"
@@ -2826,12 +2826,12 @@ function Start-ServicesWithVerification {
         $apiKey = Get-Content $apiKeyPath -Raw
         $apiKey = $apiKey.Trim()
         try {
-            $env:BETTERDESK_GO_DB_PATH = $goDbPath
-            $env:BETTERDESK_API_KEY_TMP = $apiKey
-            $pythonScript = "import os, sqlite3; conn = sqlite3.connect(os.environ['BETTERDESK_GO_DB_PATH']); conn.execute('INSERT OR REPLACE INTO server_config (key, value) VALUES (?, ?)', ('api_key', os.environ['BETTERDESK_API_KEY_TMP'])); conn.commit(); conn.close()"
+            $env:MINDCORE_DESK_GO_DB_PATH = $goDbPath
+            $env:MINDCORE_DESK_API_KEY_TMP = $apiKey
+            $pythonScript = "import os, sqlite3; conn = sqlite3.connect(os.environ['MINDCORE_DESK_GO_DB_PATH']); conn.execute('INSERT OR REPLACE INTO server_config (key, value) VALUES (?, ?)', ('api_key', os.environ['MINDCORE_DESK_API_KEY_TMP'])); conn.commit(); conn.close()"
             python -c $pythonScript 2>$null
-            Remove-Item Env:BETTERDESK_GO_DB_PATH -ErrorAction SilentlyContinue
-            Remove-Item Env:BETTERDESK_API_KEY_TMP -ErrorAction SilentlyContinue
+            Remove-Item Env:MINDCORE_DESK_GO_DB_PATH -ErrorAction SilentlyContinue
+            Remove-Item Env:MINDCORE_DESK_API_KEY_TMP -ErrorAction SilentlyContinue
             if ($LASTEXITCODE -eq 0) {
                 Print-Info "API key synced to Go server database"
             }
@@ -2887,7 +2887,7 @@ function Do-InstallMinimal {
     Write-Host "========== MINIMAL INSTALLATION (Server Only) ==========" -ForegroundColor White
     Write-Host ""
     
-    Print-Info "BetterDesk Minimal installs the Go server binary only."
+    Print-Info "MindCore-Desk Minimal installs the Go server binary only."
     Print-Info "No web console, no Node.js, no npm dependencies."
     Print-Info "Manage via REST API on port $script:API_PORT or TCP admin console."
     Write-Host ""
@@ -2895,7 +2895,7 @@ function Do-InstallMinimal {
     Detect-Installation
     
     if ($script:INSTALL_STATUS -eq "complete") {
-        Print-Warning "BetterDesk is already installed!"
+        Print-Warning "MindCore-Desk is already installed!"
         if (-not $script:AUTO_MODE) {
             if (-not (Confirm-Action "Do you want to reinstall in Minimal mode?")) {
                 return
@@ -2948,17 +2948,17 @@ function Do-InstallMinimal {
     $ports = @([int]$script:GO_API_PORT, 21116, 21117)
     foreach ($port in $ports) {
         try {
-            New-NetFirewallRule -DisplayName "BetterDesk Port $port" -Direction Inbound -LocalPort $port -Protocol TCP -Action Allow -ErrorAction SilentlyContinue | Out-Null
+            New-NetFirewallRule -DisplayName "MindCore-Desk Port $port" -Direction Inbound -LocalPort $port -Protocol TCP -Action Allow -ErrorAction SilentlyContinue | Out-Null
         } catch {}
     }
     # UDP for signal port
     try {
-        New-NetFirewallRule -DisplayName "BetterDesk Signal UDP 21116" -Direction Inbound -LocalPort 21116 -Protocol UDP -Action Allow -ErrorAction SilentlyContinue | Out-Null
+        New-NetFirewallRule -DisplayName "MindCore-Desk Signal UDP 21116" -Direction Inbound -LocalPort 21116 -Protocol UDP -Action Allow -ErrorAction SilentlyContinue | Out-Null
     } catch {}
     
     # Start server
-    Print-Step "Starting BetterDesk server..."
-    $svcName = "BetterDeskServer"
+    Print-Step "Starting MindCore-Desk server..."
+    $svcName = "MindCore-DeskServer"
     if (Get-Service $svcName -ErrorAction SilentlyContinue) {
         Start-Service $svcName -ErrorAction SilentlyContinue
     } elseif (Get-Command nssm -ErrorAction SilentlyContinue) {
@@ -2970,13 +2970,13 @@ function Do-InstallMinimal {
     # Verify
     $svc = Get-Service $svcName -ErrorAction SilentlyContinue
     if ($svc -and $svc.Status -eq "Running") {
-        Print-Success "BetterDesk server is running"
+        Print-Success "MindCore-Desk server is running"
     } else {
-        Print-Warning "BetterDesk server may not have started correctly"
+        Print-Warning "MindCore-Desk server may not have started correctly"
     }
     
     Write-Host ""
-    Print-Success "===== BETTERDESK MINIMAL INSTALLATION COMPLETE ====="
+    Print-Success "===== MINDCORE_DESK MINIMAL INSTALLATION COMPLETE ====="
     Write-Host ""
     
     $serverIP = Get-PublicIP
@@ -2991,9 +2991,9 @@ function Do-InstallMinimal {
 }
 
 function Setup-ServicesMinimal {
-    Print-Step "Setting up BetterDesk server service (Minimal mode)..."
+    Print-Step "Setting up MindCore-Desk server service (Minimal mode)..."
     
-    $goBinary = Join-Path $script:INSTALL_DIR "betterdesk-server.exe"
+    $goBinary = Join-Path $script:INSTALL_DIR "mindcore-desk-server.exe"
     $keyDir = $script:INSTALL_DIR
     $dbDir = $script:INSTALL_DIR
     
@@ -3014,7 +3014,7 @@ function Setup-ServicesMinimal {
     }
     
     # Remove old services
-    foreach ($oldSvc in @("RustDeskSignal", "RustDeskRelay", "BetterDeskAPI", "BetterDeskGo", "BetterDeskConsole")) {
+    foreach ($oldSvc in @("MindCore-DeskSignal", "MindCore-DeskRelay", "MindCore-DeskAPI", "MindCore-DeskGo", "MindCore-DeskConsole")) {
         if (Get-Service $oldSvc -ErrorAction SilentlyContinue) {
             Stop-Service $oldSvc -Force -ErrorAction SilentlyContinue
             if (Get-Command nssm -ErrorAction SilentlyContinue) {
@@ -3031,15 +3031,15 @@ function Setup-ServicesMinimal {
     }
     
     # Create server service via NSSM
-    $svcName = "BetterDeskServer"
+    $svcName = "MindCore-DeskServer"
     if (Get-Service $svcName -ErrorAction SilentlyContinue) {
         nssm remove $svcName confirm 2>$null
     }
     
     nssm install $svcName $goBinary $serverArgs
     nssm set $svcName AppDirectory $script:INSTALL_DIR
-    nssm set $svcName DisplayName "BetterDesk Server (Minimal)"
-    nssm set $svcName Description "BetterDesk Go server - signal, relay, and API"
+    nssm set $svcName DisplayName "MindCore-Desk Server (Minimal)"
+    nssm set $svcName Description "MindCore-Desk Go server - signal, relay, and API"
     nssm set $svcName Start SERVICE_AUTO_START
     nssm set $svcName AppStdout (Join-Path $script:INSTALL_DIR "server.log")
     nssm set $svcName AppStderr (Join-Path $script:INSTALL_DIR "server-error.log")
@@ -3056,7 +3056,7 @@ function Setup-ServicesMinimal {
     # Privilege separation: drop the Go server to its low-privilege virtual account.
     Set-ServiceLeastPrivilege -ServiceName $svcName -NssmPath "nssm" -Paths @($script:INSTALL_DIR)
     
-    Print-Success "BetterDesk server service created (Minimal mode)"
+    Print-Success "MindCore-Desk server service created (Minimal mode)"
 }
 
 #=============================================================================
@@ -3071,7 +3071,7 @@ function Do-Install {
     Detect-Installation
     
     if ($script:INSTALL_STATUS -eq "complete") {
-        Print-Warning "BetterDesk is already installed!"
+        Print-Warning "MindCore-Desk is already installed!"
         if (-not $script:AUTO_MODE) {
             if (-not (Confirm-Action "Do you want to reinstall?")) {
                 return
@@ -3085,7 +3085,7 @@ function Do-Install {
     $script:FRESH_INSTALL = -not $script:DATABASE_OK
     
     Write-Host ""
-    Print-Info "Starting BetterDesk Console v$script:VERSION installation..."
+    Print-Info "Starting MindCore-Desk Console v$script:VERSION installation..."
     Write-Host ""
     
     # Choose database type (SQLite or PostgreSQL)
@@ -3138,7 +3138,7 @@ function Do-Install {
     
     $tlsStatus = "Disabled"
     $sslDir = Join-Path $script:RUSTDESK_PATH "ssl"
-    if ((Test-Path (Join-Path $sslDir "betterdesk.crt")) -and (Test-Path (Join-Path $sslDir "betterdesk.key"))) {
+    if ((Test-Path (Join-Path $sslDir "mindcore-desk.crt")) -and (Test-Path (Join-Path $sslDir "mindcore-desk.key"))) {
         $tlsStatus = "Self-signed (auto-generated)"
     }
     
@@ -3161,9 +3161,9 @@ function Do-Install {
     Write-Host "    TCP    21117  - Relay Server"
     Write-Host "    TCP    $($script:GO_API_PORT)  - Go API (default, direct)"
     Write-Host "    TCP    5000   - Web Console (admin panel)"
-    Write-Host "    TCP    $($script:CLIENT_API_PORT)  - RustDesk client API (backward-compat proxy)"
+    Write-Host "    TCP    $($script:CLIENT_API_PORT)  - MindCore-Desk client API (backward-compat proxy)"
     Write-Host ""
-    Write-Host "  RustDesk Client Configuration:" -ForegroundColor Yellow
+    Write-Host "  MindCore-Desk Client Configuration:" -ForegroundColor Yellow
     Write-Host "    ID Server:    $serverIP"
     Write-Host "    Relay Server: $serverIP"
     if ($publicKey) {
@@ -3198,7 +3198,7 @@ function Do-Install {
 
 # GitHub repository configuration for online updates
 $script:UPDATE_GITHUB_OWNER = if ($env:UPDATE_GITHUB_OWNER) { $env:UPDATE_GITHUB_OWNER } else { "UNITRONIX" }
-$script:UPDATE_GITHUB_REPO = if ($env:UPDATE_GITHUB_REPO) { $env:UPDATE_GITHUB_REPO } else { "BetterDesk" }
+$script:UPDATE_GITHUB_REPO = if ($env:UPDATE_GITHUB_REPO) { $env:UPDATE_GITHUB_REPO } else { "MindCore-Desk" }
 $script:UPDATE_GITHUB_BRANCH = if ($env:UPDATE_GITHUB_BRANCH) { $env:UPDATE_GITHUB_BRANCH } else { "main" }
 
 function Read-UpdateGitHubBranchFromEnv {
@@ -3253,9 +3253,9 @@ function Stage-SupportAgentSource {
 
     $base = Join-Path $script:CONSOLE_PATH "agent-source"
     $sources = @(
-        @{ Name = "betterdesk-support-agent"; Required = "build.sh" },
-        @{ Name = "betterdesk-agent"; Required = "go.mod" },
-        @{ Name = "betterdesk-server"; Required = "go.mod" }
+        @{ Name = "mindcore-desk-support-agent"; Required = "build.sh" },
+        @{ Name = "mindcore-desk-agent"; Required = "go.mod" },
+        @{ Name = "mindcore-desk-server"; Required = "go.mod" }
     )
     $staged = 0
     foreach ($item in $sources) {
@@ -3312,7 +3312,7 @@ function Switch-UpdateChannel {
     Write-Host ""
     Detect-Installation
     if ($script:INSTALL_STATUS -eq "none") {
-        Print-Error "BetterDesk is not installed!"
+        Print-Error "MindCore-Desk is not installed!"
         Press-Enter
         return
     }
@@ -3363,7 +3363,7 @@ function Invoke-TerminalProjectUpdate {
 # Downloads latest code, rebuilds Go server, reinstalls Node.js console.
 # All local state (databases, keys, .env, auth.db) is preserved.
 function Update-FromGitHub {
-    $cloneDir = Join-Path $env:TEMP "betterdesk-update-$PID"
+    $cloneDir = Join-Path $env:TEMP "mindcore-desk-update-$PID"
     $script:ServerBuildFailed = $false
     $previousGoSource = ""
     $remoteSha = ""
@@ -3374,7 +3374,7 @@ function Update-FromGitHub {
     if (Test-Path $cloneDir) { Remove-Item -Recurse -Force $cloneDir -ErrorAction SilentlyContinue }
 
     # ---- Step 1: Clone or download latest code ----
-    Print-Step "Downloading latest BetterDesk from GitHub..."
+    Print-Step "Downloading latest MindCore-Desk from GitHub..."
     $gitCmd = Get-Command git -ErrorAction SilentlyContinue
     $downloaded = $false
 
@@ -3392,7 +3392,7 @@ function Update-FromGitHub {
     if (-not $downloaded) {
         # Fallback: download ZIP archive
         $zipUrl = "https://github.com/$($script:UPDATE_GITHUB_OWNER)/$($script:UPDATE_GITHUB_REPO)/archive/refs/heads/$($script:UPDATE_GITHUB_BRANCH).zip"
-        $zipPath = Join-Path $env:TEMP "betterdesk-update-$PID.zip"
+        $zipPath = Join-Path $env:TEMP "mindcore-desk-update-$PID.zip"
         Print-Info "git not available, downloading ZIP archive..."
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -3403,7 +3403,7 @@ function Update-FromGitHub {
             New-Item -ItemType Directory -Path $cloneDir -Force | Out-Null
             Expand-Archive -Path $zipPath -DestinationPath $cloneDir -Force
 
-            # GitHub ZIP extracts into a subdirectory like "BetterDesk-main/"
+            # GitHub ZIP extracts into a subdirectory like "MindCore-Desk-main/"
             $subDir = Get-ChildItem -Path $cloneDir -Directory | Select-Object -First 1
             if ($subDir) {
                 Get-ChildItem -Path $subDir.FullName | Move-Item -Destination $cloneDir -Force
@@ -3427,7 +3427,7 @@ function Update-FromGitHub {
     }
 
     # Validate downloaded source
-    $goModPath = Join-Path $cloneDir "betterdesk-server\go.mod"
+    $goModPath = Join-Path $cloneDir "mindcore-desk-server\go.mod"
     $serverJsPath = Join-Path $cloneDir "web-nodejs\server.js"
     if (-not (Test-Path $goModPath) -or -not (Test-Path $serverJsPath)) {
         Print-Error "Downloaded source is incomplete or invalid"
@@ -3465,7 +3465,7 @@ function Update-FromGitHub {
             Print-Warning "Could not stage the previous Go source tree; update will continue in place"
         }
     }
-    $sourceDir = Join-Path $cloneDir "betterdesk-server"
+    $sourceDir = Join-Path $cloneDir "mindcore-desk-server"
     # Copy the *contents* into a guaranteed-existing destination. Copying the
     # directory itself would nest the new tree inside an existing
     # $goServerSource if the rename above failed (e.g. a momentarily locked
@@ -3493,9 +3493,9 @@ function Update-FromGitHub {
     if ($goAvailable) {
         if (Compile-GoServer) {
             Print-Success "Go server compiled successfully"
-            $builtBinary = Join-Path $goServerSource "betterdesk-server.exe"
+            $builtBinary = Join-Path $goServerSource "mindcore-desk-server.exe"
             if (Test-Path $builtBinary) {
-                $targetBinary = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+                $targetBinary = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
                 if (Test-Path $targetBinary) {
                     $ts = Get-Date -Format "yyyyMMddHHmmss"
                     Copy-Item $targetBinary "$targetBinary.bak.$ts" -ErrorAction SilentlyContinue
@@ -3519,7 +3519,7 @@ function Update-FromGitHub {
 
     # Files/directories to preserve during console update
     $preserveItems = @(".env", ".env.local", "data", "node_modules")
-    $preservedDir = Join-Path $env:TEMP "betterdesk-console-state-$PID"
+    $preservedDir = Join-Path $env:TEMP "mindcore-desk-console-state-$PID"
     New-Item -ItemType Directory -Path $preservedDir -Force | Out-Null
 
     foreach ($item in $preserveItems) {
@@ -3578,7 +3578,7 @@ function Update-FromGitHub {
     # ---- Step 4: Update installer scripts ----
     Print-Step "Updating installer scripts..."
     $scriptFiles = @(
-        "install.sh", "betterdesk.sh", "betterdesk.ps1", "betterdesk-docker.sh",
+        "install.sh", "mindcore-desk.sh", "mindcore-desk.ps1", "mindcore-desk-docker.sh",
         "docker-compose.yml", "docker-compose.single.yml", "docker-compose.quick.yml",
         "docker-compose.quick.single.yml", "docker-compose.quick.single.macvlan.yml",
         "Dockerfile", "Dockerfile.server", "Dockerfile.console", "docker-entrypoint.sh",
@@ -3602,7 +3602,7 @@ function Update-FromGitHub {
     if (Stage-SupportAgentSource -CloneDir $cloneDir) {
         $dataDir = Join-Path $script:CONSOLE_PATH "data"
         if (-not (Test-Path $dataDir)) { New-Item -ItemType Directory -Path $dataDir -Force | Out-Null }
-        $pending = @{ reason = "betterdesk.ps1 update"; at = (Get-Date).ToUniversalTime().ToString("o") } |
+        $pending = @{ reason = "mindcore-desk.ps1 update"; at = (Get-Date).ToUniversalTime().ToString("o") } |
             ConvertTo-Json -Compress
         Set-Content -Path (Join-Path $dataDir ".agent_rebuild_pending") -Value $pending -Encoding UTF8
         Print-Info "Generator bundles will rebuild after console restart"
@@ -3653,7 +3653,7 @@ function Do-Update {
     Test-ManagementCapabilities | Out-Null
     
     if ($script:INSTALL_STATUS -eq "none") {
-        Print-Error "BetterDesk is not installed!"
+        Print-Error "MindCore-Desk is not installed!"
         Print-Info "Use 'FRESH INSTALLATION' option"
         Press-Enter
         return
@@ -3798,7 +3798,7 @@ function Do-Repair {
     Print-Status
     
     $items = @(
-        "Repair binaries`tReplace the server binary with BetterDesk",
+        "Repair binaries`tReplace the server binary with MindCore-Desk",
         "Repair database`tAdd any missing columns",
         "Repair services`tRecreate the Windows services",
         "Full repair`tDo everything above",
@@ -3825,19 +3825,19 @@ function Do-Repair {
 }
 
 function Repair-Binaries {
-    Print-Step "Repairing BetterDesk server binaries..."
+    Print-Step "Repairing MindCore-Desk server binaries..."
 
     # The supported installer architecture uses one Go binary. Do not gate
-    # repairs on hbbs-patch-v2: those legacy RustDesk artifacts are absent from
-    # fresh Go installations and are not needed by betterdesk-server.exe.
+    # repairs on hbbs-patch-v2: those legacy MindCore-Desk artifacts are absent from
+    # fresh Go installations and are not needed by mindcore-desk-server.exe.
     $goSourceDir = $script:GO_SERVER_SOURCE
-    $goSourceBinary = Join-Path $goSourceDir "betterdesk-server.exe"
-    $installedGoBinary = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+    $goSourceBinary = Join-Path $goSourceDir "mindcore-desk-server.exe"
+    $installedGoBinary = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
     $goSourceAvailable = (Test-Path $goSourceBinary) -or (Test-Path (Join-Path $goSourceDir "go.mod"))
 
     if ($goSourceAvailable) {
         if (-not (Install-Binaries -ForceRecompile)) {
-            Print-Error "Failed to compile or install betterdesk-server.exe"
+            Print-Error "Failed to compile or install mindcore-desk-server.exe"
             return
         }
     } elseif (Test-Path $installedGoBinary) {
@@ -3856,7 +3856,7 @@ function Repair-Binaries {
         Print-Info "Validated existing Go server binary (source tree not present)"
     } elseif ((Test-Path (Join-Path $script:RUSTDESK_PATH "hbbs.exe")) -and
               (Test-Path (Join-Path $script:RUSTDESK_PATH "hbbr.exe"))) {
-        Print-Warning "Legacy RustDesk binaries detected; no Go source or Go binary is available."
+        Print-Warning "Legacy MindCore-Desk binaries detected; no Go source or Go binary is available."
         Print-Info "Run an update or fresh Go installation to migrate this deployment."
         if (-not (Start-ServicesWithVerification)) {
             Print-Error "Legacy services failed to start after repair"
@@ -3865,7 +3865,7 @@ function Repair-Binaries {
         Print-Success "Legacy services verified; no Go binary was changed."
         return
     } else {
-        Print-Error "No BetterDesk server binary or source tree found."
+        Print-Error "No MindCore-Desk server binary or source tree found."
         Print-Info "Run a fresh installation or update before repairing binaries."
         return
     }
@@ -3875,7 +3875,7 @@ function Repair-Binaries {
         return
     }
 
-    Print-Success "BetterDesk server binaries repaired and verified!"
+    Print-Success "MindCore-Desk server binaries repaired and verified!"
 }
 
 function Repair-Database {
@@ -3893,13 +3893,13 @@ function Repair-Services {
     Stop-AllServices
     Start-Sleep -Seconds 2
     
-    # Verify binaries exist (Go server: betterdesk-server.exe, fallback: legacy hbbs.exe)
-    $serverBinary = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+    # Verify binaries exist (Go server: mindcore-desk-server.exe, fallback: legacy hbbs.exe)
+    $serverBinary = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
     if (-not (Test-Path $serverBinary)) {
         # Fallback to legacy Rust binary name
         $serverBinary = Join-Path $script:RUSTDESK_PATH "hbbs.exe"
         if (-not (Test-Path $serverBinary)) {
-            Print-Error "betterdesk-server.exe not found at $script:RUSTDESK_PATH"
+            Print-Error "mindcore-desk-server.exe not found at $script:RUSTDESK_PATH"
             Print-Info "Run 'Repair binaries' first"
             return
         }
@@ -3935,7 +3935,7 @@ function Do-Validate {
     Write-Host ""
     
     # Check directories
-    Write-Host "  RustDesk directory ($script:RUSTDESK_PATH): " -NoNewline
+    Write-Host "  MindCore-Desk directory ($script:RUSTDESK_PATH): " -NoNewline
     if (Test-Path $script:RUSTDESK_PATH) {
         Write-Host "[OK]" -ForegroundColor Green
     } else {
@@ -3952,8 +3952,8 @@ function Do-Validate {
     }
     
     # Check binaries (Go server or legacy Rust)
-    Write-Host "  BetterDesk Server: " -NoNewline
-    if (Test-Path (Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe")) {
+    Write-Host "  MindCore-Desk Server: " -NoNewline
+    if (Test-Path (Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe")) {
         Write-Host "[OK] (Go: signal + relay + API)" -ForegroundColor Green
     } elseif ((Test-Path (Join-Path $script:RUSTDESK_PATH "hbbs.exe")) -and (Test-Path (Join-Path $script:RUSTDESK_PATH "hbbr.exe"))) {
         Write-Host "[OK] (Legacy Rust)" -ForegroundColor Yellow
@@ -4029,7 +4029,7 @@ function Do-Validate {
     Write-Host ""
     
     $ports = @(
-        @{Port=[int]$script:GO_API_PORT; Desc="Go API"; Expected="betterdesk-server"},
+        @{Port=[int]$script:GO_API_PORT; Desc="Go API"; Expected="mindcore-desk-server"},
         @{Port=[int]$script:CLIENT_API_PORT; Desc="Client API proxy"; Expected="node"},
         @{Port=21115; Desc="NAT Test"; Expected="hbbs"},
         @{Port=21116; Desc="ID Server"; Expected="hbbs"},
@@ -4115,7 +4115,7 @@ function Do-Backup {
 }
 
 function Do-BackupSilent {
-    $backupName = "betterdesk_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+    $backupName = "mindcore-desk_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
     $backupPath = Join-Path $script:BACKUP_DIR $backupName
     
     if (-not (Test-Path $script:BACKUP_DIR)) {
@@ -4222,7 +4222,7 @@ function Do-ResetPassword {
             if ($authContent -match 'const health = await checkGoServerHealth') {
                 Print-Warning "Detected broken authentication flow (Go-first delegation bug)"
                 Print-Info "Downloading fixed authService.js from GitHub..."
-                $fixUrl = "https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/web-nodejs/services/authService.js"
+                $fixUrl = "https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/web-nodejs/services/authService.js"
                 $tmpPath = "$authServicePath.tmp"
                 try {
                     Invoke-WebRequest -Uri $fixUrl -OutFile $tmpPath -UseBasicParsing -ErrorAction Stop
@@ -4290,14 +4290,14 @@ function Do-ResetPassword {
                 }
                 Print-Info "Auth database: $authDbPath"
                 
-                $env:BETTERDESK_AUTH_DB_PATH = $authDbPath
-                $env:BETTERDESK_RESET_PASSWORD = $newPassword
+                $env:MINDCORE_DESK_AUTH_DB_PATH = $authDbPath
+                $env:MINDCORE_DESK_RESET_PASSWORD = $newPassword
                 $pythonScript = @"
 import sqlite3
 import bcrypt
 import os
 
-auth_db_path = os.environ.get('BETTERDESK_AUTH_DB_PATH', '')
+auth_db_path = os.environ.get('MINDCORE_DESK_AUTH_DB_PATH', '')
 
 # Create parent directory if needed
 os.makedirs(os.path.dirname(auth_db_path), exist_ok=True)
@@ -4315,7 +4315,7 @@ cursor.execute('''CREATE TABLE IF NOT EXISTS users (
     last_login TEXT
 )''')
 
-new_password = os.environ.get('BETTERDESK_RESET_PASSWORD', '')
+new_password = os.environ.get('MINDCORE_DESK_RESET_PASSWORD', '')
 password_hash = bcrypt.hashpw(new_password.encode(), bcrypt.gensalt(12)).decode()
 
 cursor.execute("UPDATE users SET password_hash = ? WHERE username = 'admin'", (password_hash,))
@@ -4329,8 +4329,8 @@ conn.close()
 print("Password updated successfully")
 "@
                 $output = $pythonScript | python 2>&1
-                Remove-Item Env:BETTERDESK_AUTH_DB_PATH -ErrorAction SilentlyContinue
-                Remove-Item Env:BETTERDESK_RESET_PASSWORD -ErrorAction SilentlyContinue
+                Remove-Item Env:MINDCORE_DESK_AUTH_DB_PATH -ErrorAction SilentlyContinue
+                Remove-Item Env:MINDCORE_DESK_RESET_PASSWORD -ErrorAction SilentlyContinue
                 if ($output -match "successfully") {
                     $success = $true
                 } else {
@@ -4361,8 +4361,8 @@ print("Password updated successfully")
             }
 
             $timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
-            @("Admin Username: admin", "Admin Password: $newPassword", "Generated by: BetterDesk password reset", "Timestamp: $timestamp") | Out-File -FilePath $consoleCredsFile -Encoding UTF8
-            @("Admin Username: admin", "Admin Password: $newPassword", "Generated by: BetterDesk password reset", "Timestamp: $timestamp") | Out-File -FilePath $rustdeskCredsFile -Encoding UTF8
+            @("Admin Username: admin", "Admin Password: $newPassword", "Generated by: MindCore-Desk password reset", "Timestamp: $timestamp") | Out-File -FilePath $consoleCredsFile -Encoding UTF8
+            @("Admin Username: admin", "Admin Password: $newPassword", "Generated by: MindCore-Desk password reset", "Timestamp: $timestamp") | Out-File -FilePath $rustdeskCredsFile -Encoding UTF8
             Print-Info "Credentials saved to: $consoleCredsFile"
         } else {
             Print-Warning "Credentials are not persisted by default (security hardening)."
@@ -4438,7 +4438,7 @@ function Check-FirewallRules {
         return
     }
     
-    # Check for BetterDesk firewall rules. Minimum WAN set from docs/CONNECTION_PORTS.md;
+    # Check for MindCore-Desk firewall rules. Minimum WAN set from docs/CONNECTION_PORTS.md;
     # the panel ports stay local and WebSocket ports are optional.
     $requiredPorts = @(
         @{Port=21116; Proto="TCP";  Name="ID Server TCP"},
@@ -4476,10 +4476,10 @@ function Configure-Firewall {
         # WebSocket ports (21118/21119) are not required: the panel stays local and native
         # TCP/UDP works without WS.
         $requiredPorts = @(
-            @{Port=21116; Proto="TCP";  Name="BetterDesk ID Server TCP"},
-            @{Port=21116; Proto="UDP";  Name="BetterDesk ID Server UDP"},
-            @{Port=21117; Proto="TCP";  Name="BetterDesk Relay Server"},
-            @{Port=[int]$script:GO_API_PORT; Proto="TCP";  Name="BetterDesk Go API (default)"}
+            @{Port=21116; Proto="TCP";  Name="MindCore-Desk ID Server TCP"},
+            @{Port=21116; Proto="UDP";  Name="MindCore-Desk ID Server UDP"},
+            @{Port=21117; Proto="TCP";  Name="MindCore-Desk Relay Server"},
+            @{Port=[int]$script:GO_API_PORT; Proto="TCP";  Name="MindCore-Desk Go API (default)"}
         )
         
         foreach ($p in $requiredPorts) {
@@ -4503,7 +4503,7 @@ function Configure-Firewall {
     $created = 0
     
     foreach ($p in $MissingRules) {
-        $ruleName = "BetterDesk - $($p.Name)"
+        $ruleName = "MindCore-Desk - $($p.Name)"
         try {
             New-NetFirewallRule -DisplayName $ruleName `
                 -Direction Inbound -Action Allow `
@@ -4532,9 +4532,9 @@ function Do-Diagnostics {
     Write-Host "=== Process Information ===" -ForegroundColor White
     Write-Host ""
     
-    $serverProc = Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue
+    $serverProc = Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue
     if ($serverProc) {
-        Write-Host "  BetterDesk Server: PID $($serverProc.Id), Memory $('{0:N0}' -f ($serverProc.WorkingSet64/1MB)) MB" -ForegroundColor Green
+        Write-Host "  MindCore-Desk Server: PID $($serverProc.Id), Memory $('{0:N0}' -f ($serverProc.WorkingSet64/1MB)) MB" -ForegroundColor Green
     } else {
         # Fallback: check legacy hbbs/hbbr processes
         $hbbsProc = Get-Process -Name "hbbs" -ErrorAction SilentlyContinue
@@ -4548,7 +4548,7 @@ function Do-Diagnostics {
             }
             Print-Warning "Legacy Rust processes detected. Consider migrating to Go server."
         } else {
-            Write-Host "  BetterDesk Server: Not running" -ForegroundColor Red
+            Write-Host "  MindCore-Desk Server: Not running" -ForegroundColor Red
         }
     }
     
@@ -4602,12 +4602,12 @@ conn.close()
     Write-Host ""
     
     $portDefs = @(
-        @{Port=[int]$script:GO_API_PORT; Proto="TCP"; Expected="betterdesk-server"; Desc="Go API (default)"},
+        @{Port=[int]$script:GO_API_PORT; Proto="TCP"; Expected="mindcore-desk-server"; Desc="Go API (default)"},
         @{Port=[int]$script:CLIENT_API_PORT; Proto="TCP"; Expected="node"; Desc="Client API (backward-compat proxy)"},
-        @{Port=21115; Proto="TCP"; Expected="betterdesk-server"; Desc="NAT Test"},
-        @{Port=21116; Proto="TCP"; Expected="betterdesk-server"; Desc="ID Server (TCP)"},
-        @{Port=21116; Proto="UDP"; Expected="betterdesk-server"; Desc="ID Server (UDP)"},
-        @{Port=21117; Proto="TCP"; Expected="betterdesk-server"; Desc="Relay Server"},
+        @{Port=21115; Proto="TCP"; Expected="mindcore-desk-server"; Desc="NAT Test"},
+        @{Port=21116; Proto="TCP"; Expected="mindcore-desk-server"; Desc="ID Server (TCP)"},
+        @{Port=21116; Proto="UDP"; Expected="mindcore-desk-server"; Desc="ID Server (UDP)"},
+        @{Port=21117; Proto="TCP"; Expected="mindcore-desk-server"; Desc="Relay Server"},
         @{Port=5000;  Proto="TCP"; Expected="node"; Desc="Web Console"}
     )
     
@@ -4730,7 +4730,7 @@ function Do-Uninstall {
     Write-Host "========== UNINSTALL ==========" -ForegroundColor Red
     Write-Host ""
     
-    Print-Warning "This operation will remove BetterDesk Console!"
+    Print-Warning "This operation will remove MindCore-Desk Console!"
     Write-Host ""
     
     if (-not $script:AUTO_MODE -and -not $script:UNINSTALL_MODE) {
@@ -4777,7 +4777,7 @@ function Do-Uninstall {
         $script:HBBS_SERVICE,
         $script:HBBR_SERVICE,
         $script:CONSOLE_SERVICE,
-        "BetterDeskAPI"
+        "MindCore-DeskAPI"
     )) {
         if (Get-Service -Name $serviceName -ErrorAction SilentlyContinue) {
             Stop-Service -Name $serviceName -Force -ErrorAction SilentlyContinue
@@ -4805,7 +4805,7 @@ function Do-Uninstall {
         Print-Info "Preserved console data: $script:CONSOLE_PATH"
     }
     
-    Print-Success "BetterDesk has been uninstalled"
+    Print-Success "MindCore-Desk has been uninstalled"
     Press-Enter
 }
 
@@ -4818,14 +4818,14 @@ function Configure-Paths {
     Write-Host ""
     Write-Host "=== Path Configuration ===" -ForegroundColor White
     Write-Host ""
-    Write-Host "  Current RustDesk path: " -NoNewline; Write-Host $script:RUSTDESK_PATH -ForegroundColor Cyan
+    Write-Host "  Current MindCore-Desk path: " -NoNewline; Write-Host $script:RUSTDESK_PATH -ForegroundColor Cyan
     Write-Host "  Current Console path:  " -NoNewline; Write-Host $script:CONSOLE_PATH -ForegroundColor Cyan
     Write-Host "  Database path:         " -NoNewline; Write-Host $script:DB_PATH -ForegroundColor Cyan
     Write-Host ""
     
     $items = @(
         "Auto-detect paths`tProbe for an existing installation",
-        "Set server path`tEnter the BetterDesk server path",
+        "Set server path`tEnter the MindCore-Desk server path",
         "Set console path`tEnter the web console path",
         "Reset to defaults`tRestore the default paths",
         "Back`tReturn to the main menu"
@@ -4844,19 +4844,19 @@ function Configure-Paths {
         }
         "2" {
             Write-Host ""
-            $newPath = Read-Host "Enter RustDesk server path (e.g., C:\BetterDesk)"
+            $newPath = Read-Host "Enter MindCore-Desk server path (e.g., C:\MindCore-Desk)"
             if ($newPath) {
                 if (Test-Path $newPath) {
                     $script:RUSTDESK_PATH = $newPath
                     $script:DB_PATH = "$script:RUSTDESK_PATH\db_v2.sqlite3"
-                    Print-Success "RustDesk path set to: $script:RUSTDESK_PATH"
+                    Print-Success "MindCore-Desk path set to: $script:RUSTDESK_PATH"
                 } else {
                     Print-Warning "Directory does not exist: $newPath"
                     if (Confirm-Action "Create this directory?") {
                         New-Item -ItemType Directory -Path $newPath -Force | Out-Null
                         $script:RUSTDESK_PATH = $newPath
                         $script:DB_PATH = "$script:RUSTDESK_PATH\db_v2.sqlite3"
-                        Print-Success "Created and set RustDesk path: $script:RUSTDESK_PATH"
+                        Print-Success "Created and set MindCore-Desk path: $script:RUSTDESK_PATH"
                     }
                 }
             }
@@ -4865,7 +4865,7 @@ function Configure-Paths {
         }
         "3" {
             Write-Host ""
-            $newPath = Read-Host "Enter Console path (e.g., C:\BetterDeskConsole)"
+            $newPath = Read-Host "Enter Console path (e.g., C:\MindCore-DeskConsole)"
             if ($newPath) {
                 if (Test-Path $newPath) {
                     $script:CONSOLE_PATH = $newPath
@@ -4883,8 +4883,8 @@ function Configure-Paths {
             Configure-Paths
         }
         "4" {
-            $script:RUSTDESK_PATH = "C:\BetterDesk"
-            $script:CONSOLE_PATH = "C:\BetterDeskConsole"
+            $script:RUSTDESK_PATH = "C:\MindCore-Desk"
+            $script:CONSOLE_PATH = "C:\MindCore-DeskConsole"
             $script:DB_PATH = "$script:RUSTDESK_PATH\db_v2.sqlite3"
             Print-Success "Paths reset to defaults"
             Press-Enter
@@ -4912,7 +4912,7 @@ function Do-Build {
         "Back`tReturn to the main menu"
     )
     $returns = @("1", "2", "3", "0")
-    Invoke-MenuChoose -Title "Build & Deploy" -Subtitle "Compile the BetterDesk server" -Items $items -Returns $returns
+    Invoke-MenuChoose -Title "Build & Deploy" -Subtitle "Compile the MindCore-Desk server" -Items $items -Returns $returns
     $buildChoice = $script:MENU_CHOICE
     if ([string]::IsNullOrEmpty($buildChoice)) { $buildChoice = "1" }
 
@@ -4934,7 +4934,7 @@ function Do-RebuildGoServer {
     Detect-Installation
 
     if ($script:INSTALL_STATUS -eq "none") {
-        Print-Warning "BetterDesk is not installed. Binary will be compiled but not deployed."
+        Print-Warning "MindCore-Desk is not installed. Binary will be compiled but not deployed."
         if (-not (Confirm-Action "Continue with compilation only?")) {
             Press-Enter
             return
@@ -4951,7 +4951,7 @@ function Do-RebuildGoServer {
         return
     }
 
-    $newBinary = Join-Path $script:GO_SERVER_SOURCE "betterdesk-server.exe"
+    $newBinary = Join-Path $script:GO_SERVER_SOURCE "mindcore-desk-server.exe"
     if (-not (Test-Path $newBinary)) {
         Print-Error "Compiled binary not found at $newBinary"
         Press-Enter
@@ -4960,7 +4960,7 @@ function Do-RebuildGoServer {
 
     # Step 2: Backup current binary
     Print-Step "[2/5] Backing up current binary..."
-    $installedBinary = Join-Path $script:RUSTDESK_PATH "betterdesk-server.exe"
+    $installedBinary = Join-Path $script:RUSTDESK_PATH "mindcore-desk-server.exe"
     $ts = Get-Date -Format "yyyyMMdd_HHmmss"
     $backupPath = "${installedBinary}.backup.${ts}"
     if (Test-Path $installedBinary) {
@@ -4988,7 +4988,7 @@ function Do-RebuildGoServer {
         } catch {
             Print-Warning "File is locked, waiting..."
             Start-Sleep -Seconds 3
-            Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
+            Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue | Stop-Process -Force
             Start-Sleep -Seconds 2
         }
     }
@@ -5003,7 +5003,7 @@ function Do-RebuildGoServer {
 
     # Verify
     Start-Sleep -Seconds 3
-    $serverProcess = Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue
+    $serverProcess = Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue
     if ($serverProcess) {
         Write-Host ""
         Print-Success "Go server rebuilt and deployed successfully!"
@@ -5013,12 +5013,12 @@ function Do-RebuildGoServer {
         Write-Host "Rolling back to previous binary..." -ForegroundColor Yellow
         if (Test-Path $backupPath) {
             # Stop again
-            Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+            Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
             Start-Sleep -Seconds 2
             Copy-Item -Path $backupPath -Destination $installedBinary -Force
             Start-Services
             Start-Sleep -Seconds 3
-            $rollbackProcess = Get-Process -Name "betterdesk-server" -ErrorAction SilentlyContinue
+            $rollbackProcess = Get-Process -Name "mindcore-desk-server" -ErrorAction SilentlyContinue
             if ($rollbackProcess) {
                 Print-Success "Rollback successful - previous binary restored"
             } else {
@@ -5044,7 +5044,7 @@ function Do-CompileGoOnly {
         return
     }
 
-    $newBinary = Join-Path $script:GO_SERVER_SOURCE "betterdesk-server.exe"
+    $newBinary = Join-Path $script:GO_SERVER_SOURCE "mindcore-desk-server.exe"
     $size = [math]::Round((Get-Item $newBinary).Length / 1MB, 2)
     Print-Success "Binary compiled: $newBinary ($size MB)"
     Print-Info "Use option 7 -> 1 to deploy it, or copy manually."
@@ -5080,18 +5080,18 @@ function Do-BuildLegacyRust {
     Print-Info "Rust: $rustVersion"
     Write-Host ""
 
-    $buildDir = Join-Path $env:TEMP "betterdesk_build_$((Get-Date).Ticks)"
+    $buildDir = Join-Path $env:TEMP "mindcore-desk_build_$((Get-Date).Ticks)"
     New-Item -ItemType Directory -Path $buildDir -Force | Out-Null
 
     Push-Location $buildDir
 
     try {
-        Print-Step "Downloading RustDesk Server sources..."
+        Print-Step "Downloading MindCore-Desk Server sources..."
         git clone --depth 1 --branch 1.1.14 https://github.com/rustdesk/rustdesk-server.git
         Set-Location "rustdesk-server"
         git submodule update --init --recursive
 
-        Print-Step "Applying BetterDesk modifications..."
+        Print-Step "Applying MindCore-Desk modifications..."
 
         $srcDir = Join-Path $script:ScriptDir "hbbs-patch-v2\src"
         if (Test-Path $srcDir) {
@@ -5137,7 +5137,7 @@ function Do-ConfigureSSL {
     $envFile = Join-Path $script:CONSOLE_PATH ".env"
     if (-not (Test-Path $envFile)) {
         Print-Error "Node.js console .env not found at $envFile"
-        Print-Info "Please install BetterDesk first (option 1)"
+        Print-Info "Please install MindCore-Desk first (option 1)"
         Press-Enter
         return
     }
@@ -5205,8 +5205,8 @@ function Do-ConfigureSSL {
             # Self-signed with full SANs
             New-Item -ItemType Directory -Path $sslDir -Force | Out-Null
             
-            $certPath = Join-Path $sslDir "betterdesk.crt"
-            $keyPath = Join-Path $sslDir "betterdesk.key"
+            $certPath = Join-Path $sslDir "mindcore-desk.crt"
+            $keyPath = Join-Path $sslDir "mindcore-desk.key"
             
             Write-Host ""
             $certDomain = Read-Host "Enter domain name (optional, press Enter to skip)"
@@ -5244,14 +5244,14 @@ function Do-ConfigureSSL {
                 $sanArg = "subjectAltName=$sanList"
                 & openssl req -x509 -nodes -days 3650 -newkey rsa:2048 `
                     -keyout $keyPath -out $certPath `
-                    -subj "/CN=$cn/O=BetterDesk/C=PL" `
+                    -subj "/CN=$cn/O=MindCore-Desk/C=PL" `
                     -addext $sanArg 2>&1 | Out-Null
                     
                 if (-not (Test-Path $certPath)) {
                     # Fallback for older openssl without -addext
                     & openssl req -x509 -nodes -days 3650 -newkey rsa:2048 `
                         -keyout $keyPath -out $certPath `
-                        -subj "/CN=$cn/O=BetterDesk/C=PL" 2>&1 | Out-Null
+                        -subj "/CN=$cn/O=MindCore-Desk/C=PL" 2>&1 | Out-Null
                 }
             } else {
                 # PowerShell self-signed cert
@@ -5264,7 +5264,7 @@ function Do-ConfigureSSL {
                     -KeyExportPolicy Exportable
                     
                 # Export as PFX then convert to PEM via openssl if available
-                $pfxPath = Join-Path $sslDir "betterdesk.pfx"
+                $pfxPath = Join-Path $sslDir "mindcore-desk.pfx"
                 $certBytes = $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Pfx)
                 [System.IO.File]::WriteAllBytes($pfxPath, $certBytes)
                 
@@ -5357,14 +5357,14 @@ function Do-ConfigureSSL {
             Print-Header
             Write-Host "========== ENTERPRISE TLS CONFIGURATION ==========" -ForegroundColor Yellow
             Write-Host ""
-            Write-Host "  WARNING: Go API :$($script:GO_API_PORT) and compat :$($script:CLIENT_API_PORT) stay HTTP for RustDesk clients." -ForegroundColor Yellow
+            Write-Host "  WARNING: Go API :$($script:GO_API_PORT) and compat :$($script:CLIENT_API_PORT) stay HTTP for MindCore-Desk clients." -ForegroundColor Yellow
             Write-Host "  Panel, signal and relay channels can still use TLS." -ForegroundColor Yellow
             Write-Host ""
             
             New-Item -ItemType Directory -Path $sslDir -Force | Out-Null
             
-            $certPath = Join-Path $sslDir "betterdesk.crt"
-            $keyPath = Join-Path $sslDir "betterdesk.key"
+            $certPath = Join-Path $sslDir "mindcore-desk.crt"
+            $keyPath = Join-Path $sslDir "mindcore-desk.key"
             
             $certDomain = Read-Host "Enter domain name (optional, press Enter to skip)"
             
@@ -5396,13 +5396,13 @@ function Do-ConfigureSSL {
                 $sanArg = "subjectAltName=$sanList"
                 & openssl req -x509 -nodes -days 3650 -newkey rsa:4096 `
                     -keyout $keyPath -out $certPath `
-                    -subj "/CN=$cn/O=BetterDesk Enterprise/C=PL" `
+                    -subj "/CN=$cn/O=MindCore-Desk Enterprise/C=PL" `
                     -addext $sanArg 2>&1 | Out-Null
                     
                 if (-not (Test-Path $certPath)) {
                     & openssl req -x509 -nodes -days 3650 -newkey rsa:4096 `
                         -keyout $keyPath -out $certPath `
-                        -subj "/CN=$cn/O=BetterDesk Enterprise/C=PL" 2>&1 | Out-Null
+                        -subj "/CN=$cn/O=MindCore-Desk Enterprise/C=PL" 2>&1 | Out-Null
                 }
             } else {
                 $dnsNames = @("localhost")
@@ -5414,7 +5414,7 @@ function Do-ConfigureSSL {
                     -KeyExportPolicy Exportable `
                     -KeyLength 4096
                     
-                $pfxPath = Join-Path $sslDir "betterdesk.pfx"
+                $pfxPath = Join-Path $sslDir "mindcore-desk.pfx"
                 $certBytes = $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Pfx)
                 [System.IO.File]::WriteAllBytes($pfxPath, $certBytes)
                 $certPath = $pfxPath
@@ -5447,9 +5447,9 @@ function Do-ConfigureSSL {
                 $envContent = $envContent.TrimEnd() + "`nNODE_EXTRA_CA_CERTS=$certPath`n"
             }
             
-            # Keep internal Go API URLs on HTTP for RustDesk client compatibility
+            # Keep internal Go API URLs on HTTP for MindCore-Desk client compatibility
             $envContent = $envContent -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-            $envContent = $envContent -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+            $envContent = $envContent -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
             
             # Set ENTERPRISE_TLS marker
             if ($envContent -match 'ENTERPRISE_TLS=') {
@@ -5506,14 +5506,14 @@ function Do-ConfigureSSL {
     
     # ── Update API URLs in .env when SSL is enabled/disabled ──
     # Go API TLS (--tls-api) is intentionally not enabled by SSL options.
-    # RustDesk desktop clients use plain HTTP on :GO_API_PORT or compat :CLIENT_API_PORT.
+    # MindCore-Desk desktop clients use plain HTTP on :GO_API_PORT or compat :CLIENT_API_PORT.
     $envContent = Get-Content $envFile -Raw
     
     if ($sslChoice -eq "5") {
         # === Enterprise TLS compatibility mode: Go API stays HTTP ===
         Print-Info "Enterprise TLS mode: panel/signal/relay use TLS; Go API stays HTTP"
         $envContent = $envContent -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-        $envContent = $envContent -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+        $envContent = $envContent -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
         
         # Ensure NSSM service has ALLOW_SELF_SIGNED_CERTS
         $nssm = Get-Command nssm -ErrorAction SilentlyContinue
@@ -5531,7 +5531,7 @@ function Do-ConfigureSSL {
                         $currentEnv = "$currentEnv`nRUSTDESK_API_TLS=true"
                     }
                     $currentEnv = $currentEnv -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-                    $currentEnv = $currentEnv -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+                    $currentEnv = $currentEnv -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
                     & nssm set $svcName AppEnvironmentExtra $currentEnv 2>$null
                 }
             } catch { }
@@ -5548,9 +5548,9 @@ function Do-ConfigureSSL {
         }
         
     } elseif ($sslChoice -ne "4") {
-        # === Standard SSL (options 1-3): API stays HTTP for RustDesk client compatibility ===
+        # === Standard SSL (options 1-3): API stays HTTP for MindCore-Desk client compatibility ===
         $envContent = $envContent -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-        $envContent = $envContent -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+        $envContent = $envContent -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
         
         # For self-signed certs, Node.js needs NODE_EXTRA_CA_CERTS to trust the CA
         $sslCertValue = [regex]::Match($envContent, 'SSL_CERT_PATH=(.+)').Groups[1].Value.Trim()
@@ -5572,7 +5572,7 @@ function Do-ConfigureSSL {
                 if ($currentEnv) {
                     # Ensure API URLs stay HTTP in NSSM service
                     $currentEnv = $currentEnv -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-                    $currentEnv = $currentEnv -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+                    $currentEnv = $currentEnv -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
                     $apiTlsMode = if ($sslChoice -eq "3") { 'false' } else { 'true' }
                     if ($currentEnv -match 'RUSTDESK_API_TLS=') {
                         $currentEnv = $currentEnv -replace 'RUSTDESK_API_TLS=.*', "RUSTDESK_API_TLS=$apiTlsMode"
@@ -5595,11 +5595,11 @@ function Do-ConfigureSSL {
             } catch { }
         }
         
-        Print-Info "Signal/relay TLS enabled, API stays HTTP (RustDesk client compatibility)"
+        Print-Info "Signal/relay TLS enabled, API stays HTTP (MindCore-Desk client compatibility)"
     } else {
         # === SSL disabled (option 4) — revert API URLs to HTTP ===
         $envContent = $envContent -replace 'HBBS_API_URL=https://localhost', 'HBBS_API_URL=http://localhost'
-        $envContent = $envContent -replace 'BETTERDESK_API_URL=https://localhost', 'BETTERDESK_API_URL=http://localhost'
+        $envContent = $envContent -replace 'MINDCORE_DESK_API_URL=https://localhost', 'MINDCORE_DESK_API_URL=http://localhost'
         $envContent = $envContent -replace '(?m)^NODE_EXTRA_CA_CERTS=.*\r?\n?', ''
         $envContent = $envContent -replace '(?m)^ENTERPRISE_TLS=.*\r?\n?', ''
         $envContent = $envContent -replace 'ALLOW_SELF_SIGNED_CERTS=.*', 'ALLOW_SELF_SIGNED_CERTS=false'
@@ -5641,7 +5641,7 @@ function Do-ConfigureSSL {
     Set-Content $envFile -Value $envContent -NoNewline
     
     Write-Host ""
-    if (Confirm-Action "Restart BetterDesk to apply changes?") {
+    if (Confirm-Action "Restart MindCore-Desk to apply changes?") {
         $serverService = $script:SERVER_SERVICE
         $consoleService = $script:CONSOLE_SERVICE
         if (Get-Service -Name $serverService -ErrorAction SilentlyContinue) {
@@ -5650,7 +5650,7 @@ function Do-ConfigureSSL {
         if (Get-Service -Name $consoleService -ErrorAction SilentlyContinue) {
             Restart-Service -Name $consoleService -Force -ErrorAction SilentlyContinue
         }
-        Print-Success "BetterDesk services restarted"
+        Print-Success "MindCore-Desk services restarted"
     }
     
     Press-Enter
@@ -5670,7 +5670,7 @@ function Do-ToggleProtocol {
 
     # Detect current mode from NSSM or .env
     $currentMode = "HTTP"
-    $nssmConsole = "BetterDeskConsole"
+    $nssmConsole = "MindCore-DeskConsole"
     try {
         $nssmEnv = (nssm get $nssmConsole AppEnvironmentExtra 2>$null) -join "`n"
         if ($nssmEnv -match "HTTPS_ENABLED=true") {
@@ -5687,7 +5687,7 @@ function Do-ToggleProtocol {
 
     $tlsSignal = "no"
     $tlsRelay = "no"
-    $nssmServer = "BetterDeskServer"
+    $nssmServer = "MindCore-DeskServer"
     try {
         $serverArgs = nssm get $nssmServer AppParameters 2>$null
         if ($serverArgs -match "-tls-signal") { $tlsSignal = "yes" }
@@ -5720,7 +5720,7 @@ function Do-ToggleProtocol {
                 $content = $content -replace "(?m)^RUSTDESK_API_TLS=.*$", "RUSTDESK_API_TLS=false"
                 $content = $content -replace "(?m)^ALLOW_SELF_SIGNED_CERTS=.*$", "ALLOW_SELF_SIGNED_CERTS=false"
                 $content = $content -replace "(?m)^HBBS_API_URL=https://localhost", "HBBS_API_URL=http://localhost"
-                $content = $content -replace "(?m)^BETTERDESK_API_URL=https://localhost", "BETTERDESK_API_URL=http://localhost"
+                $content = $content -replace "(?m)^MINDCORE_DESK_API_URL=https://localhost", "MINDCORE_DESK_API_URL=http://localhost"
                 $content = $content -replace "(?m)^HTTP_REDIRECT_HTTPS=.*$", "HTTP_REDIRECT_HTTPS=false"
                 $content = $content -replace "(?m)^NODE_EXTRA_CA_CERTS=.*`n?", ""
                 $content = $content -replace "(?m)^ENTERPRISE_TLS=.*`n?", ""
@@ -5734,7 +5734,7 @@ function Do-ToggleProtocol {
                 $env = $env -replace "ALLOW_SELF_SIGNED_CERTS=true", "ALLOW_SELF_SIGNED_CERTS=false"
                 $env = $env -replace "RUSTDESK_API_TLS=[^\s]+", "RUSTDESK_API_TLS=false"
                 $env = $env -replace "HBBS_API_URL=https://localhost", "HBBS_API_URL=http://localhost"
-                $env = $env -replace "BETTERDESK_API_URL=https://localhost", "BETTERDESK_API_URL=http://localhost"
+                $env = $env -replace "MINDCORE_DESK_API_URL=https://localhost", "MINDCORE_DESK_API_URL=http://localhost"
                 $env = $env -replace "(?m)^NODE_EXTRA_CA_CERTS=.*$", ""
                 $env = $env -replace "(?m)^ENTERPRISE_TLS=.*$", ""
                 $env = ($env -split "`n" | Where-Object { $_.Trim() -ne "" }) -join "`n"
@@ -5767,8 +5767,8 @@ function Do-ToggleProtocol {
             # --- Switch to HTTPS ---
             Write-Host ""
 
-            $certFile = Join-Path $sslDir "betterdesk.crt"
-            $keyFile = Join-Path $sslDir "betterdesk.key"
+            $certFile = Join-Path $sslDir "mindcore-desk.crt"
+            $keyFile = Join-Path $sslDir "mindcore-desk.key"
 
             # Check for SSL certificates
             if (-not (Test-Path $certFile) -or -not (Test-Path $keyFile)) {
@@ -5784,7 +5784,7 @@ function Do-ToggleProtocol {
 
                     & openssl req -x509 -nodes -days 3650 -newkey rsa:4096 `
                         -keyout $keyFile -out $certFile `
-                        -subj "/CN=$serverIp/O=BetterDesk/C=PL" 2>$null
+                        -subj "/CN=$serverIp/O=MindCore-Desk/C=PL" 2>$null
 
                     if (Test-Path $certFile) {
                         Print-Success "Self-signed certificate generated"
@@ -5812,7 +5812,7 @@ function Do-ToggleProtocol {
                 $content = $content -replace "(?m)^HTTP_REDIRECT_HTTPS=.*$", "HTTP_REDIRECT_HTTPS=true"
                 # Keep Go API on HTTP
                 $content = $content -replace "(?m)^HBBS_API_URL=https://localhost", "HBBS_API_URL=http://localhost"
-                $content = $content -replace "(?m)^BETTERDESK_API_URL=https://localhost", "BETTERDESK_API_URL=http://localhost"
+                $content = $content -replace "(?m)^MINDCORE_DESK_API_URL=https://localhost", "MINDCORE_DESK_API_URL=http://localhost"
                 if ($content -notmatch "ALLOW_SELF_SIGNED_CERTS=") {
                     $content += "`nALLOW_SELF_SIGNED_CERTS=true"
                 } else {
@@ -5835,7 +5835,7 @@ function Do-ToggleProtocol {
                 if ($env -notmatch "ALLOW_SELF_SIGNED_CERTS=") { $env += "`nALLOW_SELF_SIGNED_CERTS=true" }
                 # Go API stays HTTP
                 $env = $env -replace "HBBS_API_URL=https://localhost", "HBBS_API_URL=http://localhost"
-                $env = $env -replace "BETTERDESK_API_URL=https://localhost", "BETTERDESK_API_URL=http://localhost"
+                $env = $env -replace "MINDCORE_DESK_API_URL=https://localhost", "MINDCORE_DESK_API_URL=http://localhost"
                 if ($env -notmatch "NODE_EXTRA_CA_CERTS=") { $env += "`nNODE_EXTRA_CA_CERTS=$certFile" }
                 else { $env = $env -replace "(?m)^NODE_EXTRA_CA_CERTS=.*$", "NODE_EXTRA_CA_CERTS=$certFile" }
                 $env = ($env -split "`n" | Where-Object { $_.Trim() -ne "" }) -join "`n"
@@ -5869,13 +5869,13 @@ function Do-ToggleProtocol {
     }
 
     Write-Host ""
-    $restart = Read-Host "Restart BetterDesk services now? [Y/n]"
+    $restart = Read-Host "Restart MindCore-Desk services now? [Y/n]"
     if ($restart -ne "n" -and $restart -ne "N") {
         try {
             nssm restart $nssmServer 2>$null | Out-Null
             nssm restart $nssmConsole 2>$null | Out-Null
             Start-Sleep -Seconds 2
-            Print-Success "BetterDesk services restarted"
+            Print-Success "MindCore-Desk services restarted"
             Write-Host ""
             # Quick status check
             $serverStatus = (nssm status $nssmServer 2>$null)
@@ -5904,10 +5904,10 @@ function Do-MigrateDatabase {
     # Locate migration binary
     $migrateBin = $null
     $searchPaths = @(
-        (Join-Path $script:ScriptDir "betterdesk-server\tools\migrate\migrate.exe"),
+        (Join-Path $script:ScriptDir "mindcore-desk-server\tools\migrate\migrate.exe"),
         (Join-Path $script:ScriptDir "tools\migrate\migrate.exe"),
         (Join-Path $script:RUSTDESK_PATH "migrate.exe"),
-        "C:\BetterDesk\migrate.exe"
+        "C:\MindCore-Desk\migrate.exe"
     )
 
     foreach ($p in $searchPaths) {
@@ -5919,8 +5919,8 @@ function Do-MigrateDatabase {
 
     if (-not $migrateBin) {
         Print-Error "Migration binary not found!"
-        Print-Info "Expected at: $(Join-Path $script:ScriptDir 'betterdesk-server\tools\migrate\migrate.exe')"
-        Print-Info "Build it with: cd betterdesk-server; go build -o tools\migrate\migrate.exe ./tools/migrate/"
+        Print-Info "Expected at: $(Join-Path $script:ScriptDir 'mindcore-desk-server\tools\migrate\migrate.exe')"
+        Print-Info "Build it with: cd mindcore-desk-server; go build -o tools\migrate\migrate.exe ./tools/migrate/"
         Press-Enter
         return
     }
@@ -5930,13 +5930,13 @@ function Do-MigrateDatabase {
     $items = @(
         "Rust -> Go`tLegacy Rust hbbs database to Go server",
         "Node.js -> Go`tNode.js web console to Go server",
-        "SQLite -> PostgreSQL`tBetterDesk Go SQLite to PostgreSQL",
+        "SQLite -> PostgreSQL`tMindCore-Desk Go SQLite to PostgreSQL",
         "PostgreSQL -> SQLite`tPostgreSQL back to SQLite",
         "Backup`tCreate a timestamped SQLite backup",
         "Back`tReturn to the main menu"
     )
     $returns = @("1", "2", "3", "4", "5", "0")
-    Invoke-MenuChoose -Title "Database Migration" -Subtitle "Move data between BetterDesk components" -Items $items -Returns $returns
+    Invoke-MenuChoose -Title "Database Migration" -Subtitle "Move data between MindCore-Desk components" -Items $items -Returns $returns
     $migChoice = $script:MENU_CHOICE
 
     switch ($migChoice) {
@@ -6041,7 +6041,7 @@ function Do-MigrateDatabase {
 
             if ($LASTEXITCODE -eq 0) {
                 Print-Success "SQLite -> PostgreSQL migration completed successfully!"
-                Print-Info "Update your BetterDesk Go server config: DB_URL=$pgUri"
+                Print-Info "Update your MindCore-Desk Go server config: DB_URL=$pgUri"
             } else {
                 Print-Error "Migration failed. Check the output above for details."
             }
@@ -6184,7 +6184,7 @@ function Main {
             "Reset admin password`tReset the console admin",
             "Build & deploy server`tCompile and deploy the Go server",
             "Diagnostics`tDetailed problem analysis",
-            "Uninstall`tRemove BetterDesk",
+            "Uninstall`tRemove MindCore-Desk",
             "Minimal installation`tServer only",
             "Configure SSL certificates`tLet's Encrypt / custom / self-signed",
             "Toggle HTTP/HTTPS`tSwitch protocol mode",
@@ -6197,8 +6197,8 @@ function Main {
 
         $choice = ""
         if (Test-TuiAvailable) {
-            $statusLine = "BetterDesk Console Manager v$VERSION"
-            if (Invoke-TuiSelect -Title "BetterDesk Console Manager v$VERSION" -Subtitle "Use arrow keys, Enter to select" -Items $menuLabels) {
+            $statusLine = "MindCore-Desk Console Manager v$VERSION"
+            if (Invoke-TuiSelect -Title "MindCore-Desk Console Manager v$VERSION" -Subtitle "Use arrow keys, Enter to select" -Items $menuLabels) {
                 $choice = $menuActions[$script:TUI_RESULT]
             } else {
                 $choice = "0"

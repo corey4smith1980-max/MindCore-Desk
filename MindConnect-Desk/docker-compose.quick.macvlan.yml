@@ -1,5 +1,5 @@
 # =============================================================================
-# BetterDesk — Quick Start (Pre-built Images, MACVLAN / shared LAN IP)
+# MindCore-Desk — Quick Start (Pre-built Images, MACVLAN / shared LAN IP)
 # =============================================================================
 # Use when the stack must appear on your LAN with a dedicated IP (macvlan),
 # not via host port mappings. The console shares the server's network namespace
@@ -17,29 +17,29 @@
 # Usage:
 #   export MACVLAN_IPV4=192.168.1.51
 #   export RELAY_SERVERS=${MACVLAN_IPV4}:21117
-#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.macvlan.yml -o docker-compose.yml
+#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.macvlan.yml -o docker-compose.yml
 #   docker compose pull && docker compose up -d
 #
 # Web console: http://MACVLAN_IPV4:5000
 # Admin password:
-#   docker compose exec console betterdesk-show-admin-credentials
+#   docker compose exec console mindcore-desk-show-admin-credentials
 #
 # Upgraded from pre-3.0 quick-start? See docs/docker/DOCKER_QUICKSTART.md#macvlan
 # (issue #186): use service_started (not service_healthy), pin image tags, and
 # set DB_PATH=/app/data/db_v2.sqlite3 plus AUTH_DB_PATH on the server.
 #
 # Image tag (aligned with CHANGELOG / git tag):
-#   Default: 3.2.17  |  Rolling: BETTERDESK_IMAGE_TAG=latest
+#   Default: 3.2.17  |  Rolling: MINDCORE_DESK_IMAGE_TAG=latest
 # =============================================================================
 
 services:
   server:
-    image: ghcr.io/unitronix/betterdesk-server:${BETTERDESK_IMAGE_TAG:-3.5.272}
-    container_name: betterdesk-server
-    hostname: betterdesk-server
-    command: ["/usr/local/bin/betterdesk-server", "-mode", "all", "-api-port", "21114", "-key-file", "/opt/rustdesk/id_ed25519"]
+    image: ghcr.io/unitronix/mindcore-desk-server:${MINDCORE_DESK_IMAGE_TAG:-3.5.272}
+    container_name: mindcore-desk-server
+    hostname: mindcore-desk-server
+    command: ["/usr/local/bin/mindcore-desk-server", "-mode", "all", "-api-port", "21114", "-key-file", "/opt/rustdesk/id_ed25519"]
     volumes:
-      - betterdesk-data:/opt/rustdesk
+      - mindcore-desk-data:/opt/rustdesk
       - console-data:/app/data:ro
     environment:
       - ENCRYPTED_ONLY=1
@@ -61,7 +61,7 @@ services:
       - BILLING_REQUIRE_SYNCED_CLOCK=${BILLING_REQUIRE_SYNCED_CLOCK:-1}
       - BILLING_TRUST_OS_NTP=${BILLING_TRUST_OS_NTP:-Y}
       - TZ=${TZ:-UTC}
-      # Optional: map betterdesk to host bind-mount owner (Synology etc.). Default 10001.
+      # Optional: map mindcore-desk to host bind-mount owner (Synology etc.). Default 10001.
       - PUID=${PUID:-10001}
       - PGID=${PGID:-10001}
     networks:
@@ -85,12 +85,12 @@ services:
       start_period: 60s
 
   console:
-    image: ghcr.io/unitronix/betterdesk-console:${BETTERDESK_IMAGE_TAG:-3.5.272}
-    container_name: betterdesk-console
-    # Shares server network stack — panel and RustDesk ports use MACVLAN_IPV4.
+    image: ghcr.io/unitronix/mindcore-desk-console:${MINDCORE_DESK_IMAGE_TAG:-3.5.272}
+    container_name: mindcore-desk-console
+    # Shares server network stack — panel and MindCore-Desk ports use MACVLAN_IPV4.
     network_mode: service:server
     volumes:
-      - betterdesk-data:/opt/rustdesk
+      - mindcore-desk-data:/opt/rustdesk
       - console-data:/app/data
     environment:
       - NODE_ENV=production
@@ -100,15 +100,15 @@ services:
       - HOST=0.0.0.0
       - API_HOST=0.0.0.0
       - API_ENABLED=false
-      - SERVER_BACKEND=betterdesk
+      - SERVER_BACKEND=mindcore-desk
       # 127.0.0.1 — Docker DNS hostnames are unavailable in service: network mode.
-      - BETTERDESK_API_URL=http://127.0.0.1:21114/api
+      - MINDCORE_DESK_API_URL=http://127.0.0.1:21114/api
       - RUSTDESK_PATH=/opt/rustdesk
       - DATA_DIR=/app/data
-      - BETTERDESK_CLIENT_REPO=${BETTERDESK_CLIENT_REPO:-UNITRONIX/BetterDesk-Client}
-      - BETTERDESK_CLIENT_RELEASE_TAG=${BETTERDESK_CLIENT_RELEASE_TAG:-}
-      - BETTERDESK_GITHUB_TOKEN=${BETTERDESK_GITHUB_TOKEN:-}
-      - BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=${BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED:-}
+      - MINDCORE_DESK_CLIENT_REPO=${MINDCORE_DESK_CLIENT_REPO:-UNITRONIX/MindCore-Desk-Client}
+      - MINDCORE_DESK_CLIENT_RELEASE_TAG=${MINDCORE_DESK_CLIENT_RELEASE_TAG:-}
+      - MINDCORE_DESK_GITHUB_TOKEN=${MINDCORE_DESK_GITHUB_TOKEN:-}
+      - MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED=${MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED:-}
       - AGENT_ARTIFACT_DIR=/app/data/agent-builds
       - AGENT_BUILD_WORKER=${AGENT_BUILD_WORKER:-on}
       - AGENT_BUILD_POLL_MS=${AGENT_BUILD_POLL_MS:-5000}
@@ -133,12 +133,12 @@ services:
       - WS_HBBR_HOST=127.0.0.1
       - WS_HBBR_PORT=21117
       - DOCKER=true
-      # Optional: map betterdesk to host bind-mount owner (Synology etc.). Default 10001.
+      # Optional: map mindcore-desk to host bind-mount owner (Synology etc.). Default 10001.
       - PUID=${PUID:-10001}
       - PGID=${PGID:-10001}
-      - BETTERDESK_UPDATE_MODE=image
-      - BETTERDESK_DOCKER_LAYOUT=split
-      - BETTERDESK_IMAGE_TAG=${BETTERDESK_IMAGE_TAG:-3.5.272}
+      - MINDCORE_DESK_UPDATE_MODE=image
+      - MINDCORE_DESK_DOCKER_LAYOUT=split
+      - MINDCORE_DESK_IMAGE_TAG=${MINDCORE_DESK_IMAGE_TAG:-3.5.272}
       - TZ=${TZ:-UTC}
     depends_on:
       # service_started (not healthy): avoids deadlock with auth.db on first boot (#138, #186).
@@ -167,7 +167,7 @@ networks:
     external: true
 
 volumes:
-  betterdesk-data:
-    name: betterdesk-data
+  mindcore-desk-data:
+    name: mindcore-desk-data
   console-data:
-    name: betterdesk-console-data
+    name: mindcore-desk-console-data

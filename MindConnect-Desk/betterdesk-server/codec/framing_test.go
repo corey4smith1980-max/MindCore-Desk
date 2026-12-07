@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	pb "github.com/unitronix/betterdesk-server/proto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -116,7 +116,7 @@ func TestFrameHeaderFormat(t *testing.T) {
 func TestRawFrameRoundTrip(t *testing.T) {
 	conn := newTestConn()
 
-	original := []byte("hello betterdesk relay data")
+	original := []byte("hello mindcore-desk relay data")
 	if err := WriteRawFrame(conn, original); err != nil {
 		t.Fatalf("WriteRawFrame error: %v", err)
 	}
@@ -218,7 +218,7 @@ func TestZeroLengthFrame(t *testing.T) {
 func TestZeroLengthRawFrame(t *testing.T) {
 	conn := newTestConn()
 
-	// RustDesk BytesCodec permits an empty raw payload as a valid 0x00 frame.
+	// MindCore-Desk BytesCodec permits an empty raw payload as a valid 0x00 frame.
 	conn.readBuf.Write([]byte{0x00})
 
 	got, err := ReadRawBytesMax(conn, 0, MaxPeerFrameSize)
@@ -288,8 +288,8 @@ func TestEncodeHeaderSizes(t *testing.T) {
 	}
 }
 
-func TestRealRustDeskHexDump(t *testing.T) {
-	// Synthetic hex dump matching RustDesk 1.4.5 wire format:
+func TestRealMindCore-DeskHexDump(t *testing.T) {
+	// Synthetic hex dump matching MindCore-Desk 1.4.5 wire format:
 	// PunchHoleRequest for target "123456789" with test public key
 	// Build from protobuf instead of using captured traffic
 	testPHR := &pb.PunchHoleRequest{

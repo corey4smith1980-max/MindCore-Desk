@@ -56,7 +56,7 @@ function eventTime(e) {
 }
 
 let apiClient = null;
-try { ({ apiClient } = require('../services/betterdeskApi')); } catch (e) { apiClient = null; }
+try { ({ apiClient } = require('../services/mindcore-deskApi')); } catch (e) { apiClient = null; }
 
 function goApiProxy(req, res, method, path, body) {
   if (!apiClient || !apiClient[method]) {

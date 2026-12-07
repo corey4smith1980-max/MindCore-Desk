@@ -1,8 +1,8 @@
 /**
- * BetterDesk Console — Client Branding (desktop clients)
+ * MindCore-Desk Console — Client Branding (desktop clients)
  *
  * Main → Client Branding edits the Go-server source of truth used by
- * BetterDesk desktop (GET /api/branding) and stock RustDesk (heartbeat subset).
+ * MindCore-Desk desktop (GET /api/branding) and stock MindCore-Desk (heartbeat subset).
  * Distinct from Settings → Branding (console appearance / brandingService).
  */
 
@@ -13,7 +13,7 @@ const router = express.Router();
 const { requireAuth, requirePermission } = require('../middleware/auth');
 
 const { requireFeature } = require('../middleware/subscriptionFeatures');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 
 const largeJson = express.json({ limit: '2mb' });
 
@@ -34,11 +34,11 @@ router.get(
     requirePermission('branding.edit'), requireFeature('branding'),
     async (req, res) => {
         try {
-            const result = await betterdeskApi.getBranding();
+            const result = await mindcore-deskApi.getBranding();
             if (!result.success) {
                 return res.status(502).json({
                     success: false,
-                    error: result.error || 'Failed to load branding from BetterDesk server',
+                    error: result.error || 'Failed to load branding from MindCore-Desk server',
                 });
             }
             return res.json({ success: true, data: result.data });
@@ -72,11 +72,11 @@ router.post(
                 payload.logo = body.logo;
             }
 
-            const result = await betterdeskApi.saveBranding(payload);
+            const result = await mindcore-deskApi.saveBranding(payload);
             if (!result.success) {
                 return res.status(502).json({
                     success: false,
-                    error: result.error || 'Failed to save branding on BetterDesk server',
+                    error: result.error || 'Failed to save branding on MindCore-Desk server',
                 });
             }
             return res.json({

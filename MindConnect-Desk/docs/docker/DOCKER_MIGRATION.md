@@ -1,6 +1,6 @@
 # 🔄 Docker Migration Guide
 
-Migrate your existing RustDesk Docker installation to BetterDesk Console with zero downtime for client devices.
+Migrate your existing MindCore-Desk Docker installation to MindCore-Desk Console with zero downtime for client devices.
 
 ---
 
@@ -20,15 +20,15 @@ Migrate your existing RustDesk Docker installation to BetterDesk Console with ze
 
 ## Overview
 
-BetterDesk Console is fully compatible with existing RustDesk server installations. The migration process preserves your encryption keys, device database, and client connections. **Existing RustDesk clients will continue to work without any changes** after migration.
+MindCore-Desk Console is fully compatible with existing MindCore-Desk server installations. The migration process preserves your encryption keys, device database, and client connections. **Existing MindCore-Desk clients will continue to work without any changes** after migration.
 
 ### What changes
 
-| Component | Before (RustDesk) | After (BetterDesk) |
+| Component | Before (MindCore-Desk) | After (MindCore-Desk) |
 |---|---|---|
-| Signal server (hbbs) | `rustdesk/rustdesk-server` | `betterdesk-hbbs:local` |
-| Relay server (hbbr) | `rustdesk/rustdesk-server` | `betterdesk-hbbr:local` |
-| Web console | ❌ None | ✅ `betterdesk-console:local` |
+| Signal server (hbbs) | `rustdesk/rustdesk-server` | `mindcore-desk-hbbs:local` |
+| Relay server (hbbr) | `rustdesk/rustdesk-server` | `mindcore-desk-hbbr:local` |
+| Web console | ❌ None | ✅ `mindcore-desk-console:local` |
 | Encryption keys | Preserved ✅ | Same keys ✅ |
 | Device database | `db_v2.sqlite3` | Same file ✅ |
 | Ports | 21115-21117 | Same ports ✅ |
@@ -38,8 +38,8 @@ BetterDesk Console is fully compatible with existing RustDesk server installatio
 ## Prerequisites
 
 - Docker and Docker Compose installed
-- Access to existing RustDesk data directory
-- BetterDesk repository cloned:
+- Access to existing MindCore-Desk data directory
+- MindCore-Desk repository cloned:
   ```bash
   git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
   cd Rustdesk-FreeConsole
@@ -49,21 +49,21 @@ BetterDesk Console is fully compatible with existing RustDesk server installatio
 
 ## Automatic Migration (Recommended)
 
-The `betterdesk-docker.sh` script includes interactive migration (option **M**):
+The `mindcore-desk-docker.sh` script includes interactive migration (option **M**):
 
 ```bash
-chmod +x betterdesk-docker.sh
-./betterdesk-docker.sh
-# Select: M (Migrate from existing RustDesk)
+chmod +x mindcore-desk-docker.sh
+./mindcore-desk-docker.sh
+# Select: M (Migrate from existing MindCore-Desk)
 ```
 
 The wizard will:
-1. Scan for existing RustDesk containers and data
+1. Scan for existing MindCore-Desk containers and data
 2. Show a summary of what was found
 3. Create a backup of your existing data
-4. Stop old RustDesk containers
-5. Copy encryption keys and database to BetterDesk data directory
-6. Build and start BetterDesk containers
+4. Stop old MindCore-Desk containers
+5. Copy encryption keys and database to MindCore-Desk data directory
+6. Build and start MindCore-Desk containers
 7. Create a web admin account
 
 > **Note:** Your original data is never deleted. Old containers are stopped but not removed.
@@ -76,7 +76,7 @@ If you prefer to migrate manually, follow these steps.
 
 ### Step 1: Identify your current setup
 
-Find your existing RustDesk containers:
+Find your existing MindCore-Desk containers:
 
 ```bash
 docker ps -a | grep -E "hbbs|hbbr|rustdesk"
@@ -110,8 +110,8 @@ ls -la /path/to/your/data/
 ### Step 3: Create a backup
 
 ```bash
-mkdir -p /opt/betterdesk-backups
-cp -r /path/to/your/data /opt/betterdesk-backups/pre_migration_$(date +%Y%m%d)
+mkdir -p /opt/mindcore-desk-backups
+cp -r /path/to/your/data /opt/mindcore-desk-backups/pre_migration_$(date +%Y%m%d)
 ```
 
 ### Step 4: Stop existing containers
@@ -125,25 +125,25 @@ docker compose down
 docker stop <hbbs_container> <hbbr_container>
 ```
 
-### Step 5: Copy data to BetterDesk directory
+### Step 5: Copy data to MindCore-Desk directory
 
 ```bash
-# Create BetterDesk data directory
-mkdir -p /opt/betterdesk-data
+# Create MindCore-Desk data directory
+mkdir -p /opt/mindcore-desk-data
 
 # Copy critical files
-cp /path/to/your/data/id_ed25519 /opt/betterdesk-data/
-cp /path/to/your/data/id_ed25519.pub /opt/betterdesk-data/
-cp /path/to/your/data/db_v2.sqlite3 /opt/betterdesk-data/
+cp /path/to/your/data/id_ed25519 /opt/mindcore-desk-data/
+cp /path/to/your/data/id_ed25519.pub /opt/mindcore-desk-data/
+cp /path/to/your/data/db_v2.sqlite3 /opt/mindcore-desk-data/
 ```
 
-### Step 6: Build and start BetterDesk
+### Step 6: Build and start MindCore-Desk
 
 ```bash
 cd Rustdesk-FreeConsole
 
-# Set data directory (if not using default /opt/betterdesk-data)
-export DATA_DIR=/opt/betterdesk-data
+# Set data directory (if not using default /opt/mindcore-desk-data)
+export DATA_DIR=/opt/mindcore-desk-data
 
 # Build images (required - images are NOT on Docker Hub)
 docker compose build
@@ -156,11 +156,11 @@ docker compose up -d
 
 ```bash
 # Check containers are running
-docker ps | grep betterdesk
+docker ps | grep mindcore-desk
 
 # Check logs
-docker logs betterdesk-hbbs --tail 20
-docker logs betterdesk-console --tail 20
+docker logs mindcore-desk-hbbs --tail 20
+docker logs mindcore-desk-console --tail 20
 
 # Access web panel
 echo "Open http://$(curl -s ifconfig.me):5000 in your browser"
@@ -190,7 +190,7 @@ echo "Open http://$(curl -s ifconfig.me):5000 in your browser"
 - [ ] Web panel accessible at `http://YOUR_IP:5000`
 - [ ] Admin login works with the generated credentials
 - [ ] Existing devices appear in the device list
-- [ ] New client connections work (test with RustDesk client)
+- [ ] New client connections work (test with MindCore-Desk client)
 - [ ] Relay connections work (port 21117)
 - [ ] Old containers are stopped (verify with `docker ps -a`)
 
@@ -201,12 +201,12 @@ echo "Open http://$(curl -s ifconfig.me):5000 in your browser"
 If something goes wrong, you can restore your original setup:
 
 ```bash
-# 1. Stop BetterDesk containers
+# 1. Stop MindCore-Desk containers
 cd Rustdesk-FreeConsole
 docker compose down
 
 # 2. Restore your original data
-cp -r /opt/betterdesk-backups/pre_migration_*/* /path/to/your/data/
+cp -r /opt/mindcore-desk-backups/pre_migration_*/* /path/to/your/data/
 
 # 3. Start your original containers
 cd /path/to/your/rustdesk/compose
@@ -221,9 +221,9 @@ docker compose up -d
 
 **Cause:** Encryption key mismatch.
 
-**Solution:** Verify that `id_ed25519` in BetterDesk data directory is identical to the original:
+**Solution:** Verify that `id_ed25519` in MindCore-Desk data directory is identical to the original:
 ```bash
-md5sum /opt/betterdesk-data/id_ed25519
+md5sum /opt/mindcore-desk-data/id_ed25519
 md5sum /path/to/original/data/id_ed25519
 # Both should match
 ```
@@ -244,8 +244,8 @@ docker rm <old_hbbs> <old_hbbr>
 
 **Solution:** Copy the database file again:
 ```bash
-cp /opt/betterdesk-backups/pre_migration_*/db_v2.sqlite3 /opt/betterdesk-data/
-docker restart betterdesk-hbbs
+cp /opt/mindcore-desk-backups/pre_migration_*/db_v2.sqlite3 /opt/mindcore-desk-data/
+docker restart mindcore-desk-hbbs
 ```
 
 ### Web console shows 0 devices
@@ -262,22 +262,22 @@ environment:
 
 ## Migrate split Docker → single container (official image)
 
-If you already run the legacy **two-container** quick-start (`betterdesk-server` + `betterdesk-console`), you can switch to the official **all-in-one** image without losing data. Named volumes (`betterdesk-data`, `betterdesk-console-data`) are reused.
+If you already run the legacy **two-container** quick-start (`mindcore-desk-server` + `mindcore-desk-console`), you can switch to the official **all-in-one** image without losing data. Named volumes (`mindcore-desk-data`, `mindcore-desk-console-data`) are reused.
 
 ```bash
-cd /opt/betterdesk/docker   # or your compose directory
+cd /opt/mindcore-desk/docker   # or your compose directory
 docker compose down
 
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.yml -o docker-compose.yml
 
-# Keep BETTERDESK_IMAGE_TAG / RELAY_SERVERS from your existing .env
+# Keep MINDCORE_DESK_IMAGE_TAG / RELAY_SERVERS from your existing .env
 docker compose --env-file .env pull
 docker compose --env-file .env up -d
 
-docker compose exec betterdesk betterdesk-show-admin-credentials
+docker compose exec mindcore-desk mindcore-desk-show-admin-credentials
 ```
 
-**Client change:** if you configured the RustDesk API server, update from port `21114` to `21121` (`http://YOUR_HOST:21121`).
+**Client change:** if you configured the MindCore-Desk API server, update from port `21114` to `21121` (`http://YOUR_HOST:21121`).
 
 To stay on split images, use `install.sh --split` or keep `docker-compose.quick.yml`.
 
@@ -294,16 +294,16 @@ A: Not on the same machine (port conflicts). You can run them on different machi
 **Q: What if I used Docker volumes instead of bind mounts?**
 A: You'll need to copy data from the volume first:
 ```bash
-docker cp <old_hbbs_container>:/root/id_ed25519 /opt/betterdesk-data/
-docker cp <old_hbbs_container>:/root/id_ed25519.pub /opt/betterdesk-data/
-docker cp <old_hbbs_container>:/root/db_v2.sqlite3 /opt/betterdesk-data/
+docker cp <old_hbbs_container>:/root/id_ed25519 /opt/mindcore-desk-data/
+docker cp <old_hbbs_container>:/root/id_ed25519.pub /opt/mindcore-desk-data/
+docker cp <old_hbbs_container>:/root/db_v2.sqlite3 /opt/mindcore-desk-data/
 ```
 
-**Q: Does migration support RustDesk Server Pro?**
-A: No. BetterDesk is designed for the open-source RustDesk server only.
+**Q: Does migration support MindCore-Desk Server Pro?**
+A: No. MindCore-Desk is designed for the open-source MindCore-Desk server only.
 
-**Q: Is it possible to migrate from a non-Docker RustDesk installation?**
-A: Yes! Use `betterdesk.sh` (Linux) or `betterdesk.ps1` (Windows) instead — they handle migration from native RustDesk installations automatically.
+**Q: Is it possible to migrate from a non-Docker MindCore-Desk installation?**
+A: Yes! Use `mindcore-desk.sh` (Linux) or `mindcore-desk.ps1` (Windows) instead — they handle migration from native MindCore-Desk installations automatically.
 
 ---
 

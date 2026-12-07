@@ -21,10 +21,10 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/peer"
 )
 
 func newTestGateway(t *testing.T) (*Gateway, *httptest.Server) {

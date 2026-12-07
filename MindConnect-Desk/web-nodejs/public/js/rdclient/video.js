@@ -1,5 +1,5 @@
 /**
- * BetterDesk Web Remote Client - Video Decoder
+ * MindCore-Desk Web Remote Client - Video Decoder
  * Uses WebCodecs API for hardware-accelerated video decoding (preferred).
  * Falls back to JMuxer (H.264 via MSE) when WebCodecs is unavailable
  * (e.g., insecure HTTP context on non-localhost).
@@ -105,7 +105,7 @@ class RDVideo {
 
     /** Tauri RdClient desktop shell (WebKitGTK on Linux, WKWebView on macOS, WebView2 on Windows). */
     static isRdClientDesktop() {
-        return window.__BETTERDESK_RDCLIENT_DESKTOP__ === true
+        return window.__MINDCORE_DESK_RDCLIENT_DESKTOP__ === true
             || !!(window.__TAURI__ && window.__TAURI__.core);
     }
 
@@ -550,7 +550,7 @@ class RDVideo {
 
             // Periodic diagnostics (every 5 seconds, debug only)
             const now = performance.now();
-            if (typeof window !== 'undefined' && window.BetterDesk && window.BetterDesk.debugRelay === true) {
+            if (typeof window !== 'undefined' && window.MindCore-Desk && window.MindCore-Desk.debugRelay === true) {
                 if (!this._lastDiagTime || now - this._lastDiagTime > 5000) {
                     this._lastDiagTime = now;
                     let bufInfo = 'none';
@@ -774,7 +774,7 @@ class RDVideo {
 
     /**
      * JMuxer fallback: feed H.264 NALUs to JMuxer for MSE decoding.
-     * RustDesk sends H.264 frames as EncodedVideoFrame.data which contains
+     * MindCore-Desk sends H.264 frames as EncodedVideoFrame.data which contains
      * Annex-B formatted NAL units (with 00 00 00 01 start codes).
      * @param {Object} frameData - { data: Uint8Array, key: boolean }
      */

@@ -1,4 +1,4 @@
-/* MindCore-Desk console bootstrap for the MindCore-Desk web app (GPL-3.0; source and notices: /plainapp-web/LICENSE.txt, /plainapp-web/SOURCE.txt).
+/* MindCore-Desk console bootstrap for the MindCore-Desk web app (GPL-3.0; source and notices: /mindcore-desk-web/LICENSE.txt, /mindcore-desk-web/SOURCE.txt).
  * Binds this window to one phone, keeps each phone's browser storage separate, and points the
  * original Plain web UI at the console tunnel: /plainweb-api/<deviceId>/... */
 (function () {
@@ -92,12 +92,12 @@
   function el(tag, css, html) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; return e }
   var GRAD = 'linear-gradient(135deg,#00c2ff,#7b2ff7 55%,#d020f0)'
   function dock() {
-    var btn = el('button', 'position:fixed;right:16px;bottom:16px;z-index:2147483646;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#0b1024 url(/plainapp-web/mindcore-desk-icon.png) center/cover;box-shadow:0 6px 20px rgba(80,40,200,.45);')
+    var btn = el('button', 'position:fixed;right:16px;bottom:16px;z-index:2147483646;width:46px;height:46px;border-radius:50%;border:0;padding:0;cursor:pointer;background:#0b1024 url(/mindcore-desk-web/mindcore-desk-icon.png) center/cover;box-shadow:0 6px 20px rgba(80,40,200,.45);')
     btn.id = 'mc-dock-btn'; btn.title = 'MindCore-Desk: feature access & support'
     var panel = el('div', 'position:fixed;right:16px;bottom:72px;z-index:2147483646;width:380px;max-height:72vh;overflow:auto;display:none;border-radius:16px;background:#0f1430;color:#e5e7eb;font:13px/1.45 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45);border:1px solid #2a2f5a;')
     panel.id = 'mc-dock'
     panel.innerHTML = '<div style="padding:12px 14px;background:' + GRAD + ';border-radius:16px 16px 0 0;display:flex;align-items:center;gap:10px">' +
-      '<img src="/plainapp-web/mindcore-desk-logo.png" alt="MindCore-Desk" style="height:30px;background:#0b1024;border-radius:8px;padding:2px 6px">' +
+      '<img src="/mindcore-desk-web/mindcore-desk-logo.png" alt="MindCore-Desk" style="height:30px;background:#0b1024;border-radius:8px;padding:2px 6px">' +
       '<div style="font-weight:600;color:#fff">Control</div><div style="flex:1"></div>' +
       '<button data-tab="access" style="border:0;border-radius:8px;padding:4px 8px;cursor:pointer">Feature access</button>' +
       '<button data-tab="coffee" style="border:0;border-radius:8px;padding:4px 8px;cursor:pointer">&#9749; Support</button></div>' +

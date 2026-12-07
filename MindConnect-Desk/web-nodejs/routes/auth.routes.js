@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Auth Routes
+ * MindCore-Desk Console - Auth Routes
  * Login, logout, session verification
  */
 
@@ -8,7 +8,7 @@ const router = express.Router();
 const net = require('net');
 const authService = require('../services/authService');
 const db = require('../services/database');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 const brandingService = require('../services/brandingService');
 const userSync = require('../services/userSync');
 let serverAttestation;
@@ -83,7 +83,7 @@ async function bestEffortUserSync(action, label) {
  * (detected via localStorage preference or explicit ?desktop=1 query param).
  */
 router.get('/login', guestOnly, async (req, res) => {
-    const useDesktop = req.query.desktop === '1' || req.cookies.betterdesk_desktop_mode === 'true';
+    const useDesktop = req.query.desktop === '1' || req.cookies.mindcore-desk_desktop_mode === 'true';
 
     let attestationBadge = { tier: null, maxConnections: null };
     try {
@@ -360,8 +360,8 @@ router.post('/api/auth/logout', async (req, res) => {
         if (err) {
             console.error('Session destroy error:', err);
         }
-        res.clearCookie(req.sessionID ? req.session?.cookie?.name : 'betterdesk.sid');
-        res.clearCookie('betterdesk.sid');
+        res.clearCookie(req.sessionID ? req.session?.cookie?.name : 'mindcore-desk.sid');
+        res.clearCookie('mindcore-desk.sid');
         res.clearCookie('bd.sid');
         res.json({ success: true });
     });
@@ -500,7 +500,7 @@ router.post('/logout', async (req, res) => {
     }
     await panelSessionService.endCurrentSession(req, END_REASONS.LOGOUT);
     req.session.destroy(() => {
-        res.clearCookie('betterdesk.sid');
+        res.clearCookie('mindcore-desk.sid');
         res.clearCookie('bd.sid');
         res.redirect('/login');
     });
@@ -517,7 +517,7 @@ const bcrypt = require('bcrypt');
  */
 router.get('/api/auth/oidc/status', async (req, res) => {
     try {
-        const result = await betterdeskApi.getOIDCStatus();
+        const result = await mindcore-deskApi.getOIDCStatus();
         if (!result.success) {
             return res.json({ enabled: false });
         }
@@ -535,13 +535,13 @@ router.get('/api/auth/oidc/status', async (req, res) => {
  *
  * Go builds state/nonce/PKCE and returns 302 Location to the IdP.
  * We resolve that URL server-to-server so the browser is never sent to the
- * internal BETTERDESK_API_URL (often http://localhost:21114) — issue #298.
+ * internal MINDCORE_DESK_API_URL (often http://localhost:21114) — issue #298.
  */
 router.get('/api/auth/oidc/authorize', async (req, res) => {
     const requested = typeof req.query.return_url === 'string' ? req.query.return_url : '/';
     const returnUrl = isSafeReturnUrl(requested) ? requested : '/';
     try {
-        const result = await betterdeskApi.startOIDCAuthorize(returnUrl);
+        const result = await mindcore-deskApi.startOIDCAuthorize(returnUrl);
         if (!result.success || !result.data?.auth_url) {
             return res.redirect('/login?error=oidc_error');
         }
@@ -556,11 +556,11 @@ router.get('/api/auth/oidc/authorize', async (req, res) => {
  *
  * IdP redirect target. Proxies to Go so operators can register the *panel*
  * public URL as Redirect URL (common on :5000/:5443) while pending OIDC state
- * and RustDesk client completion still live on the Go API (#304).
+ * and MindCore-Desk client completion still live on the Go API (#304).
  */
 async function handlePanelOIDCCallback(req, res) {
     try {
-        await betterdeskApi.proxyOIDCCallback(req, res);
+        await mindcore-deskApi.proxyOIDCCallback(req, res);
     } catch (err) {
         console.error('[OIDC] panel callback proxy error:', err.message);
         if (!res.headersSent) {
@@ -596,7 +596,7 @@ router.get('/api/auth/oidc/session', async (req, res) => {
     try {
         // Server-to-server exchange. Go returns { token, username, role, return_url }
         // only for a valid, unconsumed, unexpired code.
-        const exchange = await betterdeskApi.exchangeOIDCCode(code);
+        const exchange = await mindcore-deskApi.exchangeOIDCCode(code);
         if (!exchange || !exchange.success || !exchange.data || !exchange.data.token || !exchange.data.username) {
             console.warn('[OIDC] Exchange rejected by Go server');
             return res.redirect('/login?error=oidc_invalid');

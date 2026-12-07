@@ -126,8 +126,8 @@ function fixPlEnglishFallbacks(enFlat) {
     let applied = 0;
 
     const plLabels = {
-        'settings.advanced_file_systemd-console': 'systemd: betterdesk-console (jednostka usługi)',
-        'settings.advanced_file_systemd-server': 'systemd: betterdesk-server (jednostka usługi)',
+        'settings.advanced_file_systemd-console': 'systemd: mindcore-desk-console (jednostka usługi)',
+        'settings.advanced_file_systemd-server': 'systemd: mindcore-desk-server (jednostka usługi)',
         'settings.advanced_file_docker-supervisord': 'Docker: supervisord.conf (konfiguracja)',
         'settings.advanced_file_docker-compose': 'Docker: docker-compose.yml (orkiestracja)'
     };

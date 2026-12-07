@@ -1,6 +1,6 @@
-# BetterDesk installer contract
+# MindCore-Desk installer contract
 
-This document defines the supported lifecycle contract for BetterDesk
+This document defines the supported lifecycle contract for MindCore-Desk
 installation paths. The contract is intentionally platform-neutral; each
 installer may use native service tooling, but must provide the same observable
 result.
@@ -10,20 +10,20 @@ result.
 | Path | Runtime | Scope |
 |---|---|---|
 | `install.sh` | Linux | Docker quick install, native bootstrap, Docker rescue/uninstall |
-| `betterdesk.sh` | Linux | Native server and console lifecycle manager |
-| `betterdesk.ps1` | Windows | Native server and console lifecycle manager |
-| `betterdesk-docker.sh` | Linux + Docker | Compose lifecycle, rescue, migration and diagnostics |
-| `betterdesk-agent/install/install.sh` | Linux | Native agent install/uninstall |
-| `betterdesk-agent/install/install.ps1` | Windows | Native agent install/uninstall |
-| `betterdesk-support-agent/install.go` | Linux, Windows, macOS | Support-agent self-install/uninstall |
+| `mindcore-desk.sh` | Linux | Native server and console lifecycle manager |
+| `mindcore-desk.ps1` | Windows | Native server and console lifecycle manager |
+| `mindcore-desk-docker.sh` | Linux + Docker | Compose lifecycle, rescue, migration and diagnostics |
+| `mindcore-desk-agent/install/install.sh` | Linux | Native agent install/uninstall |
+| `mindcore-desk-agent/install/install.ps1` | Windows | Native agent install/uninstall |
+| `mindcore-desk-support-agent/install.go` | Linux, Windows, macOS | Support-agent self-install/uninstall |
 | `scripts/installer-protocol-check.js` | Linux, Windows, Docker | Shared HTTP/HTTPS, redirect, SAN and TCP verification |
 
-`install.sh` embeds `BETTERDESK_INSTALLER_CHANNEL` so a one-line install from
+`install.sh` embeds `MINDCORE_DESK_INSTALLER_CHANNEL` so a one-line install from
 `.../dev/install.sh` clones `dev` and `.../main/install.sh` clones `main`.
 When releasing this file onto `main`, set that channel to `main` (operators can
-still override with `--branch` / `BETTERDESK_BRANCH`).
+still override with `--branch` / `MINDCORE_DESK_BRANCH`).
 
-The `build-betterdesk.*` wrappers and `betterdesk-server/deploy.sh` are
+The `build-mindcore-desk.*` wrappers and `mindcore-desk-server/deploy.sh` are
 development or migration tools. They must not silently replace the official
 installer lifecycle or be presented as the primary production installation
 path.
@@ -49,7 +49,7 @@ with a clear message and non-zero exit code:
    documented root maintenance/deploy step; the panel must not sudo mutable
    repository scripts.
 4. **Repair** — restore missing binaries, dependencies, permissions, service
-   definitions and TLS material without requiring legacy RustDesk artifacts for
+   definitions and TLS material without requiring legacy MindCore-Desk artifacts for
    the Go deployment. `--repair-permissions` is idempotent and does not delete
    databases, keys or Docker volumes.
 5. **Validate/diagnose** — report actionable errors and warnings without
@@ -98,10 +98,10 @@ handshake.
 - Never remove database, keys, volumes or firewall rules without explicit
   confirmation or a purge flag.
 - Never require `hbbs`, `hbbr` or `hbbs-patch-v2` to repair a Go
-  `betterdesk-server` installation.
+  `mindcore-desk-server` installation.
 - Never grant sudoers permission to execute a mutable repository script as
   root. Linux panel restarts use only the fixed root-owned
-  `betterdesk-privileged-update.js` broker with an allowlisted action set.
+  `mindcore-desk-privileged-update.js` broker with an allowlisted action set.
 - Never report success after a partial update merely because the process
   restarted.
 - Runtime configuration changes use an allowlist generated from
@@ -115,29 +115,29 @@ handshake.
 Native Linux:
 
 ```bash
-sudo ./betterdesk.sh --check-permissions
-sudo ./betterdesk.sh --repair-permissions
-sudo ./betterdesk.sh --set-config HTTPS_ENABLED=true --set-config HTTPS_PORT=5443
+sudo ./mindcore-desk.sh --check-permissions
+sudo ./mindcore-desk.sh --repair-permissions
+sudo ./mindcore-desk.sh --set-config HTTPS_ENABLED=true --set-config HTTPS_PORT=5443
 ```
 
 Native Windows (Administrator PowerShell):
 
 ```powershell
-.\betterdesk.ps1 -CheckPermissions
-.\betterdesk.ps1 -RepairPermissions
-.\betterdesk.ps1 -SetConfig "HTTPS_ENABLED=true","HTTPS_PORT=5443"
+.\mindcore-desk.ps1 -CheckPermissions
+.\mindcore-desk.ps1 -RepairPermissions
+.\mindcore-desk.ps1 -SetConfig "HTTPS_ENABLED=true","HTTPS_PORT=5443"
 ```
 
 Docker:
 
 ```bash
-sudo ./betterdesk-docker.sh --check-permissions
-sudo ./betterdesk-docker.sh --repair-permissions
-sudo ./betterdesk-docker.sh --set-config LOG_LEVEL=info
+sudo ./mindcore-desk-docker.sh --check-permissions
+sudo ./mindcore-desk-docker.sh --repair-permissions
+sudo ./mindcore-desk-docker.sh --set-config LOG_LEVEL=info
 ```
 
 The web console exposes the same read-only report at
 `GET /api/settings/management/capabilities` and allowlisted configuration
 operations at `GET/PUT /api/settings/management/config`. Linux root operations
-use only the fixed root-owned BetterDesk broker; the panel never executes a
+use only the fixed root-owned MindCore-Desk broker; the panel never executes a
 mutable repository script through `sudo`.

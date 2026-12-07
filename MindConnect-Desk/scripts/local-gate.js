@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * BetterDesk local-only diagnostic gate.
+ * MindCore-Desk local-only diagnostic gate.
  *
  * This file intentionally uses Node.js built-ins only. It is called by local
  * Git hooks and is never referenced by GitHub Actions. A non-zero exit code
@@ -18,13 +18,13 @@ const ROOT = path.resolve(__dirname, '..');
 const WEB_ROOT = path.join(ROOT, 'web-nodejs');
 const SDK_NODE_ROOT = path.join(ROOT, 'sdks', 'nodejs');
 const SDK_PYTHON_ROOT = path.join(ROOT, 'sdks', 'python');
-const REPORT_DIR = process.env.BETTERDESK_LOCAL_GATE_REPORT_DIR
-    ? path.resolve(process.env.BETTERDESK_LOCAL_GATE_REPORT_DIR)
+const REPORT_DIR = process.env.MINDCORE_DESK_LOCAL_GATE_REPORT_DIR
+    ? path.resolve(process.env.MINDCORE_DESK_LOCAL_GATE_REPORT_DIR)
     : path.join(ROOT, '.local-test-results');
 const MAX_CAPTURE_BYTES = 512 * 1024;
 const COMMAND_TIMEOUT_MS = 30 * 60 * 1000;
 const SECURITY_TIMEOUT_MS = 20 * 60 * 1000;
-const POSTGRES_PASSWORD = 'BetterDeskLocalGateOnly2026';
+const POSTGRES_PASSWORD = 'MindCore-DeskLocalGateOnly2026';
 
 const COMPOSE_FILES = [
     'docker-compose.yml',
@@ -37,10 +37,10 @@ const COMPOSE_FILES = [
 
 const BASH_INSTALLER_FILES = [
     'install.sh',
-    'betterdesk.sh',
-    'betterdesk-docker.sh',
+    'mindcore-desk.sh',
+    'mindcore-desk-docker.sh',
     'scripts/test-native-installer.sh',
-    'scripts/test-betterdesk-node-install.sh',
+    'scripts/test-mindcore-desk-node-install.sh',
     'scripts/test-postgresql-hba.sh',
     'scripts/test-docker-hardening.sh',
     'scripts/local-gate.sh',
@@ -54,7 +54,7 @@ const OUT_OF_SCOPE = [
     },
     {
         id: 'external-rustdesk-client',
-        area: 'External RustDesk client and physical devices',
+        area: 'External MindCore-Desk client and physical devices',
         reason: 'Requires a real client/device pair and is not reproducible from this checkout alone.',
     },
     {
@@ -96,7 +96,7 @@ function parseArgs(argv) {
 function printUsage() {
     console.log(`Usage: node scripts/local-gate.js [options]
 
-Runs the complete local-only BetterDesk diagnostic gate.
+Runs the complete local-only MindCore-Desk diagnostic gate.
 
 Options:
   --dry-run             Print the planned command categories without running them
@@ -611,40 +611,40 @@ async function runNodeChecks(report, tools) {
 }
 
 async function runGoChecks(report, tools, postgresDsn = '') {
-    const goEnv = postgresDsn ? { BETTERDESK_TEST_POSTGRES_DSN: postgresDsn } : {};
+    const goEnv = postgresDsn ? { MINDCORE_DESK_TEST_POSTGRES_DSN: postgresDsn } : {};
     await runCheck(report, 'go-vet', 'Go static analysis', tools.go, ['vet', './...'], {
-        cwd: path.join(ROOT, 'betterdesk-server'),
+        cwd: path.join(ROOT, 'mindcore-desk-server'),
         timeoutMs: COMMAND_TIMEOUT_MS,
         env: goEnv,
     });
     await runCheck(report, 'go-tests-race', 'Go tests with race detector', tools.go, [
         'test', '-race', '-count=1', './...',
     ], {
-        cwd: path.join(ROOT, 'betterdesk-server'),
+        cwd: path.join(ROOT, 'mindcore-desk-server'),
         timeoutMs: COMMAND_TIMEOUT_MS,
         env: goEnv,
     });
     await runCheck(report, 'go-vulnerability-scan', 'Go dependency vulnerability scan', tools.govulncheck, [
         './...',
     ], {
-        cwd: path.join(ROOT, 'betterdesk-server'),
+        cwd: path.join(ROOT, 'mindcore-desk-server'),
         timeoutMs: SECURITY_TIMEOUT_MS,
     });
 
-    const binaryPath = path.join(os.tmpdir(), `betterdesk-server-local-gate-${process.pid}${isWindows() ? '.exe' : ''}`);
+    const binaryPath = path.join(os.tmpdir(), `mindcore-desk-server-local-gate-${process.pid}${isWindows() ? '.exe' : ''}`);
     try {
-        await runCheck(report, 'go-build', 'Build BetterDesk server binary', tools.go, [
+        await runCheck(report, 'go-build', 'Build MindCore-Desk server binary', tools.go, [
             'build', '-o', binaryPath, '.',
         ], {
-            cwd: path.join(ROOT, 'betterdesk-server'),
+            cwd: path.join(ROOT, 'mindcore-desk-server'),
             timeoutMs: COMMAND_TIMEOUT_MS,
         });
         if (fs.existsSync(binaryPath)) {
-            await runCheck(report, 'go-binary-help', 'Verify BetterDesk server binary help', binaryPath, [
+            await runCheck(report, 'go-binary-help', 'Verify MindCore-Desk server binary help', binaryPath, [
                 '--help',
-            ], { cwd: path.join(ROOT, 'betterdesk-server'), timeoutMs: 15_000 });
+            ], { cwd: path.join(ROOT, 'mindcore-desk-server'), timeoutMs: 15_000 });
         } else {
-            addInternalResult(report, 'go-binary-help', 'Verify BetterDesk server binary help', 'BLOCKED', 'Build did not create the expected binary');
+            addInternalResult(report, 'go-binary-help', 'Verify MindCore-Desk server binary help', 'BLOCKED', 'Build did not create the expected binary');
         }
     } finally {
         try {
@@ -655,12 +655,12 @@ async function runGoChecks(report, tools, postgresDsn = '') {
     }
 
     for (const [goos, goarch] of [['linux', 'amd64'], ['linux', 'arm64'], ['windows', 'amd64']]) {
-        const output = path.join(os.tmpdir(), `betterdesk-server-${goos}-${goarch}-${process.pid}${goos === 'windows' ? '.exe' : ''}`);
+        const output = path.join(os.tmpdir(), `mindcore-desk-server-${goos}-${goarch}-${process.pid}${goos === 'windows' ? '.exe' : ''}`);
         try {
             await runCheck(report, `go-cross-${goos}-${goarch}`, `Cross-compile Go server for ${goos}/${goarch}`, tools.go, [
                 'build', '-o', output, '.',
             ], {
-                cwd: path.join(ROOT, 'betterdesk-server'),
+                cwd: path.join(ROOT, 'mindcore-desk-server'),
                 timeoutMs: COMMAND_TIMEOUT_MS,
                 env: { GOOS: goos, GOARCH: goarch },
             });
@@ -677,9 +677,9 @@ async function runGoChecks(report, tools, postgresDsn = '') {
         await runCheck(report, 'go-postgres-tests', 'Go PostgreSQL integration tests', tools.go, [
             'test', './db/...', '-run', 'Postgres', '-count=1',
         ], {
-            cwd: path.join(ROOT, 'betterdesk-server'),
+            cwd: path.join(ROOT, 'mindcore-desk-server'),
             timeoutMs: COMMAND_TIMEOUT_MS,
-            env: { BETTERDESK_TEST_POSTGRES_DSN: postgresDsn },
+            env: { MINDCORE_DESK_TEST_POSTGRES_DSN: postgresDsn },
         });
     } else {
         addInternalResult(report, 'go-postgres-tests', 'Go PostgreSQL integration tests', 'BLOCKED', 'No temporary PostgreSQL DSN was created');
@@ -707,7 +707,7 @@ async function runPythonChecks(report, tools, manifests) {
             addInternalResult(report, `pip-audit-project-${path.basename(path.dirname(project))}`, `Audit Python project ${path.relative(ROOT, project)}`, 'BLOCKED', 'No project dependencies could be extracted');
             continue;
         }
-        const tempFile = path.join(os.tmpdir(), `betterdesk-python-deps-${process.pid}.txt`);
+        const tempFile = path.join(os.tmpdir(), `mindcore-desk-python-deps-${process.pid}.txt`);
         fs.writeFileSync(tempFile, `${dependencies.join('\n')}\n`, 'utf8');
         try {
             await runCheck(report, `pip-audit-project-${path.basename(path.dirname(project))}`, `Audit Python project ${path.relative(ROOT, project)}`, tools['pip-audit'], [
@@ -746,7 +746,7 @@ async function runInstallerChecks(report, tools) {
     ], { timeoutMs: 120_000 });
 
     for (const [id, script, label] of [
-        ['installer-node-recovery', 'scripts/test-betterdesk-node-install.sh', 'Test Node installer recovery'],
+        ['installer-node-recovery', 'scripts/test-mindcore-desk-node-install.sh', 'Test Node installer recovery'],
         ['installer-native-recovery', 'scripts/test-native-installer.sh', 'Test native installer recovery'],
         ['installer-postgres-hba', 'scripts/test-postgresql-hba.sh', 'Test PostgreSQL HBA setup'],
     ]) {
@@ -756,8 +756,8 @@ async function runInstallerChecks(report, tools) {
 
     for (const [id, script, label] of [
         ['installer-help', 'install.sh', 'Check install.sh help path'],
-        ['betterdesk-help', 'betterdesk.sh', 'Check betterdesk.sh help path'],
-        ['docker-installer-help', 'betterdesk-docker.sh', 'Check betterdesk-docker.sh help path'],
+        ['mindcore-desk-help', 'mindcore-desk.sh', 'Check mindcore-desk.sh help path'],
+        ['docker-installer-help', 'mindcore-desk-docker.sh', 'Check mindcore-desk-docker.sh help path'],
     ]) {
         const invocation = bashCommand(tools, script, ['--help']);
         await runCheck(report, id, label, invocation.command, invocation.args, { timeoutMs: 60_000 });
@@ -818,7 +818,7 @@ async function runComposeConfigChecks(report, tools) {
     }
 
     const singleBuild = await runCheck(report, 'docker-build-single', 'Build local single-container image', tools.docker, [
-        'compose', '-f', path.join(ROOT, 'docker-compose.single.yml'), 'build', 'betterdesk',
+        'compose', '-f', path.join(ROOT, 'docker-compose.single.yml'), 'build', 'mindcore-desk',
     ], { cwd: ROOT, timeoutMs: COMMAND_TIMEOUT_MS });
     const splitBuild = await runCheck(report, 'docker-build-split', 'Build local split server and console images', tools.docker, [
         'compose', '-f', path.join(ROOT, 'docker-compose.yml'), 'build', 'server', 'console',
@@ -830,14 +830,14 @@ async function runComposeConfigChecks(report, tools) {
 }
 
 async function startPostgres(report, tools) {
-    const name = `betterdesk-local-gate-postgres-${process.pid}-${Date.now()}`;
+    const name = `mindcore-desk-local-gate-postgres-${process.pid}-${Date.now()}`;
     const startResult = await runCheck(report, 'postgres-start', 'Start isolated PostgreSQL container', tools.docker, [
         'run', '--detach',
         '--name', name,
-        '--label', 'com.betterdesk.local-gate=true',
+        '--label', 'com.mindcore-desk.local-gate=true',
         '--publish', '127.0.0.1::5432',
-        '--env', 'POSTGRES_USER=betterdesk',
-        '--env', 'POSTGRES_DB=betterdesk',
+        '--env', 'POSTGRES_USER=mindcore-desk',
+        '--env', 'POSTGRES_DB=mindcore-desk',
         '--env', 'POSTGRES_PASSWORD',
         'postgres:16-alpine',
     ], {
@@ -853,7 +853,7 @@ async function startPostgres(report, tools) {
     let ready = false;
     while (Date.now() < deadline) {
         const probe = await runProcess(tools.docker, [
-            'exec', name, 'pg_isready', '-U', 'betterdesk', '-d', 'betterdesk',
+            'exec', name, 'pg_isready', '-U', 'mindcore-desk', '-d', 'mindcore-desk',
         ], { timeoutMs: 10_000 });
         if (probe.code === 0) {
             ready = true;
@@ -875,8 +875,8 @@ async function startPostgres(report, tools) {
         addInternalResult(report, 'postgres-ready', 'Wait for isolated PostgreSQL', 'FAIL', 'Could not determine the mapped PostgreSQL port');
         return { name, dsn: '', containerDsn: '' };
     }
-    const hostDsn = `postgres://betterdesk:${POSTGRES_PASSWORD}@127.0.0.1:${port}/betterdesk?sslmode=disable`;
-    const containerDsn = `postgres://betterdesk:${POSTGRES_PASSWORD}@host.docker.internal:${port}/betterdesk?sslmode=disable`;
+    const hostDsn = `postgres://mindcore-desk:${POSTGRES_PASSWORD}@127.0.0.1:${port}/mindcore-desk?sslmode=disable`;
+    const containerDsn = `postgres://mindcore-desk:${POSTGRES_PASSWORD}@host.docker.internal:${port}/mindcore-desk?sslmode=disable`;
     addInternalResult(report, 'postgres-ready', 'Wait for isolated PostgreSQL', 'PASS', `PostgreSQL is ready on an ephemeral local port ${port}`);
     return { name, dsn: hostDsn, containerDsn };
 }
@@ -909,7 +909,7 @@ async function runDockerRuntimeChecks(report, tools, postgres, builds) {
         addInternalResult(report, 'docker-smoke-postgres', 'Smoke-test local Docker image with PostgreSQL', 'BLOCKED', 'PostgreSQL container was not ready');
     }
 
-    for (const image of ['betterdesk:local', 'betterdesk-server:local', 'betterdesk-console:local']) {
+    for (const image of ['mindcore-desk:local', 'mindcore-desk-server:local', 'mindcore-desk-console:local']) {
         await runCheck(report, `trivy-image-${image.replace(/[^a-z0-9]+/giu, '-')}`, `Scan local image ${image}`, tools.trivy, [
             'image',
             '--scanners', 'vuln,secret,misconfig',
@@ -922,7 +922,7 @@ async function runDockerRuntimeChecks(report, tools, postgres, builds) {
     const hardening = bashCommand(tools, 'scripts/test-docker-hardening.sh');
     await runCheck(report, 'docker-hardening', 'Test hardened Docker bind mounts and restart behavior', hardening.command, hardening.args, {
         cwd: ROOT,
-        env: { BETTERDESK_HARDENING_IMAGE: 'betterdesk:local' },
+        env: { MINDCORE_DESK_HARDENING_IMAGE: 'mindcore-desk:local' },
         timeoutMs: COMMAND_TIMEOUT_MS,
     });
 }
@@ -952,8 +952,8 @@ async function runFullNodeTests(report, tools, builds) {
         cwd: WEB_ROOT,
         env: {
             RUN_DOCKER_INTEGRATION: '1',
-            BETTERDESK_SERVER_IMAGE: 'betterdesk-server:local',
-            BETTERDESK_CONSOLE_IMAGE: 'betterdesk-console:local',
+            MINDCORE_DESK_SERVER_IMAGE: 'mindcore-desk-server:local',
+            MINDCORE_DESK_CONSOLE_IMAGE: 'mindcore-desk-console:local',
         },
         expectedSkip: true,
         timeoutMs: COMMAND_TIMEOUT_MS,
@@ -981,7 +981,7 @@ function writeReports(report, reportDir) {
     const latestMarkdown = path.join(reportDir, 'latest.md');
     const json = JSON.stringify(report, null, 2) + '\n';
     const lines = [
-        `# BetterDesk local gate`,
+        `# MindCore-Desk local gate`,
         ``,
         `- Overall: **${report.overall}**`,
         `- Branch: \`${report.repository.branch}\``,

@@ -1,4 +1,4 @@
-// RustDesk desktop client OIDC endpoints (stock client protocol).
+// MindCore-Desk desktop client OIDC endpoints (stock client protocol).
 //
 //	POST /api/oidc/auth       — start OAuth; returns {code, url}
 //	GET  /api/oidc/auth-query — poll until access_token is ready
@@ -12,12 +12,12 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
-// handleClientOIDCAuth starts OIDC for the stock RustDesk desktop client.
+// handleClientOIDCAuth starts OIDC for the stock MindCore-Desk desktop client.
 // POST /api/oidc/auth
 func (s *Server) handleClientOIDCAuth(w http.ResponseWriter, r *http.Request) {
 	if s.oidcProvider == nil || !s.oidcProvider.IsEnabled() {
@@ -57,7 +57,7 @@ func (s *Server) handleClientOIDCAuth(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// handleClientOIDCAuthQuery is polled by the RustDesk client after browser SSO.
+// handleClientOIDCAuthQuery is polled by the MindCore-Desk client after browser SSO.
 // GET /api/oidc/auth-query?code=&id=&uuid=
 func (s *Server) handleClientOIDCAuthQuery(w http.ResponseWriter, r *http.Request) {
 	if s.oidcProvider == nil || !s.oidcProvider.IsEnabled() {
@@ -201,7 +201,7 @@ func (s *Server) ensureOIDCUser(result *auth.OIDCResult, cfg *auth.OIDCConfig) (
 	changed := false
 	// A group mapping is an explicit IdP authorization decision. The default
 	// role is only for provisioning and must not undo a role chosen by a
-	// BetterDesk administrator on later logins.
+	// MindCore-Desk administrator on later logins.
 	if result.RoleFromGroup && result.Role != "" && result.Role != user.Role {
 		user.Role = result.Role
 		changed = true
@@ -242,7 +242,7 @@ func clientOIDCErrorMessage(code string) string {
 	case "oidc_denied":
 		return "Access was denied by the identity provider."
 	case "oidc_invalid":
-		return "Invalid OIDC response. Please try again from the RustDesk client."
+		return "Invalid OIDC response. Please try again from the MindCore-Desk client."
 	case "oidc_failed":
 		return "OIDC authentication failed. Check client secret and redirect URL."
 	case "oidc_no_account":
@@ -263,7 +263,7 @@ func (s *Server) finishClientOIDCCallback(w http.ResponseWriter, r *http.Request
 
 	if !s.oidcProvider.CompleteClientPending(result.State, user.ID, user.Username, user.Role) {
 		log.Printf("[OIDC] client pending missing for state after auth (user=%s)", user.Username)
-		writeClientOIDCResultPage(w, false, "Login session expired. Please try again from the RustDesk client.")
+		writeClientOIDCResultPage(w, false, "Login session expired. Please try again from the MindCore-Desk client.")
 		return
 	}
 
@@ -274,5 +274,5 @@ func (s *Server) finishClientOIDCCallback(w http.ResponseWriter, r *http.Request
 	}
 	_ = s.db.UpdateUserLogin(user.ID)
 
-	writeClientOIDCResultPage(w, true, "You can close this window and return to RustDesk.")
+	writeClientOIDCResultPage(w, true, "You can close this window and return to MindCore-Desk.")
 }

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — project supporters list for the Help panel.
+ * MindCore-Desk Console — project supporters list for the Help panel.
  * Mirrors SPONSORS.md via config/supporters.json (manual sync).
  */
 
@@ -12,11 +12,11 @@ const EMPTY = Object.freeze({
     honorary: [],
     individuals: [],
     links: {
-        repo: 'https://github.com/UNITRONIX/BetterDesk',
-        issues: 'https://github.com/UNITRONIX/BetterDesk/issues',
+        repo: 'https://github.com/UNITRONIX/MindCore-Desk',
+        issues: 'https://github.com/UNITRONIX/MindCore-Desk/issues',
         sponsors: 'https://github.com/sponsors/UNITRONIX',
         buyMeACoffee: 'https://buymeacoffee.com/unitronix',
-        sponsorsMd: 'https://github.com/UNITRONIX/BetterDesk/blob/main/SPONSORS.md'
+        sponsorsMd: 'https://github.com/UNITRONIX/MindCore-Desk/blob/main/SPONSORS.md'
     }
 });
 

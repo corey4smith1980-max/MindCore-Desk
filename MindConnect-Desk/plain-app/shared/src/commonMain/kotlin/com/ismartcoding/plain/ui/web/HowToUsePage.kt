@@ -21,7 +21,7 @@ import com.ismartcoding.plain.ui.theme.PlainTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val TROUBLESHOOTING_GUIDE_URL = "https://plainapp.app/docs/troubleshooting"
+private const val TROUBLESHOOTING_GUIDE_URL = "https://mindcore-desk.app/docs/troubleshooting"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

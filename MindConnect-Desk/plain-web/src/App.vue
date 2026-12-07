@@ -71,8 +71,8 @@ watch(
   ([peers]) => {
     const session = peers.find((s) => s.id === getRemoteClientId())
     const name = isLocalMode()
-      ? (app.value?.deviceName || 'PlainApp')
-      : (session?.name || (session ? peerHost(session) : '') || 'PlainApp')
+      ? (app.value?.deviceName || 'MindCore-Desk')
+      : (session?.name || (session ? peerHost(session) : '') || 'MindCore-Desk')
     setWindowDeviceName(name)
     updateDocumentTitle()
   },

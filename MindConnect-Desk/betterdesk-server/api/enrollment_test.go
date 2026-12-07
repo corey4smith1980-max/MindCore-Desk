@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/peer"
 )
 
 func signedEnrollmentHeaders(t *testing.T, privateKey ed25519.PrivateKey, method, path, deviceID string, publicKey ed25519.PublicKey) http.Header {

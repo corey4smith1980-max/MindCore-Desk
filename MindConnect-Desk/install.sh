@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 # =============================================================================
-# BetterDesk — one-line installer (Linux)
+# MindCore-Desk — one-line installer (Linux)
 #
 # Docker (default — official all-in-one GHCR image, fully automated):
-#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/install.sh | sudo bash
 #
 # Docker legacy (two-container split images):
 #   curl -fsSL .../install.sh | sudo bash -s -- --split
 #
-# Native stable (git clone + betterdesk.sh --auto):
-#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/install.sh | sudo bash -s -- --native
+# Native stable (git clone + mindcore-desk.sh --auto):
+#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/install.sh | sudo bash -s -- --native
 #
 # Native Development channel (this file on the `dev` branch defaults to --branch dev):
-#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/dev/install.sh | sudo bash -s -- --native
+#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/dev/install.sh | sudo bash -s -- --native
 #
 # Options (pass after "bash -s --"):
 #   --docker | --native          Installation mode (default: docker)
 #   --split                      Legacy two-container layout (server + console images)
-#   --install-dir PATH             Install directory (default: /opt/betterdesk)
+#   --install-dir PATH             Install directory (default: /opt/mindcore-desk)
 #   --version TAG                  Docker image tag / release baseline (default: 3.5.272)
 #   --branch BRANCH                Git branch for native install (default: this installer channel)
 #   --relay-mode auto|local|public Relay auto-detection strategy
@@ -31,26 +31,26 @@
 #   --check-permissions            Check update/config/restart capabilities
 #   --set-config KEY=VALUE         Apply an allowlisted runtime setting
 #   --purge                        With --uninstall: also remove Docker volumes
-#   --uninstall                    Remove BetterDesk Docker installation
+#   --uninstall                    Remove MindCore-Desk Docker installation
 #   --help                         Show usage
 #
 # Environment overrides (same names as flags where applicable):
-#   BETTERDESK_REPO, BETTERDESK_BRANCH, BETTERDESK_VERSION, INSTALL_DIR,
-#   RELAY_MODE, RELAY_SERVERS, ADMIN_PASSWORD, BETTERDESK_RAW_BASE
+#   MINDCORE_DESK_REPO, MINDCORE_DESK_BRANCH, MINDCORE_DESK_VERSION, INSTALL_DIR,
+#   RELAY_MODE, RELAY_SERVERS, ADMIN_PASSWORD, MINDCORE_DESK_RAW_BASE
 # =============================================================================
 
 set -euo pipefail
 
 VERSION="1.0.0"
-BETTERDESK_REPO="${BETTERDESK_REPO:-UNITRONIX/BetterDesk}"
+MINDCORE_DESK_REPO="${MINDCORE_DESK_REPO:-UNITRONIX/MindCore-Desk}"
 # Must match the GitHub branch that serves this install.sh URL
 # (.../dev/install.sh → dev, .../main/install.sh → main). Override with
-# --branch / BETTERDESK_BRANCH. Flip to "main" when releasing this file on main.
-BETTERDESK_INSTALLER_CHANNEL="dev"
-BETTERDESK_BRANCH="${BETTERDESK_BRANCH:-$BETTERDESK_INSTALLER_CHANNEL}"
-BETTERDESK_VERSION="${BETTERDESK_VERSION:-3.5.272}"
-BETTERDESK_RAW_BASE="${BETTERDESK_RAW_BASE:-https://raw.githubusercontent.com/${BETTERDESK_REPO}/${BETTERDESK_BRANCH}}"
-INSTALL_DIR="${INSTALL_DIR:-/opt/betterdesk}"
+# --branch / MINDCORE_DESK_BRANCH. Flip to "main" when releasing this file on main.
+MINDCORE_DESK_INSTALLER_CHANNEL="dev"
+MINDCORE_DESK_BRANCH="${MINDCORE_DESK_BRANCH:-$MINDCORE_DESK_INSTALLER_CHANNEL}"
+MINDCORE_DESK_VERSION="${MINDCORE_DESK_VERSION:-3.5.272}"
+MINDCORE_DESK_RAW_BASE="${MINDCORE_DESK_RAW_BASE:-https://raw.githubusercontent.com/${MINDCORE_DESK_REPO}/${MINDCORE_DESK_BRANCH}}"
+INSTALL_DIR="${INSTALL_DIR:-/opt/mindcore-desk}"
 INSTALL_MODE="docker"
 DOCKER_LAYOUT="single"
 RELAY_MODE="${RELAY_MODE:-auto}"
@@ -102,8 +102,8 @@ while [ $# -gt 0 ]; do
         --split) DOCKER_LAYOUT="split"; shift ;;
         --native) INSTALL_MODE="native"; shift ;;
         --install-dir) INSTALL_DIR="$2"; shift 2 ;;
-        --version) BETTERDESK_VERSION="$2"; shift 2 ;;
-        --branch) BETTERDESK_BRANCH="$2"; BETTERDESK_RAW_BASE="https://raw.githubusercontent.com/${BETTERDESK_REPO}/${BETTERDESK_BRANCH}"; shift 2 ;;
+        --version) MINDCORE_DESK_VERSION="$2"; shift 2 ;;
+        --branch) MINDCORE_DESK_BRANCH="$2"; MINDCORE_DESK_RAW_BASE="https://raw.githubusercontent.com/${MINDCORE_DESK_REPO}/${MINDCORE_DESK_BRANCH}"; shift 2 ;;
         --relay-mode) RELAY_MODE="$2"; shift 2 ;;
         --relay-servers) RELAY_SERVERS="$2"; shift 2 ;;
         --admin-password) ADMIN_PASSWORD="$2"; shift 2 ;;
@@ -219,11 +219,11 @@ validate_compose_quick() {
     local layout="${2:-single}"
     grep -q 'services:' "$file" || die "Invalid compose file (missing services:)"
     if [ "$layout" = "split" ]; then
-        grep -q 'ghcr.io/unitronix/betterdesk-server' "$file" || die "Invalid compose file (unexpected content)"
-        grep -q 'ghcr.io/unitronix/betterdesk-console' "$file" || die "Invalid compose file (unexpected content)"
+        grep -q 'ghcr.io/unitronix/mindcore-desk-server' "$file" || die "Invalid compose file (unexpected content)"
+        grep -q 'ghcr.io/unitronix/mindcore-desk-console' "$file" || die "Invalid compose file (unexpected content)"
     else
-        grep -q 'ghcr.io/unitronix/betterdesk:' "$file" || die "Invalid compose file (unexpected content)"
-        grep -q 'BETTERDESK_DOCKER_LAYOUT=single' "$file" || die "Invalid compose file (missing single layout marker)"
+        grep -q 'ghcr.io/unitronix/mindcore-desk:' "$file" || die "Invalid compose file (unexpected content)"
+        grep -q 'MINDCORE_DESK_DOCKER_LAYOUT=single' "$file" || die "Invalid compose file (missing single layout marker)"
     fi
 }
 
@@ -301,10 +301,10 @@ configure_firewall() {
     if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi "active"; then
         for port in $docker_ports; do
             if [ "$port" = "21116" ]; then
-                ufw allow 21116/tcp comment "BetterDesk signal TCP" >/dev/null 2>&1 && created=$((created + 1)) || true
-                ufw allow 21116/udp comment "BetterDesk signal UDP" >/dev/null 2>&1 && created=$((created + 1)) || true
+                ufw allow 21116/tcp comment "MindCore-Desk signal TCP" >/dev/null 2>&1 && created=$((created + 1)) || true
+                ufw allow 21116/udp comment "MindCore-Desk signal UDP" >/dev/null 2>&1 && created=$((created + 1)) || true
             elif ! ufw status 2>/dev/null | grep -qE "^${port}[/ ]"; then
-                ufw allow "${port}/tcp" comment "BetterDesk port ${port}" >/dev/null 2>&1 && created=$((created + 1)) || true
+                ufw allow "${port}/tcp" comment "MindCore-Desk port ${port}" >/dev/null 2>&1 && created=$((created + 1)) || true
             fi
         done
         ufw reload >/dev/null 2>&1 || true
@@ -348,19 +348,19 @@ wait_for_http() {
 }
 
 fetch_admin_credentials() {
-    # Prefer helper (#195); fall back to cat as betterdesk when image lacks the binary (#299).
+    # Prefer helper (#195); fall back to cat as mindcore-desk when image lacks the binary (#299).
     local service="$1"
     local compose_file="$INSTALL_DIR/docker/docker-compose.yml"
     local out=""
 
     out=$("${COMPOSE_CMD[@]}" -f "$compose_file" exec -T "$service" \
-        betterdesk-show-admin-credentials 2>/dev/null || true)
+        mindcore-desk-show-admin-credentials 2>/dev/null || true)
     if [ -n "$out" ]; then
         printf '%s\n' "$out"
         return 0
     fi
 
-    out=$("${COMPOSE_CMD[@]}" -f "$compose_file" exec -T -u betterdesk "$service" \
+    out=$("${COMPOSE_CMD[@]}" -f "$compose_file" exec -T -u mindcore-desk "$service" \
         sh -c 'cat /opt/rustdesk/.admin_credentials 2>/dev/null || cat /app/data/.admin_credentials 2>/dev/null' \
         2>/dev/null || true)
     if [ -n "$out" ]; then
@@ -376,7 +376,7 @@ print_docker_summary() {
     local creds=""
     local pubkey=""
     local api_port="21121"
-    local exec_service="betterdesk"
+    local exec_service="mindcore-desk"
 
     if [ "$DOCKER_LAYOUT" = "split" ]; then
         api_port="21114"
@@ -385,26 +385,26 @@ print_docker_summary() {
         pubkey=$("${COMPOSE_CMD[@]}" -f "$INSTALL_DIR/docker/docker-compose.yml" exec -T server \
             sh -c 'cat /opt/rustdesk/id_ed25519.pub 2>/dev/null' 2>/dev/null || true)
     else
-        creds=$(fetch_admin_credentials betterdesk || true)
-        pubkey=$("${COMPOSE_CMD[@]}" -f "$INSTALL_DIR/docker/docker-compose.yml" exec -T betterdesk \
+        creds=$(fetch_admin_credentials mindcore-desk || true)
+        pubkey=$("${COMPOSE_CMD[@]}" -f "$INSTALL_DIR/docker/docker-compose.yml" exec -T mindcore-desk \
             sh -c 'cat /opt/rustdesk/id_ed25519.pub 2>/dev/null' 2>/dev/null || true)
     fi
 
     echo ""
     echo -e "${C_CYAN}╔══════════════════════════════════════════════════════════════╗${C_RESET}"
-    echo -e "${C_CYAN}║${C_RESET}  ${C_BOLD}BetterDesk Docker installation complete${C_RESET}                     ${C_CYAN}║${C_RESET}"
+    echo -e "${C_CYAN}║${C_RESET}  ${C_BOLD}MindCore-Desk Docker installation complete${C_RESET}                     ${C_CYAN}║${C_RESET}"
     echo -e "${C_CYAN}╠══════════════════════════════════════════════════════════════╣${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}  Layout:       ${C_WHITE}${DOCKER_LAYOUT} container(s)${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}  Web panel:    ${C_WHITE}http://${host_ip}:5000${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}  API health:   ${C_WHITE}http://${host_ip}:${api_port}/api/health${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}  Relay:        ${C_WHITE}${relay}${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}  Install dir:  ${C_WHITE}${INSTALL_DIR}/docker${C_RESET}"
-    echo -e "${C_CYAN}║${C_RESET}  Image tag:    ${C_WHITE}${BETTERDESK_VERSION}${C_RESET}"
+    echo -e "${C_CYAN}║${C_RESET}  Image tag:    ${C_WHITE}${MINDCORE_DESK_VERSION}${C_RESET}"
     if [ -n "$pubkey" ]; then
         echo -e "${C_CYAN}║${C_RESET}  Public key:   ${C_WHITE}${pubkey:0:32}...${C_RESET}"
     fi
     echo -e "${C_CYAN}╠══════════════════════════════════════════════════════════════╣${C_RESET}"
-    echo -e "${C_CYAN}║${C_RESET}  ${C_YELLOW}RustDesk client settings:${C_RESET}"
+    echo -e "${C_CYAN}║${C_RESET}  ${C_YELLOW}MindCore-Desk client settings:${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}    ID server:    ${C_WHITE}${host_ip}:21116${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}    Relay server: ${C_WHITE}${relay}${C_RESET}"
     echo -e "${C_CYAN}║${C_RESET}    API server:   ${C_WHITE}http://${host_ip}:${api_port}${C_RESET}"
@@ -415,7 +415,7 @@ print_docker_summary() {
             [ -n "$line" ] && echo -e "${C_CYAN}║${C_RESET}    ${C_WHITE}${line}${C_RESET}"
         done <<< "$creds"
     else
-        echo -e "${C_CYAN}║${C_RESET}  Admin creds:   ${C_DIM}docker compose -f ${INSTALL_DIR}/docker/docker-compose.yml exec ${exec_service} betterdesk-show-admin-credentials${C_RESET}"
+        echo -e "${C_CYAN}║${C_RESET}  Admin creds:   ${C_DIM}docker compose -f ${INSTALL_DIR}/docker/docker-compose.yml exec ${exec_service} mindcore-desk-show-admin-credentials${C_RESET}"
     fi
     echo -e "${C_CYAN}╚══════════════════════════════════════════════════════════════╝${C_RESET}"
     echo ""
@@ -438,7 +438,7 @@ install_docker_mode() {
         api_health_url="http://127.0.0.1:21121/api/health"
     fi
 
-    log "BetterDesk Docker installer v${VERSION} (${layout_label}, images: ${BETTERDESK_VERSION})"
+    log "MindCore-Desk Docker installer v${VERSION} (${layout_label}, images: ${MINDCORE_DESK_VERSION})"
 
     if ! check_docker; then
         if [ "$SKIP_DOCKER_INSTALL" = true ]; then
@@ -455,20 +455,20 @@ install_docker_mode() {
     log "Downloading ${compose_src}..."
     tmp_compose=$(mktemp)
     trap 'rm -f "$tmp_compose"' RETURN
-    fetch_url_to_file "${BETTERDESK_RAW_BASE}/${compose_src}" "$tmp_compose" 1024 131072
+    fetch_url_to_file "${MINDCORE_DESK_RAW_BASE}/${compose_src}" "$tmp_compose" 1024 131072
     validate_compose_quick "$tmp_compose" "$DOCKER_LAYOUT"
     install -m 0644 "$tmp_compose" "$compose_file"
 
     log "Writing ${env_file}..."
     cat > "$env_file" <<EOF
-# Generated by BetterDesk install.sh on $(date -u +%Y-%m-%dT%H:%M:%SZ)
-BETTERDESK_IMAGE_TAG=${BETTERDESK_VERSION}
-BETTERDESK_DOCKER_LAYOUT=${DOCKER_LAYOUT}
+# Generated by MindCore-Desk install.sh on $(date -u +%Y-%m-%dT%H:%M:%SZ)
+MINDCORE_DESK_IMAGE_TAG=${MINDCORE_DESK_VERSION}
+MINDCORE_DESK_DOCKER_LAYOUT=${DOCKER_LAYOUT}
 RELAY_SERVERS=${relay}
-BETTERDESK_CLIENT_REPO=${BETTERDESK_CLIENT_REPO:-UNITRONIX/BetterDesk-Client}
-BETTERDESK_CLIENT_RELEASE_TAG=${BETTERDESK_CLIENT_RELEASE_TAG:-}
-BETTERDESK_GITHUB_TOKEN=${BETTERDESK_GITHUB_TOKEN:-}
-BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=${BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED:-}
+MINDCORE_DESK_CLIENT_REPO=${MINDCORE_DESK_CLIENT_REPO:-UNITRONIX/MindCore-Desk-Client}
+MINDCORE_DESK_CLIENT_RELEASE_TAG=${MINDCORE_DESK_CLIENT_RELEASE_TAG:-}
+MINDCORE_DESK_GITHUB_TOKEN=${MINDCORE_DESK_GITHUB_TOKEN:-}
+MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED=${MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED:-}
 AGENT_BUILD_WORKER=${AGENT_BUILD_WORKER:-on}
 AGENT_BUILD_POLL_MS=${AGENT_BUILD_POLL_MS:-5000}
 AGENT_BUILD_COOLDOWN_MS=${AGENT_BUILD_COOLDOWN_MS:-1000}
@@ -488,10 +488,10 @@ EOF
 
     log "Waiting for services..."
     local health_failed=0
-    wait_for_http "$api_health_url" "BetterDesk API" 90 || health_failed=1
+    wait_for_http "$api_health_url" "MindCore-Desk API" 90 || health_failed=1
     wait_for_http "http://127.0.0.1:5000/login" "Web console" 60 || health_failed=1
     if [ "$health_failed" -ne 0 ]; then
-        die "BetterDesk containers did not pass health checks; inspect ${compose_dir}/docker-compose.yml logs before retrying"
+        die "MindCore-Desk containers did not pass health checks; inspect ${compose_dir}/docker-compose.yml logs before retrying"
     fi
 
     print_docker_summary "$relay"
@@ -499,8 +499,8 @@ EOF
 
 rescue_docker_mode() {
     local rescue_dir="${INSTALL_DIR}/rescue"
-    local rescue_script="${rescue_dir}/betterdesk-docker.sh"
-    local rescue_url="${BETTERDESK_RAW_BASE}/betterdesk-docker.sh"
+    local rescue_script="${rescue_dir}/mindcore-desk-docker.sh"
+    local rescue_url="${MINDCORE_DESK_RAW_BASE}/mindcore-desk-docker.sh"
     local rescue_flag
 
     case "$RESCUE_ACTION" in
@@ -509,7 +509,7 @@ rescue_docker_mode() {
         rescue|*) rescue_flag="--rescue" ;;
     esac
 
-    log "Preparing BetterDesk Docker rescue toolkit..."
+    log "Preparing MindCore-Desk Docker rescue toolkit..."
     require_command curl
     if [ "$RESCUE_ACTION" != "diagnose" ]; then
         check_docker || die "Docker is not available or the daemon is not running"
@@ -538,7 +538,7 @@ uninstall_docker_mode() {
         die "No Docker installation found at ${compose_dir}"
     fi
 
-    log "Stopping BetterDesk Docker stack..."
+    log "Stopping MindCore-Desk Docker stack..."
     if [ "$DO_PURGE" = true ]; then
         (cd "$compose_dir" && "${COMPOSE_CMD[@]}" --env-file .env down -v)
         ok "Containers and volumes removed"
@@ -574,8 +574,8 @@ native_clone_source() {
     staging_parent=$(mktemp -d "${INSTALL_DIR}/.source-clone.XXXXXX")
     staging_repo="${staging_parent}/source"
 
-    if ! git clone --depth 1 --branch "$BETTERDESK_BRANCH" \
-        "https://github.com/${BETTERDESK_REPO}.git" "$staging_repo"; then
+    if ! git clone --depth 1 --branch "$MINDCORE_DESK_BRANCH" \
+        "https://github.com/${MINDCORE_DESK_REPO}.git" "$staging_repo"; then
         rm -rf "$staging_parent"
         if [ -n "$backup_dir" ] && [ ! -e "$repo_dir" ]; then
             mv "$backup_dir" "$repo_dir" 2>/dev/null || true
@@ -586,9 +586,9 @@ native_clone_source() {
     # The native update path keeps local Go runtime data beside the source.
     # Carry it forward without replacing anything created by the fresh clone.
     if [ -n "$backup_dir" ] \
-        && [ -d "$backup_dir/betterdesk-server/data" ] \
-        && [ ! -e "$staging_repo/betterdesk-server/data" ]; then
-        if ! cp -a "$backup_dir/betterdesk-server/data" "$staging_repo/betterdesk-server/"; then
+        && [ -d "$backup_dir/mindcore-desk-server/data" ] \
+        && [ ! -e "$staging_repo/mindcore-desk-server/data" ]; then
+        if ! cp -a "$backup_dir/mindcore-desk-server/data" "$staging_repo/mindcore-desk-server/"; then
             rm -rf "$staging_parent"
             if [ -n "$backup_dir" ]; then
                 mv "$backup_dir" "$repo_dir" 2>/dev/null || true
@@ -615,22 +615,22 @@ install_native_mode() {
     local source_backup=""
     local checkout_error=""
 
-    log "BetterDesk native installer v${VERSION}"
-    log "Native install branch: ${BETTERDESK_BRANCH} (override with --branch)"
+    log "MindCore-Desk native installer v${VERSION}"
+    log "Native install branch: ${MINDCORE_DESK_BRANCH} (override with --branch)"
 
     require_command git
     relay=$(resolve_relay_address)
 
     if [ -d "$repo_dir/.git" ]; then
-        log "Updating existing clone in ${repo_dir} to ${BETTERDESK_BRANCH}..."
-        git -C "$repo_dir" remote set-url origin "https://github.com/${BETTERDESK_REPO}.git" || true
-        git -C "$repo_dir" fetch --depth 1 origin "$BETTERDESK_BRANCH"
+        log "Updating existing clone in ${repo_dir} to ${MINDCORE_DESK_BRANCH}..."
+        git -C "$repo_dir" remote set-url origin "https://github.com/${MINDCORE_DESK_REPO}.git" || true
+        git -C "$repo_dir" fetch --depth 1 origin "$MINDCORE_DESK_BRANCH"
         # Shallow clones previously pinned to another branch need a branch switch.
         checkout_error=$(mktemp)
-        if git -C "$repo_dir" checkout -B "$BETTERDESK_BRANCH" "FETCH_HEAD" 2>"$checkout_error"; then
+        if git -C "$repo_dir" checkout -B "$MINDCORE_DESK_BRANCH" "FETCH_HEAD" 2>"$checkout_error"; then
             rm -f "$checkout_error"
         else
-            warn "Could not switch existing clone to ${BETTERDESK_BRANCH}."
+            warn "Could not switch existing clone to ${MINDCORE_DESK_BRANCH}."
             if [ -n "$(git -C "$repo_dir" status --short 2>/dev/null || true)" ]; then
                 warn "The existing clone contains local changes; preserving it before recloning."
                 cat "$checkout_error" >&2 || true
@@ -643,12 +643,12 @@ install_native_mode() {
                 die "Cannot preserve ${repo_dir}; refusing to remove the existing native source"
             fi
             if ! native_clone_source "$repo_dir" "$source_backup"; then
-                die "Could not clone ${BETTERDESK_REPO}@${BETTERDESK_BRANCH}; original source preserved at ${source_backup}"
+                die "Could not clone ${MINDCORE_DESK_REPO}@${MINDCORE_DESK_BRANCH}; original source preserved at ${source_backup}"
             fi
             warn "Previous native source preserved at ${source_backup}"
         fi
     else
-        log "Cloning ${BETTERDESK_REPO} (${BETTERDESK_BRANCH})..."
+        log "Cloning ${MINDCORE_DESK_REPO} (${MINDCORE_DESK_BRANCH})..."
         if [ -e "$repo_dir" ]; then
             if ! source_backup=$(native_backup_source "$repo_dir"); then
                 die "Cannot preserve ${repo_dir}; refusing to remove the existing native source"
@@ -656,7 +656,7 @@ install_native_mode() {
             warn "Existing non-Git source preserved at ${source_backup}"
         fi
         if ! native_clone_source "$repo_dir" "$source_backup"; then
-            die "Could not clone ${BETTERDESK_REPO}@${BETTERDESK_BRANCH}; original source preserved at ${source_backup:-none}"
+            die "Could not clone ${MINDCORE_DESK_REPO}@${MINDCORE_DESK_BRANCH}; original source preserved at ${source_backup:-none}"
         fi
         if [ -n "$source_backup" ]; then
             warn "Previous native source preserved at ${source_backup}"
@@ -664,23 +664,23 @@ install_native_mode() {
     fi
 
     commit_sha=$(git -C "$repo_dir" rev-parse --short HEAD 2>/dev/null || echo "unknown")
-    log "Using ${BETTERDESK_REPO}@${BETTERDESK_BRANCH} (${commit_sha})"
+    log "Using ${MINDCORE_DESK_REPO}@${MINDCORE_DESK_BRANCH} (${commit_sha})"
 
-    chmod +x "${repo_dir}/betterdesk.sh"
+    chmod +x "${repo_dir}/mindcore-desk.sh"
 
-    log "Running betterdesk.sh --auto..."
+    log "Running mindcore-desk.sh --auto..."
     export RELAY_MODE RELAY_SERVERS="$relay"
     if [ -n "$ADMIN_PASSWORD" ]; then
         export ADMIN_PASSWORD
     fi
-    (cd "$repo_dir" && ./betterdesk.sh --auto --relay-servers "$relay")
+    (cd "$repo_dir" && ./mindcore-desk.sh --auto --relay-servers "$relay")
 
     ok "Native installation finished. See ${repo_dir} for logs and credentials."
 }
 
 uninstall_native_mode() {
     local repo_dir="${INSTALL_DIR}/source"
-    local native_installer="${repo_dir}/betterdesk.sh"
+    local native_installer="${repo_dir}/mindcore-desk.sh"
 
     require_root
     if [ ! -x "$native_installer" ]; then
@@ -698,14 +698,14 @@ uninstall_native_mode() {
 rescue_native_mode() {
     local repo_dir="${INSTALL_DIR}/source"
 
-    if [ "$RESCUE_ACTION" = "repair-permissions" ] && [ -x "$repo_dir/betterdesk.sh" ]; then
-        "$repo_dir/betterdesk.sh" --repair-permissions
+    if [ "$RESCUE_ACTION" = "repair-permissions" ] && [ -x "$repo_dir/mindcore-desk.sh" ]; then
+        "$repo_dir/mindcore-desk.sh" --repair-permissions
         return $?
     fi
-    warn "Native rescue is handled by betterdesk.sh on the installed host."
-    if [ -x "$repo_dir/betterdesk.sh" ]; then
+    warn "Native rescue is handled by mindcore-desk.sh on the installed host."
+    if [ -x "$repo_dir/mindcore-desk.sh" ]; then
         echo "Run the interactive native repair toolkit with:"
-        echo "  sudo ${repo_dir}/betterdesk.sh"
+        echo "  sudo ${repo_dir}/mindcore-desk.sh"
         echo "Then choose: Repair Installation or Diagnostics."
         return 0
     fi
@@ -715,8 +715,8 @@ rescue_native_mode() {
 
 run_native_management_action() {
     local repo_dir="${INSTALL_DIR}/source"
-    local native_installer="${repo_dir}/betterdesk.sh"
-    [ -x "$native_installer" ] || die "Native BetterDesk manager not found at ${native_installer}"
+    local native_installer="${repo_dir}/mindcore-desk.sh"
+    [ -x "$native_installer" ] || die "Native MindCore-Desk manager not found at ${native_installer}"
     local args=()
     [ "$CHECK_CAPABILITIES" = true ] && args+=(--check-permissions)
     [ "$REPAIR_PERMISSIONS" = true ] && args+=(--repair-permissions)
@@ -728,8 +728,8 @@ run_native_management_action() {
 }
 
 run_docker_management_action() {
-    local manager="${INSTALL_DIR}/docker/betterdesk-docker.sh"
-    [ -x "$manager" ] || die "Docker BetterDesk manager not found at ${manager}"
+    local manager="${INSTALL_DIR}/docker/mindcore-desk-docker.sh"
+    [ -x "$manager" ] || die "Docker MindCore-Desk manager not found at ${manager}"
     local args=()
     [ "$CHECK_CAPABILITIES" = true ] && args+=(--check-permissions)
     [ "$REPAIR_PERMISSIONS" = true ] && args+=(--repair-permissions)
@@ -744,7 +744,7 @@ run_docker_management_action() {
 
 main() {
     echo ""
-    echo -e "${C_BOLD}BetterDesk installer v${VERSION}${C_RESET}"
+    echo -e "${C_BOLD}MindCore-Desk installer v${VERSION}${C_RESET}"
     echo ""
 
     if [ "$DO_UNINSTALL" = true ]; then

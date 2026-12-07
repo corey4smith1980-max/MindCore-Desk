@@ -1,7 +1,7 @@
 # Transport and Compatibility Threat Model for PR #346
 
 This document is the review gate for the transport-related work discussed in
-[issue #346](https://github.com/UNITRONIX/BetterDesk/issues/346). It is not an
+[issue #346](https://github.com/UNITRONIX/MindCore-Desk/issues/346). It is not an
 approval of any external PR.
 
 ## Scope
@@ -12,8 +12,8 @@ The relevant surfaces are:
 - `web-nodejs/public/js/rdclient/connection.js`
 - `web-nodejs/public/js/rdclient/protocol.js`
 - `web-nodejs/public/js/rdclient/client.js`
-- `betterdesk-server/signal/handler.go`
-- `betterdesk-server/relay/`
+- `mindcore-desk-server/signal/handler.go`
+- `mindcore-desk-server/relay/`
 
 The browser relay framing change is intentionally separate from file-transfer
 lazy loading. A framing change must not silently alter session authentication,
@@ -21,21 +21,21 @@ guest access, origin validation, or file-transfer behavior.
 
 ## Trust boundaries
 
-1. Browser WebSocket upgrade → authenticated BetterDesk session or validated
+1. Browser WebSocket upgrade → authenticated MindCore-Desk session or validated
    guest grant plus origin policy.
 2. Node WebSocket proxy → bounded TCP bridge to the configured relay.
 3. Signal → relay UUID authorization registry and one-use two-party claim.
-4. Native/WebSocket relay peers → opaque, end-to-end RustDesk payloads; the
+4. Native/WebSocket relay peers → opaque, end-to-end MindCore-Desk payloads; the
    relay must not decrypt or reinterpret peer messages.
 
 ## Required invariants
 
 ### Framing
 
-- Native WebSocket transport carries exactly one opaque RustDesk payload per
+- Native WebSocket transport carries exactly one opaque MindCore-Desk payload per
   binary WebSocket message.
 - A TCP bridge converts each complete WebSocket message to exactly one bounded
-  RustDesk `BytesCodec` frame and converts complete TCP frames back to one
+  MindCore-Desk `BytesCodec` frame and converts complete TCP frames back to one
   WebSocket message.
 - Empty frames, malformed headers, oversized payloads, fragmented headers, and
   fragmented payloads are rejected without unbounded allocation.

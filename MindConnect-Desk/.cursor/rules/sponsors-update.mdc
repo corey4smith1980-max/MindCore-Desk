@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Sponsors — update the project immediately
 
-When the operator reports a new BetterDesk supporter (Buy Me a Coffee, GitHub Sponsors, honorary, or similar):
+When the operator reports a new MindCore-Desk supporter (Buy Me a Coffee, GitHub Sponsors, honorary, or similar):
 
 1. **Update [`SPONSORS.md`](SPONSORS.md) in the same session** — do not defer or wait for a release.
 2. **Update [`web-nodejs/config/supporters.json`](web-nodejs/config/supporters.json)** in the same session so the console Help panel matches `SPONSORS.md` (honorary / individuals / links). Add logo files under `web-nodejs/public/img/supporters/` when needed.

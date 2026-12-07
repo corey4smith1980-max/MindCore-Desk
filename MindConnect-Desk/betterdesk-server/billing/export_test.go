@@ -18,7 +18,7 @@ func TestWriteReportsCSV(t *testing.T) {
 }
 
 func TestSimpleTextPDF(t *testing.T) {
-	pdf := simpleTextPDF([]string{"BetterDesk billing report", "Line 2"})
+	pdf := simpleTextPDF([]string{"MindCore-Desk billing report", "Line 2"})
 	if len(pdf) < 100 || pdf[0] != '%' {
 		t.Fatal("invalid pdf header")
 	}

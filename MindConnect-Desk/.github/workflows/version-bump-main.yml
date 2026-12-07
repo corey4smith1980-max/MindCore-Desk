@@ -1,5 +1,5 @@
 # =============================================================================
-# BetterDesk - stable release on merge to main
+# MindCore-Desk - stable release on merge to main
 # =============================================================================
 # When a PR is merged into main, bump version, publish tag + GitHub Release from
 # the bump commit, and open a PR to land VERSION files on protected main.
@@ -118,7 +118,7 @@ jobs:
           ' CHANGELOG.md > "$NOTES_FILE"
 
           if [ ! -s "$NOTES_FILE" ]; then
-            echo "BetterDesk ${NEW_VERSION} stable release." > "$NOTES_FILE"
+            echo "MindCore-Desk ${NEW_VERSION} stable release." > "$NOTES_FILE"
           fi
 
           # Tag the bump commit when present; otherwise clean main tip
@@ -152,7 +152,7 @@ jobs:
           fi
 
           gh release create "$TAG" \
-            --title "BetterDesk ${NEW_VERSION}" \
+            --title "MindCore-Desk ${NEW_VERSION}" \
             --notes-file "$NOTES_FILE" \
             --verify-tag
           echo "release_created=true" >> "$GITHUB_OUTPUT"
@@ -207,8 +207,8 @@ jobs:
                && curl -fsS -o /dev/null \
                     -H "Authorization: Bearer ${GH_TOKEN}" \
                     -H "Accept: application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json" \
-                    "https://ghcr.io/v2/unitronix/betterdesk-server/manifests/${NEW_VERSION}" 2>/dev/null; then
-              echo "GHCR betterdesk-server:${NEW_VERSION} published"
+                    "https://ghcr.io/v2/unitronix/mindcore-desk-server/manifests/${NEW_VERSION}" 2>/dev/null; then
+              echo "GHCR mindcore-desk-server:${NEW_VERSION} published"
               images_ok=true
               break
             fi

@@ -1,12 +1,12 @@
 # Security
 
-Practical hardening for a self-hosted BetterDesk install. License: [[Licensing]]. Privacy / no vendor analytics: [[Privacy]]. SSO: [[OIDC SSO|OIDC-SSO]].
+Practical hardening for a self-hosted MindCore-Desk install. License: [[Licensing]]. Privacy / no vendor analytics: [[Privacy]]. SSO: [[OIDC SSO|OIDC-SSO]].
 
 ---
 
 ## Production minimum checklist
 
-1. Keep the panel on localhost or behind TLS reverse proxy (`HOST=127.0.0.1`, see [REVERSE_PROXY](https://github.com/UNITRONIX/BetterDesk/blob/dev/docs/setup/REVERSE_PROXY.md)).
+1. Keep the panel on localhost or behind TLS reverse proxy (`HOST=127.0.0.1`, see [REVERSE_PROXY](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/docs/setup/REVERSE_PROXY.md)).
 2. Strong admin password + TOTP for operators who need it.
 3. Prefer enrollment **`managed`** or **`locked`** over default **`open`** once you are past lab testing (Settings / Go env `ENROLLMENT_MODE`).
 4. Do not expose `:21114` admin API to the WAN; clients use **`:21121`**.
@@ -38,7 +38,7 @@ Client–server signal (:21116) uses NaCl:
 
 Relay (:21117) forwards opaque peer traffic. Peers set up E2E through signal; the relay does not hold your session keys.
 
-Stock RustDesk clients show a **green lock** when E2E is up (P2P or relay). That is client–client crypto on your infrastructure — not a cloud “trust us” feature.
+Stock MindCore-Desk clients show a **green lock** when E2E is up (P2P or relay). That is client–client crypto on your infrastructure — not a cloud “trust us” feature.
 
 ### TLS transport
 
@@ -68,7 +68,7 @@ Chat crypto details: [[Chat E2E Encryption|Chat-E2E]] (operator summary up front
 | **JWT Bearer** (`Authorization: Bearer` header) | User API access (Pro/Admin/Operator) |
 | **Session cookie** | Web panel requests |
 
-### RustDesk Client Auth
+### MindCore-Desk Client Auth
 
 | Method | Description |
 |--------|-------------|

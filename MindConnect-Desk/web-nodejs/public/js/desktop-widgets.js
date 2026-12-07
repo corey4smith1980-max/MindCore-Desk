@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Desktop Widget Engine
+ * MindCore-Desk Console — Desktop Widget Engine
  * Manages draggable/resizable glassmorphic widgets on a wallpaper canvas.
  * Depends: desktop-mode.js (DesktopMode), Utils, _ (i18n)
  */
@@ -213,7 +213,7 @@
     }
 
     function applyBrandingWallpaper(fit) {
-        var branding = (window.BetterDesk && window.BetterDesk.branding) || {};
+        var branding = (window.MindCore-Desk && window.MindCore-Desk.branding) || {};
         var type = branding.bgType || 'none';
         if (type === 'color' && /^#[0-9a-fA-F]{6}$/.test(String(branding.bgColor || ''))) {
             applyWallpaper('solid:' + branding.bgColor, fit, false);
@@ -401,7 +401,7 @@
 
     function saveLayoutToServer(arr) {
         if (!layoutPersistenceEnabled()) return;
-        if (!window.BetterDesk || !window.BetterDesk.csrfToken) return;
+        if (!window.MindCore-Desk || !window.MindCore-Desk.csrfToken) return;
         if (typeof Utils === 'undefined' || !Utils.api) return;
         Utils.api('/api/desktop/layout', {
             method: 'POST',
@@ -1525,7 +1525,7 @@
     // Cache devices for search (populate on init)
     var _deviceSearchCache = [];
     function _loadDeviceSearchCache() {
-        var token = window.BetterDesk && window.BetterDesk.csrfToken;
+        var token = window.MindCore-Desk && window.MindCore-Desk.csrfToken;
         fetch('/api/devices', {
             credentials: 'same-origin',
             headers: token ? { 'x-csrf-token': token } : {}

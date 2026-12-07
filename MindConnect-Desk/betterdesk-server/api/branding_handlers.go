@@ -13,9 +13,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
 )
 
 // ---------------------------------------------------------------------------
@@ -29,27 +29,27 @@ const (
 	brandingMaxLogoBytes  = 512 * 1024
 )
 
-// BrandingLogo is an optional image payload for BetterDesk desktop clients.
+// BrandingLogo is an optional image payload for MindCore-Desk desktop clients.
 type BrandingLogo struct {
 	Mime       string `json:"mime,omitempty"`
 	DataBase64 string `json:"data_base64,omitempty"`
 	URL        string `json:"url,omitempty"`
 }
 
-// BrandingBetterDeskProfile lists fields BetterDesk clients should apply.
-type BrandingBetterDeskProfile struct {
+// BrandingMindCore-DeskProfile lists fields MindCore-Desk clients should apply.
+type BrandingMindCore-DeskProfile struct {
 	Apply []string `json:"apply"`
 }
 
-// BrandingRustDeskProfile is the heartbeat-safe subset for stock RustDesk.
-type BrandingRustDeskProfile struct {
+// BrandingMindCore-DeskProfile is the heartbeat-safe subset for stock MindCore-Desk.
+type BrandingMindCore-DeskProfile struct {
 	ConfigOptions map[string]string `json:"config_options,omitempty"`
 }
 
-// BrandingProfiles separates BetterDesk-rich and RustDesk-compatible projections.
+// BrandingProfiles separates MindCore-Desk-rich and MindCore-Desk-compatible projections.
 type BrandingProfiles struct {
-	BetterDesk BrandingBetterDeskProfile `json:"betterdesk"`
-	RustDesk   BrandingRustDeskProfile   `json:"rustdesk"`
+	MindCore-Desk BrandingMindCore-DeskProfile `json:"mindcore-desk"`
+	MindCore-Desk   BrandingMindCore-DeskProfile   `json:"rustdesk"`
 }
 
 // BrandingConfig is the payload returned by GET /api/branding.
@@ -93,7 +93,7 @@ var (
 	}
 )
 
-func defaultBetterDeskApply() []string {
+func defaultMindCore-DeskApply() []string {
 	return []string{"company_name", "phone", "email", "website", "logo", "accent_color"}
 }
 
@@ -102,13 +102,13 @@ func (s *Server) loadBrandingConfig() BrandingConfig {
 	cfg := BrandingConfig{
 		SchemaVersion:  brandingSchemaVersion,
 		Revision:       "0",
-		CompanyName:    "BetterDesk",
+		CompanyName:    "MindCore-Desk",
 		AccentColor:    "#4f6ef7",
 		SupportContact: "",
 		SyncModes:      defaultSyncModes,
 		Profiles: BrandingProfiles{
-			BetterDesk: BrandingBetterDeskProfile{Apply: defaultBetterDeskApply()},
-			RustDesk:   BrandingRustDeskProfile{ConfigOptions: map[string]string{}},
+			MindCore-Desk: BrandingMindCore-DeskProfile{Apply: defaultMindCore-DeskApply()},
+			MindCore-Desk:   BrandingMindCore-DeskProfile{ConfigOptions: map[string]string{}},
 		},
 	}
 
@@ -150,14 +150,14 @@ func (s *Server) loadBrandingConfig() BrandingConfig {
 		cfg.Revision = v
 	}
 
-	cfg.Profiles.RustDesk.ConfigOptions = rustDeskConfigOptionsFromBranding(cfg)
+	cfg.Profiles.MindCore-Desk.ConfigOptions = rustDeskConfigOptionsFromBranding(cfg)
 	return cfg
 }
 
 func rustDeskConfigOptionsFromBranding(cfg BrandingConfig) map[string]string {
 	out := map[string]string{}
 	name := strings.TrimSpace(cfg.CompanyName)
-	if name != "" && !strings.EqualFold(name, "BetterDesk") {
+	if name != "" && !strings.EqualFold(name, "MindCore-Desk") {
 		out["display-name"] = name
 	}
 	return out
@@ -390,14 +390,14 @@ func (s *Server) handleSaveBranding(w http.ResponseWriter, r *http.Request) {
 //  Device enrollment — desktop client self-registration
 // ---------------------------------------------------------------------------
 
-// EnrollmentRequest is sent by the BetterDesk desktop client on first connect.
+// EnrollmentRequest is sent by the MindCore-Desk desktop client on first connect.
 type EnrollmentRequest struct {
 	DeviceID   string `json:"device_id"`
 	UUID       string `json:"uuid"`
 	Hostname   string `json:"hostname"`
 	Platform   string `json:"platform"`
 	Version    string `json:"version"`
-	DeviceType string `json:"device_type,omitempty"` // "betterdesk", "rustdesk", "os_agent", etc.
+	DeviceType string `json:"device_type,omitempty"` // "mindcore-desk", "rustdesk", "os_agent", etc.
 	BundleID   string `json:"bundle_id,omitempty"`
 	Tags       string `json:"tags,omitempty"` // comma-separated enrollment metadata
 	PublicKey  string `json:"public_key,omitempty"`
@@ -1533,7 +1533,7 @@ func (s *Server) createPeerFromEnrollment(req *EnrollmentRequest, clientIP strin
 
 	devType := strings.TrimSpace(req.DeviceType)
 	if devType == "" {
-		devType = "betterdesk"
+		devType = "mindcore-desk"
 	}
 	tags := normalizeEnrollmentTags(req.Tags)
 

@@ -14,8 +14,8 @@ const https = require('https');
 const { spawnSync } = require('child_process');
 
 const ROOT = require('path').join(__dirname, '..');
-const IMAGE = process.env.BETTERDESK_LOCAL_IMAGE || 'betterdesk:local';
-const PASSWORD = 'BetterDesk-Local-Gate-Only-2026!';
+const IMAGE = process.env.MINDCORE_DESK_LOCAL_IMAGE || 'mindcore-desk:local';
+const PASSWORD = 'MindCore-Desk-Local-Gate-Only-2026!';
 const REQUEST_TIMEOUT_MS = 5_000;
 const STARTUP_TIMEOUT_MS = 120_000;
 
@@ -220,9 +220,9 @@ function containerExec(container, args) {
 
 async function run(options) {
     const suffix = `${process.pid}-${Date.now()}`;
-    const container = `betterdesk-local-gate-${suffix}`;
-    const dataVolume = `betterdesk-local-gate-data-${suffix}`;
-    const consoleVolume = `betterdesk-local-gate-console-${suffix}`;
+    const container = `mindcore-desk-local-gate-${suffix}`;
+    const dataVolume = `mindcore-desk-local-gate-data-${suffix}`;
+    const consoleVolume = `mindcore-desk-local-gate-console-${suffix}`;
     let apiUrl = '';
     let panelUrl = '';
 
@@ -232,8 +232,8 @@ async function run(options) {
         'HOST=0.0.0.0',
         'API_HOST=0.0.0.0',
         'API_ENABLED=false',
-        'SERVER_BACKEND=betterdesk',
-        'BETTERDESK_API_URL=http://127.0.0.1:21121/api',
+        'SERVER_BACKEND=mindcore-desk',
+        'MINDCORE_DESK_API_URL=http://127.0.0.1:21121/api',
         'HBBS_API_URL=http://127.0.0.1:21121/api',
         'RUSTDESK_PATH=/opt/rustdesk',
         'DATA_DIR=/app/data',
@@ -247,7 +247,7 @@ async function run(options) {
         'DEFAULT_ADMIN_PASSWORD=' + PASSWORD,
         'DOCKER=true',
         'AGENT_BUILD_WORKER=off',
-        'BETTERDESK_GITHUB_TOKEN=',
+        'MINDCORE_DESK_GITHUB_TOKEN=',
         'PUID=10001',
         'PGID=10001',
         'ENROLLMENT_MODE=managed',
@@ -265,7 +265,7 @@ async function run(options) {
         docker([
             'run', '--detach',
             '--name', container,
-            '--label', 'com.betterdesk.local-gate=true',
+            '--label', 'com.mindcore-desk.local-gate=true',
             '--publish', '127.0.0.1::5000',
             '--publish', '127.0.0.1::21121',
             '--volume', `${dataVolume}:/opt/rustdesk`,

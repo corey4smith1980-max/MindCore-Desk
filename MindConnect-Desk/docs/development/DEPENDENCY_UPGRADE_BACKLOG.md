@@ -2,7 +2,7 @@
 
 Tracked after the July 2026 dependency audit. **Do not** land these majors in the same PR as runtime EOL or patch bumps — one major (or closely related stack) per PR, with full panel/server tests.
 
-Agents (`betterdesk-agent*`) are out of scope until support resumes.
+Agents (`mindcore-desk-agent*`) are out of scope until support resumes.
 
 ## Deferred majors — `web-nodejs`
 
@@ -32,8 +32,8 @@ Agents (`betterdesk-agent*`) are out of scope until support resumes.
 - Alpine server runtime **3.22**; Go build image **1.26**
 - Patch bumps: axios, nodemailer, ws, pg; Go direct deps including `modernc.org/sqlite`
 - SNMP bridge: `pysnmplib` → **`pysnmp` >=7.1**
-- Removed orphan `betterdesk-mgmt/package-lock.json`
+- Removed orphan `mindcore-desk-mgmt/package-lock.json`
 
 ## Related deferred security (not package majors)
 
-See `docs/security/LOGIN_API_SECURITY_AUDIT_2026-04-26.md`: RustDesk access-token hashing migration; CSP hardening (`unsafe-inline` / `unsafe-eval`).
+See `docs/security/LOGIN_API_SECURITY_AUDIT_2026-04-26.md`: MindCore-Desk access-token hashing migration; CSP hardening (`unsafe-inline` / `unsafe-eval`).

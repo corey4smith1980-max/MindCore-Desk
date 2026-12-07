@@ -57,7 +57,7 @@ import kotlinx.coroutines.CancellationException
 
 /**
  * mDNS protocol debug page. Shows the raw wire data parsed from the
- * `_plainapp._tcp.local` responses (service type, instance, hostname, port,
+ * `_mindcore-desk._tcp.local` responses (service type, instance, hostname, port,
  * TXT records, IPs) for every device currently known to
  * Rust mDNS, plus a live stream of the last 50 received and 50
  * sent mDNS packets. Click a packet row to expand its decoded records.

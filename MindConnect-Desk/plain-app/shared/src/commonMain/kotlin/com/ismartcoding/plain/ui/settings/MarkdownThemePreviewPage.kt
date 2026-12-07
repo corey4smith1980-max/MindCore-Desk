@@ -92,11 +92,11 @@ function fibonacci(n) {
 
 ## Links
 
-[Visit PlainApp](https://plainapp.app) for more information.
+[Visit MindCore-Desk](https://mindcore-desk.app) for more information.
 
 ## Images
 
-![PlainApp Logo](https://plainapp.app/plainapp.svg)
+![MindCore-Desk Logo](https://mindcore-desk.app/mindcore-desk.svg)
 
 ## Math
 

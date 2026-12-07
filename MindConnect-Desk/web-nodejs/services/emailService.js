@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Email Notification Service
+ * MindCore-Desk Console — Email Notification Service
  *
  * SMTP-based email delivery for alert notifications.
  * Configuration is stored in the database (admin-configurable).
@@ -55,7 +55,7 @@ async function loadSmtpConfig() {
             secure: process.env.SMTP_SECURE === 'true',
             user: process.env.SMTP_USER || '',
             pass: process.env.SMTP_PASS || '',
-            from: process.env.SMTP_FROM || 'betterdesk@localhost',
+            from: process.env.SMTP_FROM || 'mindcore-desk@localhost',
             alert_email: process.env.SMTP_ALERT_EMAIL || '',
             tlsVerify: appConfig.smtpTlsVerify,
         };
@@ -113,7 +113,7 @@ async function sendEmail({ to, subject, text, html }) {
     const config = _cachedConfig;
     try {
         await transporter.sendMail({
-            from: config.from || 'betterdesk@localhost',
+            from: config.from || 'mindcore-desk@localhost',
             to,
             subject,
             text,

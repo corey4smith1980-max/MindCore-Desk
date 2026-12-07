@@ -1,4 +1,4 @@
-# Verify that the running BetterDesk host matches a documented firewall profile.
+# Verify that the running MindCore-Desk host matches a documented firewall profile.
 #
 # Profiles are defined in docs/CONNECTION_PORTS.md. This checks observed listeners, not
 # intentions: a panel bound to 0.0.0.0 fails profile B even if the operator believes

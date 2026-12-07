@@ -68,7 +68,7 @@ fun ApiTokenTipsPage(
                             .padding(horizontal = 16.dp)
                             .fillMaxWidth(),
                         text = stringResource(Res.string.docs),
-                        onClick = { WebHelper.open("https://plainapp.app/api-docs") },
+                        onClick = { WebHelper.open("https://mindcore-desk.app/api-docs") },
                     )
                     BottomSpace(paddingValues)
                 }

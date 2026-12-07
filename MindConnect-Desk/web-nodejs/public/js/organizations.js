@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Organizations List Page JavaScript
+ * MindCore-Desk Console — Organizations List Page JavaScript
  *
  * Handles organization CRUD operations on the /organizations page.
  */
@@ -35,7 +35,7 @@
     //  Helpers
     // -----------------------------------------------------------------------
     async function api(method, path, body) {
-        const csrfToken = window.BetterDesk?.csrfToken || '';
+        const csrfToken = window.MindCore-Desk?.csrfToken || '';
         const opts = {
             method,
             headers: { 'Content-Type': 'application/json' },

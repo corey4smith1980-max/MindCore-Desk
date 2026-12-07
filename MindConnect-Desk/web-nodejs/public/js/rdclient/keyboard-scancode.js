@@ -1,7 +1,7 @@
 /**
  * DOM KeyboardEvent.code → platform scancode tables for KeyboardMode.Map.
  *
- * RustDesk Map mode stores the scancode in KeyEvent.chr (see upstream
+ * MindCore-Desk Map mode stores the scancode in KeyEvent.chr (see upstream
  * keyboard.rs / input_service.rs). Windows peers expect Set-1 scancodes;
  * extended keys use 0xE000 | low byte (e.g. Right Ctrl = 0xE01D).
  */

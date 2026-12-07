@@ -6,10 +6,10 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/unitronix/betterdesk-server/config"
-	bdcrypto "github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/config"
+	bdcrypto "github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/peer"
 )
 
 func TestTelemetryKeyPersistsAcrossServerInstances(t *testing.T) {
@@ -183,20 +183,20 @@ func TestFreshEnrollmentDoesNotResetActiveOrDeletedPeerState(t *testing.T) {
 	})
 }
 
-func TestClassifyBetterDeskDevice(t *testing.T) {
+func TestClassifyMindCore-DeskDevice(t *testing.T) {
 	tests := []struct {
 		name, sku, mode, want string
 	}{
 		{"legacy rustdesk", "", "", ""},
-		{"managed betterdesk", "betterdesk-desktop", "normal", "betterdesk"},
-		{"desktop incoming-only", "betterdesk-desktop", "incoming-only", "betterdesk"},
-		{"support sku", "betterdesk-support", "incoming-only", "betterdesk-support"},
-		{"support mode", "", "incoming-only", "betterdesk-support"},
+		{"managed mindcore-desk", "mindcore-desk-desktop", "normal", "mindcore-desk"},
+		{"desktop incoming-only", "mindcore-desk-desktop", "incoming-only", "mindcore-desk"},
+		{"support sku", "mindcore-desk-support", "incoming-only", "mindcore-desk-support"},
+		{"support mode", "", "incoming-only", "mindcore-desk-support"},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			if got := classifyBetterDeskDevice(test.sku, test.mode); got != test.want {
-				t.Fatalf("classifyBetterDeskDevice(%q, %q) = %q, want %q",
+			if got := classifyMindCore-DeskDevice(test.sku, test.mode); got != test.want {
+				t.Fatalf("classifyMindCore-DeskDevice(%q, %q) = %q, want %q",
 					test.sku, test.mode, got, test.want)
 			}
 		})

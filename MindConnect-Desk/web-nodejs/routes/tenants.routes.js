@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Multi-Tenancy API Routes
+ * MindCore-Desk Console — Multi-Tenancy API Routes
  *
  * Provides organization / tenant management for multi-client deployments.
  * Each tenant has its own set of devices, users, policies, and data

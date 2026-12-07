@@ -4,10 +4,10 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const SERVER_BINARY_NAME = 'betterdesk-server';
+const SERVER_BINARY_NAME = 'mindcore-desk-server';
 const ALLOWED_TARGET_DIRS = [
     '/opt/rustdesk',
-    '/opt/betterdesk',
+    '/opt/mindcore-desk',
     '/usr/local/bin',
 ];
 
@@ -16,11 +16,11 @@ function resolveDeployScriptPath(consoleRoot) {
 }
 
 function resolveServerSourceRoot(consoleRoot, projectRoot) {
-    const flat = path.join(consoleRoot, 'betterdesk-server');
+    const flat = path.join(consoleRoot, 'mindcore-desk-server');
     if (fs.existsSync(path.join(flat, 'go.mod'))) {
         return flat;
     }
-    return path.join(projectRoot, 'betterdesk-server');
+    return path.join(projectRoot, 'mindcore-desk-server');
 }
 
 function normalizeDeployPath(value) {
@@ -53,7 +53,7 @@ function buildAllowedDeployTargets(options = {}) {
         targets.add(path.join(path.resolve(keysPath), SERVER_BINARY_NAME));
     }
 
-    const fromEnv = process.env.BETTERDESK_SERVER_BINARY;
+    const fromEnv = process.env.MINDCORE_DESK_SERVER_BINARY;
     if (fromEnv) {
         const normalized = normalizeDeployPath(fromEnv);
         if (normalized) targets.add(normalized);
@@ -65,11 +65,11 @@ function buildAllowedDeployTargets(options = {}) {
     }
 
     if (options.projectRoot) {
-        targets.add(path.join(path.resolve(options.projectRoot), 'betterdesk-server', SERVER_BINARY_NAME));
+        targets.add(path.join(path.resolve(options.projectRoot), 'mindcore-desk-server', SERVER_BINARY_NAME));
     }
 
     if (options.consoleRoot) {
-        targets.add(path.join(path.resolve(options.consoleRoot), 'betterdesk-server', SERVER_BINARY_NAME));
+        targets.add(path.join(path.resolve(options.consoleRoot), 'mindcore-desk-server', SERVER_BINARY_NAME));
     }
 
     return targets;

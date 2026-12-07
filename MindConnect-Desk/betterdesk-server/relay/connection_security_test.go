@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	pb "github.com/unitronix/betterdesk-server/proto"
-	"github.com/unitronix/betterdesk-server/sessiongrant"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/sessiongrant"
 )
 
 // Connection security suite — local loopback only.

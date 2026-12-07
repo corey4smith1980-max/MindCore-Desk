@@ -1,8 +1,8 @@
 /**
- * BetterDesk Console — UI shell resolution (UX 3.5 default, UX 3.6 beta).
+ * MindCore-Desk Console — UI shell resolution (UX 3.5 default, UX 3.6 beta).
  *
  * The shell choice is a per-browser preference. It is resolved in exactly one
- * place so SSR markup, CSS/JS includes and `window.BetterDesk.uiShell` cannot
+ * place so SSR markup, CSS/JS includes and `window.MindCore-Desk.uiShell` cannot
  * disagree, and every unknown or malformed value falls back to `ux35`.
  *
  * UX 3.5 remains the safe default; UX 3.6 is opt-in beta.

@@ -1,4 +1,4 @@
-// Package relay implements the BetterDesk relay server (hbbr equivalent).
+// Package relay implements the MindCore-Desk relay server (hbbr equivalent).
 // It pairs two clients by UUID and creates a bidirectional byte stream between them.
 // The relay does NOT parse message.proto content — it's an opaque byte pipe.
 package relay
@@ -17,10 +17,10 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	pb "github.com/unitronix/betterdesk-server/proto"
-	"github.com/unitronix/betterdesk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
 )
 
 // Server is the relay server instance.
@@ -130,7 +130,7 @@ var (
 )
 
 // relayTransport identifies how a peer reached the relay (framing differs).
-// TCP uses RustDesk BytesCodec; WebSocket uses one raw protobuf per binary frame.
+// TCP uses MindCore-Desk BytesCodec; WebSocket uses one raw protobuf per binary frame.
 // Mixed pairs are bridged with message-aware translation (#397); naive io.Copy
 // between them corrupts the E2E handshake (#290).
 type relayTransport string
@@ -340,7 +340,7 @@ func (s *Server) ServeConn(conn net.Conn) {
 
 // handleConn handles a single relay connection.
 // Relay is a "dumb pipe" — no NaCl secure TCP on relay port.
-// E2E encryption is between RustDesk clients at the application layer.
+// E2E encryption is between MindCore-Desk clients at the application layer.
 func (s *Server) handleConn(conn net.Conn) {
 	// Per-IP connection limit
 	if s.connLimiter != nil {
@@ -487,7 +487,7 @@ func (s *Server) startRelay(conn1, conn2 net.Conn, uuid string) {
 	}
 
 	// NOTE: Do NOT send RelayResponse confirmation to clients here.
-	// The RustDesk client's create_relay() does not read any response from
+	// The MindCore-Desk client's create_relay() does not read any response from
 	// the relay server after sending RequestRelay. The client's
 	// secure_connection() immediately reads the first message expecting
 	// Message::SignedId (message.proto) from the target peer. Injecting a

@@ -1,48 +1,48 @@
 /**
- * BetterDesk Console - Server Backend Abstraction Layer
+ * MindCore-Desk Console - Server Backend Abstraction Layer
  *
  * Provides a unified interface for device/peer operations.
- * Always uses BetterDesk Go server (betterdesk mode).
+ * Always uses MindCore-Desk Go server (mindcore-desk mode).
  *
  * Legacy 'rustdesk' (hbbs/hbbr) backend has been removed.
- * All operations delegate to betterdeskApi.js (Go server REST API).
+ * All operations delegate to mindcore-deskApi.js (Go server REST API).
  *
- * The active backend is always 'betterdesk'.
+ * The active backend is always 'mindcore-desk'.
  */
 
 const config = require('../config/config');
 const db = require('./database');
-const betterdeskApi = require('./betterdeskApi');
+const mindcore-deskApi = require('./mindcore-deskApi');
 
 /**
- * Return the active backend name: always 'betterdesk'
+ * Return the active backend name: always 'mindcore-desk'
  */
 async function getActiveBackend() {
-    return 'betterdesk';
+    return 'mindcore-desk';
 }
 
 /**
- * Change the active backend. Only 'betterdesk' is supported.
- * @param {'betterdesk'} name
+ * Change the active backend. Only 'mindcore-desk' is supported.
+ * @param {'mindcore-desk'} name
  */
 async function setActiveBackend(name) {
-    if (name !== 'betterdesk') {
-        throw new Error(`Invalid backend: ${name}. Only 'betterdesk' is supported.`);
+    if (name !== 'mindcore-desk') {
+        throw new Error(`Invalid backend: ${name}. Only 'mindcore-desk' is supported.`);
     }
     await db.setSetting('server_backend', name);
 }
 
 /**
- * Returns true — always BetterDesk (Go server).
+ * Returns true — always MindCore-Desk (Go server).
  */
-async function isBetterDesk() {
+async function isMindCore-Desk() {
     return true;
 }
 
 // ========================== Health / Stats ===================================
 
 async function getHealth() {
-    return betterdeskApi.getHealth();
+    return mindcore-deskApi.getHealth();
 }
 
 async function getStats() {
@@ -60,7 +60,7 @@ async function getStats() {
         return { total, online, offline: total - online, banned, withNotes };
     }
     // Empty list can also mean the Go API was unreachable; fall back.
-    const result = await betterdeskApi.getServerStats();
+    const result = await mindcore-deskApi.getServerStats();
     if (result.success && result.data) {
         const d = result.data;
         const total2 = d.peers_total ?? d.total_peers ?? d.total ?? 0;
@@ -77,18 +77,18 @@ async function getStats() {
 }
 
 async function getServerInfo() {
-    return betterdeskApi.getServerInfo();
+    return mindcore-deskApi.getServerInfo();
 }
 
 // ========================== Devices / Peers ==================================
 
 async function getAllDevices(filters = {}) {
-    if (await isBetterDesk()) {
-        let peers = await betterdeskApi.getAllPeers({
+    if (await isMindCore-Desk()) {
+        let peers = await mindcore-deskApi.getAllPeers({
             includeDeleted: !!filters.includeDeleted
         });
-        const remoteTargets = typeof betterdeskApi.getAllRemoteTargets === 'function'
-            ? await betterdeskApi.getAllRemoteTargets({
+        const remoteTargets = typeof mindcore-deskApi.getAllRemoteTargets === 'function'
+            ? await mindcore-deskApi.getAllRemoteTargets({
                 includeDisabled: !!filters.includeDeleted
             })
             : [];
@@ -108,7 +108,7 @@ async function getAllDevices(filters = {}) {
             console.error('Failed to overlay folder assignments:', err.message);
         }
 
-        // Overlay sysinfo from auth.db (Node.js receives richer data from RustDesk Client API)
+        // Overlay sysinfo from auth.db (Node.js receives richer data from MindCore-Desk Client API)
         try {
             const allSysinfo = await db.getAllPeerSysinfo();
             const sysinfoMap = {};
@@ -162,11 +162,11 @@ async function getAllDevices(filters = {}) {
 
 async function getDeviceById(id, options = {}) {
     if (String(id || '').startsWith('rt_')) {
-        return betterdeskApi.getRemoteTarget(id);
+        return mindcore-deskApi.getRemoteTarget(id);
     }
     const peer = options.includeDeleted
-        ? await betterdeskApi.getPeerIncludingDeleted(id)
-        : await betterdeskApi.getPeer(id);
+        ? await mindcore-deskApi.getPeerIncludingDeleted(id)
+        : await mindcore-deskApi.getPeer(id);
     // Overlay folder_id from auth.db
     if (peer) {
         try {
@@ -181,17 +181,17 @@ async function getDeviceById(id, options = {}) {
 }
 
 async function deleteDevice(id, options = {}) {
-    return betterdeskApi.deletePeer(id, options);
+    return mindcore-deskApi.deletePeer(id, options);
 }
 
 async function setBanStatus(id, banned, reason = '') {
     return banned
-        ? betterdeskApi.banPeer(id, reason)
-        : betterdeskApi.unbanPeer(id);
+        ? mindcore-deskApi.banPeer(id, reason)
+        : mindcore-deskApi.unbanPeer(id);
 }
 
 async function restoreDevice(id) {
-    return betterdeskApi.restorePeer(id);
+    return mindcore-deskApi.restorePeer(id);
 }
 
 async function updateDevice(id, data) {
@@ -202,7 +202,7 @@ async function updateDevice(id, data) {
     if (data.display_name !== undefined) fields.display_name = String(data.display_name);
 
     if (Object.keys(fields).length > 0) {
-        const result = await betterdeskApi.updatePeer(id, fields);
+        const result = await mindcore-deskApi.updatePeer(id, fields);
         if (!result || !result.success) {
             return { changes: 0, error: result?.error || 'Failed to update peer' };
         }
@@ -217,51 +217,51 @@ async function updateDevice(id, data) {
 }
 
 async function changePeerId(oldId, newId) {
-    return betterdeskApi.changePeerId(oldId, newId);
+    return mindcore-deskApi.changePeerId(oldId, newId);
 }
 
 // ========================== Online Status Sync ===============================
 
 async function syncOnlineStatus() {
-    // BetterDesk Go server owns the peer map — no sync needed.
-    return betterdeskApi.syncOnlineStatus();
+    // MindCore-Desk Go server owns the peer map — no sync needed.
+    return mindcore-deskApi.syncOnlineStatus();
 }
 
-// ========================== BetterDesk Features ==============================
+// ========================== MindCore-Desk Features ==============================
 
 async function getStatusSummary() {
-    return betterdeskApi.getStatusSummary();
+    return mindcore-deskApi.getStatusSummary();
 }
 
 async function getBlocklist() {
-    return betterdeskApi.getBlocklist();
+    return mindcore-deskApi.getBlocklist();
 }
 
 async function addBlocklistEntry(entry) {
-    return betterdeskApi.addBlocklistEntry(entry);
+    return mindcore-deskApi.addBlocklistEntry(entry);
 }
 
 async function removeBlocklistEntry(entry) {
-    return betterdeskApi.removeBlocklistEntry(entry);
+    return mindcore-deskApi.removeBlocklistEntry(entry);
 }
 
 async function setPeerTags(id, tags) {
-    return betterdeskApi.setPeerTags(id, tags);
+    return mindcore-deskApi.setPeerTags(id, tags);
 }
 
 async function getPeersByTag(tag) {
-    return betterdeskApi.getPeersByTag(tag);
+    return mindcore-deskApi.getPeersByTag(tag);
 }
 
 async function getAuditEvents(limit) {
-    return betterdeskApi.getAuditEvents(limit);
+    return mindcore-deskApi.getAuditEvents(limit);
 }
 
 module.exports = {
     // Backend management
     getActiveBackend,
     setActiveBackend,
-    isBetterDesk,
+    isMindCore-Desk,
     // Health / Stats
     getHealth,
     getStats,
@@ -276,7 +276,7 @@ module.exports = {
     changePeerId,
     // Status sync
     syncOnlineStatus,
-    // BetterDesk-only
+    // MindCore-Desk-only
     getStatusSummary,
     getBlocklist,
     addBlocklistEntry,

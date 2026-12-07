@@ -1,14 +1,14 @@
-# 🎯 RustDesk Client Generator - Quick Start
+# 🎯 MindCore-Desk Client Generator - Quick Start
 
 > **Current implementation:** this quick start is retained for historical
-> reference. The active generator builds incoming-only BetterDesk Support
-> bundles from BetterDesk-Client. Follow
+> reference. The active generator builds incoming-only MindCore-Desk Support
+> bundles from MindCore-Desk-Client. Follow
 > [Client-Generator.md](../wiki/Client-Generator.md) for the supported
 > platform matrix and the host-only/local-provider limitations.
 
 ## 📌 What is the Client Generator?
 
-The Client Generator is a feature that enables **automatic creation of ready-to-use RustDesk clients** for various platforms (Windows, Linux, Android, macOS). 
+The Client Generator is a feature that enables **automatic creation of ready-to-use MindCore-Desk clients** for various platforms (Windows, Linux, Android, macOS). 
 
 Each generated client contains:
 - ✅ **Built-in server settings** (ID Server, Relay Server, Key)
@@ -39,7 +39,7 @@ Enter configuration data:
 
 | Field | Example | Description |
 |-------|---------|-------------|
-| **ID Server** | `rustdesk.example.com` | Your RustDesk server address |
+| **ID Server** | `rustdesk.example.com` | Your MindCore-Desk server address |
 | **Relay Server** | `rustdesk.example.com` | Relay server (usually the same) |
 | **API Key** | `Ab12Cd...` | Public key from hbbs |
 | **Application Name** | `MyCompany Remote` | Client name (visible in title bar) |
@@ -75,7 +75,7 @@ cat /var/lib/rustdesk-server/id_ed25519.pub
 **Result:** Customer downloads, runs - and is immediately connected to your server
 
 ### Scenario 2: Internal Company Network
-**Goal:** Deploy RustDesk in a LAN without internet access
+**Goal:** Deploy MindCore-Desk in a LAN without internet access
 
 ```
 1. Select: Windows x64 + Linux AppImage

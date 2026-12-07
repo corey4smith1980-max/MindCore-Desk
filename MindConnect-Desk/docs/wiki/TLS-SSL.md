@@ -1,6 +1,6 @@
 # TLS / SSL Certificates
 
-BetterDesk supports TLS encryption for all communication channels.
+MindCore-Desk supports TLS encryption for all communication channels.
 
 ---
 
@@ -26,12 +26,12 @@ Best for testing or internal LAN deployments:
 
 ```bash
 # Using the installer
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option C → Self-signed
 
 # Manual generation
 openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem \
-  -days 3650 -nodes -subj "/CN=betterdesk"
+  -days 3650 -nodes -subj "/CN=mindcore-desk"
 ```
 
 **Self-signed behavior:**
@@ -46,11 +46,11 @@ Free, auto-renewing certificates from Let's Encrypt:
 
 ```bash
 # Using the installer
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option C → Let's Encrypt
 
 # Manual (certbot)
-sudo certbot certonly --standalone -d betterdesk.example.com
+sudo certbot certonly --standalone -d mindcore-desk.example.com
 ```
 
 **Let's Encrypt behavior:**
@@ -64,7 +64,7 @@ Use your own CA-signed certificates:
 
 ```bash
 # Using the installer
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option C → Custom certificate
 # Provide paths to cert.pem and key.pem
 ```
@@ -76,7 +76,7 @@ sudo ./betterdesk.sh
 ### CLI Flags
 
 ```bash
-betterdesk-server \
+mindcore-desk-server \
   -tls-cert /path/to/cert.pem \
   -tls-key /path/to/key.pem \
   -tls-signal \
@@ -98,10 +98,10 @@ TLS_API=Y         # Only for proper (non-self-signed) certs
 The installer automatically adds TLS flags to the systemd service:
 
 ```ini
-ExecStart=/opt/betterdesk/betterdesk-server \
+ExecStart=/opt/mindcore-desk/mindcore-desk-server \
   -port 21116 -relay-port 21117 \
-  -tls-cert /opt/betterdesk/cert.pem \
-  -tls-key /opt/betterdesk/key.pem \
+  -tls-cert /opt/mindcore-desk/cert.pem \
+  -tls-key /opt/mindcore-desk/key.pem \
   -tls-signal -tls-relay
 ```
 
@@ -109,7 +109,7 @@ ExecStart=/opt/betterdesk/betterdesk-server \
 
 ## Dual-Mode Listener
 
-BetterDesk uses a dual-mode listener that auto-detects TLS vs plain connections on the same port:
+MindCore-Desk uses a dual-mode listener that auto-detects TLS vs plain connections on the same port:
 
 1. Server reads the first byte of each connection
 2. If first byte is `0x16` (TLS ClientHello) → TLS handshake
@@ -125,7 +125,7 @@ This enables gradual TLS migration — old clients without TLS continue to work 
 ### Interactive SSL Configuration
 
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option C — SSL Configuration
 ```
 
@@ -147,27 +147,27 @@ The installer offers:
 ### Windows
 
 ```powershell
-.\betterdesk.ps1
+.\mindcore-desk.ps1
 # Choose option C — SSL Configuration
 ```
 
-Same certificate options available. Certificates are stored in `C:\BetterDesk\`.
+Same certificate options available. Certificates are stored in `C:\MindCore-Desk\`.
 
 ---
 
 ## Node.js Console + TLS
 
-The Node.js web console (port 5000) does **not** directly use TLS from BetterDesk. For HTTPS on the web console, use a reverse proxy:
+The Node.js web console (port 5000) does **not** directly use TLS from MindCore-Desk. For HTTPS on the web console, use a reverse proxy:
 
 ### Nginx Example
 
 ```nginx
 server {
     listen 443 ssl;
-    server_name betterdesk.example.com;
+    server_name mindcore-desk.example.com;
 
-    ssl_certificate /etc/letsencrypt/live/betterdesk.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/betterdesk.example.com/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/mindcore-desk.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/mindcore-desk.example.com/privkey.pem;
 
     location / {
         proxy_pass http://127.0.0.1:5000;
@@ -195,14 +195,14 @@ Set `TRUST_PROXY=true` in `.env` when using a reverse proxy.
 ### Client shows "Failed to secure TCP"
 
 1. Verify the public key in client config matches `id_ed25519.pub`
-2. If using TLS, ensure the client supports TLS (RustDesk 1.2.0+)
+2. If using TLS, ensure the client supports TLS (MindCore-Desk 1.2.0+)
 3. Check certificate validity: `openssl x509 -in cert.pem -text -noout`
 
 ### API returns "client sent an HTTP request to an HTTPS server"
 
 The API is running HTTPS but the Node.js console is connecting via HTTP. Fix:
 - Remove `--tls-api` flag (recommended for self-signed certs)
-- Or update `.env`: `BETTERDESK_API_URL=https://localhost:21114/api`
+- Or update `.env`: `MINDCORE_DESK_API_URL=https://localhost:21114/api`
 
 ### WebSocket connection fails
 
@@ -214,7 +214,7 @@ The API is running HTTPS but the Node.js console is connecting via HTTP. Fix:
 
 For Let's Encrypt, certbot handles renewal automatically. After renewal:
 ```bash
-sudo systemctl restart betterdesk-server
+sudo systemctl restart mindcore-desk-server
 ```
 
 ---

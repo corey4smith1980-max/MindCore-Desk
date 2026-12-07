@@ -5,12 +5,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
+	"github.com/unitronix/mindcore-desk-server/config"
 )
 
 // AuthorizationRegistry permits exactly one relay pair for a UUID that signal
-// has authorized. Relay traffic cannot carry an additional BetterDesk-specific
-// credential without changing RustDesk's wire framing, so the signal server
+// has authorized. Relay traffic cannot carry an additional MindCore-Desk-specific
+// credential without changing MindCore-Desk's wire framing, so the signal server
 // records the already-negotiated UUID here before either peer reaches relay.
 type AuthorizationRegistry struct {
 	mu      sync.Mutex
@@ -28,7 +28,7 @@ type relayAuthorization struct {
 }
 
 // NewAuthorizationRegistry creates an in-memory authorization store. Tickets
-// are deliberately process-local: signal and relay run together in BetterDesk's
+// are deliberately process-local: signal and relay run together in MindCore-Desk's
 // all-in-one server mode, and no ticket is persisted across restarts.
 func NewAuthorizationRegistry() *AuthorizationRegistry {
 	return &AuthorizationRegistry{
@@ -41,7 +41,7 @@ func NewAuthorizationRegistry() *AuthorizationRegistry {
 
 // defaultAuthorizationRegistry is shared by the signal and relay packages in
 // the all-in-one process. Keeping it package-owned avoids adding a token field
-// to RustDesk's RequestRelay framing.
+// to MindCore-Desk's RequestRelay framing.
 var defaultAuthorizationRegistry = NewAuthorizationRegistry()
 
 // AuthorizeRelayPair records an authorized initiator/target pair for uuid.

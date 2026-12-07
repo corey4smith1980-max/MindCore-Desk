@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Routes Index
+ * MindCore-Desk Console - Routes Index
  * Mounts all route modules
  */
 

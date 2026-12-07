@@ -3,7 +3,7 @@
 const express = require('express');
 const router = express.Router();
 const { requireAuth, requirePermission } = require('../middleware/auth');
-const { apiClient } = require('../services/betterdeskApi');
+const { apiClient } = require('../services/mindcore-deskApi');
 const { proxyToGo, safeSegment } = require('../lib/goApiProxy');
 
 // ---------------------------------------------------------------------------
@@ -66,7 +66,7 @@ router.get('/api/panel/cross-platform/distribution', requireAuth, requirePermiss
 // Capability report for a specific device
 // ---------------------------------------------------------------------------
 router.get('/api/panel/cross-platform/capabilities/:deviceId', requireAuth, requirePermission('device.view'), (req, res) => {
-    // deviceId is a RustDesk peer ID (numeric string) — safeSegment accepts [a-zA-Z0-9_-]
+    // deviceId is a MindCore-Desk peer ID (numeric string) — safeSegment accepts [a-zA-Z0-9_-]
     proxyToGo(apiClient, req, res, 'GET', () => `/peers/${safeSegment(req.params.deviceId, 'deviceId')}`);
 });
 

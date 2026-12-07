@@ -1,6 +1,6 @@
 # Organizations and RBAC
 
-BetterDesk supports **multi-tenant organizations** with org-scoped devices and users, combined with a **6–7 role server hierarchy** and **28 granular permissions**.
+MindCore-Desk supports **multi-tenant organizations** with org-scoped devices and users, combined with a **6–7 role server hierarchy** and **28 granular permissions**.
 
 ---
 
@@ -99,4 +99,4 @@ Global admins manage all orgs; org admins manage within their org only.
 
 - [[User Management|User-Management]] — TOTP, Pro users, sessions
 - [[API Reference|API-Reference]] — org-scoped API
-- [RBAC Phase 52 doc](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/features/RBAC_PHASE52.md)
+- [RBAC Phase 52 doc](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/features/RBAC_PHASE52.md)

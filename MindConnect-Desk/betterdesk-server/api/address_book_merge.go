@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 const orgSharedAddressBookEnabledKey = "shared_address_book_enabled"
@@ -300,7 +300,7 @@ func (s *Server) applyDeviceScopeToAddressBook(r *http.Request, username, role, 
 	if user == nil {
 		return data
 	}
-	peerByID, _ := s.loadRustDeskPeerByID(username, role)
+	peerByID, _ := s.loadMindCore-DeskPeerByID(username, role)
 	visible := s.rustDeskVisiblePeerSet(user, role, peerByID)
 	return filterAddressBookPeersByVisibleSet(data, visible, peerByID)
 }

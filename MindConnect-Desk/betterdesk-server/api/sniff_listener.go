@@ -10,7 +10,7 @@ import (
 
 // protocolSniffListener lets the API port also serve relay traffic.
 //
-// Background: some RustDesk builds resolve a *portless* `relay-server` value
+// Background: some MindCore-Desk builds resolve a *portless* `relay-server` value
 // with the API port instead of RELAY_PORT, so they dial `host:21114` using relay
 // framing. That listener speaks HTTP, so the connection dies and the session
 // fails with a relay pair timeout. Telling every operator to rebuild their
@@ -19,7 +19,7 @@ import (
 // The two protocols are unambiguous at byte level, so the first byte decides:
 //
 //   - HTTP request methods start with an ASCII letter (GET/POST/HEAD/…).
-//   - RustDesk's BytesCodec header starts with a length byte. Control frames on
+//   - MindCore-Desk's BytesCodec header starts with a length byte. Control frames on
 //     this port are far below 64 KiB, so byte 0 is never an ASCII letter.
 //
 // Anything that looks like HTTP reaches the HTTP server untouched; anything else
@@ -89,7 +89,7 @@ func (l *protocolSniffListener) Accept() (net.Conn, error) {
 // TLS ClientHello.
 //
 //   - RFC 9110 methods are all ASCII letters, so a letter cannot collide with the
-//     length-prefixed relay framing used by RustDesk's BytesCodec.
+//     length-prefixed relay framing used by MindCore-Desk's BytesCodec.
 //   - A TLS ClientHello starts with a handshake record (0x16). Clients that send
 //     a portless relay-server value dial plaintext HTTP, but the same listener
 //     may still accept TLS, so a handshake must reach the TLS server untouched.

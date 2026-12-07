@@ -16,21 +16,21 @@ func TestRedactedDBPathHidesPassword(t *testing.T) {
 	}{
 		{
 			name:       "postgres dsn with password",
-			dsn:        "postgres://bdesk:S3cr3tP@ss@postgres:5432/betterdesk?sslmode=disable",
+			dsn:        "postgres://bdesk:S3cr3tP@ss@postgres:5432/mindcore-desk?sslmode=disable",
 			wantSecret: "S3cr3tP@ss",
-			mustKeep:   []string{"postgres://", "bdesk", "postgres:", "5432", "betterdesk", "sslmode=disable"},
+			mustKeep:   []string{"postgres://", "bdesk", "postgres:", "5432", "mindcore-desk", "sslmode=disable"},
 		},
 		{
 			name:       "postgres dsn without password",
-			dsn:        "postgres://bdesk@db:5432/betterdesk",
+			dsn:        "postgres://bdesk@db:5432/mindcore-desk",
 			wantSecret: "",
 			mustKeep:   []string{"bdesk", "db", "5432"},
 		},
 		{
 			name:       "password in query string",
-			dsn:        "postgres://bdesk@db:5432/betterdesk?password=Hunter2",
+			dsn:        "postgres://bdesk@db:5432/mindcore-desk?password=Hunter2",
 			wantSecret: "Hunter2",
-			mustKeep:   []string{"bdesk", "betterdesk"},
+			mustKeep:   []string{"bdesk", "mindcore-desk"},
 		},
 	}
 
@@ -52,7 +52,7 @@ func TestRedactedDBPathHidesPassword(t *testing.T) {
 func TestRedactedDBPathLeavesSQLitePathsAlone(t *testing.T) {
 	for _, path := range []string{
 		"db_v2.sqlite3",
-		"/var/lib/betterdesk/db_v2.sqlite3",
+		"/var/lib/mindcore-desk/db_v2.sqlite3",
 		"data/auth.db",
 	} {
 		if got := RedactedDBPath(path); got != path {

@@ -13,10 +13,10 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 )
 
 // Package-level keepalive timings use atomic nanoseconds so tests can override
@@ -24,7 +24,7 @@ import (
 var wsSignalKeepAliveIntervalNs = int64(time.Duration(config.HeartbeatSuggestion) * time.Second / 2)
 
 // Delayed empty keepalive for long-lived register sessions that idle after HTTP
-// 101 before RegisterPk (RustDesk desktop ~1s — issue #229). Must stay below
+// 101 before RegisterPk (MindCore-Desk desktop ~1s — issue #229). Must stay below
 // typical proxy idle cuts but above ephemeral RequestRelay RTT (issue #276).
 var wsSignalIdleKeepAliveDelayNs = int64(800 * time.Millisecond)
 
@@ -47,7 +47,7 @@ func setWSSignalIdleKeepAliveDelay(d time.Duration) (old time.Duration) {
 }
 
 // serveWS starts the WebSocket signal listener (e.g., port 21118).
-// RustDesk web clients connect here for the same signal protocol,
+// MindCore-Desk web clients connect here for the same signal protocol,
 // using raw protobuf in binary WS frames (no 2-byte TCP header).
 // Phase 3: Supports WSS when TLS is enabled for signal server.
 func (s *Server) serveWS() {

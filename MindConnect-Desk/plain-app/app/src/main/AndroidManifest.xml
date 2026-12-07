@@ -203,7 +203,7 @@
         </service>
 
         <service
-            android:name="com.ismartcoding.plain.agent.BetterDeskAgentService"
+            android:name="com.ismartcoding.plain.agent.MindCore-DeskAgentService"
             android:exported="false"
             android:foregroundServiceType="dataSync|mediaProjection"
             android:stopWithTask="false" />
@@ -279,7 +279,7 @@
             android:exported="false" />
 
         <receiver
-            android:name=".BetterDeskBootReceiver"
+            android:name=".MindCore-DeskBootReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

@@ -20,7 +20,7 @@ import com.ismartcoding.plain.mediaProjectionManager
 import com.ismartcoding.plain.services.screenmirror.ScreenMirrorOrientationState
 import com.ismartcoding.plain.services.screenmirror.ScreenMirrorPipeline
 import com.ismartcoding.plain.Prefs
-import com.ismartcoding.plain.agent.BetterDeskCdapAgent
+import com.ismartcoding.plain.agent.MindCore-DeskCdapAgent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -145,8 +145,8 @@ class ScreenMirrorService : LifecycleService() {
             return START_NOT_STICKY
         }
         pipeline = p
-        if (!BetterDeskCdapAgent.uiState.value.projectionActive) {
-            BetterDeskCdapAgent.attachMediaProjection(mMediaProjection, fromAgentService = false)
+        if (!MindCore-DeskCdapAgent.uiState.value.projectionActive) {
+            MindCore-DeskCdapAgent.attachMediaProjection(mMediaProjection, fromAgentService = false)
         }
         coIO { RustHostReports.screenMirrorState("""{"running":true}""") }
 
@@ -155,7 +155,7 @@ class ScreenMirrorService : LifecycleService() {
 
     override fun onDestroy() {
         super.onDestroy()
-        BetterDeskCdapAgent.attachMediaProjection(null, fromAgentService = false)
+        MindCore-DeskCdapAgent.attachMediaProjection(null, fromAgentService = false)
         running = false
         pipeline?.stop()
         pipeline = null

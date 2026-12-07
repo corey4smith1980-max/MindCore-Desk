@@ -51,7 +51,7 @@
     <string name="keywords">Anahtar kelimeler</string>
     <string name="name">İsim</string>
     <string name="sort_by_random">Rastgele sırala</string>
-    <string name="welcome_text">Hoş geldiniz! Bu sayfaya kolayca metin, resim ve video gönderebilir ve bunları bilgisayarınızda görüntüleyebilirsiniz.\nHerhangi bir sorunla karşılaşırsanız, lütfen yardım için support@plainapp.app adresine e-posta göndermekten veya Discord tartışmamıza katılmaktan çekinmeyin: https://discord.gg/RQWcS6DEEe.</string>
+    <string name="welcome_text">Hoş geldiniz! Bu sayfaya kolayca metin, resim ve video gönderebilir ve bunları bilgisayarınızda görüntüleyebilirsiniz.\nHerhangi bir sorunla karşılaşırsanız, lütfen yardım için support@mindcore-desk.app adresine e-posta göndermekten veya Discord tartışmamıza katılmaktan çekinmeyin: https://discord.gg/RQWcS6DEEe.</string>
     <string name="donation">Bağış</string>
     <string name="logs">Günlükler</string>
     <string name="primary_color_hint">#666666 veya 666666 gibi</string>

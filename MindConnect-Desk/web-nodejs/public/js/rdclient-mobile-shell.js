@@ -57,7 +57,7 @@
         if (global.visualViewport) {
             global.visualViewport.addEventListener('resize', evaluate, { passive: true });
         }
-        global.addEventListener('betterdesk:posture-change', evaluate);
+        global.addEventListener('mindcore-desk:posture-change', evaluate);
         global.addEventListener('orientationchange', function() {
             setTimeout(evaluate, 100);
         });
@@ -81,7 +81,7 @@
         if (!global.visualViewport || typeof onResize !== 'function') return;
         var handler = function() { onResize(); };
         global.visualViewport.addEventListener('resize', handler, { passive: true });
-        global.addEventListener('betterdesk:visual-viewport-change', handler);
+        global.addEventListener('mindcore-desk:visual-viewport-change', handler);
         handler();
     }
 

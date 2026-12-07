@@ -15,15 +15,15 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
-	"github.com/unitronix/betterdesk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/relay"
 )
 
 // refuseRelayProtocolMismatch is returned when one peer uses WebSocket Mode
@@ -66,7 +66,7 @@ func relayTransportMismatch(initiator, target peer.ConnType) bool {
 }
 
 // encodePeerSocketAddr returns the address to place in PunchHoleResponse.
-// WebSocket-only peers do not have a UDPAddr, but RustDesk requires a
+// WebSocket-only peers do not have a UDPAddr, but MindCore-Desk requires a
 // non-empty socket_addr before it will process the relay fields. Their
 // observed WS address is therefore used as a relay-compatibility address;
 // it is not expected to be reachable over UDP when relay is forced.
@@ -122,7 +122,7 @@ func encodeRelayResponsePeerSocketAddr(entry *peer.Entry) []byte {
 	return crypto.EncodeAddr(&net.UDPAddr{IP: ip})
 }
 
-// relayAdvertisedAddr returns the endpoint that a target RustDesk client will
+// relayAdvertisedAddr returns the endpoint that a target MindCore-Desk client will
 // see in RequestRelay.socket_addr. Native UDP/TCP clients have a real endpoint
 // and keep the existing address unchanged. WebSocket clients do not expose a
 // usable UDP source port through the WSS proxy, so advertise the trusted live
@@ -143,7 +143,7 @@ func relayAdvertisedAddr(s *Server, correlationAddr *net.UDPAddr, initiatorID st
 }
 
 // ensurePunchHoleSocketAddr rejects a success-shaped PunchHoleResponse that
-// still has an empty socket_addr (#405). Stock RustDesk only reads Failure when
+// still has an empty socket_addr (#405). Stock MindCore-Desk only reads Failure when
 // socket_addr is empty, and an unset Failure defaults to ID_NOT_EXIST — so a
 // peer that is online but lacks an encodable address would otherwise look like
 // a missing ID. OFFLINE is the honest signal for "cannot reach this peer".
@@ -159,7 +159,7 @@ func ensurePunchHoleSocketAddr(phr *pb.PunchHoleResponse, targetID, relayServer 
 }
 
 // isInboundOnlyDeviceType identifies agents that may be contacted by an
-// operator/client but must never start RustDesk P2P or relay sessions
+// operator/client but must never start MindCore-Desk P2P or relay sessions
 // themselves. Normalize common spelling variants because metadata has existed
 // in both underscore and hyphen forms.
 func isInboundOnlyDeviceType(deviceType string) bool {
@@ -213,7 +213,7 @@ func (s *Server) targetAcceptsInboundSession(targetID string) bool {
 		log.Printf("[signal] Target %s state lookup failed: %v", targetID, err)
 		return false
 	}
-	// A target that was never stored by the BetterDesk inventory can still use
+	// A target that was never stored by the MindCore-Desk inventory can still use
 	// compatibility signaling in open mode; a known soft-deleted ID cannot.
 	return state != db.PeerIDSoftDeleted
 }
@@ -285,7 +285,7 @@ func (s *Server) peerPublicKey(peerID string, entry *peer.Entry) []byte {
 	return pk
 }
 
-// requiresRelayOnlyCompatibility keeps the temporary RustDesk-compatible
+// requiresRelayOnlyCompatibility keeps the temporary MindCore-Desk-compatible
 // support-agent path on relay transport. Direct transport has no equivalent
 // server-bound session grant yet, so allowing P2P would create an
 // authorization bypass around the passive-session policy.
@@ -448,7 +448,7 @@ func (s *Server) handleMessage(msg *pb.RendezvousMessage, raddr net.Addr) *pb.Re
 	}
 }
 
-// peerIDRegexp validates RustDesk peer ID format: 6-16 alphanumeric chars, hyphens, underscores.
+// peerIDRegexp validates MindCore-Desk peer ID format: 6-16 alphanumeric chars, hyphens, underscores.
 var peerIDRegexp = regexp.MustCompile(`^[A-Za-z0-9_-]{6,16}$`)
 
 // isValidPeerID checks if a peer ID conforms to the expected format.
@@ -705,7 +705,7 @@ func (s *Server) processRegisterPk(msg *pb.RegisterPk, addrStr string) *pb.Rende
 		return registerPkResponse(pb.RegisterPkResponse_OK)
 	}
 
-	// RegisterPk can be the first persistence point for stock RustDesk clients.
+	// RegisterPk can be the first persistence point for stock MindCore-Desk clients.
 	// Enforce enrollment before creating a new peer row, otherwise managed/locked
 	// mode can be bypassed by sending PK registration without a prior heartbeat.
 	softDeleted, _ := s.db.IsPeerSoftDeleted(id)
@@ -777,7 +777,7 @@ func (s *Server) processRegisterPk(msg *pb.RegisterPk, addrStr string) *pb.Rende
 		}
 	}
 
-	// Existing identity is immutable through RegisterPk. RustDesk public keys
+	// Existing identity is immutable through RegisterPk. MindCore-Desk public keys
 	// are long-lived; rotation must use an authenticated management workflow.
 	if len(entry.UUID) > 0 && len(msg.Uuid) > 0 && !peerUUIDEqual(entry.UUID, msg.Uuid) {
 		log.Printf("[signal] UUID mismatch for %s: registered=%x, received=%x",
@@ -819,7 +819,7 @@ func (s *Server) processRegisterPk(msg *pb.RegisterPk, addrStr string) *pb.Rende
 	if err := s.db.UpsertPeer(dbPeer); err != nil {
 		log.Printf("[signal] Failed to upsert peer %s: %v", id, err)
 	} else {
-		// Bind peers.user when an active RustDesk client login exists for this device.
+		// Bind peers.user when an active MindCore-Desk client login exists for this device.
 		db.ApplyActiveSessionOwner(s.db, id, dbPeer.UUID)
 	}
 
@@ -842,7 +842,7 @@ func (s *Server) processRegisterPk(msg *pb.RegisterPk, addrStr string) *pb.Rende
 // matching UUID moved (and deleted) the victim row, which under open
 // enrollment let a second registration claim the freed id.
 //
-// Stock RustDesk change-ID sends `old_id` + `id` + machine UUID and *no* pk
+// Stock MindCore-Desk change-ID sends `old_id` + `id` + machine UUID and *no* pk
 // (see `change_id_shared` in the client), so an empty pk must stay valid — but
 // only when the caller proves the identity another way. This now mirrors hbbs:
 // accept a change when the supplied pk matches the stored pk, or when the
@@ -869,7 +869,7 @@ func (s *Server) processIDChange(msg *pb.RegisterPk, addrStr string) *pb.Rendezv
 		return registerPkResponse(pb.RegisterPkResponse_NOT_SUPPORT)
 	}
 
-	// RustDesk 1.4.x change-ID sends RegisterPk without pk (see change_id_shared).
+	// MindCore-Desk 1.4.x change-ID sends RegisterPk without pk (see change_id_shared).
 	// A supplied pk must match; an omitted pk is only acceptable together with a
 	// matching UUID below (#213 + audit C2).
 	effectivePK := msg.Pk
@@ -1167,7 +1167,7 @@ func (s *Server) handlePunchHoleRequest(msg *pb.PunchHoleRequest, raddr *net.UDP
 // Previous behavior (returning nil and waiting for the target's PunchHoleSent)
 // caused "Failed to secure tcp: deadline has elapsed" timeouts when:
 //   - The target was behind a strict NAT and didn't receive the UDP PunchHole
-//   - The RustDesk client used TCP signaling (e.g. when logged in with a token)
+//   - The MindCore-Desk client used TCP signaling (e.g. when logged in with a token)
 //   - ForceRelay was set but the TCP path didn't handle it
 //
 // The TCP connection is kept alive (keepAlive=true via logAndCheckKeepAlive) so
@@ -1254,7 +1254,7 @@ func (s *Server) handlePunchHoleRequestTCPWithHint(msg *pb.PunchHoleRequest, rad
 	// the SAME client-generated UUID, ensuring relay pairing succeeds.
 	//
 	// Previously, returning RelayResponse directly with a server-generated UUID
-	// caused UUID mismatch: some RustDesk client versions ignore the UUID from
+	// caused UUID mismatch: some MindCore-Desk client versions ignore the UUID from
 	// a RelayResponse received in response to PunchHoleRequest (they expect
 	// PunchHoleResponse), generate their own UUID, and connect to relay with it
 	// — while the target connects with the server's UUID. This broke relay
@@ -1430,12 +1430,12 @@ func (s *Server) handlePunchHoleSent(phs *pb.PunchHoleSent, senderAddr *net.UDPA
 		transport, senderAddr, initiatorAddr, phs.Id)
 
 	// Look up the target's public key and sign it for E2E encryption verification.
-	// RustDesk clients expect signed IdPk in NaCl format: [ signature | IdPk protobuf ]
+	// MindCore-Desk clients expect signed IdPk in NaCl format: [ signature | IdPk protobuf ]
 	var signedPk []byte
 	targetID := phs.Id
 
 	// Fallback: if phs.Id is empty, try to identify the sender by IP lookup.
-	// Older RustDesk clients may not populate the id field in PunchHoleSent.
+	// Older MindCore-Desk clients may not populate the id field in PunchHoleSent.
 	if targetID == "" {
 		if n := s.peers.CountByIP(senderAddr.IP); n > 1 {
 			log.Printf("[signal] PunchHoleSent: ambiguous IP lookup for %s (%d peers) — cannot resolve empty id", senderAddr.IP, n)
@@ -1643,7 +1643,7 @@ func (s *Server) handleRequestRelay(msg *pb.RequestRelay, raddr *net.UDPAddr) {
 	s.recordConnectionSession(raddr, initiatorID, targetID, msg.GetToken(), "request_relay", relayUUID)
 
 	// Forward relay request to target peer (supports UDP, TCP, and WebSocket targets).
-	// NOTE: Must use RequestRelay type, not RelayResponse — RustDesk client's
+	// NOTE: Must use RequestRelay type, not RelayResponse — MindCore-Desk client's
 	// handle_resp() dispatches RequestRelay to create_relay() but drops RelayResponse.
 	relayReq := &pb.RendezvousMessage{
 		Union: &pb.RendezvousMessage_RequestRelay{
@@ -1959,7 +1959,7 @@ func (s *Server) handleRelayResponseForward(msg *pb.RendezvousMessage, senderAdd
 		}
 	}
 
-	// Fallback: if id field is empty (common with some RustDesk client versions),
+	// Fallback: if id field is empty (common with some MindCore-Desk client versions),
 	// identify the sender by exact address / TCP session, then safe single-IP only.
 	if targetID == "" && senderAddr != nil {
 		if senderID != "" {
@@ -1976,7 +1976,7 @@ func (s *Server) handleRelayResponseForward(msg *pb.RendezvousMessage, senderAdd
 	// If the target sent a RelayResponse with an empty UUID, try to recover the
 	// original UUID that we sent to the target in RequestRelay/PunchHole. This
 	// is critical for relay pairing — the target may have connected to relay with
-	// that UUID, but the old RustDesk client doesn't echo it back.
+	// that UUID, but the old MindCore-Desk client doesn't echo it back.
 	if rr.Uuid == "" {
 		storedUUID := ""
 		if pending != nil {
@@ -2177,7 +2177,7 @@ func (s *Server) handleLocalAddr(msg *pb.LocalAddr, raddr *net.UDPAddr) {
 // relayAdvertisedToTarget returns the relay endpoint to put in a RequestRelay
 // sent to target.
 //
-// A RustDesk peer validates the incoming relay against its own configured value
+// A MindCore-Desk peer validates the incoming relay against its own configured value
 // with check_port(addr, RELAY_PORT) and silently drops any mismatch ("relay
 // server ... was not offered by this peer").
 //
@@ -2202,7 +2202,7 @@ func relayAdvertisedToTarget(target *peer.Entry, fallback string) string {
 }
 
 // handleIceCandidate relays a WebRTC trickle-ICE candidate from one peer to
-// another. Recent RustDesk clients exchange candidates through the rendezvous
+// another. Recent MindCore-Desk clients exchange candidates through the rendezvous
 // server while negotiating a WebRTC transport; dropping them (the union member
 // did not exist before) leaves two new peers unable to complete negotiation.
 //
@@ -2313,7 +2313,7 @@ func (s *Server) sendRelayResponse(target *peer.Entry, raddr *net.UDPAddr, msg *
 		s.sendUDP(s.relayTicketRejectedResponse(relay), raddr)
 		return
 	}
-	// RustDesk 1.5.3 validates the relay in the target-bound RequestRelay
+	// MindCore-Desk 1.5.3 validates the relay in the target-bound RequestRelay
 	// against the relay address that target previously reported (#16858).
 	// Keep the initiator's reachable server-selected relay separate from the
 	// target's peer-offered value; sending the former to the target can make
@@ -2438,7 +2438,7 @@ func (s *Server) authorizeRelayTicket(relayUUID, initiatorID, targetID string) b
 //
 // Authorization sources (first match wins):
 //  1. Same Secure TCP session that already completed RegisterPk (#327)
-//  2. Valid BetterDesk client login token on the punch/relay message (#327)
+//  2. Valid MindCore-Desk client login token on the punch/relay message (#327)
 //  3. Panel signal-proxy CIDR (Web Remote)
 //  4. Live peer with exact ip:port match (FindByAddr)
 //  5. PunchHoleRequest.udp_port hint: stock clients advertise their NAT-mapped
@@ -2532,7 +2532,7 @@ func (s *Server) requireAuthorizedInitiator(raddr *net.UDPAddr, targetID, token 
 		return s.finalizeAuthorizedInitiator(match.ID, raddr, targetID, match.Banned, false)
 	}
 
-	// 6. Safe IP-only fallback: stock RustDesk opens PunchHole on a new TCP
+	// 6. Safe IP-only fallback: stock MindCore-Desk opens PunchHole on a new TCP
 	// port after RegisterPk/UDP heartbeat, so FindByAddr misses. Authorize only
 	// when exactly one live peer shares this public IP.
 	var live []*peer.Entry
@@ -2543,7 +2543,7 @@ func (s *Server) requireAuthorizedInitiator(raddr *net.UDPAddr, targetID, token 
 	}
 	switch len(live) {
 	case 0:
-		// Official RustDesk permits a controller-only client to send PunchHole
+		// Official MindCore-Desk permits a controller-only client to send PunchHole
 		// or RequestRelay without registering a local device. Keep this
 		// compatibility path explicitly opt-in and limited to open enrollment.
 		// Never infer another peer identity from a shared public IP; force the
@@ -2648,8 +2648,8 @@ func hashOpaqueClientToken(token string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// authorizeViaClientToken accepts PunchHole/RequestRelay when the stock RustDesk
-// client sends a BetterDesk opaque login token (service may be stopped, #327).
+// authorizeViaClientToken accepts PunchHole/RequestRelay when the stock MindCore-Desk
+// client sends a MindCore-Desk opaque login token (service may be stopped, #327).
 func (s *Server) authorizeViaClientToken(token string, raddr *net.UDPAddr, targetID string, operatorOnly bool) (string, bool) {
 	token = strings.ToLower(strings.TrimSpace(token))
 	if token == "" || s.db == nil || !opaqueClientTokenRegexp.MatchString(token) {
@@ -2932,7 +2932,7 @@ func (s *Server) getRelayServer() string {
 // (RequestRelay.RelayServer, PunchHoleSent.RelayServer) before it is echoed
 // back to either peer.
 //
-// RustDesk 1.4.8/1.4.9 clients that are configured with a bare `relay-server`
+// MindCore-Desk 1.4.8/1.4.9 clients that are configured with a bare `relay-server`
 // (no port) can send the *API* port instead — observed on production as
 // `relay=85.14.70.12:21114`. Advertising that back makes both peers dial the
 // HTTP API socket, which speaks no relay protocol: the first connection is
@@ -3290,7 +3290,7 @@ type pendingEnrollmentInfo struct {
 }
 
 // pendingEnrollmentMeta carries optional display fields when available.
-// Stock RustDesk RegisterPeer/RegisterPk do not include these; a later HTTP
+// Stock MindCore-Desk RegisterPeer/RegisterPk do not include these; a later HTTP
 // enrollment or enriching call may supply them (#351).
 type pendingEnrollmentMeta struct {
 	Hostname string

@@ -38,7 +38,7 @@
     <%- body %>
 
     <script nonce="<%= cspNonce %>">
-        window.MindCoreDesk = window.BetterDesk = {
+        window.MindCoreDesk = window.MindCore-Desk = {
             lang: '<%= lang || "en" %>',
             translations: <%- bdJson(translations || {}) %>,
             cacheVersion: '<%= cacheVersion %>',

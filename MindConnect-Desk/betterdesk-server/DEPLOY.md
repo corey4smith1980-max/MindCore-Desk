@@ -1,8 +1,8 @@
-# BetterDesk Go Server — Deployment Guide
+# MindCore-Desk Go Server — Deployment Guide
 
 ## Overview
 
-BetterDesk Go Server is a **single binary** that replaces the Rust `hbbs` (signal) + `hbbr` (relay) servers. It is fully compatible with original RustDesk clients and provides additional features:
+MindCore-Desk Go Server is a **single binary** that replaces the Rust `hbbs` (signal) + `hbbr` (relay) servers. It is fully compatible with original MindCore-Desk clients and provides additional features:
 
 - **Combined service**: Signal + Relay + HTTP API + Admin TCP in one process
 - **Enhanced device tracking**: Online/Offline/Degraded/Critical status with configurable timeouts
@@ -15,7 +15,7 @@ BetterDesk Go Server is a **single binary** that replaces the Rust `hbbs` (signa
 - Linux x86_64 
 - Root/sudo access
 - Ports 21114-21119 + 21000 available
-- Existing RustDesk/BetterDesk installation (optional, for migration)
+- Existing MindCore-Desk/MindCore-Desk installation (optional, for migration)
 
 ## Quick Deployment
 
@@ -23,7 +23,7 @@ BetterDesk Go Server is a **single binary** that replaces the Rust `hbbs` (signa
 
 ```bash
 # From your local machine, upload the deployment files
-scp betterdesk-server-linux-amd64 user@server:/tmp/
+scp mindcore-desk-server-linux-amd64 user@server:/tmp/
 scp tools/migrate/migrate-linux-amd64 user@server:/tmp/
 scp deploy.sh user@server:/tmp/
 ```
@@ -47,16 +47,16 @@ sudo /tmp/deploy.sh --auto
 
 ```bash
 # Check service status
-systemctl status betterdesk
+systemctl status mindcore-desk
 
 # Check API health
 curl http://localhost:21114/api/health
 
 # Check logs
-journalctl -u betterdesk -f
+journalctl -u mindcore-desk -f
 
 # Get initial admin credentials (printed at first start)
-journalctl -u betterdesk | grep "INITIAL ADMIN"
+journalctl -u mindcore-desk | grep "INITIAL ADMIN"
 ```
 
 ## Manual Deployment
@@ -65,24 +65,24 @@ journalctl -u betterdesk | grep "INITIAL ADMIN"
 
 ```bash
 # Create backup directory
-mkdir -p /opt/betterdesk/backups
+mkdir -p /opt/mindcore-desk/backups
 
 # Backup existing database (adjust path to your installation)
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
-cp /opt/rustdesk/db_v2.sqlite3 /opt/betterdesk/backups/db_v2.sqlite3.${TIMESTAMP}
-cp /opt/rustdesk/db_v2.sqlite3-wal /opt/betterdesk/backups/db_v2.sqlite3-wal.${TIMESTAMP} 2>/dev/null
-cp /opt/rustdesk/db_v2.sqlite3-shm /opt/betterdesk/backups/db_v2.sqlite3-shm.${TIMESTAMP} 2>/dev/null
+cp /opt/rustdesk/db_v2.sqlite3 /opt/mindcore-desk/backups/db_v2.sqlite3.${TIMESTAMP}
+cp /opt/rustdesk/db_v2.sqlite3-wal /opt/mindcore-desk/backups/db_v2.sqlite3-wal.${TIMESTAMP} 2>/dev/null
+cp /opt/rustdesk/db_v2.sqlite3-shm /opt/mindcore-desk/backups/db_v2.sqlite3-shm.${TIMESTAMP} 2>/dev/null
 
 # Backup key files
-cp /opt/rustdesk/id_ed25519 /opt/betterdesk/backups/id_ed25519.${TIMESTAMP}
-cp /opt/rustdesk/id_ed25519.pub /opt/betterdesk/backups/id_ed25519.pub.${TIMESTAMP}
+cp /opt/rustdesk/id_ed25519 /opt/mindcore-desk/backups/id_ed25519.${TIMESTAMP}
+cp /opt/rustdesk/id_ed25519.pub /opt/mindcore-desk/backups/id_ed25519.pub.${TIMESTAMP}
 ```
 
 ### Step 2: Migrate database
 
 ```bash
 # Run migration tool
-./migrate-linux-amd64 -src /opt/rustdesk/db_v2.sqlite3 -dst /opt/betterdesk/data/db_v2.sqlite3
+./migrate-linux-amd64 -src /opt/rustdesk/db_v2.sqlite3 -dst /opt/mindcore-desk/data/db_v2.sqlite3
 ```
 
 ### Step 3: Stop old services
@@ -95,37 +95,37 @@ sudo systemctl disable rustdesksignal rustdeskrelay
 ### Step 4: Install binary
 
 ```bash
-sudo mkdir -p /opt/betterdesk/data /var/log/betterdesk
-sudo cp betterdesk-server-linux-amd64 /opt/betterdesk/betterdesk-server
-sudo chmod +x /opt/betterdesk/betterdesk-server
+sudo mkdir -p /opt/mindcore-desk/data /var/log/mindcore-desk
+sudo cp mindcore-desk-server-linux-amd64 /opt/mindcore-desk/mindcore-desk-server
+sudo chmod +x /opt/mindcore-desk/mindcore-desk-server
 
 # Copy existing key file (important for client compatibility!)
-sudo cp /opt/rustdesk/id_ed25519 /opt/betterdesk/data/
-sudo cp /opt/rustdesk/id_ed25519.pub /opt/betterdesk/data/
+sudo cp /opt/rustdesk/id_ed25519 /opt/mindcore-desk/data/
+sudo cp /opt/rustdesk/id_ed25519.pub /opt/mindcore-desk/data/
 ```
 
 ### Step 5: Create systemd service
 
 ```bash
-sudo cat > /etc/systemd/system/betterdesk.service << 'EOF'
+sudo cat > /etc/systemd/system/mindcore-desk.service << 'EOF'
 [Unit]
-Description=BetterDesk Server (Signal + Relay + API)
+Description=MindCore-Desk Server (Signal + Relay + API)
 After=network.target
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/betterdesk/data
-ExecStart=/opt/betterdesk/betterdesk-server \
+WorkingDirectory=/opt/mindcore-desk/data
+ExecStart=/opt/mindcore-desk/mindcore-desk-server \
     -mode all \
-    -db /opt/betterdesk/data/db_v2.sqlite3 \
-    -key-file /opt/betterdesk/data/id_ed25519 \
+    -db /opt/mindcore-desk/data/db_v2.sqlite3 \
+    -key-file /opt/mindcore-desk/data/id_ed25519 \
     -port 21116 \
     -relay-port 21117 \
     -api-port 21114 \
     -admin-port 21000 \
     -log-format json \
-    -audit-log /var/log/betterdesk/audit.jsonl
+    -audit-log /var/log/mindcore-desk/audit.jsonl
 Restart=always
 RestartSec=5
 LimitNOFILE=65535
@@ -135,8 +135,8 @@ WantedBy=multi-user.target
 EOF
 
 sudo systemctl daemon-reload
-sudo systemctl enable betterdesk
-sudo systemctl start betterdesk
+sudo systemctl enable mindcore-desk
+sudo systemctl start mindcore-desk
 ```
 
 ### Step 6: Open firewall ports
@@ -202,7 +202,7 @@ sudo firewall-cmd --reload
 | `BILLING_REQUIRE_SYNCED_CLOCK` | Y (Linux default) | Block billable sessions when clock unsynced |
 | `BILLING_TRUST_OS_NTP`   | Y on Linux, N elsewhere | Trust `timedatectl` when direct NTP queries fail |
 
-NTP/billing variables are stored in the web console `.env` on native installs. Linux `betterdesk-server.service` loads that file via `EnvironmentFile`. After changing NTP settings, restart **betterdesk-server** (not only the console). The panel path: **Commercialization → Settings → Server time (NTP)**.
+NTP/billing variables are stored in the web console `.env` on native installs. Linux `mindcore-desk-server.service` loads that file via `EnvironmentFile`. After changing NTP settings, restart **mindcore-desk-server** (not only the console). The panel path: **Commercialization → Settings → Server time (NTP)**.
 
 For NGINX `stream` or other UDP/TCP reverse proxy deployments, remember that signal traffic on `21116` is not HTTP and cannot carry `X-Forwarded-For`. `TRUST_PROXY` only applies to HTTP/API handlers. If many legitimate devices share the same proxy address, raise `SIGNAL_RATE_LIMIT_PER_IP` or set it to `0` only on trusted private networks.
 
@@ -248,12 +248,12 @@ sudo /path/to/deploy.sh --rollback
 
 ```bash
 # Stop Go server
-sudo systemctl stop betterdesk
-sudo systemctl disable betterdesk
+sudo systemctl stop mindcore-desk
+sudo systemctl disable mindcore-desk
 
 # Restore backup
-cp /opt/betterdesk/backups/backup_YYYYMMDD_HHMMSS/db_v2.sqlite3 /opt/rustdesk/
-cp /opt/betterdesk/backups/backup_YYYYMMDD_HHMMSS/id_ed25519 /opt/rustdesk/
+cp /opt/mindcore-desk/backups/backup_YYYYMMDD_HHMMSS/db_v2.sqlite3 /opt/rustdesk/
+cp /opt/mindcore-desk/backups/backup_YYYYMMDD_HHMMSS/id_ed25519 /opt/rustdesk/
 
 # Re-enable old services
 sudo systemctl enable rustdesksignal rustdeskrelay
@@ -266,11 +266,11 @@ sudo systemctl start rustdesksignal rustdeskrelay
 
 ```bash
 # Check logs
-journalctl -u betterdesk -n 100 --no-pager
+journalctl -u mindcore-desk -n 100 --no-pager
 
 # Common issues:
 # - Port already in use → check if old hbbs/hbbr is still running
-# - Permission denied → ensure /opt/betterdesk/data is writable
+# - Permission denied → ensure /opt/mindcore-desk/data is writable
 # - Key file not found → check -key-file path
 ```
 
@@ -284,7 +284,7 @@ journalctl -u betterdesk -n 100 --no-pager
 ### Devices show offline
 
 1. **Check API**: `curl http://localhost:21114/api/peers`
-2. **Check signal logs**: `journalctl -u betterdesk | grep RegisterPeer`
+2. **Check signal logs**: `journalctl -u mindcore-desk | grep RegisterPeer`
 3. **Increase timeout**: Set `PEER_TIMEOUT_SECS=30` in service environment
 
 ### Performance tuning
@@ -326,7 +326,7 @@ curl http://localhost:21114/api/peers \
 
 ```
                           ┌─────────────────────────┐
-                          │   betterdesk-server      │
+                          │   mindcore-desk-server      │
                           │   (single binary)        │
   ┌───────────────────────┼─────────────────────────┤
   │                       │                         │
@@ -342,7 +342,7 @@ curl http://localhost:21114/api/peers \
   │       │              │              │           │
   │  ┌────┴──────────────┴──────────────┴──────┐   │
   │  │              SQLite Database             │   │
-  │  │         /opt/betterdesk/data/            │   │
+  │  │         /opt/mindcore-desk/data/            │   │
   │  │         db_v2.sqlite3                    │   │
   │  └─────────────────────────────────────────┘   │
   │                                                 │

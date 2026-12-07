@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
-func normalizeRustDeskStrategyPermissions(raw json.RawMessage) (string, error) {
+func normalizeMindCore-DeskStrategyPermissions(raw json.RawMessage) (string, error) {
 	if len(raw) == 0 || string(raw) == "null" {
 		return "{}", nil
 	}
@@ -178,7 +178,7 @@ func (s *Server) handleStrategiesPost(w http.ResponseWriter, r *http.Request) {
 	if body.Enabled != nil {
 		enabled = *body.Enabled
 	}
-	perms, err := normalizeRustDeskStrategyPermissions(body.Permissions)
+	perms, err := normalizeMindCore-DeskStrategyPermissions(body.Permissions)
 	if err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid strategy permissions"})
 		return

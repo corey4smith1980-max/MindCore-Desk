@@ -8,7 +8,7 @@
     var DROP_DEBOUNCE_MS = 400;
 
     function isDesktopBridge() {
-        return window.__BETTERDESK_RDCLIENT_DESKTOP__ === true
+        return window.__MINDCORE_DESK_RDCLIENT_DESKTOP__ === true
             && window.__TAURI__
             && window.__TAURI__.core
             && typeof window.__TAURI__.core.invoke === 'function';
@@ -29,7 +29,7 @@
     }
 
     function debugLog() {
-        if (window.BetterDesk && window.BetterDesk.debugRelay) {
+        if (window.MindCore-Desk && window.MindCore-Desk.debugRelay) {
             console.log.apply(console, ['[RDDesktopDnd]'].concat(Array.prototype.slice.call(arguments)));
         }
     }

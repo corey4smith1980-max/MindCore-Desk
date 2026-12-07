@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Help Requests Page
+ * MindCore-Desk Console — Help Requests Page
  *
  * Polls the BD-API for incoming help requests and renders them as cards.
  * Operators can accept, resolve, connect, or delete requests.
@@ -24,7 +24,7 @@
     const statAccepted = document.getElementById('stat-accepted');
     const statResolved = document.getElementById('stat-resolved');
 
-    const csrfToken = window.BetterDesk?.csrfToken || '';
+    const csrfToken = window.MindCore-Desk?.csrfToken || '';
 
     // ---- Helpers ----
 
@@ -128,7 +128,7 @@
     }
 
     function connectToDevice(deviceId) {
-        // Open RustDesk URI to connect
+        // Open MindCore-Desk URI to connect
         window.open(`rustdesk://${encodeURIComponent(deviceId)}`, '_blank');
     }
 

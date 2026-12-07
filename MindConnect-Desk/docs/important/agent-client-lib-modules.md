@@ -1,13 +1,13 @@
 # Agent/MGMT client `src/lib/` gotcha
 
-Root `.gitignore` originally had `lib/` + `lib64/` (Python distutils remnants) which silently excluded BOTH `betterdesk-agent-client/src/lib/` and `betterdesk-mgmt/src/lib/`.
+Root `.gitignore` originally had `lib/` + `lib64/` (Python distutils remnants) which silently excluded BOTH `mindcore-desk-agent-client/src/lib/` and `mindcore-desk-mgmt/src/lib/`.
 
 These directories contain `i18n.ts` and `logger.ts` that ~13 TSX components import. They were never committed → fresh clones cannot build (vite: "Could not resolve ./lib/logger").
 
-Fixed 2026-05-27 by changing rule to `/lib/` + `/lib64/` (root-anchored only). Created `betterdesk-agent-client/src/lib/{i18n.ts,logger.ts}` from scratch. `betterdesk-mgmt/src/lib/` still missing — same fix applies when that client is next built.
+Fixed 2026-05-27 by changing rule to `/lib/` + `/lib64/` (root-anchored only). Created `mindcore-desk-agent-client/src/lib/{i18n.ts,logger.ts}` from scratch. `mindcore-desk-mgmt/src/lib/` still missing — same fix applies when that client is next built.
 
 ## API contracts
-- `i18n.ts`: `initI18n()`, `t(key, params?)`, `setLocale(code)`, `getLocale()`, `getAvailableLocales()`, `getLocaleDisplayName(code)`, `onLocaleChange(cb)`. Bundles loaded via static JSON imports from `../locales/{en,pl,zh-TW}.json`. Locale persisted to localStorage key `betterdesk-agent-locale`.
+- `i18n.ts`: `initI18n()`, `t(key, params?)`, `setLocale(code)`, `getLocale()`, `getAvailableLocales()`, `getLocaleDisplayName(code)`, `onLocaleChange(cb)`. Bundles loaded via static JSON imports from `../locales/{en,pl,zh-TW}.json`. Locale persisted to localStorage key `mindcore-desk-agent-locale`.
 - `logger.ts`: `frontendLog(level, scope, message, data?)` and `installFrontendErrorLogging()`. Forwards via Tauri IPC command `log_frontend_event` (defined in `src-tauri/src/commands.rs`). Payload: `{level, scope, message, data}` where data may be null.
 
 ## Build deps on Fedora
@@ -18,25 +18,25 @@ Fixed 2026-05-27 by changing rule to `/lib/` + `/lib64/` (root-anchored only). C
 
 ## Build commands
 ```
-cd betterdesk-agent-client
+cd mindcore-desk-agent-client
 npm install
 npm run tauri -- build --bundles rpm   # Fedora
-# Output: src-tauri/target/release/bundle/rpm/BetterDesk Agent-*.rpm
-sudo dnf install -y ./BetterDesk\ Agent-*.rpm
-/usr/bin/betterdesk-agent-client       # launches with tray icon
+# Output: src-tauri/target/release/bundle/rpm/MindCore-Desk Agent-*.rpm
+sudo dnf install -y ./MindCore-Desk\ Agent-*.rpm
+/usr/bin/mindcore-desk-agent-client       # launches with tray icon
 ```# Agent/MGMT client `src/lib/` gotcha
 
 Root `.gitignore` originally had `lib/` + `lib64/` (Python distutils
 remnants) which silently excluded BOTH
-`betterdesk-agent-client/src/lib/` and `betterdesk-mgmt/src/lib/`.
+`mindcore-desk-agent-client/src/lib/` and `mindcore-desk-mgmt/src/lib/`.
 
 These directories contain `i18n.ts` and `logger.ts` that ~13 TSX
 components import. They were never committed → fresh clones cannot
 build (vite: "Could not resolve ./lib/logger").
 
 Fixed 2026-05-27 by changing rule to `/lib/` + `/lib64/` (root-anchored
-only). Created `betterdesk-agent-client/src/lib/{i18n.ts,logger.ts}`
-from scratch. `betterdesk-mgmt/src/lib/` still missing — same fix
+only). Created `mindcore-desk-agent-client/src/lib/{i18n.ts,logger.ts}`
+from scratch. `mindcore-desk-mgmt/src/lib/` still missing — same fix
 applies when that client is next built.
 
 ## API contracts
@@ -44,7 +44,7 @@ applies when that client is next built.
   `getLocale()`, `getAvailableLocales()`, `getLocaleDisplayName(code)`,
   `onLocaleChange(cb)`. Bundles loaded via static JSON imports from
   `../locales/{en,pl,zh-TW}.json`. Locale persisted to localStorage
-  key `betterdesk-agent-locale`.
+  key `mindcore-desk-agent-locale`.
 - `logger.ts`: `frontendLog(level, scope, message, data?)` and
   `installFrontendErrorLogging()`. Forwards via Tauri IPC command
   `log_frontend_event` (defined in `src-tauri/src/commands.rs`).
@@ -59,10 +59,10 @@ applies when that client is next built.
 
 ## Build commands
 ```
-cd betterdesk-agent-client
+cd mindcore-desk-agent-client
 npm install
 npm run tauri -- build --bundles rpm   # Fedora
-# Output: src-tauri/target/release/bundle/rpm/BetterDesk Agent-*.rpm
-sudo dnf install -y ./BetterDesk\ Agent-*.rpm
-/usr/bin/betterdesk-agent-client       # launches with tray icon
+# Output: src-tauri/target/release/bundle/rpm/MindCore-Desk Agent-*.rpm
+sudo dnf install -y ./MindCore-Desk\ Agent-*.rpm
+/usr/bin/mindcore-desk-agent-client       # launches with tray icon
 ```

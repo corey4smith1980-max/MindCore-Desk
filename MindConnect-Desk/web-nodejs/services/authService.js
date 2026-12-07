@@ -41,7 +41,7 @@ async function checkGoServerHealth() {
         return _goHealthCache.healthy;
     }
 
-    const apiUrl = config.betterdeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let healthUrl;
     try {
         const base = new URL(apiUrl);
@@ -91,7 +91,7 @@ async function checkGoServerHealth() {
  * @returns {Promise<Object|null>}
  */
 function authenticateViaGo(username, password) {
-    const apiUrl = config.betterdeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let authUrl;
     try {
         const base = new URL(apiUrl);
@@ -102,7 +102,7 @@ function authenticateViaGo(username, password) {
 
     const body = JSON.stringify({ username, password });
     const mod = authUrl.protocol === 'https:' ? https : http;
-    const timeout = Math.min(config.betterdeskApiTimeout || 5000, 5000);
+    const timeout = Math.min(config.mindcore-deskApiTimeout || 5000, 5000);
 
     return new Promise((resolve) => {
         const req = mod.request(authUrl, {
@@ -151,7 +151,7 @@ function authenticateViaGo(username, password) {
  * @returns {Promise<Object|null>} — { token, role, username } or null
  */
 function verifyTotpViaGo(partialToken, code) {
-    const apiUrl = config.betterdeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let url;
     try {
         const base = new URL(apiUrl);
@@ -162,7 +162,7 @@ function verifyTotpViaGo(partialToken, code) {
 
     const body = JSON.stringify({ partial_token: partialToken, code });
     const mod = url.protocol === 'https:' ? https : http;
-    const timeout = Math.min(config.betterdeskApiTimeout || 5000, 5000);
+    const timeout = Math.min(config.mindcore-deskApiTimeout || 5000, 5000);
 
     return new Promise((resolve) => {
         const req = mod.request(url, {
@@ -312,7 +312,7 @@ function getGoSSOStatus() {
     if (_ssoStatusCache.value && (now - _ssoStatusCache.at) < SSO_STATUS_TTL_MS) {
         return Promise.resolve(_ssoStatusCache.value);
     }
-    const apiUrl = config.betterdeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let statusUrl;
     try {
         const base = new URL(apiUrl);
@@ -321,7 +321,7 @@ function getGoSSOStatus() {
         return Promise.resolve({ ldap: false, oidc: false, any: false });
     }
     const mod = statusUrl.protocol === 'https:' ? https : http;
-    const timeout = config.betterdeskApiTimeout || 3000;
+    const timeout = config.mindcore-deskApiTimeout || 3000;
 
     return new Promise((resolve) => {
         const req = mod.request(statusUrl, {
@@ -489,7 +489,7 @@ function authSuccessFromUser(user, goResult) {
  * Returns { role, auth_provider } on success, or null on failure.
  */
 function tryGoServerAuth(username, password) {
-    const apiUrl = config.betterdeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let authUrl;
     try {
         const base = new URL(apiUrl);
@@ -500,7 +500,7 @@ function tryGoServerAuth(username, password) {
 
     const body = JSON.stringify({ username, password });
     const mod = authUrl.protocol === 'https:' ? https : http;
-    const timeout = config.betterdeskApiTimeout || 3000;
+    const timeout = config.mindcore-deskApiTimeout || 3000;
 
     return new Promise((resolve) => {
         const req = mod.request(authUrl, {
@@ -555,7 +555,7 @@ function tryGoServerAuth(username, password) {
  * Used to detect username collisions when a local account already exists.
  */
 function tryLdapVerifyOnGo(username, password) {
-    const apiUrl = config.betterdeskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
+    const apiUrl = config.mindcore-deskApiUrl || config.hbbsApiUrl || 'http://localhost:21114/api';
     let verifyUrl;
     try {
         const base = new URL(apiUrl);
@@ -566,7 +566,7 @@ function tryLdapVerifyOnGo(username, password) {
 
     const body = JSON.stringify({ username, password });
     const mod = verifyUrl.protocol === 'https:' ? https : http;
-    const timeout = config.betterdeskApiTimeout || 3000;
+    const timeout = config.mindcore-deskApiTimeout || 3000;
 
     // SECURITY (audit H5, 2026-11-13): `/api/auth/ldap/verify` is no longer on
     // the Go public-path list — it is a credential oracle for the customer's
@@ -576,7 +576,7 @@ function tryLdapVerifyOnGo(username, password) {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(body),
     };
-    const goApiKey = config.betterdeskApiKey || config.hbbsApiKey;
+    const goApiKey = config.mindcore-deskApiKey || config.hbbsApiKey;
     if (goApiKey) verifyHeaders['X-API-Key'] = goApiKey;
 
     return new Promise((resolve) => {
@@ -613,7 +613,7 @@ function tryLdapVerifyOnGo(username, password) {
  *   - oidc accounts: password login rejected
  *   - ldap accounts: always authenticate via Go (role/provider synced each login)
  *   - local accounts: local password only; never fall through to LDAP
- *   - unknown users: provision via Go when SSO or BETTERDESK_AUTH_AUTOCREATE is on
+ *   - unknown users: provision via Go when SSO or MINDCORE_DESK_AUTH_AUTOCREATE is on
  *
  * Returns user object with totpRequired flag if 2FA is enabled.
  */
@@ -705,13 +705,13 @@ async function authenticate(username, password) {
     // Unknown user — timing-safe dummy compare, then Go provisioning.
     await bcrypt.compare(password, DUMMY_HASH);
 
-    const autoCreateEnv = process.env.BETTERDESK_AUTH_AUTOCREATE === 'true';
+    const autoCreateEnv = process.env.MINDCORE_DESK_AUTH_AUTOCREATE === 'true';
     const autoCreateEnabled = autoCreateEnv || ssoStatus.any;
 
     if (autoCreateEnabled) {
         const goResult = await tryGoServerAuth(username, password);
         if (goResult) {
-            const reason = autoCreateEnv ? 'BETTERDESK_AUTH_AUTOCREATE=true'
+            const reason = autoCreateEnv ? 'MINDCORE_DESK_AUTH_AUTOCREATE=true'
                 : ssoStatus.ldap && ssoStatus.oidc ? 'LDAP+OIDC enabled on Go server'
                 : ssoStatus.ldap ? 'LDAP enabled on Go server'
                 : 'OIDC enabled on Go server';
@@ -827,14 +827,14 @@ function readAdminCredentialsFile() {
     addCandidate('/opt/rustdesk');
     addCandidate(path.join(config.keysPath || '', 'data'));
     addCandidate(config.dataDir);
-    addCandidate('/opt/betterdesk');
-    addCandidate('/opt/betterdesk/data');
+    addCandidate('/opt/mindcore-desk');
+    addCandidate('/opt/mindcore-desk/data');
     addCandidate('/opt/rustdesk/data');
     if (process.platform === 'win32') {
-        addCandidate('C:\\BetterDesk');
-        addCandidate('C:\\BetterDesk\\data');
-        addCandidate('C:\\RustDesk');
-        addCandidate('C:\\RustDesk\\data');
+        addCandidate('C:\\MindCore-Desk');
+        addCandidate('C:\\MindCore-Desk\\data');
+        addCandidate('C:\\MindCore-Desk');
+        addCandidate('C:\\MindCore-Desk\\data');
     }
     // Docker: also check /app/data if not already covered
     if (fs.existsSync('/.dockerenv') || process.env.DOCKER === 'true') {
@@ -1246,7 +1246,7 @@ function generateRecoveryCodes(count = 8) {
     return codes;
 }
 
-// ==================== RustDesk Client API Token Functions ====================
+// ==================== MindCore-Desk Client API Token Functions ====================
 
 const TOKEN_EXPIRY_DAYS = () => parseInt(process.env.API_TOKEN_EXPIRY_DAYS, 10) || 7;
 const MAX_FAILED_ATTEMPTS = parseInt(process.env.API_MAX_FAILED_ATTEMPTS, 10) || 10;
@@ -1255,7 +1255,7 @@ const IP_RATE_LIMIT = parseInt(process.env.API_IP_RATE_LIMIT, 10) || 30;
 const ATTEMPT_WINDOW_MINUTES = parseInt(process.env.API_ATTEMPT_WINDOW, 10) || 15;
 
 /**
- * Generate a secure access token for RustDesk client
+ * Generate a secure access token for MindCore-Desk client
  * Token format: 64 hex chars (256 bits of entropy)
  */
 async function generateAccessToken(userId, clientId, clientUuid, ipAddress) {
@@ -1405,7 +1405,7 @@ module.exports = {
     verifyRecoveryCode,
     disableTotp,
     isTotpEnabled,
-    // RustDesk Client API tokens
+    // MindCore-Desk Client API tokens
     generateAccessToken,
     validateAccessToken,
     revokeClientTokens,

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verify that the running BetterDesk host matches a documented firewall profile.
+# Verify that the running MindCore-Desk host matches a documented firewall profile.
 #
 # Profiles and their expected exposure are defined in docs/CONNECTION_PORTS.md. This script
 # checks observed listeners, not intentions: a panel bound to 0.0.0.0 fails profile B even if

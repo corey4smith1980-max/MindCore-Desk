@@ -16,13 +16,13 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
 func main() {
 	mode := flag.String("mode", "register-pk", "registration message: register-peer or register-pk")
-	delayMS := flag.Int("delay-ms", 0, "milliseconds to wait after connect before sending (simulates RustDesk desktop timer)")
+	delayMS := flag.Int("delay-ms", 0, "milliseconds to wait after connect before sending (simulates MindCore-Desk desktop timer)")
 	flag.Parse()
 
 	args := flag.Args()

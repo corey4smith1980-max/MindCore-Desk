@@ -315,7 +315,7 @@ async function main() {
 
     const versionPath = path.join(FONTS_DIR, 'MATERIAL_SYMBOLS_VERSION.txt');
     const lines = [
-        'BetterDesk self-hosted Material Symbols (Apache-2.0)',
+        'MindCore-Desk self-hosted Material Symbols (Apache-2.0)',
         'Upstream: https://github.com/google/material-design-icons (variablefont / Google Fonts CSS API)',
         'License: Apache License 2.0',
         `Generated: ${new Date().toISOString()}`,

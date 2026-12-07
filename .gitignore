@@ -3,7 +3,7 @@ node_modules/
 plain-web/node_modules/
 plain-web/dist/
 **/dist/
-BetterDesk/
+MindCore-Desk/
 bin/
 runtime-data/
 .env

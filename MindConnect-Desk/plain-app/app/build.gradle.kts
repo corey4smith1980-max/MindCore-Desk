@@ -16,7 +16,7 @@ plugins {
     alias(libs.plugins.play.publisher)
 }
 
-val plainApplicationId = "com.ismartcoding.plain"
+val plainApplicationId = "network.mindcore.desk"
 val plainDebugSuffix = ".debug"
 val keystoreProperties = Properties()
 rootProject.file("keystore.properties").let {
@@ -46,21 +46,21 @@ android {
         versionCode = vCode - singleAbiNum
         versionName = "4.0.0"
 
-        val bdIdServer = providers.gradleProperty("BETTERDESK_ID_SERVER").orElse("104.207.90.103").get()
-        val bdIdPort = providers.gradleProperty("BETTERDESK_ID_PORT").orElse("21116").get().toInt()
-        val bdRelayServer = providers.gradleProperty("BETTERDESK_RELAY_SERVER").orElse("104.207.90.103").get()
-        val bdRelayPort = providers.gradleProperty("BETTERDESK_RELAY_PORT").orElse("21117").get().toInt()
-        val bdApiUrl = providers.gradleProperty("BETTERDESK_API_URL").orElse("http://104.207.90.103:21121").get()
-        val bdCdapWsUrl = providers.gradleProperty("BETTERDESK_CDAP_WS_URL").orElse("ws://104.207.90.103:21122/cdap").get()
-        val bdServerKey = providers.gradleProperty("BETTERDESK_SERVER_KEY").orElse("ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo=").get()
+        val bdIdServer = providers.gradleProperty("MINDCORE_DESK_ID_SERVER").orElse("104.207.90.103").get()
+        val bdIdPort = providers.gradleProperty("MINDCORE_DESK_ID_PORT").orElse("21116").get().toInt()
+        val bdRelayServer = providers.gradleProperty("MINDCORE_DESK_RELAY_SERVER").orElse("104.207.90.103").get()
+        val bdRelayPort = providers.gradleProperty("MINDCORE_DESK_RELAY_PORT").orElse("21117").get().toInt()
+        val bdApiUrl = providers.gradleProperty("MINDCORE_DESK_API_URL").orElse("http://104.207.90.103:21121").get()
+        val bdCdapWsUrl = providers.gradleProperty("MINDCORE_DESK_CDAP_WS_URL").orElse("ws://104.207.90.103:21122/cdap").get()
+        val bdServerKey = providers.gradleProperty("MINDCORE_DESK_SERVER_KEY").orElse("ddU+/IrwdxX+Y/CGwJK7Ap3/lGNvYrLMTXcizekHlWo=").get()
 
-        buildConfigField("String", "BETTERDESK_ID_SERVER", "\"$bdIdServer\"")
-        buildConfigField("int", "BETTERDESK_ID_PORT", "$bdIdPort")
-        buildConfigField("String", "BETTERDESK_RELAY_SERVER", "\"$bdRelayServer\"")
-        buildConfigField("int", "BETTERDESK_RELAY_PORT", "$bdRelayPort")
-        buildConfigField("String", "BETTERDESK_API_URL", "\"$bdApiUrl\"")
-        buildConfigField("String", "BETTERDESK_CDAP_WS_URL", "\"$bdCdapWsUrl\"")
-        buildConfigField("String", "BETTERDESK_SERVER_KEY", "\"$bdServerKey\"")
+        buildConfigField("String", "MINDCORE_DESK_ID_SERVER", "\"$bdIdServer\"")
+        buildConfigField("int", "MINDCORE_DESK_ID_PORT", "$bdIdPort")
+        buildConfigField("String", "MINDCORE_DESK_RELAY_SERVER", "\"$bdRelayServer\"")
+        buildConfigField("int", "MINDCORE_DESK_RELAY_PORT", "$bdRelayPort")
+        buildConfigField("String", "MINDCORE_DESK_API_URL", "\"$bdApiUrl\"")
+        buildConfigField("String", "MINDCORE_DESK_CDAP_WS_URL", "\"$bdCdapWsUrl\"")
+        buildConfigField("String", "MINDCORE_DESK_SERVER_KEY", "\"$bdServerKey\"")
 
         ndk {
             //noinspection ChromeOsAbiSupport
@@ -319,7 +319,7 @@ val rustPackages = listOf("debug" to "dev", "release" to "release").associate { 
 androidComponents.onVariants { variant ->
     val expectedId = if (variant.buildType == "debug") plainApplicationId + plainDebugSuffix else plainApplicationId
     check(variant.applicationId.get() == expectedId) {
-        "${variant.name} must use the PlainApp application ID: $expectedId"
+        "${variant.name} must use the MindCore-Desk application ID: $expectedId"
     }
     val (nativePackage, licensePackage) = rustPackages.getValue(requireNotNull(variant.buildType))
     variant.sources.jniLibs?.addGeneratedSourceDirectory(nativePackage, PackageNativeFiles::outputDirectory)

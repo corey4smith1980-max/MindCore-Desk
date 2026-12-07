@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Database Adapter
+ * MindCore-Desk Console — Database Adapter
  *
  * Provides a unified async interface over SQLite (better-sqlite3) and
  * PostgreSQL (pg).  Every public method returns a Promise so that callers
@@ -10,7 +10,7 @@
  *   DB_TYPE=postgres  (enterprise, multi-user, multiple operators)
  *
  * PostgreSQL connection string:
- *   DATABASE_URL=postgres://user:pass@host:5432/betterdesk
+ *   DATABASE_URL=postgres://user:pass@host:5432/mindcore-desk
  *
  * The adapter exposes higher-level domain methods (peers, users, tokens, …)
  * instead of raw SQL, so the rest of the codebase stays database-agnostic.
@@ -230,11 +230,11 @@ function createSqliteAdapter(config) {
             const db = openMain();
             const markerTable = db.prepare(`
                 SELECT 1 FROM sqlite_master
-                WHERE type = 'table' AND name = 'betterdesk_migrations'
+                WHERE type = 'table' AND name = 'mindcore-desk_migrations'
             `).get();
             if (!markerTable) return false;
             return !!db.prepare(`
-                SELECT 1 FROM betterdesk_migrations
+                SELECT 1 FROM mindcore-desk_migrations
                 WHERE name = 'sqlite_auth_consolidation_v1' AND status = 'complete'
             `).get();
         } catch (_) {
@@ -1014,7 +1014,7 @@ function createSqliteAdapter(config) {
         try {
             const cols = new Set(db.prepare('PRAGMA table_info(agent_bundles)').all().map(c => c.name));
             if (!cols.has('product_type')) {
-                db.exec("ALTER TABLE agent_bundles ADD COLUMN product_type TEXT NOT NULL DEFAULT 'betterdesk-support'");
+                db.exec("ALTER TABLE agent_bundles ADD COLUMN product_type TEXT NOT NULL DEFAULT 'mindcore-desk-support'");
                 console.log('[DB] Migration: added agent_bundles.product_type');
             }
             // SQLite cannot alter a column default in place. Normalize legacy
@@ -1022,18 +1022,18 @@ function createSqliteAdapter(config) {
             db.exec(`
                 UPDATE agent_bundles
                 SET product_type = CASE LOWER(TRIM(COALESCE(product_type, '')))
-                    WHEN 'betterdesk-support' THEN 'betterdesk-support'
-                    WHEN 'betterdesk_support' THEN 'betterdesk-support'
-                    WHEN 'rdclient' THEN 'betterdesk-support'
-                    WHEN 'agent-client' THEN 'betterdesk-support'
-                    WHEN 'agent_client' THEN 'betterdesk-support'
-                    WHEN 'support-agent' THEN 'betterdesk-support'
-                    WHEN 'support_agent' THEN 'betterdesk-support'
-                    WHEN 'agent' THEN 'betterdesk-support'
-                    ELSE 'betterdesk-support'
+                    WHEN 'mindcore-desk-support' THEN 'mindcore-desk-support'
+                    WHEN 'mindcore-desk_support' THEN 'mindcore-desk-support'
+                    WHEN 'rdclient' THEN 'mindcore-desk-support'
+                    WHEN 'agent-client' THEN 'mindcore-desk-support'
+                    WHEN 'agent_client' THEN 'mindcore-desk-support'
+                    WHEN 'support-agent' THEN 'mindcore-desk-support'
+                    WHEN 'support_agent' THEN 'mindcore-desk-support'
+                    WHEN 'agent' THEN 'mindcore-desk-support'
+                    ELSE 'mindcore-desk-support'
                 END
                 WHERE product_type IS NULL
-                   OR LOWER(TRIM(product_type)) NOT IN ('betterdesk-support')
+                   OR LOWER(TRIM(product_type)) NOT IN ('mindcore-desk-support')
             `);
         } catch (e) {
             console.warn('[DB] Migration agent_bundles.product_type error:', e.message);
@@ -1053,7 +1053,7 @@ function createSqliteAdapter(config) {
                 client_commit TEXT DEFAULT NULL,
                 active_generation_hash TEXT DEFAULT NULL,
                 created_by INTEGER DEFAULT NULL,
-                product_type TEXT NOT NULL DEFAULT 'betterdesk-support',
+                product_type TEXT NOT NULL DEFAULT 'mindcore-desk-support',
                 revoked INTEGER NOT NULL DEFAULT 0,
                 download_count INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -4644,7 +4644,7 @@ function createPostgresAdapter() {
                 client_commit TEXT DEFAULT NULL,
                 active_generation_hash TEXT DEFAULT NULL,
                 created_by INTEGER DEFAULT NULL,
-                product_type TEXT NOT NULL DEFAULT 'betterdesk-support',
+                product_type TEXT NOT NULL DEFAULT 'mindcore-desk-support',
                 revoked BOOLEAN NOT NULL DEFAULT FALSE,
                 download_count INTEGER NOT NULL DEFAULT 0,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -4685,30 +4685,30 @@ function createPostgresAdapter() {
                  WHERE table_name = 'agent_bundles' AND column_name = 'product_type'`
             );
             if (productTypeCols.length === 0) {
-                await q("ALTER TABLE agent_bundles ADD COLUMN product_type TEXT NOT NULL DEFAULT 'betterdesk-support'");
+                await q("ALTER TABLE agent_bundles ADD COLUMN product_type TEXT NOT NULL DEFAULT 'mindcore-desk-support'");
                 console.log('[DB] Migration: added agent_bundles.product_type');
             } else {
                 await q(`
                     UPDATE agent_bundles
                     SET product_type = CASE LOWER(TRIM(COALESCE(product_type, '')))
-                        WHEN 'betterdesk-support' THEN 'betterdesk-support'
-                        WHEN 'betterdesk_support' THEN 'betterdesk-support'
-                        WHEN 'rdclient' THEN 'betterdesk-support'
-                        WHEN 'agent-client' THEN 'betterdesk-support'
-                        WHEN 'agent_client' THEN 'betterdesk-support'
-                        WHEN 'support-agent' THEN 'betterdesk-support'
-                        WHEN 'support_agent' THEN 'betterdesk-support'
-                        WHEN 'agent' THEN 'betterdesk-support'
-                        ELSE 'betterdesk-support'
+                        WHEN 'mindcore-desk-support' THEN 'mindcore-desk-support'
+                        WHEN 'mindcore-desk_support' THEN 'mindcore-desk-support'
+                        WHEN 'rdclient' THEN 'mindcore-desk-support'
+                        WHEN 'agent-client' THEN 'mindcore-desk-support'
+                        WHEN 'agent_client' THEN 'mindcore-desk-support'
+                        WHEN 'support-agent' THEN 'mindcore-desk-support'
+                        WHEN 'support_agent' THEN 'mindcore-desk-support'
+                        WHEN 'agent' THEN 'mindcore-desk-support'
+                        ELSE 'mindcore-desk-support'
                     END
                     WHERE product_type IS NULL
-                       OR LOWER(TRIM(product_type)) NOT IN ('betterdesk-support')
+                       OR LOWER(TRIM(product_type)) NOT IN ('mindcore-desk-support')
                 `);
                 if (productTypeCols[0].is_nullable === 'YES') {
                     await q('ALTER TABLE agent_bundles ALTER COLUMN product_type SET NOT NULL');
                 }
-                if (!String(productTypeCols[0].column_default || '').includes('betterdesk-support')) {
-                    await q("ALTER TABLE agent_bundles ALTER COLUMN product_type SET DEFAULT 'betterdesk-support'");
+                if (!String(productTypeCols[0].column_default || '').includes('mindcore-desk-support')) {
+                    await q("ALTER TABLE agent_bundles ALTER COLUMN product_type SET DEFAULT 'mindcore-desk-support'");
                 }
             }
         } catch (e) {
@@ -4746,7 +4746,7 @@ function createPostgresAdapter() {
         await q('CREATE INDEX IF NOT EXISTS idx_agent_bundle_builds_hash ON agent_bundle_builds (branding_hash)');
         await q('CREATE INDEX IF NOT EXISTS idx_agent_bundle_builds_status ON agent_bundle_builds (status)');
 
-        // -- RustDesk Client Integration tables --
+        // -- MindCore-Desk Client Integration tables --
         await q(`
             CREATE TABLE IF NOT EXISTS device_folder_assignments (
                 device_id TEXT PRIMARY KEY NOT NULL,

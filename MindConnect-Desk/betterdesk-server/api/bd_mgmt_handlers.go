@@ -1,11 +1,11 @@
 package api
 
-// BetterDesk Desktop Client Management WebSocket
+// MindCore-Desk Desktop Client Management WebSocket
 //
 // Endpoint: GET /ws/bd-mgmt/{device_id}
 //
 // This WebSocket channel replaces CDAP for desktop clients. It provides:
-//   - Device identification (the server marks the peer as betterdesk_desktop)
+//   - Device identification (the server marks the peer as mindcore-desk_desktop)
 //   - Real-time management commands (remote-start, config-push, revoke)
 //   - Heartbeat keep-alive (the WS connection itself proves liveness)
 //
@@ -26,7 +26,7 @@ import (
 
 	"github.com/coder/websocket"
 	"github.com/coder/websocket/wsjson"
-	"github.com/unitronix/betterdesk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/audit"
 )
 
 const (
@@ -43,7 +43,7 @@ type bdMgmtMessage struct {
 	Payload   json.RawMessage `json:"payload,omitempty"`
 }
 
-// bdMgmtSession tracks a single connected BetterDesk desktop client.
+// bdMgmtSession tracks a single connected MindCore-Desk desktop client.
 type bdMgmtSession struct {
 	DeviceID  string
 	Conn      *websocket.Conn
@@ -53,7 +53,7 @@ type bdMgmtSession struct {
 	CreatedAt time.Time
 }
 
-// bdMgmtHub manages all active BetterDesk desktop management sessions.
+// bdMgmtHub manages all active MindCore-Desk desktop management sessions.
 type bdMgmtHub struct {
 	mu       sync.RWMutex
 	sessions map[string]*bdMgmtSession // device_id -> session
@@ -208,7 +208,7 @@ func (h *bdMgmtHub) Remove(deviceID string) {
 	delete(h.sessions, deviceID)
 }
 
-// IsConnected checks if a BetterDesk desktop client is connected.
+// IsConnected checks if a MindCore-Desk desktop client is connected.
 func (h *bdMgmtHub) IsConnected(deviceID string) bool {
 	h.mu.RLock()
 	defer h.mu.RUnlock()
@@ -322,9 +322,9 @@ func (s *Server) handleBdMgmt(w http.ResponseWriter, r *http.Request) {
 			map[string]string{"event": "bd_mgmt_connect", "auth": "device_signature"})
 	}
 
-	// Mark device as betterdesk_desktop in the database
+	// Mark device as mindcore-desk_desktop in the database
 	_ = s.db.UpdatePeerFields(deviceID, map[string]string{
-		"device_type": "betterdesk_desktop",
+		"device_type": "mindcore-desk_desktop",
 	})
 
 	// Send welcome message
@@ -454,7 +454,7 @@ func (s *Server) handleBdMgmtSend(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// handleBdMgmtConnected returns all connected BetterDesk desktop clients.
+// handleBdMgmtConnected returns all connected MindCore-Desk desktop clients.
 // Route: GET /api/bd/mgmt/connected
 func (s *Server) handleBdMgmtConnected(w http.ResponseWriter, r *http.Request) {
 	ids := mgmtHub.ConnectedDevices()

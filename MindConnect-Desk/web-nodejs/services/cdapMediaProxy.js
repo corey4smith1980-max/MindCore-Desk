@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — CDAP Media WebSocket Proxy
+ * MindCore-Desk Console — CDAP Media WebSocket Proxy
  * Proxies desktop/video/file-browser WebSocket connections from the
  * browser to the Go server's CDAP endpoints.
  *
@@ -97,7 +97,7 @@ function createCdapMediaProxy(server, sessionMiddleware, opts) {
         const role = req._cdapUserRole || req.session?.user?.role || req.session?.role || 'admin';
         console.log(`[CDAP ${label}] Proxy started for device ${deviceId} by ${username} (role=${role})`);
 
-        const goApiBase = config.betterdeskApiUrl || 'http://localhost:21121/api';
+        const goApiBase = config.mindcore-deskApiUrl || 'http://localhost:21121/api';
         const goWsUrl = goApiBase
             .replace(/^http/, 'ws')
             .replace(/\/api\/?$/, '') +
@@ -105,7 +105,7 @@ function createCdapMediaProxy(server, sessionMiddleware, opts) {
 
         const goWs = new WebSocket(goWsUrl, [subprotocol], {
             headers: {
-                'X-API-Key': config.betterdeskApiKey || '',
+                'X-API-Key': config.mindcore-deskApiKey || '',
                 'X-Username': username,
                 'X-Role': role
             },

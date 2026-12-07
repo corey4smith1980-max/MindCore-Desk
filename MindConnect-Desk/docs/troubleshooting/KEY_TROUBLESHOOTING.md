@@ -1,8 +1,8 @@
-# 🔑 RustDesk Key Troubleshooting Guide
+# 🔑 MindCore-Desk Key Troubleshooting Guide
 
 ## 📋 Table of Contents
 - [Common Symptoms](#common-symptoms)
-- [Understanding RustDesk Keys](#understanding-rustdesk-keys)
+- [Understanding MindCore-Desk Keys](#understanding-rustdesk-keys)
 - [Diagnosis Steps](#diagnosis-steps)
 - [Solutions](#solutions)
 - [Prevention](#prevention)
@@ -22,20 +22,20 @@ If you experience any of these issues, you likely have a key mismatch problem:
 ### "Remote desktop is offline"
 - Intermittent connectivity issues
 - Some devices work, others don't
-- Connection was working before BetterDesk installation
+- Connection was working before MindCore-Desk installation
 
 ### Public Key Mismatch in WebConsole
-- Key displayed in BetterDesk console doesn't match your records
-- Multiple `.pub` files exist in RustDesk directory
+- Key displayed in MindCore-Desk console doesn't match your records
+- Multiple `.pub` files exist in MindCore-Desk directory
 - Key file has unexpected name
 
 ---
 
-## 🔐 Understanding RustDesk Keys
+## 🔐 Understanding MindCore-Desk Keys
 
 ### What are these keys?
 
-RustDesk uses **ED25519 cryptographic keys** for authentication:
+MindCore-Desk uses **ED25519 cryptographic keys** for authentication:
 
 - **Private Key**: `id_ed25519` (never share this!)
   - Stays on the server
@@ -43,7 +43,7 @@ RustDesk uses **ED25519 cryptographic keys** for authentication:
   - Should have `600` permissions (owner read/write only)
 
 - **Public Key**: `id_ed25519.pub` (distribute to clients)
-  - Configured in each RustDesk client
+  - Configured in each MindCore-Desk client
   - Used to verify server identity
   - Should have `644` permissions (readable by all)
 
@@ -87,8 +87,8 @@ cat /opt/rustdesk/id_ed25519.pub
 ```
 
 **Compare this with:**
-- What's shown in BetterDesk WebConsole
-- What's configured in your RustDesk clients
+- What's shown in MindCore-Desk WebConsole
+- What's configured in your MindCore-Desk clients
 
 ### Step 3: Check for Backups
 
@@ -117,7 +117,7 @@ journalctl -u rustdesksignal -n 50 --no-pager | grep -i "key\|error"
 
 ### Solution 1: Keys Were Accidentally Changed
 
-**Scenario**: BetterDesk installation regenerated your keys
+**Scenario**: MindCore-Desk installation regenerated your keys
 
 **Fix**: Restore from backup
 
@@ -158,7 +158,7 @@ sudo chmod 644 /opt/rustdesk/id_ed25519.pub
 sudo chown root:root /opt/rustdesk/id_ed25519*
 
 # Restart services
-sudo systemctl restart rustdesksignal rustdeskrelay betterdesk
+sudo systemctl restart rustdesksignal rustdeskrelay mindcore-desk
 ```
 
 **Verify it works:**
@@ -227,7 +227,7 @@ echo "NEW PUBLIC KEY - CONFIGURE THIS IN ALL CLIENTS:"
 cat /opt/rustdesk/id_ed25519.pub
 ```
 
-⚠️ **After regenerating keys, you MUST reconfigure ALL RustDesk clients!**
+⚠️ **After regenerating keys, you MUST reconfigure ALL MindCore-Desk clients!**
 
 ---
 
@@ -235,7 +235,7 @@ cat /opt/rustdesk/id_ed25519.pub
 
 ### Best Practices
 
-1. **Always Backup Before Installing BetterDesk**
+1. **Always Backup Before Installing MindCore-Desk**
    ```bash
    sudo cp -r /opt/rustdesk /opt/rustdesk-backup-$(date +%Y%m%d)
    ```
@@ -253,19 +253,19 @@ cat /opt/rustdesk/id_ed25519.pub
 
 4. **Verify After Installation**
    ```bash
-   # After BetterDesk installation
+   # After MindCore-Desk installation
    cat /opt/rustdesk/id_ed25519.pub
    # Compare with your saved copy
    ```
 
-5. **Use BetterDesk v9+ Installation Script**
+5. **Use MindCore-Desk v9+ Installation Script**
    - Newer versions include key protection
    - Automatically detects and preserves existing keys
    - Warns before any key changes
 
-### During BetterDesk Installation
+### During MindCore-Desk Installation
 
-When installing BetterDesk, **always**:
+When installing MindCore-Desk, **always**:
 
 ✅ Choose **Option 1**: "Create automatic backup"  
 ✅ Select **Option 1**: "Keep existing keys" (when prompted)  
@@ -290,20 +290,20 @@ When installing BetterDesk, **always**:
 4. **Distribute to all users/devices**
 
 5. **Reconfigure each client**:
-   - Open RustDesk application
+   - Open MindCore-Desk application
    - Click ⚙️ Settings
    - Go to **ID/Relay Server**
    - Paste new public key in **Key** field
    - Click **OK**
    - Test connection
 
-### Scenario: BetterDesk Shows Wrong Key
+### Scenario: MindCore-Desk Shows Wrong Key
 
 **If WebConsole displays different key than expected:**
 
 ```bash
 # Check what web console is reading
-sudo grep "PUB_KEY_PATH" /opt/BetterDeskConsole/app.py
+sudo grep "PUB_KEY_PATH" /opt/MindCore-DeskConsole/app.py
 
 # Check if file exists
 ls -lah /opt/rustdesk/id_ed25519.pub
@@ -315,7 +315,7 @@ echo "=== WebConsole shows ==="
 # (copy from web interface)
 ```
 
-**Fix**: BetterDesk v9+ automatically scans for any `.pub` file. Update to latest version:
+**Fix**: MindCore-Desk v9+ automatically scans for any `.pub` file. Update to latest version:
 ```bash
 cd /path/to/Rustdesk-FreeConsole
 git pull
@@ -333,7 +333,7 @@ Before seeking help, collect this information:
 ```bash
 # System info
 sudo bash -c 'cat <<EOF > ~/rustdesk_diagnostics.txt
-=== RustDesk Diagnostics $(date) ===
+=== MindCore-Desk Diagnostics $(date) ===
 
 --- Key Files ---
 $(ls -lah /opt/rustdesk/*.pub 2>&1)
@@ -351,8 +351,8 @@ $(journalctl -u rustdesksignal -n 30 --no-pager 2>&1)
 --- Backups Available ---
 $(ls -d /opt/rustdesk-backup-* 2>&1)
 
---- BetterDesk Version ---
-$(grep "VERSION=" /opt/BetterDeskConsole/app.py 2>&1)
+--- MindCore-Desk Version ---
+$(grep "VERSION=" /opt/MindCore-DeskConsole/app.py 2>&1)
 
 EOF'
 
@@ -362,18 +362,18 @@ cat ~/rustdesk_diagnostics.txt
 ### Where to Get Help
 
 - 🐛 **GitHub Issues**: https://github.com/UNITRONIX/Rustdesk-FreeConsole/issues
-- 💬 **RustDesk Community**: https://github.com/rustdesk/rustdesk/discussions
+- 💬 **MindCore-Desk Community**: https://github.com/rustdesk/rustdesk/discussions
 - 📖 **Documentation**: Check `docs/` folder in repository
 
 ---
 
 ## 📚 Additional Resources
 
-- [RustDesk Official Docs](https://rustdesk.com/docs/)
+- [MindCore-Desk Official Docs](https://mindcore.network/docs/)
 - [SSH Key Generation Guide](https://www.ssh.com/academy/ssh/keygen)
-- [BetterDesk Installation Guide](INSTALLATION_V8.md)
+- [MindCore-Desk Installation Guide](INSTALLATION_V8.md)
 - [Project Documentation](PROJECT_STRUCTURE.md)
 
 ---
 
-**Remember**: Your encryption keys are the most critical part of your RustDesk installation. Always backup before making changes!
+**Remember**: Your encryption keys are the most critical part of your MindCore-Desk installation. Always backup before making changes!

@@ -1,13 +1,13 @@
-# BetterDesk Agents (Client distribution)
+# MindCore-Desk Agents (Client distribution)
 
-The console page **BetterDesk Agents** (`/agents`; old `/generator` redirects
+The console page **MindCore-Desk Agents** (`/agents`; old `/generator` redirects
 here) explains how to get **incoming-only** desktop agents. Production
-BetterDesk servers (typically Linux) **do not compile** clients on the panel
+MindCore-Desk servers (typically Linux) **do not compile** clients on the panel
 host — the old in-panel “Client Generator” build UI was removed to avoid
 confusion.
 
 Signed installers are built on GitHub in
-[BetterDesk-Client](https://github.com/UNITRONIX/BetterDesk-Client)
+[MindCore-Desk-Client](https://github.com/UNITRONIX/MindCore-Desk-Client)
 (Windows x86 / Windows ARM, Linux for typical distributions, macOS). The
 console **imports** a verified release, caches it under the instance data
 directory, and **serves download links**. End users open a public hub or
@@ -21,13 +21,13 @@ client loads branding at runtime from the Console **Client Branding API**.
 ## Quick start (production — download-only)
 
 1. Log in as **admin**.
-2. Open **BetterDesk Agents** (`/agents`).
+2. Open **MindCore-Desk Agents** (`/agents`).
 3. Click **Import latest release** (or download signed packages from
-   BetterDesk-Client releases).
+   MindCore-Desk-Client releases).
 4. Share the public download / portal links with end users.
-5. After install, the generic agent asks for the BetterDesk HTTPS address
+5. After install, the generic agent asks for the MindCore-Desk HTTPS address
    (local IP or public), downloads the server public key, and can show a
-   pairing QR (`type: betterdesk-agent-pairing`).
+   pairing QR (`type: mindcore-desk-agent-pairing`).
 6. In **Główne → Pair agent** an operator with `enrollment.approve` enters the
    short one-time code (10 minutes, single use) and the server address. The QR
    scanner is still reachable from that dialog (**Scan agent QR**) for agents
@@ -36,7 +36,7 @@ client loads branding at runtime from the Console **Client Branding API**.
 The outbound HTTPS connection completes enrollment; no inbound port or
 password is required on the agent side.
 
-> **Client note:** the pairing form + QR producer lives in BetterDesk-Client.
+> **Client note:** the pairing form + QR producer lives in MindCore-Desk-Client.
 > The panel scanner and `POST /api/agent-pairing/activate` are ready in this
 > repository.
 
@@ -44,14 +44,14 @@ password is required on the agent side.
 
 ## Generic Support Agent releases
 
-The `BetterDesk-Client` repository publishes generic permanent incoming-only
+The `MindCore-Desk-Client` repository publishes generic permanent incoming-only
 agents through the protected
-`.github/workflows/betterdesk-support-generic-release.yml` workflow. The
+`.github/workflows/mindcore-desk-support-generic-release.yml` workflow. The
 generic release contains no server URL, organization data or enrollment
 secret.
 
 An administrator imports a signed release through the release API (the
-**BetterDesk Agents** page calls the same endpoint). BetterDesk verifies the Ed25519
+**MindCore-Desk Agents** page calls the same endpoint). MindCore-Desk verifies the Ed25519
 manifest signature, SHA-256 values, target metadata and absence of
 `custom.txt`, then stores the verified files below the instance data
 directory. Public download links serve the local cache, not GitHub
@@ -60,11 +60,11 @@ directly.
 Environment:
 
 ```text
-BETTERDESK_CLIENT_REPO=UNITRONIX/BetterDesk-Client
-BETTERDESK_CLIENT_ALLOWED_REPOS=UNITRONIX/BetterDesk-Client
-BETTERDESK_CLIENT_GENERATOR_MODE=download
+MINDCORE_DESK_CLIENT_REPO=UNITRONIX/MindCore-Desk-Client
+MINDCORE_DESK_CLIENT_ALLOWED_REPOS=UNITRONIX/MindCore-Desk-Client
+MINDCORE_DESK_CLIENT_GENERATOR_MODE=download
 # Optional: base64 Ed25519 public key matching the Actions signing secret
-# BETTERDESK_SUPPORT_RELEASE_PUBLIC_KEY=
+# MINDCORE_DESK_SUPPORT_RELEASE_PUBLIC_KEY=
 AGENT_BUILD_WORKER=off
 ```
 
@@ -72,25 +72,25 @@ AGENT_BUILD_WORKER=off
 
 ## Legacy / maintainer: embedded local builds
 
-Local Flutter/Cargo compilation on the BetterDesk host is **optional and
+Local Flutter/Cargo compilation on the MindCore-Desk host is **optional and
 developer-only**. It is not required for production.
 
 To enable:
 
 ```text
-BETTERDESK_CLIENT_GENERATOR_MODE=embedded
+MINDCORE_DESK_CLIENT_GENERATOR_MODE=embedded
 AGENT_BUILD_WORKER=on
-BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=<base64 32-byte NaCl seed>
+MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED=<base64 32-byte NaCl seed>
 ```
 
-Then install the host toolchain (menu **B** in `betterdesk.sh`, or
-`scripts/install-build-toolchain.sh` / `.ps1`) and sync BetterDesk-Client
+Then install the host toolchain (menu **B** in `mindcore-desk.sh`, or
+`scripts/install-build-toolchain.sh` / `.ps1`) and sync MindCore-Desk-Client
 source from the Generator module UI.
 
 Builder data (embedded mode only) lives under:
 
 ```text
-{dataDir}/modules/betterdesk-client-builder/
+{dataDir}/modules/mindcore-desk-client-builder/
   state.json
   source/
   requests/

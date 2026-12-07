@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — UX 3.5 Shell Controller
+ * MindCore-Desk Console — UX 3.5 Shell Controller
  * Drawer (tablet/mobile), sidebar resize, theme icon sync.
  */
 (function () {
@@ -141,7 +141,7 @@
         }
     }
 
-    var THEME_PALETTES = (window.BetterDesk && window.BetterDesk.themePalettes) || {};
+    var THEME_PALETTES = (window.MindCore-Desk && window.MindCore-Desk.themePalettes) || {};
 
     var THEME_INLINE_KEYS = [
         '--bg-primary', '--bg-secondary', '--bg-tertiary', '--bg-elevated',
@@ -316,12 +316,12 @@
         var next = prev === 'light' ? 'dark' : 'light';
         applyThemeLocally(next);
 
-        if (window.BetterDesk && window.BetterDesk.csrfToken) {
+        if (window.MindCore-Desk && window.MindCore-Desk.csrfToken) {
             fetch('/api/settings/branding', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-Token': window.BetterDesk.csrfToken
+                    'X-CSRF-Token': window.MindCore-Desk.csrfToken
                 },
                 credentials: 'same-origin',
                 body: JSON.stringify({
@@ -331,8 +331,8 @@
                 })
             }).then(function (res) {
                 if (res.ok) {
-                    if (window.BetterDesk.branding) {
-                        window.BetterDesk.branding.themeMode = next;
+                    if (window.MindCore-Desk.branding) {
+                        window.MindCore-Desk.branding.themeMode = next;
                     }
                     reloadBrandingStylesheet(next);
                 } else {
@@ -653,7 +653,7 @@
     }
 
     function init() {
-        if (window.BetterDesk && window.BetterDesk.embed) return;
+        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
         restoreSidebarWidth();
         initDrawer();
         initResize();

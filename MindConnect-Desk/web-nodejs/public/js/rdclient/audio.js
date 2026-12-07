@@ -1,8 +1,8 @@
 /**
- * BetterDesk Web Remote Client - Audio Decoder
+ * MindCore-Desk Web Remote Client - Audio Decoder
  * Uses AudioDecoder (WebCodecs) for Opus decoding when available.
  * Falls back to raw PCM playback when AudioDecoder is not supported.
- * RustDesk sends Opus-encoded audio frames at 48kHz stereo by default.
+ * MindCore-Desk sends Opus-encoded audio frames at 48kHz stereo by default.
  */
 
 // eslint-disable-next-line no-unused-vars
@@ -209,7 +209,7 @@ class RDAudio {
 
     /**
      * Play raw PCM audio data (fallback path)
-     * RustDesk sends 16-bit signed integer PCM, interleaved
+     * MindCore-Desk sends 16-bit signed integer PCM, interleaved
      * @param {Uint8Array} pcmData
      */
     _playRawPcm(pcmData) {

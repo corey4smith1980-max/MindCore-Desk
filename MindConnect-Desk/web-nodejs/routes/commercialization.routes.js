@@ -3,7 +3,7 @@
 const express = require('express');
 const router = express.Router();
 const { requireAuth, requirePermission } = require('../middleware/auth');
-const { apiClient } = require('../services/betterdeskApi');
+const { apiClient } = require('../services/mindcore-deskApi');
 const { proxyToGo, proxyBinaryToGo, safeSegment } = require('../lib/goApiProxy');
 const db = require('../services/database');
 const {

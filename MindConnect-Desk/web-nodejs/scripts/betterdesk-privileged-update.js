@@ -4,7 +4,7 @@
 /**
  * Root-owned Linux update broker.
  *
- * This file is copied to /usr/local/libexec/betterdesk by the root installer.
+ * This file is copied to /usr/local/libexec/mindcore-desk by the root installer.
  * The panel must never execute a JavaScript file from its writable application
  * directory as root. Only the fixed, argument-validated service operations
  * below are exposed through sudo.
@@ -14,13 +14,13 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ALLOWED_SERVICES = new Set(['betterdesk-console', 'betterdesk-server']);
+const ALLOWED_SERVICES = new Set(['mindcore-desk-console', 'mindcore-desk-server']);
 const SYSTEMCTL_PATHS = ['/usr/bin/systemctl', '/bin/systemctl'];
 const MAX_PAYLOAD_BYTES = 16 * 1024;
 
 /** Connection-mode drop-in written by write_connection_env (panel Settings). */
-const CONNECTION_DROPIN_DIR = '/etc/systemd/system/betterdesk-server.service.d';
-const CONNECTION_DROPIN_PATH = path.join(CONNECTION_DROPIN_DIR, '50-betterdesk-connection.conf');
+const CONNECTION_DROPIN_DIR = '/etc/systemd/system/mindcore-desk-server.service.d';
+const CONNECTION_DROPIN_PATH = path.join(CONNECTION_DROPIN_DIR, '50-mindcore-desk-connection.conf');
 
 const CONNECTION_ENV_KEYS = new Set([
     'P2P_FIRST',
@@ -41,9 +41,9 @@ const PATH_KEYS = new Set([
     'DATA_DIR', 'SSL_CERT_PATH', 'SSL_KEY_PATH', 'SSL_CA_PATH',
 ]);
 const MANAGED_ENV_PATHS = new Set([
-    '/opt/BetterDeskConsole/.env',
-    '/opt/betterdesk/.env',
-    '/var/lib/betterdesk/.env',
+    '/opt/MindCore-DeskConsole/.env',
+    '/opt/mindcore-desk/.env',
+    '/var/lib/mindcore-desk/.env',
 ]);
 
 function isRoot() {
@@ -149,10 +149,10 @@ function validateManagedEnvValue(key, value) {
     if (/[\0\r\n]/.test(raw)) throw new Error(`Invalid control character in ${key}`);
     if (PATH_KEYS.has(key)) {
         const normalized = path.resolve(raw);
-        const allowedRoots = ['/opt/BetterDeskConsole', '/opt/betterdesk', '/var/lib/betterdesk', '/etc/letsencrypt'];
+        const allowedRoots = ['/opt/MindCore-DeskConsole', '/opt/mindcore-desk', '/var/lib/mindcore-desk', '/etc/letsencrypt'];
         if (!path.isAbsolute(raw) || !allowedRoots.some((root) =>
             normalized === root || normalized.startsWith(`${root}${path.sep}`))) {
-            throw new Error(`Path is outside BetterDesk roots for ${key}`);
+            throw new Error(`Path is outside MindCore-Desk roots for ${key}`);
         }
     }
     if (PORT_KEYS.has(key)
@@ -196,7 +196,7 @@ function writeManagedEnv(payload) {
     }
     const backupPath = `${envPath}.bak.${Date.now()}`;
     fs.writeFileSync(backupPath, original, { mode: 0o600 });
-    const tmp = `${envPath}.betterdesk.${process.pid}.tmp`;
+    const tmp = `${envPath}.mindcore-desk.${process.pid}.tmp`;
     fs.writeFileSync(tmp, `${output.join('\n').replace(/\n+$/, '')}\n`, { mode: 0o600 });
     fs.renameSync(tmp, envPath);
     try { fs.chmodSync(envPath, 0o600); } catch (_) { /* root-owned file */ }
@@ -217,7 +217,7 @@ function restoreManagedEnv(payload) {
     if (!backupPath.startsWith(`${envPath}.bak.`) || !fs.existsSync(backupPath)) {
         throw new Error('Environment backup path is not allowlisted');
     }
-    const tmp = `${envPath}.betterdesk-rollback.${process.pid}.tmp`;
+    const tmp = `${envPath}.mindcore-desk-rollback.${process.pid}.tmp`;
     fs.copyFileSync(backupPath, tmp);
     fs.renameSync(tmp, envPath);
     try { fs.chmodSync(envPath, 0o600); } catch (_) { /* root-owned file */ }

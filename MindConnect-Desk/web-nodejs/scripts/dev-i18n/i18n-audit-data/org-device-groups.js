@@ -9,7 +9,7 @@ function org(patch) {
 module.exports = {
   ar: org({
     device_groups_tab: 'مجموعات الأجهزة',
-    device_groups_intro: 'تحدد مجموعات الأجهزة المرتبطة بهذه المنظمة الأجهزة التي يمكن للأعضاء الوصول إليها في عميل RustDesk. اضبط العضوية والوصول من صفحة الأجهزة.',
+    device_groups_intro: 'تحدد مجموعات الأجهزة المرتبطة بهذه المنظمة الأجهزة التي يمكن للأعضاء الوصول إليها في عميل MindCore-Desk. اضبط العضوية والوصول من صفحة الأجهزة.',
     manage_in_devices: 'فتح الأجهزة → المجموعات',
     no_org_device_groups: 'لا توجد مجموعات أجهزة مرتبطة بهذه المنظمة بعد.',
     create_org_device_group: 'إنشاء مجموعة أجهزة',
@@ -30,7 +30,7 @@ module.exports = {
     },
     organizations: {
       device_groups_tab: 'Skupiny zařízení',
-      device_groups_intro: 'Skupiny zařízení propojené s touto organizací určují, ke kterým strojům mají členové přístup v klientu RustDesk. Členství a přístup nastavíte na stránce Zařízení.',
+      device_groups_intro: 'Skupiny zařízení propojené s touto organizací určují, ke kterým strojům mají členové přístup v klientu MindCore-Desk. Členství a přístup nastavíte na stránce Zařízení.',
       manage_in_devices: 'Otevřít Zařízení → Skupiny',
       no_org_device_groups: 'S touto organizací zatím nejsou propojeny žádné skupiny zařízení.',
       create_org_device_group: 'Vytvořit skupinu zařízení',
@@ -48,7 +48,7 @@ module.exports = {
   },
   da: org({
     device_groups_tab: 'Enhedsgrupper',
-    device_groups_intro: 'Enhedsgrupper knyttet til denne organisation definerer, hvilke maskiner medlemmer kan nå i RustDesk-klienten. Konfigurer medlemskab og adgang på siden Enheder.',
+    device_groups_intro: 'Enhedsgrupper knyttet til denne organisation definerer, hvilke maskiner medlemmer kan nå i MindCore-Desk-klienten. Konfigurer medlemskab og adgang på siden Enheder.',
     manage_in_devices: 'Åbn Enheder → Grupper',
     no_org_device_groups: 'Ingen enhedsgrupper er knyttet til denne organisation endnu.',
     create_org_device_group: 'Opret enhedsgruppe',
@@ -65,7 +65,7 @@ module.exports = {
   }),
   es: org({
     device_groups_tab: 'Grupos de dispositivos',
-    device_groups_intro: 'Los grupos de dispositivos vinculados a esta organización definen a qué máquinas pueden acceder los miembros en el cliente RustDesk. Configure membresía y acceso en la página Dispositivos.',
+    device_groups_intro: 'Los grupos de dispositivos vinculados a esta organización definen a qué máquinas pueden acceder los miembros en el cliente MindCore-Desk. Configure membresía y acceso en la página Dispositivos.',
     manage_in_devices: 'Abrir Dispositivos → Grupos',
     no_org_device_groups: 'Aún no hay grupos de dispositivos vinculados a esta organización.',
     create_org_device_group: 'Crear grupo de dispositivos',
@@ -82,7 +82,7 @@ module.exports = {
   }),
   fi: org({
     device_groups_tab: 'Laiteryhmät',
-    device_groups_intro: 'Tähän organisaatioon linkitetyt laiteryhmät määrittävät, mihin koneisiin jäsenet pääsevät RustDesk-asiakkaassa. Jäsenyyden ja käyttöoikeudet määrität Laitteet-sivulla.',
+    device_groups_intro: 'Tähän organisaatioon linkitetyt laiteryhmät määrittävät, mihin koneisiin jäsenet pääsevät MindCore-Desk-asiakkaassa. Jäsenyyden ja käyttöoikeudet määrität Laitteet-sivulla.',
     manage_in_devices: 'Avaa Laitteet → Ryhmät',
     no_org_device_groups: 'Tähän organisaatioon ei ole vielä linkitetty laiteryhmiä.',
     create_org_device_group: 'Luo laiteryhmä',
@@ -99,7 +99,7 @@ module.exports = {
   }),
   hi: org({
     device_groups_tab: 'डिवाइस समूह',
-    device_groups_intro: 'इस संगठन से जुड़े डिवाइस समूह निर्धारित करते हैं कि सदस्य RustDesk क्लाइंट में किन मशीनों तक पहुँच सकते हैं। सदस्यता और पहुँच डिवाइस पृष्ठ पर सेट करें।',
+    device_groups_intro: 'इस संगठन से जुड़े डिवाइस समूह निर्धारित करते हैं कि सदस्य MindCore-Desk क्लाइंट में किन मशीनों तक पहुँच सकते हैं। सदस्यता और पहुँच डिवाइस पृष्ठ पर सेट करें।',
     manage_in_devices: 'डिवाइस → समूह खोलें',
     no_org_device_groups: 'इस संगठन से अभी तक कोई डिवाइस समूह जुड़ा नहीं है।',
     create_org_device_group: 'डिवाइस समूह बनाएँ',
@@ -116,7 +116,7 @@ module.exports = {
   }),
   hu: org({
     device_groups_tab: 'Eszközcsoportok',
-    device_groups_intro: 'A szervezethez kapcsolt eszközcsoportok határozzák meg, mely gépekhez férhetnek hozzá a tagok a RustDesk kliensben. Tagságot és hozzáférést az Eszközök oldalon állíthat be.',
+    device_groups_intro: 'A szervezethez kapcsolt eszközcsoportok határozzák meg, mely gépekhez férhetnek hozzá a tagok a MindCore-Desk kliensben. Tagságot és hozzáférést az Eszközök oldalon állíthat be.',
     manage_in_devices: 'Eszközök → Csoportok megnyitása',
     no_org_device_groups: 'Ehhez a szervezethez még nincs eszközcsoport kapcsolva.',
     create_org_device_group: 'Eszközcsoport létrehozása',
@@ -133,7 +133,7 @@ module.exports = {
   }),
   id: org({
     device_groups_tab: 'Grup perangkat',
-    device_groups_intro: 'Grup perangkat yang ditautkan ke organisasi ini menentukan mesin mana yang dapat diakses anggota di klien RustDesk. Atur keanggotaan dan akses di halaman Perangkat.',
+    device_groups_intro: 'Grup perangkat yang ditautkan ke organisasi ini menentukan mesin mana yang dapat diakses anggota di klien MindCore-Desk. Atur keanggotaan dan akses di halaman Perangkat.',
     manage_in_devices: 'Buka Perangkat → Grup',
     no_org_device_groups: 'Belum ada grup perangkat yang ditautkan ke organisasi ini.',
     create_org_device_group: 'Buat grup perangkat',
@@ -150,7 +150,7 @@ module.exports = {
   }),
   it: org({
     device_groups_tab: 'Gruppi dispositivi',
-    device_groups_intro: 'I gruppi dispositivi collegati a questa organizzazione definiscono a quali macchine i membri possono accedere nel client RustDesk. Configura appartenenza e accesso nella pagina Dispositivi.',
+    device_groups_intro: 'I gruppi dispositivi collegati a questa organizzazione definiscono a quali macchine i membri possono accedere nel client MindCore-Desk. Configura appartenenza e accesso nella pagina Dispositivi.',
     manage_in_devices: 'Apri Dispositivi → Gruppi',
     no_org_device_groups: 'Nessun gruppo dispositivi collegato a questa organizzazione.',
     create_org_device_group: 'Crea gruppo dispositivi',
@@ -167,7 +167,7 @@ module.exports = {
   }),
   ja: org({
     device_groups_tab: 'デバイスグループ',
-    device_groups_intro: 'この組織にリンクされたデバイスグループは、RustDesk クライアントでメンバーがアクセスできるマシンを定義します。メンバーシップとアクセスはデバイスページで設定します。',
+    device_groups_intro: 'この組織にリンクされたデバイスグループは、MindCore-Desk クライアントでメンバーがアクセスできるマシンを定義します。メンバーシップとアクセスはデバイスページで設定します。',
     manage_in_devices: 'デバイス → グループを開く',
     no_org_device_groups: 'この組織にリンクされたデバイスグループはまだありません。',
     create_org_device_group: 'デバイスグループを作成',
@@ -184,7 +184,7 @@ module.exports = {
   }),
   ko: org({
     device_groups_tab: '장치 그룹',
-    device_groups_intro: '이 조직에 연결된 장치 그룹은 RustDesk 클라이언트에서 구성원이 접근할 수 있는 장치를 정의합니다. 구성원 및 접근 권한은 장치 페이지에서 설정하세요.',
+    device_groups_intro: '이 조직에 연결된 장치 그룹은 MindCore-Desk 클라이언트에서 구성원이 접근할 수 있는 장치를 정의합니다. 구성원 및 접근 권한은 장치 페이지에서 설정하세요.',
     manage_in_devices: '장치 → 그룹 열기',
     no_org_device_groups: '이 조직에 연결된 장치 그룹이 아직 없습니다.',
     create_org_device_group: '장치 그룹 만들기',
@@ -201,7 +201,7 @@ module.exports = {
   }),
   nb: org({
     device_groups_tab: 'Enhetsgrupper',
-    device_groups_intro: 'Enhetsgrupper knyttet til denne organisasjonen definerer hvilke maskiner medlemmer kan nå i RustDesk-klienten. Konfigurer medlemskap og tilgang på siden Enheter.',
+    device_groups_intro: 'Enhetsgrupper knyttet til denne organisasjonen definerer hvilke maskiner medlemmer kan nå i MindCore-Desk-klienten. Konfigurer medlemskap og tilgang på siden Enheter.',
     manage_in_devices: 'Åpne Enheter → Grupper',
     no_org_device_groups: 'Ingen enhetsgrupper er knyttet til denne organisasjonen ennå.',
     create_org_device_group: 'Opprett enhetsgruppe',
@@ -218,7 +218,7 @@ module.exports = {
   }),
   nl: org({
     device_groups_tab: 'Apparaatgroepen',
-    device_groups_intro: 'Apparaatgroepen gekoppeld aan deze organisatie bepalen welke machines leden kunnen bereiken in de RustDesk-client. Configureer lidmaatschap en toegang op de pagina Apparaten.',
+    device_groups_intro: 'Apparaatgroepen gekoppeld aan deze organisatie bepalen welke machines leden kunnen bereiken in de MindCore-Desk-client. Configureer lidmaatschap en toegang op de pagina Apparaten.',
     manage_in_devices: 'Apparaten → Groepen openen',
     no_org_device_groups: 'Er zijn nog geen apparaatgroepen gekoppeld aan deze organisatie.',
     create_org_device_group: 'Apparaatgroep maken',
@@ -235,7 +235,7 @@ module.exports = {
   }),
   pt: org({
     device_groups_tab: 'Grupos de dispositivos',
-    device_groups_intro: 'Os grupos de dispositivos ligados a esta organização definem quais máquinas os membros podem aceder no cliente RustDesk. Configure membros e acesso na página Dispositivos.',
+    device_groups_intro: 'Os grupos de dispositivos ligados a esta organização definem quais máquinas os membros podem aceder no cliente MindCore-Desk. Configure membros e acesso na página Dispositivos.',
     manage_in_devices: 'Abrir Dispositivos → Grupos',
     no_org_device_groups: 'Ainda não há grupos de dispositivos ligados a esta organização.',
     create_org_device_group: 'Criar grupo de dispositivos',
@@ -252,7 +252,7 @@ module.exports = {
   }),
   ro: org({
     device_groups_tab: 'Grupuri de dispozitive',
-    device_groups_intro: 'Grupurile de dispozitive legate de această organizație definesc la ce mașini pot accesa membrii în clientul RustDesk. Configurați apartenența și accesul în pagina Dispozitive.',
+    device_groups_intro: 'Grupurile de dispozitive legate de această organizație definesc la ce mașini pot accesa membrii în clientul MindCore-Desk. Configurați apartenența și accesul în pagina Dispozitive.',
     manage_in_devices: 'Deschide Dispozitive → Grupuri',
     no_org_device_groups: 'Niciun grup de dispozitive nu este legat încă de această organizație.',
     create_org_device_group: 'Creează grup de dispozitive',
@@ -269,7 +269,7 @@ module.exports = {
   }),
   sv: org({
     device_groups_tab: 'Enhetsgrupper',
-    device_groups_intro: 'Enhetsgrupper kopplade till denna organisation definierar vilka maskiner medlemmar kan nå i RustDesk-klienten. Konfigurera medlemskap och åtkomst på sidan Enheter.',
+    device_groups_intro: 'Enhetsgrupper kopplade till denna organisation definierar vilka maskiner medlemmar kan nå i MindCore-Desk-klienten. Konfigurera medlemskap och åtkomst på sidan Enheter.',
     manage_in_devices: 'Öppna Enheter → Grupper',
     no_org_device_groups: 'Inga enhetsgrupper är kopplade till denna organisation ännu.',
     create_org_device_group: 'Skapa enhetsgrupp',
@@ -286,7 +286,7 @@ module.exports = {
   }),
   th: org({
     device_groups_tab: 'กลุ่มอุปกรณ์',
-    device_groups_intro: 'กลุ่มอุปกรณ์ที่เชื่อมกับองค์กรนี้กำหนดว่าสมาชิกเข้าถึงเครื่องใดได้ในไคลเอนต์ RustDesk ตั้งค่าสมาชิกและการเข้าถึงในหน้าอุปกรณ์',
+    device_groups_intro: 'กลุ่มอุปกรณ์ที่เชื่อมกับองค์กรนี้กำหนดว่าสมาชิกเข้าถึงเครื่องใดได้ในไคลเอนต์ MindCore-Desk ตั้งค่าสมาชิกและการเข้าถึงในหน้าอุปกรณ์',
     manage_in_devices: 'เปิด อุปกรณ์ → กลุ่ม',
     no_org_device_groups: 'ยังไม่มีกลุ่มอุปกรณ์ที่เชื่อมกับองค์กรนี้',
     create_org_device_group: 'สร้างกลุ่มอุปกรณ์',
@@ -303,7 +303,7 @@ module.exports = {
   }),
   tr: org({
     device_groups_tab: 'Cihaz grupları',
-    device_groups_intro: 'Bu kuruluşa bağlı cihaz grupları, üyelerin RustDesk istemcisinde hangi makinelere erişebileceğini belirler. Üyelik ve erişimi Cihazlar sayfasından yapılandırın.',
+    device_groups_intro: 'Bu kuruluşa bağlı cihaz grupları, üyelerin MindCore-Desk istemcisinde hangi makinelere erişebileceğini belirler. Üyelik ve erişimi Cihazlar sayfasından yapılandırın.',
     manage_in_devices: 'Cihazlar → Gruplar\'ı aç',
     no_org_device_groups: 'Bu kuruluşa henüz bağlı cihaz grubu yok.',
     create_org_device_group: 'Cihaz grubu oluştur',
@@ -320,7 +320,7 @@ module.exports = {
   }),
   uk: org({
     device_groups_tab: 'Групи пристроїв',
-    device_groups_intro: 'Групи пристроїв, пов\'язані з цією організацією, визначають, до яких машин члени мають доступ у клієнті RustDesk. Членство та доступ налаштовуйте на сторінці Пристрої.',
+    device_groups_intro: 'Групи пристроїв, пов\'язані з цією організацією, визначають, до яких машин члени мають доступ у клієнті MindCore-Desk. Членство та доступ налаштовуйте на сторінці Пристрої.',
     manage_in_devices: 'Відкрити Пристрої → Групи',
     no_org_device_groups: 'До цієї організації ще не пов\'язано жодної групи пристроїв.',
     create_org_device_group: 'Створити групу пристроїв',
@@ -337,7 +337,7 @@ module.exports = {
   }),
   vi: org({
     device_groups_tab: 'Nhóm thiết bị',
-    device_groups_intro: 'Các nhóm thiết bị liên kết với tổ chức này xác định máy nào thành viên có thể truy cập trong client RustDesk. Cấu hình thành viên và quyền truy cập tại trang Thiết bị.',
+    device_groups_intro: 'Các nhóm thiết bị liên kết với tổ chức này xác định máy nào thành viên có thể truy cập trong client MindCore-Desk. Cấu hình thành viên và quyền truy cập tại trang Thiết bị.',
     manage_in_devices: 'Mở Thiết bị → Nhóm',
     no_org_device_groups: 'Chưa có nhóm thiết bị nào liên kết với tổ chức này.',
     create_org_device_group: 'Tạo nhóm thiết bị',
@@ -354,7 +354,7 @@ module.exports = {
   }),
   zh: org({
     device_groups_tab: '设备分组',
-    device_groups_intro: '与此组织关联的设备分组定义成员在 RustDesk 客户端中可访问哪些机器。请在设备页面配置成员和访问权限。',
+    device_groups_intro: '与此组织关联的设备分组定义成员在 MindCore-Desk 客户端中可访问哪些机器。请在设备页面配置成员和访问权限。',
     manage_in_devices: '打开 设备 → 分组',
     no_org_device_groups: '尚未有设备分组与此组织关联。',
     create_org_device_group: '创建设备分组',
@@ -371,7 +371,7 @@ module.exports = {
   }),
   'zh-TW': org({
     device_groups_tab: '裝置群組',
-    device_groups_intro: '與此組織連結的裝置群組定義成員在 RustDesk 用戶端中可存取哪些機器。請在裝置頁面設定成員與存取權限。',
+    device_groups_intro: '與此組織連結的裝置群組定義成員在 MindCore-Desk 用戶端中可存取哪些機器。請在裝置頁面設定成員與存取權限。',
     manage_in_devices: '開啟 裝置 → 群組',
     no_org_device_groups: '尚未有裝置群組與此組織連結。',
     create_org_device_group: '建立裝置群組',

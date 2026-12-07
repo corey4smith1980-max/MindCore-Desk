@@ -1,6 +1,6 @@
 /**
- * BetterDesk Web Remote Client - inbound clipboard decode/apply
- * Handles RustDesk Clipboard / MultiClipboards (zstd, text/html/image).
+ * MindCore-Desk Web Remote Client - inbound clipboard decode/apply
+ * Handles MindCore-Desk Clipboard / MultiClipboards (zstd, text/html/image).
  */
 
 /* global RDCompress */

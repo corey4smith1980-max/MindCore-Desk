@@ -49,7 +49,7 @@ MindConnect Desk is also a capable standalone app — not just a server:
 
 Video: https://www.youtube.com/watch?v=TjRhC8pSQ6Q
 
-Reddit: https://www.reddit.com/r/plainapp
+Reddit: https://www.reddit.com/r/mindcore-desk
 
 Discord: https://discord.gg/RQWcS6DEEe
 
@@ -153,7 +153,7 @@ MindConnect Desk requires Android 9.0 or higher.
 
 ## FAQ
 
-[https://plainapp.app/docs](https://plainapp.app/docs)
+[https://mindcore-desk.app/docs](https://mindcore-desk.app/docs)
 
 ## Support
 

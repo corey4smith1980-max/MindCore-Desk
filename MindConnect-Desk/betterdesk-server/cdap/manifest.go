@@ -29,7 +29,7 @@ type ManifestDevice struct {
 	Tags         []string `json:"tags,omitempty"`
 	Icon         string   `json:"icon,omitempty"`
 	Description  string   `json:"description,omitempty"`
-	LinkedPeerID string   `json:"linked_peer_id,omitempty"` // RustDesk peer ID to link this CDAP device with
+	LinkedPeerID string   `json:"linked_peer_id,omitempty"` // MindCore-Desk peer ID to link this CDAP device with
 }
 
 // ManifestBridge describes the bridge software connecting the device to CDAP.

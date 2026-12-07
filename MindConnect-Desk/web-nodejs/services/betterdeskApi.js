@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console - BetterDesk Go Server API Client
- * Full client for the BetterDesk Go server REST API (34+ endpoints).
- * Used when serverBackend is set to 'betterdesk'.
+ * MindCore-Desk Console - MindCore-Desk Go Server API Client
+ * Full client for the MindCore-Desk Go server REST API (34+ endpoints).
+ * Used when serverBackend is set to 'mindcore-desk'.
  *
  * Auth: X-API-Key header (reads the same .api_key file as hbbs).
  * The Go server accepts X-API-Key for all authenticated endpoints.
@@ -17,15 +17,15 @@ const { assertSafeGoApiRelativePath, assertSafeApiId } = require('../lib/goApiPa
 // Determine whether the Go API URL uses HTTPS so we only set the appropriate
 // agent. Setting httpsAgent on plain HTTP connections can trigger spurious
 // EPROTO / "wrong version number" errors on some axios/Node.js versions.
-const _isApiHttps = (config.betterdeskApiUrl || '').startsWith('https://');
+const _isApiHttps = (config.mindcore-deskApiUrl || '').startsWith('https://');
 
-// Axios instance for BetterDesk Go API
+// Axios instance for MindCore-Desk Go API
 const apiClient = axios.create({
-    baseURL: config.betterdeskApiUrl,
-    timeout: config.betterdeskApiTimeout,
+    baseURL: config.mindcore-deskApiUrl,
+    timeout: config.mindcore-deskApiTimeout,
     headers: {
         'Content-Type': 'application/json',
-        'X-API-Key': config.betterdeskApiKey
+        'X-API-Key': config.mindcore-deskApiKey
     },
     ...(_isApiHttps
         ? { httpsAgent: new https.Agent({ rejectUnauthorized: !config.allowSelfSignedCerts }) }
@@ -50,19 +50,19 @@ apiClient.interceptors.response.use(undefined, async (error) => {
         const body = typeof error.response.data === 'string' ? error.response.data : '';
         if (body.includes('HTTP request to an HTTPS server') || body.includes('Client sent an HTTP request')) {
             _tlsMismatchWarned = true;
-            console.error('[BetterDesk API] ⚠ TLS MISMATCH: Go server has TLS_API=Y enabled on port ' +
-                (config.betterdeskApiUrl || '21121') + ' but this console connects via HTTP.');
-            console.error('[BetterDesk API]   Fix: remove TLS_API=Y from Go server environment or add -tls-api removal.');
-            console.error('[BetterDesk API]   The API port must stay HTTP for console↔Go communication. See issue #104.');
+            console.error('[MindCore-Desk API] ⚠ TLS MISMATCH: Go server has TLS_API=Y enabled on port ' +
+                (config.mindcore-deskApiUrl || '21121') + ' but this console connects via HTTP.');
+            console.error('[MindCore-Desk API]   Fix: remove TLS_API=Y from Go server environment or add -tls-api removal.');
+            console.error('[MindCore-Desk API]   The API port must stay HTTP for console↔Go communication. See issue #104.');
         }
     }
     if (error.response?.status === 401 && !_keyReloaded) {
         _keyReloaded = true;
         try {
             const fresh = fs.readFileSync(config.apiKeyPath, 'utf8').trim();
-            if (fresh && fresh !== config.betterdeskApiKey) {
+            if (fresh && fresh !== config.mindcore-deskApiKey) {
                 apiClient.defaults.headers['X-API-Key'] = fresh;
-                config.betterdeskApiKey = fresh;
+                config.mindcore-deskApiKey = fresh;
                 console.log('API key reloaded from', config.apiKeyPath);
                 // Retry the original request with new key
                 error.config.headers['X-API-Key'] = fresh;
@@ -98,13 +98,13 @@ function wrap(data) {
 async function getHealth() {
     try {
         const { data } = await apiClient.get('/health/detail');
-        return { ...data, status: 'running', backend: 'betterdesk' };
+        return { ...data, status: 'running', backend: 'mindcore-desk' };
     } catch (_detailErr) {
         try {
             const { data } = await apiClient.get('/health');
-            return { ...data, status: 'running', backend: 'betterdesk' };
+            return { ...data, status: 'running', backend: 'mindcore-desk' };
         } catch (err) {
-            return { status: 'unreachable', backend: 'betterdesk', error: err.message };
+            return { status: 'unreachable', backend: 'mindcore-desk', error: err.message };
         }
     }
 }
@@ -140,7 +140,7 @@ async function getAllPeers(options = {}) {
         const peers = Array.isArray(data) ? data : (data.peers || []);
         return peers.map(normalisePeer);
     } catch (err) {
-        console.warn('BetterDesk API getAllPeers error:', err.message);
+        console.warn('MindCore-Desk API getAllPeers error:', err.message);
         return [];
     }
 }
@@ -289,7 +289,7 @@ async function getOnlinePeers() {
         const peers = Array.isArray(data) ? data : (data.peers || []);
         return peers;
     } catch (err) {
-        console.warn('BetterDesk API getOnlinePeers error:', err.message);
+        console.warn('MindCore-Desk API getOnlinePeers error:', err.message);
         return [];
     }
 }
@@ -451,7 +451,7 @@ async function getAllRemoteTargets(options = {}) {
         const targets = Array.isArray(data) ? data : (data.targets || []);
         return targets.map(normaliseRemoteTarget);
     } catch (err) {
-        console.warn('BetterDesk API getAllRemoteTargets error:', err.message);
+        console.warn('MindCore-Desk API getAllRemoteTargets error:', err.message);
         return [];
     }
 }
@@ -575,8 +575,8 @@ async function getAuditEvents(limit = 100) {
     }
 }
 
-// RustDesk Client API audit (consolidated onto the Go server, port 21121).
-// After the API-port consolidation the RustDesk clients report connection /
+// MindCore-Desk Client API audit (consolidated onto the Go server, port 21121).
+// After the API-port consolidation the MindCore-Desk clients report connection /
 // file / alarm audit events to the Go server, so the panel must read them
 // back from Go to stay consistent (especially on SQLite where Go and Node
 // use separate database files). Each getter returns { data, total } or null
@@ -590,7 +590,7 @@ async function getClientAuditConnections(filters = {}) {
         const { data } = await apiClient.get('/audit/conn', { params: filters });
         return { data: data.data || [], total: data.total || 0 };
     } catch (err) {
-        console.warn('BetterDesk API getClientAuditConnections error:', err.message);
+        console.warn('MindCore-Desk API getClientAuditConnections error:', err.message);
         return null;
     }
 }
@@ -603,7 +603,7 @@ async function getClientAuditFiles(filters = {}) {
         const { data } = await apiClient.get('/audit/file', { params: filters });
         return { data: data.data || [], total: data.total || 0 };
     } catch (err) {
-        console.warn('BetterDesk API getClientAuditFiles error:', err.message);
+        console.warn('MindCore-Desk API getClientAuditFiles error:', err.message);
         return null;
     }
 }
@@ -616,7 +616,7 @@ async function getClientAuditAlarms(filters = {}) {
         const { data } = await apiClient.get('/audit/alarm', { params: filters });
         return { data: data.data || [], total: data.total || 0 };
     } catch (err) {
-        console.warn('BetterDesk API getClientAuditAlarms error:', err.message);
+        console.warn('MindCore-Desk API getClientAuditAlarms error:', err.message);
         return null;
     }
 }
@@ -698,21 +698,21 @@ async function getServerInfo() {
         return {
             health: healthRes.data,
             stats: statsRes.data,
-            backend: 'betterdesk'
+            backend: 'mindcore-desk'
         };
     } catch (err) {
         return null;
     }
 }
 
-// ========================== Sync (no-op for BetterDesk) ======================
+// ========================== Sync (no-op for MindCore-Desk) ======================
 
 /**
- * In BetterDesk mode the Go server owns the peer map, so status sync
+ * In MindCore-Desk mode the Go server owns the peer map, so status sync
  * is not needed. This is a no-op kept for interface compatibility.
  */
 async function syncOnlineStatus(/* db */) {
-    return { synced: 0, skipped: true, reason: 'betterdesk_manages_state' };
+    return { synced: 0, skipped: true, reason: 'mindcore-desk_manages_state' };
 }
 
 // ===================== Panel grouping and catalog (strangler P2/P3) ==========
@@ -976,7 +976,7 @@ function normalisePeer(peer) {
         online: liveOnline,
         signal_ready: peer.signal_ready !== false && liveOnline,
         banned,
-        // os_agent / CDAP endpoints use HTTP heartbeat + CDAP WS, not RustDesk UDP
+        // os_agent / CDAP endpoints use HTTP heartbeat + CDAP WS, not MindCore-Desk UDP
         // :21116 — don't show "No signal" when CDAP is connected.
         no_signal: !liveOnline && !banned && isRecentLastOnline(lastOnline)
             && !(peer.device_type === 'os_agent' && peer.cdap_connected)
@@ -1648,7 +1648,7 @@ function isAbsoluteHttpUrl(value) {
  * GET /api/auth/oidc/callback and GET /api/oidc/callback (#304).
  *
  * Forwards status, Location (panel session redirect or errors), Content-Type,
- * and body (HTML success page for RustDesk client OIDC). Does not follow
+ * and body (HTML success page for MindCore-Desk client OIDC). Does not follow
  * redirects — the browser must see Go's 302 Location.
  *
  * @param {import('express').Request} req
@@ -1674,7 +1674,7 @@ async function proxyOIDCCallback(req, res) {
             maxRedirects: 0,
             validateStatus: () => true,
             responseType: 'arraybuffer',
-            timeout: Math.max(config.betterdeskApiTimeout || 15000, 30000),
+            timeout: Math.max(config.mindcore-deskApiTimeout || 15000, 30000),
             headers: {
                 Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
             },
@@ -1714,7 +1714,7 @@ async function proxyOIDCCallback(req, res) {
 
 /**
  * GET /api/auth/oidc/authorize — Server-to-server: capture Go's 302 Location (IdP URL).
- * The browser must never be redirected to BETTERDESK_API_URL (often localhost).
+ * The browser must never be redirected to MINDCORE_DESK_API_URL (often localhost).
  */
 async function startOIDCAuthorize(returnUrl) {
     const qs = new URLSearchParams();

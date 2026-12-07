@@ -6,7 +6,7 @@ Hands-off remote access needs the **right password on the peer**, not only a pan
 
 ## Unattended access (checklist)
 
-1. **On the device** — set a permanent password in RustDesk (Security / `--password`), or use Support Agent unattended mode from the [[Client Generator|Client-Generator]].
+1. **On the device** — set a permanent password in MindCore-Desk (Security / `--password`), or use Support Agent unattended mode from the [[Client Generator|Client-Generator]].
 2. **In the panel (optional)** — record schedule / notes under **Policies**. Policy rows are **inventory** today: they are **not** enforced on punch/relay connect.
 3. **Org password vault (optional, #367)** — Organizations → Address Book → contact → **Set password**. Stored encrypted in your DB; authorized AB responses can include a runtime password for stock clients. Set the **same** permanent password on the workstation. Prefer `ORG_PEER_VAULT_KEY` (else JWT secret fallback).
 
@@ -28,7 +28,7 @@ curl -X POST http://your-server:21114/api/peers/DEVICE_ID/wol \
 
 The JSON field is **`mac`**.
 
-**Limits:** the BetterDesk host must be on a network that can broadcast the magic packet to that NIC (typically same LAN). WoL across the internet needs your own gateway/VPN setup — BetterDesk does not tunnel WoL for you.
+**Limits:** the MindCore-Desk host must be on a network that can broadcast the magic packet to that NIC (typically same LAN). WoL across the internet needs your own gateway/VPN setup — MindCore-Desk does not tunnel WoL for you.
 
 ---
 

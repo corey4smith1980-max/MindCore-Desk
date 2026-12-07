@@ -3,7 +3,7 @@ package api
 // Panel grouping endpoints: device groups, their membership and ACL, folders,
 // and per-user device grants.
 //
-// These are the write side of what the RustDesk client reads through
+// These are the write side of what the MindCore-Desk client reads through
 // /api/device-group/accessible and /api/peers/list. Until stage P2 of
 // docs/important/console-backend-strangler.md the Node console owned the
 // writes; Go now owns both, so the panel and the client can never disagree
@@ -33,8 +33,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // panelGroupStore returns the write store for the active database.

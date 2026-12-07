@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Page Render Routes
+ * MindCore-Desk Console — Page Render Routes
  *
  * Serves HTML pages for management modules. API endpoints are in separate route files.
  *
@@ -48,7 +48,7 @@ router.get('/network', requireAuth, (req, res) => {
     });
 });
 
-// ── Access control strategies (RustDesk Pro) ──
+// ── Access control strategies (MindCore-Desk Pro) ──
 // Moved out of the Devices page: a card halfway down a device list is not a
 // place anybody looks for a security rule. The API is unchanged.
 

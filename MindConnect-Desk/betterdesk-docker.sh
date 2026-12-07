@@ -1,7 +1,7 @@
 #!/bin/bash
 #===============================================================================
 #
-#   BetterDesk Console Manager v3.5.272
+#   MindCore-Desk Console Manager v3.5.272
 #   All-in-One Interactive Tool for Docker
 #
 #   Features:
@@ -13,15 +13,15 @@
 #     - Reset admin password
 #     - Build custom images
 #     - Full diagnostics
-#     - Migrate from existing RustDesk Docker
+#     - Migrate from existing MindCore-Desk Docker
 #     - PostgreSQL database support
 #     - SQLite to PostgreSQL migration
 #     - CDAP (Custom Device API Protocol) support
 #
-#   Usage: ./betterdesk-docker.sh
-#          ./betterdesk-docker.sh --rescue
-#          ./betterdesk-docker.sh --diagnose
-#          ./betterdesk-docker.sh --repair-permissions
+#   Usage: ./mindcore-desk-docker.sh
+#          ./mindcore-desk-docker.sh --rescue
+#          ./mindcore-desk-docker.sh --diagnose
+#          ./mindcore-desk-docker.sh --repair-permissions
 #
 #===============================================================================
 
@@ -33,16 +33,16 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Default paths (can be overridden by environment variables)
 DATA_DIR="${DATA_DIR:-}"
-BACKUP_DIR="${BACKUP_DIR:-/opt/betterdesk-backups}"
+BACKUP_DIR="${BACKUP_DIR:-/opt/mindcore-desk-backups}"
 COMPOSE_FILE="${COMPOSE_FILE:-$SCRIPT_DIR/docker-compose.yml}"
 
 # Database configuration
 USE_POSTGRESQL="${USE_POSTGRESQL:-false}"
 DB_TYPE="${DB_TYPE:-sqlite}"
 POSTGRESQL_URI="${POSTGRESQL_URI:-}"
-POSTGRESQL_USER="${POSTGRESQL_USER:-betterdesk}"
+POSTGRESQL_USER="${POSTGRESQL_USER:-mindcore-desk}"
 POSTGRESQL_PASS="${POSTGRESQL_PASS:-}"
-POSTGRESQL_DB="${POSTGRESQL_DB:-betterdesk}"
+POSTGRESQL_DB="${POSTGRESQL_DB:-mindcore-desk}"
 POSTGRESQL_HOST="${POSTGRESQL_HOST:-postgres}"  # Container name as host
 POSTGRESQL_PORT="${POSTGRESQL_PORT:-5432}"
 STORE_ADMIN_CREDENTIALS="${STORE_ADMIN_CREDENTIALS:-false}"
@@ -57,17 +57,17 @@ RELAY_SERVERS="${RELAY_SERVERS:-}"
 
 # Common data directory paths to search
 COMMON_DATA_PATHS=(
-    "/opt/betterdesk-data"
-    "/var/lib/betterdesk"
+    "/opt/mindcore-desk-data"
+    "/var/lib/mindcore-desk"
     "/opt/rustdesk-data"
     "/var/lib/rustdesk"
-    "$HOME/betterdesk-data"
+    "$HOME/mindcore-desk-data"
 )
 
 # Container names
-SERVER_CONTAINER="betterdesk-server"
-CONSOLE_CONTAINER="betterdesk-console"
-AIO_CONTAINER="betterdesk"
+SERVER_CONTAINER="mindcore-desk-server"
+CONSOLE_CONTAINER="mindcore-desk-console"
+AIO_CONTAINER="mindcore-desk"
 DOCKER_LAYOUT="${DOCKER_LAYOUT:-single}"
 # Set by update_docker_from_github; consumed after container rebuild (#192)
 LAST_UPDATE_REMOTE_SHA=""
@@ -88,7 +88,7 @@ BOLD='\033[1m'
 DIM='\033[2m'
 
 # Logging
-LOG_FILE="/tmp/betterdesk_docker_$(date +%Y%m%d_%H%M%S).log"
+LOG_FILE="/tmp/mindcore-desk_docker_$(date +%Y%m%d_%H%M%S).log"
 CLI_ACTION=""
 NONINTERACTIVE=false
 CHECK_CAPABILITIES=false
@@ -242,7 +242,7 @@ confirm() {
 TUI_RESULT=""
 
 tui_available() {
-    [ "${BETTERDESK_CLASSIC_MENU:-0}" = "1" ] && return 1
+    [ "${MINDCORE_DESK_CLASSIC_MENU:-0}" = "1" ] && return 1
     [ -t 0 ] && [ -t 1 ] || return 1
     return 0
 }
@@ -533,8 +533,8 @@ apply_managed_config() {
         return 1
     }
     print_step "Applying allowlisted Docker configuration..."
-    BETTERDESK_CONSOLE_PATH="$SCRIPT_DIR/web-nodejs" \
-        BETTERDESK_PATH="$DATA_DIR" DATA_DIR="$DATA_DIR" \
+    MINDCORE_DESK_CONSOLE_PATH="$SCRIPT_DIR/web-nodejs" \
+        MINDCORE_DESK_PATH="$DATA_DIR" DATA_DIR="$DATA_DIR" \
         node "$cli" set "${MANAGED_CONFIG_CHANGES[@]}"
     cd "$SCRIPT_DIR"
     $COMPOSE_CMD -f "$COMPOSE_FILE" up -d
@@ -570,7 +570,7 @@ auto_detect_docker_paths() {
     
     # If still not found, use default for new installations
     if [ -z "$DATA_DIR" ]; then
-        DATA_DIR="/opt/betterdesk-data"
+        DATA_DIR="/opt/mindcore-desk-data"
         print_info "No data found. Default path: $DATA_DIR"
     fi
     
@@ -613,7 +613,7 @@ configure_docker_paths() {
             ;;
         2)
             echo ""
-            echo -n "Enter data directory path (e.g., /opt/betterdesk-data): "
+            echo -n "Enter data directory path (e.g., /opt/mindcore-desk-data): "
             read -r new_path
             if [ -n "$new_path" ]; then
                 if [ -d "$new_path" ]; then
@@ -667,8 +667,8 @@ configure_docker_paths() {
             configure_docker_paths
             ;;
         5)
-            DATA_DIR="/opt/betterdesk-data"
-            BACKUP_DIR="/opt/betterdesk-backups"
+            DATA_DIR="/opt/mindcore-desk-data"
+            BACKUP_DIR="/opt/mindcore-desk-backups"
             COMPOSE_FILE="$SCRIPT_DIR/docker-compose.yml"
             print_success "Paths reset to defaults"
             press_enter
@@ -703,7 +703,7 @@ detect_installation() {
     fi
 
     # Check if images exist (split or all-in-one)
-    if docker images | grep -qE "betterdesk-server|betterdesk-console|ghcr.io/unitronix/betterdesk|betterdesk:local"; then
+    if docker images | grep -qE "mindcore-desk-server|mindcore-desk-console|ghcr.io/unitronix/mindcore-desk|mindcore-desk:local"; then
         IMAGES_BUILT=true
         INSTALL_STATUS="partial"
     fi
@@ -758,7 +758,7 @@ print_status() {
     echo -e "${WHITE}${BOLD}═══ Image Status ═══${NC}"
     echo ""
     
-    for image in "betterdesk" "betterdesk-server" "betterdesk-console"; do
+    for image in "mindcore-desk" "mindcore-desk-server" "mindcore-desk-console"; do
         if docker images --format '{{.Repository}}' | grep -qE "^${image}$|^ghcr.io/unitronix/${image}$"; then
             local size=$(docker images --format '{{.Size}}' "$image:latest" 2>/dev/null)
             echo -e "  $image: ${GREEN}✓ Built${NC} ($size)"
@@ -887,8 +887,8 @@ choose_database_type() {
             
             # Get PostgreSQL credentials
             echo ""
-            read -p "PostgreSQL password for 'betterdesk' user [betterdesk123]: " pg_pass
-            POSTGRESQL_PASS="${pg_pass:-betterdesk123}"
+            read -p "PostgreSQL password for 'mindcore-desk' user [mindcore-desk123]: " pg_pass
+            POSTGRESQL_PASS="${pg_pass:-mindcore-desk123}"
             ;;
         *)
             DB_TYPE="sqlite"
@@ -948,12 +948,12 @@ create_compose_file_single() {
 version: '3.8'
 
 services:
-    betterdesk:
+    mindcore-desk:
         container_name: $AIO_CONTAINER
         build:
             context: .
             dockerfile: Dockerfile
-        image: betterdesk:local
+        image: mindcore-desk:local
         pull_policy: never
         ports:
             - "5000:5000"
@@ -974,17 +974,17 @@ services:
             - API_HOST=0.0.0.0
             - API_ENABLED=false
             - ENCRYPTED_ONLY=1
-            - SERVER_BACKEND=betterdesk
+            - SERVER_BACKEND=mindcore-desk
             - HBBS_API_URL=http://127.0.0.1:21121/api
-            - BETTERDESK_API_URL=http://127.0.0.1:21121/api
+            - MINDCORE_DESK_API_URL=http://127.0.0.1:21121/api
             - RUSTDESK_PATH=/opt/rustdesk
             - DATA_DIR=/app/data
             - DB_PATH=/opt/rustdesk/db_v2.sqlite3
             - PUB_KEY_PATH=/opt/rustdesk/id_ed25519.pub
             - API_KEY_PATH=/opt/rustdesk/.api_key
             - DOCKER=true
-            - BETTERDESK_UPDATE_MODE=image
-            - BETTERDESK_DOCKER_LAYOUT=single
+            - MINDCORE_DESK_UPDATE_MODE=image
+            - MINDCORE_DESK_DOCKER_LAYOUT=single
             - RELAY_SERVERS=$server_ip
             - SIGNAL_RATE_LIMIT_PER_IP=$signal_rate_limit
             - AUTH_DB_PATH=/app/data/auth.db
@@ -1000,10 +1000,10 @@ services:
             start_period: 45s
         restart: unless-stopped
         networks:
-            - betterdesk
+            - mindcore-desk
 
 networks:
-    betterdesk:
+    mindcore-desk:
         driver: bridge
 
 volumes:
@@ -1032,7 +1032,7 @@ EOF
         if [ "$DB_TYPE" = "postgresql" ]; then
                 cat >> "$COMPOSE_FILE" << EOF
     postgres:
-        container_name: betterdesk-postgres
+        container_name: mindcore-desk-postgres
         image: postgres:16-alpine
         environment:
             POSTGRES_USER: $POSTGRESQL_USER
@@ -1047,7 +1047,7 @@ EOF
             retries: 5
         restart: unless-stopped
         networks:
-            - betterdesk
+            - mindcore-desk
 
 EOF
         fi
@@ -1083,9 +1083,9 @@ EOF
                 admin_password=$(openssl rand -hex 16)
             fi
             # Only clean auth.db on FRESH install (no existing credentials)
-            if docker volume inspect "${PROJECT_NAME:-betterdesk}_console_data" >/dev/null 2>&1; then
+            if docker volume inspect "${PROJECT_NAME:-mindcore-desk}_console_data" >/dev/null 2>&1; then
                 print_info "Cleaning old auth database from console_data volume..."
-                docker run --rm -v "${PROJECT_NAME:-betterdesk}_console_data:/data" alpine \
+                docker run --rm -v "${PROJECT_NAME:-mindcore-desk}_console_data:/data" alpine \
                         sh -c "rm -f /data/auth.db /data/auth.db-wal /data/auth.db-shm" 2>/dev/null || true
             fi
         else
@@ -1103,7 +1103,7 @@ EOF
             signal_rate_limit="20"
         fi
 
-        # Add BetterDesk server (Go single binary - signal + relay + API)
+        # Add MindCore-Desk server (Go single binary - signal + relay + API)
         cat >> "$COMPOSE_FILE" << EOF
     server:
         container_name: $SERVER_CONTAINER
@@ -1111,7 +1111,7 @@ EOF
             context: .
             dockerfile: Dockerfile.server
         pull_policy: never
-        command: ["/usr/local/bin/betterdesk-server", "-mode", "all", "-api-port", "21121", "-key-file", "/opt/rustdesk/id_ed25519"]
+        command: ["/usr/local/bin/mindcore-desk-server", "-mode", "all", "-api-port", "21121", "-key-file", "/opt/rustdesk/id_ed25519"]
         ports:
             - "21121:21121"
             - "21115:21115"
@@ -1161,7 +1161,7 @@ EOF
             start_period: 15s
         restart: unless-stopped
         networks:
-            - betterdesk
+            - mindcore-desk
 
     console:
         container_name: $CONSOLE_CONTAINER
@@ -1182,8 +1182,8 @@ EOF
             - API_ENABLED=false
             - RUSTDESK_PATH=/opt/rustdesk
             - HBBS_API_URL=http://$SERVER_CONTAINER:21121/api
-            - BETTERDESK_API_URL=http://$SERVER_CONTAINER:21121/api
-            - SERVER_BACKEND=betterdesk
+            - MINDCORE_DESK_API_URL=http://$SERVER_CONTAINER:21121/api
+            - SERVER_BACKEND=mindcore-desk
             - DATA_DIR=/app/data
             - DB_PATH=/opt/rustdesk/db_v2.sqlite3
             - PUB_KEY_PATH=/opt/rustdesk/id_ed25519.pub
@@ -1225,10 +1225,10 @@ EOF
             start_period: 30s
         restart: unless-stopped
         networks:
-            - betterdesk
+            - mindcore-desk
 
 networks:
-    betterdesk:
+    mindcore-desk:
         driver: bridge
 EOF
 
@@ -1301,7 +1301,7 @@ start_containers() {
     elif [ "$SERVER_RUNNING" = true ] && [ "$CONSOLE_RUNNING" = true ]; then
         print_success "All containers running"
     else
-        print_error "Required BetterDesk containers are not running"
+        print_error "Required MindCore-Desk containers are not running"
         return 1
     fi
 
@@ -1320,7 +1320,7 @@ start_containers() {
         health_deadline=$((health_deadline - 2))
     done
 
-    print_error "BetterDesk containers started but health checks failed"
+    print_error "MindCore-Desk containers started but health checks failed"
     print_info "Inspect logs with: $COMPOSE_CMD -f $COMPOSE_FILE logs --tail=100"
     return 1
 }
@@ -1363,7 +1363,7 @@ create_admin_user() {
     local target_container
     target_container=$(resolve_panel_container)
 
-    if ! docker exec -u betterdesk "$target_container" \
+    if ! docker exec -u mindcore-desk "$target_container" \
         node /app/scripts/reset-password.js "$admin_password" admin 2>/dev/null; then
         print_error "Could not set the admin password safely"
         print_info "The installation is incomplete; inspect container logs before retrying"
@@ -1385,7 +1385,7 @@ create_admin_user() {
         cat > "$DATA_DIR/.admin_credentials" << CREDEOF
 Admin Username: admin
 Admin Password: $admin_password
-Generated by: BetterDesk Docker installer
+Generated by: MindCore-Desk Docker installer
 Timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 CREDEOF
         chmod 600 "$DATA_DIR/.admin_credentials"
@@ -1420,7 +1420,7 @@ do_install() {
     detect_installation
     
     if [ "$INSTALL_STATUS" = "complete" ]; then
-        print_warning "BetterDesk Docker is already installed!"
+        print_warning "MindCore-Desk Docker is already installed!"
         if ! confirm "Do you want to reinstall?"; then
             return
         fi
@@ -1486,7 +1486,7 @@ do_install() {
     echo -e "${CYAN}╠════════════════════════════════════════════════════════════╣${NC}"
     echo -e "${CYAN}║  ${WHITE}Required ports: 21115-21117 (TCP+UDP), 5000, 21121${NC}"
     echo -e "${CYAN}╠════════════════════════════════════════════════════════════╣${NC}"
-    echo -e "${CYAN}║  ${YELLOW}RustDesk Client configuration:${NC}"
+    echo -e "${CYAN}║  ${YELLOW}MindCore-Desk Client configuration:${NC}"
     echo -e "${CYAN}║    ID Server:    ${WHITE}$server_ip${NC}"
     echo -e "${CYAN}║    Relay Server: ${WHITE}$server_ip${NC}"
     echo -e "${CYAN}║    Key:          ${WHITE}${public_key:-<generated on first start>}${NC}"
@@ -1495,7 +1495,7 @@ do_install() {
     # Offer HTTPS Enterprise configuration for fresh installs
     echo ""
     print_info "🔒 Enterprise TLS enables full HTTPS on ALL ports (panel, signal, relay, API)"
-    print_info "   Recommended for production. Requires RustDesk client >= 1.3.x"
+    print_info "   Recommended for production. Requires MindCore-Desk client >= 1.3.x"
     echo ""
     if confirm "Would you like to configure HTTPS Enterprise now? (Option 5 in SSL menu)"; then
         do_configure_ssl
@@ -1510,7 +1510,7 @@ do_install() {
 
 # GitHub repository configuration for online updates
 UPDATE_GITHUB_OWNER="${UPDATE_GITHUB_OWNER:-UNITRONIX}"
-UPDATE_GITHUB_REPO="${UPDATE_GITHUB_REPO:-BetterDesk}"
+UPDATE_GITHUB_REPO="${UPDATE_GITHUB_REPO:-MindCore-Desk}"
 UPDATE_GITHUB_BRANCH="${UPDATE_GITHUB_BRANCH:-main}"
 
 docker_update_env_file() {
@@ -1589,7 +1589,7 @@ switch_update_channel() {
     echo ""
     detect_installation
     if [ "$INSTALL_STATUS" = "none" ]; then
-        print_error "BetterDesk Docker is not installed!"
+        print_error "MindCore-Desk Docker is not installed!"
         press_enter
         return
     fi
@@ -1621,12 +1621,12 @@ switch_update_channel() {
 # This ensures the Dockerfiles, compose files, and source code (Go server,
 # Node.js console) are up-to-date before docker compose build.
 update_docker_from_github() {
-    local clone_dir="/tmp/betterdesk-docker-update-$$"
+    local clone_dir="/tmp/mindcore-desk-docker-update-$$"
     rm -rf "$clone_dir"
 
     read_update_github_branch_from_env
 
-    print_step "Downloading latest BetterDesk from GitHub..."
+    print_step "Downloading latest MindCore-Desk from GitHub..."
     if command -v git &>/dev/null; then
         local repo_url="https://github.com/${UPDATE_GITHUB_OWNER}/${UPDATE_GITHUB_REPO}.git"
         if ! git clone --depth 1 --single-branch --branch "$UPDATE_GITHUB_BRANCH" "$repo_url" "$clone_dir" 2>/dev/null; then
@@ -1637,7 +1637,7 @@ update_docker_from_github() {
         print_success "Repository cloned (branch: $UPDATE_GITHUB_BRANCH)"
     else
         local tarball_url="https://github.com/${UPDATE_GITHUB_OWNER}/${UPDATE_GITHUB_REPO}/archive/refs/heads/${UPDATE_GITHUB_BRANCH}.tar.gz"
-        local tarball_path="/tmp/betterdesk-docker-update-$$.tar.gz"
+        local tarball_path="/tmp/mindcore-desk-docker-update-$$.tar.gz"
         print_info "git not available, downloading tarball..."
         if ! curl -fsSL --connect-timeout 15 --max-time 120 -o "$tarball_path" "$tarball_url"; then
             print_error "Download failed. Check internet connection."
@@ -1655,7 +1655,7 @@ update_docker_from_github() {
     fi
 
     # Validate
-    if [ ! -f "$clone_dir/betterdesk-server/go.mod" ] || [ ! -f "$clone_dir/web-nodejs/server.js" ]; then
+    if [ ! -f "$clone_dir/mindcore-desk-server/go.mod" ] || [ ! -f "$clone_dir/web-nodejs/server.js" ]; then
         print_error "Downloaded source is incomplete or invalid"
         rm -rf "$clone_dir"
         return 1
@@ -1672,16 +1672,16 @@ update_docker_from_github() {
     local files_updated=0
 
     # Update Go server source
-    if [ -d "$SCRIPT_DIR/betterdesk-server" ]; then
-        rm -rf "$SCRIPT_DIR/betterdesk-server.pre-update" 2>/dev/null || true
-        mv "$SCRIPT_DIR/betterdesk-server" "$SCRIPT_DIR/betterdesk-server.pre-update" 2>/dev/null || true
+    if [ -d "$SCRIPT_DIR/mindcore-desk-server" ]; then
+        rm -rf "$SCRIPT_DIR/mindcore-desk-server.pre-update" 2>/dev/null || true
+        mv "$SCRIPT_DIR/mindcore-desk-server" "$SCRIPT_DIR/mindcore-desk-server.pre-update" 2>/dev/null || true
     fi
     # Copy *contents* into a guaranteed dir. Copying the directory itself would
-    # nest the new tree inside an existing betterdesk-server/ if the rename
+    # nest the new tree inside an existing mindcore-desk-server/ if the rename
     # above failed (e.g. a locked file), leaving inconsistent source that breaks
     # the Docker build with "undefined" Go errors (issue #158).
-    mkdir -p "$SCRIPT_DIR/betterdesk-server"
-    cp -rf "$clone_dir/betterdesk-server/." "$SCRIPT_DIR/betterdesk-server/"
+    mkdir -p "$SCRIPT_DIR/mindcore-desk-server"
+    cp -rf "$clone_dir/mindcore-desk-server/." "$SCRIPT_DIR/mindcore-desk-server/"
     files_updated=$((files_updated + 1))
 
     # Update Node.js console source
@@ -1690,7 +1690,7 @@ update_docker_from_github() {
         local preserve_dirs=("data" "node_modules")
         for pd in "${preserve_dirs[@]}"; do
             if [ -d "$SCRIPT_DIR/web-nodejs/$pd" ]; then
-                mv "$SCRIPT_DIR/web-nodejs/$pd" "/tmp/betterdesk-docker-preserve-$$-$pd" 2>/dev/null || true
+                mv "$SCRIPT_DIR/web-nodejs/$pd" "/tmp/mindcore-desk-docker-preserve-$$-$pd" 2>/dev/null || true
             fi
         done
         rm -rf "$SCRIPT_DIR/web-nodejs.pre-update" 2>/dev/null || true
@@ -1701,12 +1701,12 @@ update_docker_from_github() {
     cp -rf "$clone_dir/web-nodejs/." "$SCRIPT_DIR/web-nodejs/"
     # Restore preserved directories
     for pd in "${preserve_dirs[@]}"; do
-        if [ -d "/tmp/betterdesk-docker-preserve-$$-$pd" ]; then
-            mv "/tmp/betterdesk-docker-preserve-$$-$pd" "$SCRIPT_DIR/web-nodejs/$pd" 2>/dev/null || true
+        if [ -d "/tmp/mindcore-desk-docker-preserve-$$-$pd" ]; then
+            mv "/tmp/mindcore-desk-docker-preserve-$$-$pd" "$SCRIPT_DIR/web-nodejs/$pd" 2>/dev/null || true
         fi
     done
     rm -rf "$SCRIPT_DIR/web-nodejs.pre-update" 2>/dev/null || true
-    rm -rf "$SCRIPT_DIR/betterdesk-server.pre-update" 2>/dev/null || true
+    rm -rf "$SCRIPT_DIR/mindcore-desk-server.pre-update" 2>/dev/null || true
     files_updated=$((files_updated + 1))
 
     # Update Dockerfiles and compose files
@@ -1714,7 +1714,7 @@ update_docker_from_github() {
               docker-compose.yml docker-compose.single.yml docker-compose.quick.yml \
               docker-compose.quick.single.yml docker-compose.quick.single.macvlan.yml \
               docker/entrypoint.sh docker/supervisord.conf docker/server-entrypoint.sh docker/console-entrypoint.sh \
-              betterdesk-docker.sh betterdesk.sh betterdesk.ps1 VERSION; do
+              mindcore-desk-docker.sh mindcore-desk.sh mindcore-desk.ps1 VERSION; do
         if [ -f "$clone_dir/$df" ]; then
             mkdir -p "$(dirname "$SCRIPT_DIR/$df")"
             cp "$clone_dir/$df" "$SCRIPT_DIR/$df"
@@ -1763,7 +1763,7 @@ do_update() {
     check_management_capabilities || print_warning "Docker update may need the management repair action first"
     
     if [ "$INSTALL_STATUS" = "none" ]; then
-        print_error "BetterDesk Docker is not installed!"
+        print_error "MindCore-Desk Docker is not installed!"
         print_info "Use 'Fresh Installation' option"
         press_enter
         return
@@ -1960,12 +1960,12 @@ repair_docker_permissions() {
         if repair_named_volume_permissions "$volume"; then
             repaired_volumes=$((repaired_volumes + 1))
         fi
-    done < <(docker volume ls --format '{{.Name}}' 2>/dev/null | grep -E '(^|_)(betterdesk-data|console-data|console_data|betterdesk.*data)$' || true)
+    done < <(docker volume ls --format '{{.Name}}' 2>/dev/null | grep -E '(^|_)(mindcore-desk-data|console-data|console_data|mindcore-desk.*data)$' || true)
 
     if [ "$repaired_volumes" -gt 0 ]; then
         print_success "Repaired $repaired_volumes Docker volume(s)"
     else
-        print_info "No BetterDesk named Docker volumes found to repair"
+        print_info "No MindCore-Desk named Docker volumes found to repair"
     fi
 }
 
@@ -1984,7 +1984,7 @@ run_compose_safe() {
 }
 
 restart_containers_safe() {
-    print_step "Restarting BetterDesk containers safely..."
+    print_step "Restarting MindCore-Desk containers safely..."
 
     if [ ! -f "$COMPOSE_FILE" ]; then
         print_warning "Compose file not found; trying docker restart for known containers"
@@ -2055,7 +2055,7 @@ print_rescue_diagnostics() {
         echo -e "  DATA_DIR writable: $(test -w "$DATA_DIR" && echo "${GREEN}yes${NC}" || echo "${YELLOW}no${NC}")"
     fi
     echo "  Docker volumes:"
-    docker volume ls --format '    - {{.Name}}' 2>/dev/null | grep -E 'betterdesk|console' || echo "    none detected"
+    docker volume ls --format '    - {{.Name}}' 2>/dev/null | grep -E 'mindcore-desk|console' || echo "    none detected"
 
     echo ""
     echo -e "${WHITE}${BOLD}═══ Container logs (last 15 lines) ═══${NC}"
@@ -2145,7 +2145,7 @@ do_validate() {
     echo -e "${WHITE}Checking images...${NC}"
     echo ""
     
-    for image in "betterdesk-server" "betterdesk-console"; do
+    for image in "mindcore-desk-server" "mindcore-desk-console"; do
         echo -n "  $image: "
         if docker images --format '{{.Repository}}' | grep -q "^$image$"; then
             echo -e "${GREEN}✓ Built${NC}"
@@ -2247,7 +2247,7 @@ do_backup() {
 }
 
 do_backup_silent() {
-    local backup_name="betterdesk_docker_backup_$(date +%Y%m%d_%H%M%S)"
+    local backup_name="mindcore-desk_docker_backup_$(date +%Y%m%d_%H%M%S)"
     local backup_path="$BACKUP_DIR/$backup_name"
     
     mkdir -p "$backup_path"
@@ -2323,13 +2323,13 @@ do_reset_password() {
     
     # Update password using reset-password.js (supports both SQLite and PostgreSQL)
     # Arguments: <password> [username] — password first, then optional username
-    # Single-container layout uses "betterdesk", not "betterdesk-console" (#299).
+    # Single-container layout uses "mindcore-desk", not "mindcore-desk-console" (#299).
     local panel_container
     panel_container=$(resolve_panel_container)
-    # Run as betterdesk: auth.db is mode 0600 / owned by PUID (default 10001); root lacks CAP_DAC_OVERRIDE (#299).
-    docker exec -u betterdesk "$panel_container" node /app/scripts/reset-password.js "$new_password" admin 2>/dev/null || {
+    # Run as mindcore-desk: auth.db is mode 0600 / owned by PUID (default 10001); root lacks CAP_DAC_OVERRIDE (#299).
+    docker exec -u mindcore-desk "$panel_container" node /app/scripts/reset-password.js "$new_password" admin 2>/dev/null || {
         print_warning "reset-password.js failed, trying inline fallback..."
-        docker exec -u betterdesk -e RESET_ADMIN_PASSWORD="$new_password" "$panel_container" node -e "
+        docker exec -u mindcore-desk -e RESET_ADMIN_PASSWORD="$new_password" "$panel_container" node -e "
 const bcrypt = require('bcrypt');
 const Database = require('better-sqlite3');
 const path = require('path');
@@ -2368,7 +2368,7 @@ db.close();
         cat > "$DATA_DIR/.admin_credentials" << CREDEOF
 Admin Username: admin
 Admin Password: $new_password
-Generated by: BetterDesk Docker password reset
+Generated by: MindCore-Desk Docker password reset
 Timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)
 CREDEOF
         chmod 600 "$DATA_DIR/.admin_credentials"
@@ -2438,11 +2438,11 @@ configure_firewall_rules() {
             total=$((total + 1))
             if ! ufw status 2>/dev/null | grep -qE "^${port}[/ ]"; then
                 if [ "$port" = "21116" ]; then
-                    ufw allow 21116/tcp comment "BetterDesk ID Server TCP" 2>/dev/null && created=$((created + 1))
-                    ufw allow 21116/udp comment "BetterDesk ID Server UDP" 2>/dev/null && created=$((created + 1))
+                    ufw allow 21116/tcp comment "MindCore-Desk ID Server TCP" 2>/dev/null && created=$((created + 1))
+                    ufw allow 21116/udp comment "MindCore-Desk ID Server UDP" 2>/dev/null && created=$((created + 1))
                     total=$((total + 1))
                 else
-                    ufw allow "${port}/tcp" comment "BetterDesk port ${port}" 2>/dev/null && created=$((created + 1))
+                    ufw allow "${port}/tcp" comment "MindCore-Desk port ${port}" 2>/dev/null && created=$((created + 1))
                 fi
             fi
         done
@@ -2527,7 +2527,7 @@ do_diagnostics() {
     echo -e "${WHITE}${BOLD}═══ Resource usage ═══${NC}"
     echo ""
 
-    docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" 2>/dev/null | grep -E "NAME|betterdesk" || echo "No running containers found"
+    docker stats --no-stream --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}" 2>/dev/null | grep -E "NAME|mindcore-desk" || echo "No running containers found"
 
     echo ""
     echo -e "${WHITE}${BOLD}═══ Database statistics ═══${NC}"
@@ -2563,12 +2563,12 @@ do_diagnostics() {
 
     local port_issues=0
     local port_defs=(
-        "21115:TCP:betterdesk-server:NAT Test"
-        "21116:TCP:betterdesk-server:ID Server (TCP)"
-        "21116:UDP:betterdesk-server:ID Server (UDP)"
-        "21117:TCP:betterdesk-server:Relay Server"
-        "5000:TCP:betterdesk-console:Web Console"
-        "21121:TCP:betterdesk-server:HTTP API (client + REST, WAN)"
+        "21115:TCP:mindcore-desk-server:NAT Test"
+        "21116:TCP:mindcore-desk-server:ID Server (TCP)"
+        "21116:UDP:mindcore-desk-server:ID Server (UDP)"
+        "21117:TCP:mindcore-desk-server:Relay Server"
+        "5000:TCP:mindcore-desk-console:Web Console"
+        "21121:TCP:mindcore-desk-server:HTTP API (client + REST, WAN)"
     )
 
     for entry in "${port_defs[@]}"; do
@@ -2740,7 +2740,7 @@ do_uninstall() {
     echo -e "${RED}${BOLD}══════════ UNINSTALL DOCKER ══════════${NC}"
     echo ""
     
-    print_warning "This operation will remove BetterDesk Docker!"
+    print_warning "This operation will remove MindCore-Desk Docker!"
     echo ""
     
     if ! confirm "Are you sure you want to continue?"; then
@@ -2762,7 +2762,7 @@ do_uninstall() {
     fi
     
     if confirm "Remove Docker images?"; then
-        docker rmi betterdesk-server betterdesk-console 2>/dev/null || true
+        docker rmi mindcore-desk-server mindcore-desk-console 2>/dev/null || true
         print_info "Images removed"
     fi
     
@@ -2771,7 +2771,7 @@ do_uninstall() {
         print_info "Removed: $DATA_DIR"
     fi
     
-    print_success "BetterDesk Docker has been uninstalled"
+    print_success "MindCore-Desk Docker has been uninstalled"
     press_enter
 }
 
@@ -2779,7 +2779,7 @@ do_uninstall() {
 # Migration Functions
 #===============================================================================
 
-# Detect existing standard RustDesk Docker installation
+# Detect existing standard MindCore-Desk Docker installation
 detect_existing_rustdesk() {
     EXISTING_FOUND=false
     EXISTING_CONTAINERS=()
@@ -2788,18 +2788,18 @@ detect_existing_rustdesk() {
     EXISTING_KEY_FILE=""
     EXISTING_DB_FILE=""
     
-    print_step "Scanning for existing RustDesk Docker installations..."
+    print_step "Scanning for existing MindCore-Desk Docker installations..."
     echo ""
     
-    # 1. Search for RustDesk containers (common naming patterns)
+    # 1. Search for MindCore-Desk containers (common naming patterns)
     local container_patterns=("hbbs" "hbbr" "rustdesk" "s6")
     local found_containers=()
     
     for pattern in "${container_patterns[@]}"; do
         while IFS= read -r line; do
             [ -z "$line" ] && continue
-            # Skip BetterDesk containers
-            if [[ "$line" == *"betterdesk"* ]]; then
+            # Skip MindCore-Desk containers
+            if [[ "$line" == *"mindcore-desk"* ]]; then
                 continue
             fi
             found_containers+=("$line")
@@ -2823,7 +2823,7 @@ detect_existing_rustdesk() {
     EXISTING_CONTAINERS=("${unique_containers[@]}")
     
     if [ ${#EXISTING_CONTAINERS[@]} -gt 0 ]; then
-        print_info "Found RustDesk containers:"
+        print_info "Found MindCore-Desk containers:"
         for c in "${EXISTING_CONTAINERS[@]}"; do
             local status
             status=$(docker inspect --format '{{.State.Status}}' "$c" 2>/dev/null || echo "unknown")
@@ -2841,7 +2841,7 @@ detect_existing_rustdesk() {
             local src="${mount%%:*}"
             local dst="${mount##*:}"
             
-            # Look for RustDesk data mounts (typically /root or /data or /opt/rustdesk)
+            # Look for MindCore-Desk data mounts (typically /root or /data or /opt/rustdesk)
             if [[ "$dst" == "/root" ]] || [[ "$dst" == "/data" ]] || [[ "$dst" == "/opt/rustdesk" ]]; then
                 if [ -d "$src" ]; then
                     # Check for key files
@@ -2885,8 +2885,8 @@ detect_existing_rustdesk() {
         for fname in "docker-compose.yml" "docker-compose.yaml" "compose.yml" "compose.yaml"; do
             local candidate="$base/$fname"
             if [ -f "$candidate" ] && grep -qi "rustdesk\|hbbs\|hbbr" "$candidate" 2>/dev/null; then
-                # Skip BetterDesk's own compose file
-                if grep -qi "betterdesk" "$candidate" 2>/dev/null; then
+                # Skip MindCore-Desk's own compose file
+                if grep -qi "mindcore-desk" "$candidate" 2>/dev/null; then
                     continue
                 fi
                 EXISTING_COMPOSE_FILE="$candidate"
@@ -2911,8 +2911,8 @@ do_migrate() {
     print_header
     echo -e "${WHITE}${BOLD}══════════ MIGRATE FROM EXISTING RUSTDESK ══════════${NC}"
     echo ""
-    echo -e "${CYAN}This wizard will migrate your existing RustDesk Docker installation${NC}"
-    echo -e "${CYAN}to BetterDesk Console with enhanced features and web management.${NC}"
+    echo -e "${CYAN}This wizard will migrate your existing MindCore-Desk Docker installation${NC}"
+    echo -e "${CYAN}to MindCore-Desk Console with enhanced features and web management.${NC}"
     echo ""
     
     # Check Docker
@@ -2933,13 +2933,13 @@ do_migrate() {
     
     if [ "$EXISTING_FOUND" = false ]; then
         echo ""
-        print_warning "No existing RustDesk Docker installation detected automatically."
+        print_warning "No existing MindCore-Desk Docker installation detected automatically."
         echo ""
         echo "You can specify the data directory manually."
         echo -e "${CYAN}The data directory should contain files like: id_ed25519, id_ed25519.pub, db_v2.sqlite3${NC}"
         echo ""
         
-        read -p "Enter path to existing RustDesk data directory (or press Enter to cancel): " manual_path
+        read -p "Enter path to existing MindCore-Desk data directory (or press Enter to cancel): " manual_path
         
         if [ -z "$manual_path" ]; then
             press_enter
@@ -3013,12 +3013,12 @@ do_migrate() {
     
     echo -e "${YELLOW}${BOLD}IMPORTANT:${NC} This will:"
     echo "  1. Create a backup of existing data"
-    echo "  2. Stop existing RustDesk containers (if found)"
-    echo "  3. Copy data to BetterDesk data directory"
-    echo "  4. Build and start BetterDesk containers"
+    echo "  2. Stop existing MindCore-Desk containers (if found)"
+    echo "  3. Copy data to MindCore-Desk data directory"
+    echo "  4. Build and start MindCore-Desk containers"
     echo "  5. Create a web admin account"
     echo ""
-    echo -e "${CYAN}Your existing RustDesk data will NOT be deleted.${NC}"
+    echo -e "${CYAN}Your existing MindCore-Desk data will NOT be deleted.${NC}"
     echo ""
     
     if ! confirm "Do you want to proceed with the migration?"; then
@@ -3045,7 +3045,7 @@ do_migrate() {
     fi
     
     # === Step 2: Stop existing containers ===
-    print_step "[2/6] Stopping existing RustDesk containers..."
+    print_step "[2/6] Stopping existing MindCore-Desk containers..."
     
     if [ ${#EXISTING_CONTAINERS[@]} -gt 0 ]; then
         for c in "${EXISTING_CONTAINERS[@]}"; do
@@ -3055,11 +3055,11 @@ do_migrate() {
         print_info "  No containers to stop"
     fi
     
-    # === Step 3: Prepare BetterDesk data directory ===
-    print_step "[3/6] Preparing BetterDesk data directory..."
+    # === Step 3: Prepare MindCore-Desk data directory ===
+    print_step "[3/6] Preparing MindCore-Desk data directory..."
     
     if [ -z "$DATA_DIR" ]; then
-        DATA_DIR="/opt/betterdesk-data"
+        DATA_DIR="/opt/mindcore-desk-data"
     fi
     
     # Create directories with proper permissions (handles SELinux)
@@ -3101,8 +3101,8 @@ do_migrate() {
         print_warning "  No source data to copy"
     fi
     
-    # === Step 4: Create BetterDesk compose file ===
-    print_step "[4/6] Creating BetterDesk Docker Compose configuration..."
+    # === Step 4: Create MindCore-Desk compose file ===
+    print_step "[4/6] Creating MindCore-Desk Docker Compose configuration..."
     
     if [ ! -f "$COMPOSE_FILE" ]; then
         create_compose_file
@@ -3111,13 +3111,13 @@ do_migrate() {
     fi
     
     # === Step 5: Build and start ===
-    print_step "[5/6] Building BetterDesk Docker images..."
+    print_step "[5/6] Building MindCore-Desk Docker images..."
     
     build_images
     start_containers
     
     # === Step 6: Create admin user ===
-    print_step "[6/6] Setting up BetterDesk web console..."
+    print_step "[6/6] Setting up MindCore-Desk web console..."
     
     create_admin_user
     
@@ -3170,7 +3170,7 @@ do_migrate_postgresql() {
     detect_installation
     
     if [ "$INSTALL_STATUS" = "none" ]; then
-        print_error "BetterDesk Docker is not installed!"
+        print_error "MindCore-Desk Docker is not installed!"
         press_enter
         return
     fi
@@ -3199,8 +3199,8 @@ do_migrate_postgresql() {
     
     # Get PostgreSQL password
     echo ""
-    read -p "PostgreSQL password for 'betterdesk' user [betterdesk123]: " pg_pass
-    POSTGRESQL_PASS="${pg_pass:-betterdesk123}"
+    read -p "PostgreSQL password for 'mindcore-desk' user [mindcore-desk123]: " pg_pass
+    POSTGRESQL_PASS="${pg_pass:-mindcore-desk123}"
     
     # Backup current setup
     print_step "Creating backup..."
@@ -3229,8 +3229,8 @@ do_migrate_postgresql() {
     local migrate_tool=""
     local arch=$(uname -m)
     case "$arch" in
-        x86_64) migrate_tool="./betterdesk-server/tools/migrate/migrate-linux-amd64" ;;
-        aarch64|arm64) migrate_tool="./betterdesk-server/tools/migrate/migrate-linux-arm64" ;;
+        x86_64) migrate_tool="./mindcore-desk-server/tools/migrate/migrate-linux-amd64" ;;
+        aarch64|arm64) migrate_tool="./mindcore-desk-server/tools/migrate/migrate-linux-arm64" ;;
     esac
     
     if [ ! -f "$migrate_tool" ]; then
@@ -3239,7 +3239,7 @@ do_migrate_postgresql() {
         echo "  $migrate_tool sqlite2pg --sqlite \"$sqlite_db\" --pg \"postgres://$POSTGRESQL_USER:$POSTGRESQL_PASS@localhost:5432/$POSTGRESQL_DB?sslmode=disable\""
         echo ""
         print_info "PostgreSQL container is running. You can connect to it with:"
-        echo "  docker exec -it betterdesk-postgres psql -U $POSTGRESQL_USER -d $POSTGRESQL_DB"
+        echo "  docker exec -it mindcore-desk-postgres psql -U $POSTGRESQL_USER -d $POSTGRESQL_DB"
         press_enter
         return
     fi
@@ -3253,13 +3253,13 @@ do_migrate_postgresql() {
     # For migration, we need to temporarily expose PostgreSQL or copy data
     
     # Copy SQLite database to migrate tool location
-    cp "$sqlite_db" "/tmp/betterdesk_migrate.sqlite3"
+    cp "$sqlite_db" "/tmp/mindcore-desk_migrate.sqlite3"
     
     # Since PostgreSQL is inside Docker, we need to connect via localhost:5432 if exposed
     # or use docker exec. Let's use docker exec approach:
     
     print_step "Creating PostgreSQL schema..."
-    docker exec betterdesk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" << 'EOSQL'
+    docker exec mindcore-desk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" << 'EOSQL'
 CREATE TABLE IF NOT EXISTS peers (
     guid TEXT PRIMARY KEY,
     id TEXT UNIQUE NOT NULL,
@@ -3363,10 +3363,10 @@ EOSQL
     
     if [ -f /tmp/peers_export.csv ] && [ -s /tmp/peers_export.csv ]; then
         # Copy to PostgreSQL container
-        docker cp /tmp/peers_export.csv betterdesk-postgres:/tmp/peers_export.csv
+        docker cp /tmp/peers_export.csv mindcore-desk-postgres:/tmp/peers_export.csv
         
         # Import with proper type conversion
-        docker exec betterdesk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" << 'EOSQL'
+        docker exec mindcore-desk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" << 'EOSQL'
 CREATE TEMP TABLE peers_import (
     guid TEXT, id TEXT, uuid TEXT, pk TEXT, created_at TEXT, last_online TEXT,
     info TEXT, hostname TEXT, username TEXT, os TEXT, version TEXT, cpu TEXT, memory TEXT,
@@ -3402,9 +3402,9 @@ EOSQL
         > /tmp/users_export.csv 2>/dev/null || true
     
     if [ -f /tmp/users_export.csv ] && [ -s /tmp/users_export.csv ]; then
-        docker cp /tmp/users_export.csv betterdesk-postgres:/tmp/users_export.csv
+        docker cp /tmp/users_export.csv mindcore-desk-postgres:/tmp/users_export.csv
         
-        docker exec betterdesk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" << 'EOSQL'
+        docker exec mindcore-desk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" << 'EOSQL'
 CREATE TEMP TABLE users_import (
     username TEXT, password_hash TEXT, role TEXT, is_active TEXT, created_at TEXT, last_login TEXT
 );
@@ -3427,7 +3427,7 @@ EOSQL
     # Verify migration
     print_step "Verifying migration..."
     local pg_count
-    pg_count=$(docker exec betterdesk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" -t -c "SELECT COUNT(*) FROM peers;" | tr -d ' ')
+    pg_count=$(docker exec mindcore-desk-postgres psql -U "$POSTGRESQL_USER" -d "$POSTGRESQL_DB" -t -c "SELECT COUNT(*) FROM peers;" | tr -d ' ')
     
     echo ""
     echo -e "${GREEN}╔══════════════════════════════════════════════════════════════════╗${NC}"
@@ -3453,7 +3453,7 @@ do_configure_ssl() {
     detect_installation
     
     if [ "$INSTALL_STATUS" = "none" ]; then
-        print_error "BetterDesk Docker is not installed!"
+        print_error "MindCore-Desk Docker is not installed!"
         print_info "Use 'Fresh Installation' first (option 1)"
         press_enter
         return
@@ -3479,7 +3479,7 @@ do_configure_ssl() {
         1)
             print_warning "Let's Encrypt for Docker requires additional setup."
             print_info "Recommended: Use a reverse proxy (nginx/traefik) with Let's Encrypt."
-            print_info "See: https://github.com/UNITRONIX/BetterDesk/wiki/TLS-SSL"
+            print_info "See: https://github.com/UNITRONIX/MindCore-Desk/wiki/TLS-SSL"
             press_enter
             return
             ;;
@@ -3502,11 +3502,11 @@ do_configure_ssl() {
             fi
             
             mkdir -p "$ssl_dir"
-            cp "$cert_path" "$ssl_dir/betterdesk.crt"
-            cp "$key_path" "$ssl_dir/betterdesk.key"
+            cp "$cert_path" "$ssl_dir/mindcore-desk.crt"
+            cp "$key_path" "$ssl_dir/mindcore-desk.key"
             [ -n "$ca_path" ] && [ -f "$ca_path" ] && cp "$ca_path" "$ssl_dir/ca.crt"
             
-            chmod 600 "$ssl_dir/betterdesk.key"
+            chmod 600 "$ssl_dir/mindcore-desk.key"
             
             configure_docker_ssl "$ssl_dir" false
             print_success "Custom SSL certificate configured"
@@ -3536,24 +3536,24 @@ do_configure_ssl() {
             print_info "SANs: $san_list"
             
             openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
-                -keyout "$ssl_dir/betterdesk.key" \
-                -out "$ssl_dir/betterdesk.crt" \
-                -subj "/CN=$cn/O=BetterDesk/C=PL" \
+                -keyout "$ssl_dir/mindcore-desk.key" \
+                -out "$ssl_dir/mindcore-desk.crt" \
+                -subj "/CN=$cn/O=MindCore-Desk/C=PL" \
                 -addext "subjectAltName=$san_list" 2>&1 || {
                 # Fallback for older openssl
                 openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
-                    -keyout "$ssl_dir/betterdesk.key" \
-                    -out "$ssl_dir/betterdesk.crt" \
-                    -subj "/CN=$cn/O=BetterDesk/C=PL" 2>&1
+                    -keyout "$ssl_dir/mindcore-desk.key" \
+                    -out "$ssl_dir/mindcore-desk.crt" \
+                    -subj "/CN=$cn/O=MindCore-Desk/C=PL" 2>&1
             }
             
-            chmod 600 "$ssl_dir/betterdesk.key"
-            chmod 644 "$ssl_dir/betterdesk.crt"
+            chmod 600 "$ssl_dir/mindcore-desk.key"
+            chmod 644 "$ssl_dir/mindcore-desk.crt"
             
             configure_docker_ssl "$ssl_dir" false
             
             print_success "Self-signed certificate generated (valid 10 years)"
-            print_info "Certificate: $ssl_dir/betterdesk.crt"
+            print_info "Certificate: $ssl_dir/mindcore-desk.crt"
             [ -n "$lan_ip" ] && [ "$lan_ip" != "$server_ip" ] && print_info "LAN IP included: $lan_ip"
             print_warning "Browsers will show security warning. Use Let's Encrypt for public servers."
             ;;
@@ -3568,7 +3568,7 @@ do_configure_ssl() {
             echo -e "${YELLOW}${BOLD}══════════ ENTERPRISE TLS CONFIGURATION ══════════${NC}"
             echo ""
             print_warning "⚠️  IMPORTANT: Enterprise TLS enables HTTPS on ALL ports including API."
-            print_warning "    This requires RustDesk client >= 1.3.x for full compatibility."
+            print_warning "    This requires MindCore-Desk client >= 1.3.x for full compatibility."
             print_warning "    Legacy clients may have connectivity issues."
             echo ""
             
@@ -3594,24 +3594,24 @@ do_configure_ssl() {
             print_info "SANs: $san_list"
             
             openssl req -x509 -nodes -days 3650 -newkey rsa:4096 \
-                -keyout "$ssl_dir/betterdesk.key" \
-                -out "$ssl_dir/betterdesk.crt" \
-                -subj "/CN=$cn/O=BetterDesk Enterprise/C=PL" \
+                -keyout "$ssl_dir/mindcore-desk.key" \
+                -out "$ssl_dir/mindcore-desk.crt" \
+                -subj "/CN=$cn/O=MindCore-Desk Enterprise/C=PL" \
                 -addext "subjectAltName=$san_list" 2>&1 || {
                 openssl req -x509 -nodes -days 3650 -newkey rsa:4096 \
-                    -keyout "$ssl_dir/betterdesk.key" \
-                    -out "$ssl_dir/betterdesk.crt" \
-                    -subj "/CN=$cn/O=BetterDesk Enterprise/C=PL" 2>&1
+                    -keyout "$ssl_dir/mindcore-desk.key" \
+                    -out "$ssl_dir/mindcore-desk.crt" \
+                    -subj "/CN=$cn/O=MindCore-Desk Enterprise/C=PL" 2>&1
             }
             
-            chmod 600 "$ssl_dir/betterdesk.key"
-            chmod 644 "$ssl_dir/betterdesk.crt"
+            chmod 600 "$ssl_dir/mindcore-desk.key"
+            chmod 644 "$ssl_dir/mindcore-desk.crt"
             
             configure_docker_ssl "$ssl_dir" enterprise
             
             print_success "Enterprise TLS configured successfully!"
             echo ""
-            print_info "Certificate: $ssl_dir/betterdesk.crt"
+            print_info "Certificate: $ssl_dir/mindcore-desk.crt"
             print_info "Valid: 10 years (RSA 4096-bit)"
             [ -n "$lan_ip" ] && [ "$lan_ip" != "$server_ip" ] && print_info "LAN IP: $lan_ip"
             echo ""
@@ -3621,7 +3621,7 @@ do_configure_ssl() {
             print_info "  • Relay TLS: :21117"
             print_info "  • API HTTPS: :21121"
             echo ""
-            print_warning "For browsers/clients, you may need to import $ssl_dir/betterdesk.crt as trusted CA"
+            print_warning "For browsers/clients, you may need to import $ssl_dir/mindcore-desk.crt as trusted CA"
             ;;
         *)
             print_warning "Invalid option"
@@ -3701,7 +3701,7 @@ show_menu() {
     echo "  9. 🗑️  UNINSTALL"
     echo ""
     echo "  C. 🔒 Configure SSL/TLS"
-    echo "  M. 🔄 Migrate from existing RustDesk"
+    echo "  M. 🔄 Migrate from existing MindCore-Desk"
     echo "  P. 🐘 Migrate SQLite → PostgreSQL"
     echo "  S. ⚙️  Settings (paths)"
     echo "  A. 🛡️  Management capabilities and server settings"
@@ -3772,9 +3772,9 @@ main() {
         $'Reset admin password\tReset the console admin'
         $'Build images\tRebuild Docker images'
         $'Diagnostics\tDetailed problem analysis'
-        $'Uninstall\tRemove BetterDesk'
+        $'Uninstall\tRemove MindCore-Desk'
         $'Configure SSL/TLS\tEnable HTTPS for the panel'
-        $'Migrate from RustDesk\tImport an existing RustDesk deployment'
+        $'Migrate from MindCore-Desk\tImport an existing MindCore-Desk deployment'
         $'SQLite -> PostgreSQL\tMigrate the database backend'
         $'Settings (paths)\tConfigure install paths'
         $'Management capabilities\tCheck permissions and change allowlisted server settings'
@@ -3787,7 +3787,7 @@ main() {
         if tui_available; then
             local status_line="Docker Compose manager v${VERSION}"
             [ -n "$DATA_DIR" ] && status_line="$status_line  |  data: ${DATA_DIR}"
-            if tui_select "BetterDesk Console Manager (Docker)" "$status_line" "${menu_labels[@]}"; then
+            if tui_select "MindCore-Desk Console Manager (Docker)" "$status_line" "${menu_labels[@]}"; then
                 choice="${menu_actions[$TUI_RESULT]}"
             else
                 choice="0"

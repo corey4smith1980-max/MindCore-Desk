@@ -1,5 +1,5 @@
 # =============================================================================
-# BetterDesk Go Server — Cross-Compile & Release
+# MindCore-Desk Go Server — Cross-Compile & Release
 # =============================================================================
 # Builds Go server binary for Linux (amd64, arm64) and Windows (amd64).
 # Triggers on main/dev pushes, version tag pushes (v*) or manual dispatch.
@@ -30,7 +30,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SERVER_DIR: betterdesk-server
+  SERVER_DIR: mindcore-desk-server
 
 jobs:
   build:
@@ -68,7 +68,7 @@ jobs:
           CGO_ENABLED: 0
         run: |
           VERSION="$(tr -d '\r\n' < ../VERSION)"
-          BINARY_NAME="betterdesk-server-${{ matrix.suffix }}"
+          BINARY_NAME="mindcore-desk-server-${{ matrix.suffix }}"
           go build -trimpath -ldflags="-s -w -X main.Version=${VERSION}" \
             -o "${BINARY_NAME}" .
           SHA256="$(sha256sum "${BINARY_NAME}" | awk '{print $1}')"
@@ -88,10 +88,10 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: betterdesk-server-${{ matrix.suffix }}
+          name: mindcore-desk-server-${{ matrix.suffix }}
           path: |
-            ${{ env.SERVER_DIR }}/betterdesk-server-${{ matrix.suffix }}
-            ${{ env.SERVER_DIR }}/betterdesk-server-${{ matrix.suffix }}.manifest.json
+            ${{ env.SERVER_DIR }}/mindcore-desk-server-${{ matrix.suffix }}
+            ${{ env.SERVER_DIR }}/mindcore-desk-server-${{ matrix.suffix }}.manifest.json
           if-no-files-found: error
 
   # ---------------------------------------------------------------------------
@@ -135,7 +135,7 @@ jobs:
 
       - name: Generate checksums
         run: |
-          find . -type f \( -name "betterdesk-server-*" -o -name "migrate-*" \) | while read -r f; do
+          find . -type f \( -name "mindcore-desk-server-*" -o -name "migrate-*" \) | while read -r f; do
             sha256sum "$f" >> SERVER_CHECKSUMS.sha256
           done
           cat SERVER_CHECKSUMS.sha256
@@ -180,18 +180,18 @@ jobs:
             echo "Creating GitHub Release ${TAG_NAME} (version-bump did not publish it in time)"
             # No --verify-tag: release job has no .git checkout.
             gh release create "$TAG_NAME" \
-              --title "BetterDesk ${TAG_NAME#v}" \
-              --notes "BetterDesk ${TAG_NAME#v} server artifacts." \
+              --title "MindCore-Desk ${TAG_NAME#v}" \
+              --notes "MindCore-Desk ${TAG_NAME#v} server artifacts." \
               --target "${GITHUB_SHA}"
           fi
 
           gh release upload "$TAG_NAME" \
-            betterdesk-server-linux-amd64/betterdesk-server-linux-amd64 \
-            betterdesk-server-linux-amd64/betterdesk-server-linux-amd64.manifest.json \
-            betterdesk-server-linux-arm64/betterdesk-server-linux-arm64 \
-            betterdesk-server-linux-arm64/betterdesk-server-linux-arm64.manifest.json \
-            betterdesk-server-windows-amd64.exe/betterdesk-server-windows-amd64.exe \
-            betterdesk-server-windows-amd64.exe/betterdesk-server-windows-amd64.exe.manifest.json \
+            mindcore-desk-server-linux-amd64/mindcore-desk-server-linux-amd64 \
+            mindcore-desk-server-linux-amd64/mindcore-desk-server-linux-amd64.manifest.json \
+            mindcore-desk-server-linux-arm64/mindcore-desk-server-linux-arm64 \
+            mindcore-desk-server-linux-arm64/mindcore-desk-server-linux-arm64.manifest.json \
+            mindcore-desk-server-windows-amd64.exe/mindcore-desk-server-windows-amd64.exe \
+            mindcore-desk-server-windows-amd64.exe/mindcore-desk-server-windows-amd64.exe.manifest.json \
             migrate-linux-amd64/migrate-linux-amd64 \
             SERVER_CHECKSUMS.sha256 \
             --clobber

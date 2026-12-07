@@ -12,7 +12,7 @@
 1. [Overview](#overview)
 2. [Architecture Decisions](#architecture-decisions)
 3. [Authentication & 2FA Integration](#authentication--2fa-integration)
-4. [RustDesk Client Synchronization](#rustdesk-client-synchronization)
+4. [MindCore-Desk Client Synchronization](#rustdesk-client-synchronization)
 5. [Implementation Phases](#implementation-phases)
 6. [File-Level Change Map](#file-level-change-map)
 7. [Testing Strategy](#testing-strategy)
@@ -26,14 +26,14 @@
 This document translates the CDAP specification (CUSTOM_DEVICE_API.md) into a concrete implementation plan covering:
 
 - **CDAP Gateway** — WebSocket server on port 21122 in Go server
-- **Auth integration** — CDAP clients authenticate via the same user/2FA system as the Node.js panel and RustDesk clients
-- **RustDesk synchronization** — CDAP native desktop clients coexist with RustDesk clients in the same peer table, address books, connection history, and panel views
+- **Auth integration** — CDAP clients authenticate via the same user/2FA system as the Node.js panel and MindCore-Desk clients
+- **MindCore-Desk synchronization** — CDAP native desktop clients coexist with MindCore-Desk clients in the same peer table, address books, connection history, and panel views
 - **Media channel** — Binary frame relay for remote desktop, video, audio, input
-- **Native BetterDesk client** — Desktop agent that combines remote desktop + OS management
+- **Native MindCore-Desk client** — Desktop agent that combines remote desktop + OS management
 
 ### Core Principle
 
-> **One identity, one authority.** A user account created in the Node.js panel works for panel login, RustDesk client login, AND CDAP native client login — same credentials, same 2FA, same RBAC.
+> **One identity, one authority.** A user account created in the Node.js panel works for panel login, MindCore-Desk client login, AND CDAP native client login — same credentials, same 2FA, same RBAC.
 
 ---
 
@@ -41,9 +41,9 @@ This document translates the CDAP specification (CUSTOM_DEVICE_API.md) into a co
 
 ### AD-1: Auth Source of Truth
 
-**Decision**: The Go server is the auth source of truth for all protocol-level authentication (RustDesk clients, CDAP clients, API keys). The Node.js panel is the auth source of truth for panel UI sessions (cookie-based).
+**Decision**: The Go server is the auth source of truth for all protocol-level authentication (MindCore-Desk clients, CDAP clients, API keys). The Node.js panel is the auth source of truth for panel UI sessions (cookie-based).
 
-**Rationale**: RustDesk clients already authenticate via Go server's `/api/login` (port 21114). CDAP clients will use the same endpoint or a CDAP-specific auth message that routes to the same Go auth backend. This avoids auth duplication and ensures 2FA state is consistent.
+**Rationale**: MindCore-Desk clients already authenticate via Go server's `/api/login` (port 21114). CDAP clients will use the same endpoint or a CDAP-specific auth message that routes to the same Go auth backend. This avoids auth duplication and ensures 2FA state is consistent.
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -52,7 +52,7 @@ This document translates the CDAP specification (CUSTOM_DEVICE_API.md) into a co
 │  Panel User       → Node.js session (cookie)           │
 │    └─ 2FA check   → Node.js auth.db (TOTP)            │
 │                                                        │
-│  RustDesk Client  → Go server /api/login (JWT)         │
+│  MindCore-Desk Client  → Go server /api/login (JWT)         │
 │    └─ 2FA check   → Go server TOTP (5-min partial)    │
 │                                                        │
 │  CDAP Client      → Go server /ws/cdap auth msg (JWT)  │
@@ -158,11 +158,11 @@ This document translates the CDAP specification (CUSTOM_DEVICE_API.md) into a co
 }
 ```
 
-### AD-4: RustDesk Client Synchronization Strategy
+### AD-4: MindCore-Desk Client Synchronization Strategy
 
-**Problem**: When a BetterDesk native client (CDAP) runs on the same machine as a RustDesk client, or replaces it, the following must be synchronized:
+**Problem**: When a MindCore-Desk native client (CDAP) runs on the same machine as a MindCore-Desk client, or replaces it, the following must be synchronized:
 
-| Resource | RustDesk Source | CDAP Source | Sync Strategy |
+| Resource | MindCore-Desk Source | CDAP Source | Sync Strategy |
 |----------|-----------------|-------------|---------------|
 | Device ID | Numeric (e.g., `1340238749`) | `CDAP-` prefix | **Map**: Go server maintains `cdap_peer_id` ↔ `rustdesk_peer_id` |
 | Address book | `/api/ab` (Go server) | Same `/api/ab` | **Shared**: Same user, same AB |
@@ -172,31 +172,31 @@ This document translates the CDAP specification (CUSTOM_DEVICE_API.md) into a co
 | Online status | Signal server in-memory map | CDAP gateway in-memory | **Merged**: Panel queries both |
 | Tags/Groups | `peers.tags` | Same | **Shared**: Same field |
 
-### AD-5: Native Client ↔ RustDesk Interoperability
+### AD-5: Native Client ↔ MindCore-Desk Interoperability
 
-**Scenario**: User A has BetterDesk native client. User B has RustDesk client. Can User A remote-control User B's machine?
+**Scenario**: User A has MindCore-Desk native client. User B has MindCore-Desk client. Can User A remote-control User B's machine?
 
-**Decision**: **Not directly** — CDAP media channel is not compatible with RustDesk's protobuf signal/relay protocol. But the server can **bridge** the connection:
+**Decision**: **Not directly** — CDAP media channel is not compatible with MindCore-Desk's protobuf signal/relay protocol. But the server can **bridge** the connection:
 
 | From → To | Method | Latency | Status |
 |-----------|--------|---------|--------|
-| RustDesk → RustDesk | Native (signal/relay) | Low | ✅ Works now |
+| MindCore-Desk → MindCore-Desk | Native (signal/relay) | Low | ✅ Works now |
 | CDAP → CDAP | Native (CDAP media) | Low | Phase 5 |
-| CDAP → RustDesk | **Server-side protocol bridge** | Medium (+50ms) | Phase 6 |
-| RustDesk → CDAP | Not needed (CDAP is superset) | — | Not planned |
+| CDAP → MindCore-Desk | **Server-side protocol bridge** | Medium (+50ms) | Phase 6 |
+| MindCore-Desk → CDAP | Not needed (CDAP is superset) | — | Not planned |
 
-The server-side protocol bridge (Phase 6) is complex and optional. The primary migration path is: install BetterDesk native client → device appears as both `rustdesk` AND `desktop` types → gradually deprecate RustDesk client on that machine.
+The server-side protocol bridge (Phase 6) is complex and optional. The primary migration path is: install MindCore-Desk native client → device appears as both `rustdesk` AND `desktop` types → gradually deprecate MindCore-Desk client on that machine.
 
 ### AD-6: Unified Device Identity
 
-When a machine has both RustDesk and BetterDesk native clients:
+When a machine has both MindCore-Desk and MindCore-Desk native clients:
 
 ```
 ┌─────────────────────────────────────────┐
 │              Machine: PC-Design-03       │
 │                                         │
 │  ┌──────────────┐  ┌─────────────────┐  │
-│  │ RustDesk      │  │ BetterDesk     │  │
+│  │ MindCore-Desk      │  │ MindCore-Desk     │  │
 │  │ Client        │  │ Native Client  │  │
 │  │               │  │                │  │
 │  │ ID: 892734561 │  │ ID: CDAP-D2E9F4│  │
@@ -207,7 +207,7 @@ When a machine has both RustDesk and BetterDesk native clients:
           │                   │
           ▼                   ▼
 ┌───────────────────────────────────────┐
-│           BetterDesk Server            │
+│           MindCore-Desk Server            │
 │                                       │
 │  peers table:                         │
 │  ┌─────────────┬──────────┬─────────┐ │
@@ -284,13 +284,13 @@ When a machine has both RustDesk and BetterDesk native clients:
 
 ### 2FA for Native Desktop Client
 
-The BetterDesk native desktop client needs a full 2FA UI:
+The MindCore-Desk native desktop client needs a full 2FA UI:
 
 ```
 ┌──────────────────────────────────────┐
-│       BetterDesk - Login             │
+│       MindCore-Desk - Login             │
 │                                      │
-│  Server: betterdesk.example.com      │
+│  Server: mindcore-desk.example.com      │
 │                                      │
 │  Username: [operator1        ]       │
 │  Password: [••••••••         ]       │
@@ -302,7 +302,7 @@ The BetterDesk native desktop client needs a full 2FA UI:
                 │
                 ▼
 ┌──────────────────────────────────────┐
-│       BetterDesk - 2FA               │
+│       MindCore-Desk - 2FA               │
 │                                      │
 │  Enter authenticator code:           │
 │                                      │
@@ -318,7 +318,7 @@ The BetterDesk native desktop client needs a full 2FA UI:
                 ▼
 ┌──────────────────────────────────────┐
 │  ✓ Connected as operator1            │
-│  Server: betterdesk.example.com      │
+│  Server: mindcore-desk.example.com      │
 │  Device ID: CDAP-D2E9F4             │
 │                                      │
 │  This device is ready for remote     │
@@ -385,13 +385,13 @@ Rules:
 
 ---
 
-## RustDesk Client Synchronization
+## MindCore-Desk Client Synchronization
 
 ### Problem Statement
 
-A BetterDesk deployment typically has a mix of:
-- **Existing RustDesk clients** — already deployed on workstations, using RustDesk protocol on port 21116
-- **New BetterDesk native clients** (CDAP) — being rolled out, using CDAP on port 21122
+A MindCore-Desk deployment typically has a mix of:
+- **Existing MindCore-Desk clients** — already deployed on workstations, using MindCore-Desk protocol on port 21116
+- **New MindCore-Desk native clients** (CDAP) — being rolled out, using CDAP on port 21122
 - **IoT/SCADA bridges** (CDAP) — new devices via CDAP
 
 These must coexist in the same panel, same device list, same address books, same permissions.
@@ -400,11 +400,11 @@ These must coexist in the same panel, same device list, same address books, same
 
 #### 1. Unified Peer Table
 
-Both RustDesk and CDAP devices live in the same `peers` table:
+Both MindCore-Desk and CDAP devices live in the same `peers` table:
 
 ```sql
 -- Existing columns (unchanged)
-id TEXT PRIMARY KEY,           -- "1340238749" (RustDesk) or "CDAP-D2E9F4" (CDAP)
+id TEXT PRIMARY KEY,           -- "1340238749" (MindCore-Desk) or "CDAP-D2E9F4" (CDAP)
 uuid TEXT,
 pk BLOB,
 hostname TEXT,
@@ -421,21 +421,21 @@ cdap_session_id TEXT,
 linked_peer_id TEXT,           -- Cross-reference for dual-client machines
 link_type TEXT,                -- "auto" (hostname match) or "manual" (admin linked)
 auth_user TEXT,                -- Username who logged in on this device
-last_auth_at TIMESTAMPTZ       -- Last CDAP/RustDesk login time
+last_auth_at TIMESTAMPTZ       -- Last CDAP/MindCore-Desk login time
 ```
 
 #### 2. Address Book Convergence
 
-RustDesk clients and CDAP clients share the same address book per user:
+MindCore-Desk clients and CDAP clients share the same address book per user:
 
 ```
 User "operator1" logs in from:
   ├── Node.js panel → sees all devices in panel
-  ├── RustDesk client → GET /api/ab → sees address book
+  ├── MindCore-Desk client → GET /api/ab → sees address book
   └── CDAP native client → GET /api/ab (same endpoint) → sees address book
 
 Address book contains:
-  ├── RustDesk device IDs (numeric)
+  ├── MindCore-Desk device IDs (numeric)
   └── CDAP device IDs (CDAP- prefix)
 
 Both client types can:
@@ -444,14 +444,14 @@ Both client types can:
   └── Sync across devices
 ```
 
-The Go server's `/api/ab` endpoint already works for RustDesk clients. CDAP clients use the **same endpoint** with the same JWT token, so address books are automatically synchronized.
+The Go server's `/api/ab` endpoint already works for MindCore-Desk clients. CDAP clients use the **same endpoint** with the same JWT token, so address books are automatically synchronized.
 
 #### 3. Connection History
 
 When a CDAP client connects to another device (remote desktop):
 
 ```json
-// Audit log entry (same format as RustDesk connections)
+// Audit log entry (same format as MindCore-Desk connections)
 {
   "action": "connection",
   "details": {
@@ -467,7 +467,7 @@ When a CDAP client connects to another device (remote desktop):
 }
 ```
 
-The Node.js panel's connection history view shows both RustDesk and CDAP connections in the same timeline.
+The Node.js panel's connection history view shows both MindCore-Desk and CDAP connections in the same timeline.
 
 #### 4. Online Status Merging
 
@@ -478,7 +478,7 @@ Node.js Panel
      │
      ├── GET /api/peers (Go server)
      │    └── Go enriches with:
-     │         ├── RustDesk live status (signal server in-memory map)
+     │         ├── MindCore-Desk live status (signal server in-memory map)
      │         └── CDAP live status (CDAP gateway in-memory map)
      │
      └── Shows unified device list with live status from both protocols
@@ -488,13 +488,13 @@ Implementation: `handleListPeers` in Go server already overlays live status from
 
 #### 5. Linked Device View
 
-When a machine runs both RustDesk and BetterDesk native clients:
+When a machine runs both MindCore-Desk and MindCore-Desk native clients:
 
 ```
 Panel Device List:
 ┌──────────────────────────────────────────────────────────────┐
 │  PC-Design-03                                    [Linked]    │
-│  ├── 🖥️ 892734561   | RustDesk  | Online | Remote Desktop   │
+│  ├── 🖥️ 892734561   | MindCore-Desk  | Online | Remote Desktop   │
 │  └── 📱 CDAP-D2E9F4 | Desktop   | Online | Desktop + Mgmt   │
 │                                                              │
 │  srv-prod-01                                                 │
@@ -523,7 +523,7 @@ Auto-linking algorithm:
 | 0.3 | Update `handleListPeers` to return `device_type` field | 0.5d | `api/server.go` |
 | 0.4 | Add device type filter to panel device list | 0.5d | `web-nodejs/views/`, `web-nodejs/routes/` |
 
-**Gate**: Device list shows `device_type` column. All existing RustDesk devices show as `rustdesk`.
+**Gate**: Device list shows `device_type` column. All existing MindCore-Desk devices show as `rustdesk`.
 
 ---
 
@@ -587,7 +587,7 @@ Auto-linking algorithm:
 
 ---
 
-### Phase 4: Advanced Widgets + RustDesk Sync (5-7 days)
+### Phase 4: Advanced Widgets + MindCore-Desk Sync (5-7 days)
 
 | # | Task | Effort | Files |
 |---|------|--------|-------|
@@ -599,7 +599,7 @@ Auto-linking algorithm:
 | 4.6 | Address book sync — CDAP clients use same `/api/ab` endpoint | 0.5d | `cdap/api.go` (proxy or direct) |
 | 4.7 | Connection history — CDAP events in same audit format | 0.5d | `cdap/handler.go`, `web-nodejs/routes/` |
 
-**Gate**: Full 10+ widget types working. Linked devices show as one machine in panel. Address book shared between RustDesk and CDAP clients.
+**Gate**: Full 10+ widget types working. Linked devices show as one machine in panel. Address book shared between MindCore-Desk and CDAP clients.
 
 ---
 
@@ -625,24 +625,24 @@ Auto-linking algorithm:
 
 ---
 
-### Phase 6: Native BetterDesk Desktop Agent (10-15 days)
+### Phase 6: Native MindCore-Desk Desktop Agent (10-15 days)
 
 | # | Task | Effort | Files |
 |---|------|--------|-------|
-| 6.1 | Agent binary scaffold (Rust or Go) — systemd/service installer | 2d | `betterdesk-agent/` (NEW repo or dir) |
-| 6.2 | CDAP client library — auth + heartbeat + manifest | 2d | `betterdesk-agent/cdap/` |
-| 6.3 | Screen capture — DXGI (Windows), X11/PipeWire (Linux) | 2d | `betterdesk-agent/capture/` |
-| 6.4 | Video encoder — H.264/VP9 hardware-accelerated | 2d | `betterdesk-agent/encoder/` |
-| 6.5 | Audio capture — WASAPI (Windows), PulseAudio (Linux) | 1d | `betterdesk-agent/audio/` |
-| 6.6 | Input injection — keyboard/mouse (platform-specific) | 1d | `betterdesk-agent/input/` |
-| 6.7 | Clipboard monitor — text/image sync | 1d | `betterdesk-agent/clipboard/` |
-| 6.8 | File transfer — chunk read/write with resume | 1d | `betterdesk-agent/files/` |
-| 6.9 | System widgets — CPU/RAM/disk/services/processes | 1d | `betterdesk-agent/sysinfo/` |
-| 6.10 | Login UI — username/password + 2FA dialog | 1d | `betterdesk-agent/ui/` |
-| 6.11 | Tray icon + auto-start | 0.5d | `betterdesk-agent/ui/` |
-| 6.12 | Update from ALL-IN-ONE scripts (install/update support) | 1d | `betterdesk.sh`, `betterdesk.ps1` |
+| 6.1 | Agent binary scaffold (Rust or Go) — systemd/service installer | 2d | `mindcore-desk-agent/` (NEW repo or dir) |
+| 6.2 | CDAP client library — auth + heartbeat + manifest | 2d | `mindcore-desk-agent/cdap/` |
+| 6.3 | Screen capture — DXGI (Windows), X11/PipeWire (Linux) | 2d | `mindcore-desk-agent/capture/` |
+| 6.4 | Video encoder — H.264/VP9 hardware-accelerated | 2d | `mindcore-desk-agent/encoder/` |
+| 6.5 | Audio capture — WASAPI (Windows), PulseAudio (Linux) | 1d | `mindcore-desk-agent/audio/` |
+| 6.6 | Input injection — keyboard/mouse (platform-specific) | 1d | `mindcore-desk-agent/input/` |
+| 6.7 | Clipboard monitor — text/image sync | 1d | `mindcore-desk-agent/clipboard/` |
+| 6.8 | File transfer — chunk read/write with resume | 1d | `mindcore-desk-agent/files/` |
+| 6.9 | System widgets — CPU/RAM/disk/services/processes | 1d | `mindcore-desk-agent/sysinfo/` |
+| 6.10 | Login UI — username/password + 2FA dialog | 1d | `mindcore-desk-agent/ui/` |
+| 6.11 | Tray icon + auto-start | 0.5d | `mindcore-desk-agent/ui/` |
+| 6.12 | Update from ALL-IN-ONE scripts (install/update support) | 1d | `mindcore-desk.sh`, `mindcore-desk.ps1` |
 
-**Gate**: BetterDesk agent installs on Windows/Linux, logs in with 2FA, appears as `desktop` type in panel, supports remote desktop + system management widgets.
+**Gate**: MindCore-Desk agent installs on Windows/Linux, logs in with 2FA, appears as `desktop` type in panel, supports remote desktop + system management widgets.
 
 ---
 
@@ -658,13 +658,13 @@ Auto-linking algorithm:
 | 7.6 | Alert system: threshold-based from manifest definitions | 1d | `cdap/alerts.go` (NEW) |
 | 7.7 | Documentation site / updated README | 1d | `docs/` |
 
-**Gate**: Three working reference bridges. Alert system notifies on threshold breach. Dashboard shows CDAP devices alongside RustDesk.
+**Gate**: Three working reference bridges. Alert system notifies on threshold breach. Dashboard shows CDAP devices alongside MindCore-Desk.
 
 ---
 
 ## File-Level Change Map
 
-### Go Server (`betterdesk-server/`)
+### Go Server (`mindcore-desk-server/`)
 
 | File | Action | Phase | Description |
 |------|--------|-------|-------------|
@@ -705,15 +705,15 @@ Auto-linking algorithm:
 | `services/authService.js` | **NEW** | 3 | Auth delegation to Go server |
 | `lang/en.json` | Modify | 2+ | CDAP i18n keys |
 | `lang/pl.json` | Modify | 2+ | CDAP i18n keys |
-| `services/betterdeskApi.js` | Modify | 2 | Add CDAP API methods |
+| `services/mindcore-deskApi.js` | Modify | 2 | Add CDAP API methods |
 
 ### ALL-IN-ONE Scripts
 
 | File | Action | Phase | Description |
 |------|--------|-------|-------------|
-| `betterdesk.sh` | Modify | 6 | CDAP port in firewall, agent install option |
-| `betterdesk.ps1` | Modify | 6 | Same for Windows |
-| `betterdesk-docker.sh` | Modify | 1 | Expose port 21122 in docker-compose |
+| `mindcore-desk.sh` | Modify | 6 | CDAP port in firewall, agent install option |
+| `mindcore-desk.ps1` | Modify | 6 | Same for Windows |
+| `mindcore-desk-docker.sh` | Modify | 1 | Expose port 21122 in docker-compose |
 | `docker-compose.yml` | Modify | 1 | Add port 21122 mapping |
 | `Dockerfile` | Modify | 1 | Expose 21122 |
 
@@ -740,9 +740,9 @@ Auto-linking algorithm:
 | 2FA end-to-end | 1 | Go server + test TOTP | Auth → 2FA required → code verify → session |
 | Panel widget rendering | 2 | Full stack | Bridge connects → panel shows widgets → values update |
 | Command round-trip | 2 | Full stack | Panel sends command → bridge receives → executes → response |
-| Linked devices | 4 | Go server + RustDesk + CDAP | Both clients online → panel shows linked view |
+| Linked devices | 4 | Go server + MindCore-Desk + CDAP | Both clients online → panel shows linked view |
 | Device revocation | 3 | Go server + CDAP bridge | Delete → revoke msg → bridge disconnects + wipes config |
-| Cascade revocation | 3 | Go server + RustDesk + CDAP | Delete CDAP → linked RustDesk also revoked + blocked |
+| Cascade revocation | 3 | Go server + MindCore-Desk + CDAP | Delete CDAP → linked MindCore-Desk also revoked + blocked |
 | Media relay | 5 | Go server + 2 CDAP clients | Video frames relayed with E2E encryption |
 
 ### Load Tests
@@ -759,7 +759,7 @@ Auto-linking algorithm:
 
 ### Zero Breaking Changes
 
-- All existing RustDesk clients continue working unchanged
+- All existing MindCore-Desk clients continue working unchanged
 - All existing Node.js panel features unchanged
 - All existing API endpoints unchanged
 - CDAP is strictly additive — new port, new protocol, new device types
@@ -767,31 +767,31 @@ Auto-linking algorithm:
 ### Migration Path for Organizations
 
 ```
-Step 1: Update BetterDesk server (Phase 1-4)
+Step 1: Update MindCore-Desk server (Phase 1-4)
   └── CDAP gateway starts on port 21122
   └── All existing devices still work
 
 Step 2: Deploy IoT/SCADA bridges (Phase 2+)
   └── New device types appear in panel
-  └── RustDesk devices unaffected
+  └── MindCore-Desk devices unaffected
 
-Step 3: Deploy BetterDesk native agent on select machines (Phase 6)
-  └── Machine shows two entries (RustDesk + CDAP)
+Step 3: Deploy MindCore-Desk native agent on select machines (Phase 6)
+  └── Machine shows two entries (MindCore-Desk + CDAP)
   └── Admin can link them in panel
 
-Step 4: Gradually replace RustDesk client with native agent
-  └── Uninstall RustDesk client
+Step 4: Gradually replace MindCore-Desk client with native agent
+  └── Uninstall MindCore-Desk client
   └── CDAP agent provides remote desktop + management
   └── One device entry per machine
 
-Step 5 (optional): Disable RustDesk protocol
+Step 5 (optional): Disable MindCore-Desk protocol
   └── Only for environments fully migrated to CDAP
   └── Signal/relay servers still available for backward compat
 ```
 
 ### Rollback
 
-Every phase is independent. If Phase 5 (media) has issues, Phases 1-4 (widgets, auth, sync) continue working. CDAP gateway can be disabled entirely by removing the `--cdap-port` flag — zero impact on RustDesk protocol.
+Every phase is independent. If Phase 5 (media) has issues, Phases 1-4 (widgets, auth, sync) continue working. CDAP gateway can be disabled entirely by removing the `--cdap-port` flag — zero impact on MindCore-Desk protocol.
 
 ---
 
@@ -804,12 +804,12 @@ Every phase is independent. If Phase 5 (media) has issues, Phases 1-4 (widgets, 
 | Binary frame relay performance for desktop | High | Low | E2E opaque (zero decode), tested architecture |
 | Native agent cross-platform complexity | High | High | Start with one platform (Linux or Windows), add second |
 | Bridge SDK maintenance burden | Medium | Medium | Minimal SDKs (~200 LOC), auto-generate from spec |
-| RustDesk protocol changes break existing | Medium | Low | BetterDesk server frozen at RustDesk 1.3.x compat |
+| MindCore-Desk protocol changes break existing | Medium | Low | MindCore-Desk server frozen at MindCore-Desk 1.3.x compat |
 | 2FA lockout (lost phone, no recovery codes) | Medium | Medium | Admin can disable 2FA from panel, recovery codes backup reminder |
 | CDAP spec changes during development | Medium | Medium | Versioned manifests, backward compat |
 | Revocation message not delivered (device offline) | Medium | High | Blocklist + soft-delete ensure re-registration fails regardless; `revoke` is best-effort optimization |
 | Cascade delete accidental scope | High | Low | Cascade is opt-in checkbox, admin must explicitly confirm; audited |
-| RustDesk client cannot be config-wiped | Medium | N/A | Protocol limitation; blocklist prevents re-registration; BetterDesk native client supports full wipe |
+| MindCore-Desk client cannot be config-wiped | Medium | N/A | Protocol limitation; blocklist prevents re-registration; MindCore-Desk native client supports full wipe |
 
 ---
 
@@ -821,9 +821,9 @@ Every phase is independent. If Phase 5 (media) has issues, Phases 1-4 (widgets, 
 | 1: Gateway Core | 5-7 days | 6-9 days | CDAP auth + registration working |
 | 2: Panel Widgets | 5-7 days | 11-16 days | Widgets visible and interactive in panel |
 | 3: Security + Auth + Revocation | 6-8 days | 17-25 days | Full RBAC + 2FA + auth convergence + device revocation |
-| 4: Advanced + Sync | 5-7 days | 22-32 days | Full widget set + RustDesk sync |
+| 4: Advanced + Sync | 5-7 days | 22-32 days | Full widget set + MindCore-Desk sync |
 | 5: Media Channel | 10-15 days | 32-47 days | Remote desktop via CDAP |
-| 6: Native Agent | 10-15 days | 42-62 days | BetterDesk desktop agent binary |
+| 6: Native Agent | 10-15 days | 42-62 days | MindCore-Desk desktop agent binary |
 | 7: Ecosystem | 5-7 days | 47-69 days | Bridge SDKs + reference bridges |
 
 **MVP (Phases 0-2)**: ~16 days → CDAP devices with widgets in panel  

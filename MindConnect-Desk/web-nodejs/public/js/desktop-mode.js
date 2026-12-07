@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Desktop Mode (BETA)
+ * MindCore-Desk Console - Desktop Mode (BETA)
  * Windows-like desktop environment with floating windows, taskbar, and app icons.
  * Available on viewports >= 1200px.
  * 
@@ -34,10 +34,10 @@
     const MIN_HEIGHT = 300;
     const TASKBAR_HEIGHT = 10;  // slim taskbar height in px
     const BREAKPOINT = 1200;
-    const STORAGE_KEY = 'betterdesk_desktop_mode';
-    const STORAGE_WINS_KEY = 'betterdesk_desktop_wins';
+    const STORAGE_KEY = 'mindcore-desk_desktop_mode';
+    const STORAGE_WINS_KEY = 'mindcore-desk_desktop_wins';
     const CASCADE_OFFSET = 32;
-    const STORAGE_FOLDABLE_AUTO = 'betterdesk_foldable_auto'; // Auto-switch on unfold
+    const STORAGE_FOLDABLE_AUTO = 'mindcore-desk_foldable_auto'; // Auto-switch on unfold
 
 
     // ============ State ============
@@ -83,7 +83,7 @@
 
     // Widget mode: 'windows' or 'widgets'
     let currentMode = 'widgets'; // Default to widgets mode
-    const STORAGE_MODE = 'betterdesk_desktop_view_mode';
+    const STORAGE_MODE = 'mindcore-desk_desktop_view_mode';
 
     // Foldable phone detection
     let isFoldableDevice = false;
@@ -114,7 +114,7 @@
 
     function getApps() {
         var t = typeof _ === 'function' ? _ : function(k) { return k; };
-        var role = window.BetterDesk && window.BetterDesk.user && window.BetterDesk.user.role;
+        var role = window.MindCore-Desk && window.MindCore-Desk.user && window.MindCore-Desk.user.role;
         var isAdmin = role === 'admin'
             || role === 'super_admin'
             || role === 'server_admin'
@@ -160,7 +160,7 @@
     // ============ Initialization ============
 
     function init() {
-        if (window.BetterDesk && window.BetterDesk.embed) return;
+        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
         
         // Initialize foldable device detection
         initFoldableDetection();
@@ -172,7 +172,7 @@
         // Desktop beta mode retired — clear persisted state, do not auto-restore
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(STORAGE_MODE);
-        document.cookie = 'betterdesk_desktop_mode=;path=/;max-age=0;SameSite=Lax';
+        document.cookie = 'mindcore-desk_desktop_mode=;path=/;max-age=0;SameSite=Lax';
         if (document.body.classList.contains('desktop-active')) {
             active = false;
             document.body.classList.remove(
@@ -232,7 +232,7 @@
         
         // Log foldable detection status
         if (isFoldableDevice) {
-            console.log('BetterDesk: Foldable device detected, posture:', devicePosture);
+            console.log('MindCore-Desk: Foldable device detected, posture:', devicePosture);
         }
     }
     
@@ -358,7 +358,7 @@
         active = true;
         localStorage.setItem(STORAGE_KEY, 'true');
         // Set HTTP cookie so server can detect desktop mode for login page
-        document.cookie = 'betterdesk_desktop_mode=true;path=/;max-age=31536000;SameSite=Lax';
+        document.cookie = 'mindcore-desk_desktop_mode=true;path=/;max-age=31536000;SameSite=Lax';
 
         document.body.classList.add('desktop-active');
         if (!skipAnimation) {
@@ -386,7 +386,7 @@
         active = false;
         localStorage.setItem(STORAGE_KEY, 'false');
         // Clear HTTP cookie
-        document.cookie = 'betterdesk_desktop_mode=;path=/;max-age=0;SameSite=Lax';
+        document.cookie = 'mindcore-desk_desktop_mode=;path=/;max-age=0;SameSite=Lax';
 
         // Destroy widget mode
         if (window.DesktopWidgets) {
@@ -1988,7 +1988,7 @@
 
     var _topbarClockInterval = null;
     var _topbarEditMode = false;
-    var STORAGE_SHORTCUTS = 'betterdesk_topbar_shortcuts';
+    var STORAGE_SHORTCUTS = 'mindcore-desk_topbar_shortcuts';
 
     function getTopbarShortcuts() {
         try { return JSON.parse(localStorage.getItem(STORAGE_SHORTCUTS) || '[]'); }

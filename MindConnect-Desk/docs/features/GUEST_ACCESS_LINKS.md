@@ -1,14 +1,14 @@
 # Guest Access Links
 
 Guest Access Links provide temporary Web Remote access without creating a
-BetterDesk Console account for the recipient.
+MindCore-Desk Console account for the recipient.
 
 ## Security model
 
 - A link is an opaque, time-limited grant. The raw token is returned only when
   the link is created; the server stores only its hash.
 - Every WebSocket upgrade must include the selected `peer_id` and a
-  `guest_session` value. BetterDesk validates both the token and the peer
+  `guest_session` value. MindCore-Desk validates both the token and the peer
   allowlist before opening the bridge.
 - The rendezvous bridge checks `PunchHoleRequest` and `RequestRelay` targets
   server-side. Changing the URL or sending a different protobuf target cannot
@@ -32,7 +32,7 @@ The organization peer vault (#367) encrypts unattended passwords at rest and
 is available to authorized operators. Guest grants do not contain passwords
 and public guest endpoints never return vault plaintext.
 
-The current RustDesk Web Remote protocol performs the password challenge and
+The current MindCore-Desk Web Remote protocol performs the password challenge and
 hash calculation in the browser. Therefore, simply attaching a vault reference
 to a grant would either expose the password to the browser or require a
 protocol-aware proxy that terminates part of the end-to-end handshake. The

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — access control strategies (RustDesk Pro).
+ * MindCore-Desk Console — access control strategies (MindCore-Desk Pro).
  *
  * Strategies link a user group to a device group and push security settings to
  * the matching clients. They used to live in a card halfway down the Devices

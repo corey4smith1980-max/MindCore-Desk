@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 const panelAddressBookAliasMaxLength = 128
@@ -16,7 +16,7 @@ type panelAddressBookAliasRequest struct {
 }
 
 // sanitizePanelAddressBookAlias keeps the panel write compatible with the
-// legacy RustDesk client, which stores aliases as ordinary peer strings.
+// legacy MindCore-Desk client, which stores aliases as ordinary peer strings.
 func sanitizePanelAddressBookAlias(value string) string {
 	value = strings.Map(func(r rune) rune {
 		if unicode.IsControl(r) && r != '\t' && r != '\n' && r != '\r' {
@@ -75,7 +75,7 @@ func stringValue(value any) string {
 }
 
 // handlePanelAddressBookAlias updates the current operator's legacy
-// RustDesk address book in the Go-owned database. It intentionally does not
+// MindCore-Desk address book in the Go-owned database. It intentionally does not
 // use the merged GET /api/ab document as the write source: that response may
 // include organization overlays and ACL filtering.
 func (s *Server) handlePanelAddressBookAlias(w http.ResponseWriter, r *http.Request) {

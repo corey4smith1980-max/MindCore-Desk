@@ -1,6 +1,6 @@
-// Package crypto — Ed25519 key pair management for the BetterDesk server.
+// Package crypto — Ed25519 key pair management for the MindCore-Desk server.
 // Generates, loads, saves, and uses Ed25519 keys for signing IdPk messages.
-// Compatible with RustDesk client key verification.
+// Compatible with MindCore-Desk client key verification.
 package crypto
 
 import (
@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"os"
 
-	pb "github.com/unitronix/betterdesk-server/proto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -21,7 +21,7 @@ type KeyPair struct {
 }
 
 // PublicKeyBase64 returns the base64-encoded public key string.
-// This is the "key" value that RustDesk clients use to verify the server.
+// This is the "key" value that MindCore-Desk clients use to verify the server.
 func (kp *KeyPair) PublicKeyBase64() string {
 	return base64.StdEncoding.EncodeToString(kp.PublicKey)
 }
@@ -33,8 +33,8 @@ func (kp *KeyPair) PrivateKeyBase64() string {
 
 // SignIdPk signs an IdPk protobuf message with the server's private key.
 // Returns NaCl combined format: [ 64-byte Ed25519 signature ][ IdPk protobuf bytes ]
-// This matches libsodium crypto_sign() / sodiumoxide sign::sign() used by RustDesk.
-// RustDesk clients use decode_id_pk() with sign::verify() to extract and verify the payload.
+// This matches libsodium crypto_sign() / sodiumoxide sign::sign() used by MindCore-Desk.
+// MindCore-Desk clients use decode_id_pk() with sign::verify() to extract and verify the payload.
 func (kp *KeyPair) SignIdPk(id string, pk []byte) ([]byte, error) {
 	idpk := &pb.IdPk{
 		Id: id,
@@ -47,7 +47,7 @@ func (kp *KeyPair) SignIdPk(id string, pk []byte) ([]byte, error) {
 	// Ed25519 signature is 64 bytes
 	sig := ed25519.Sign(kp.PrivateKey, data)
 	// NaCl combined format: [64-byte Ed25519 signature][serialized IdPk protobuf]
-	// RustDesk clients decode this with sign::verify(server_pub_key, signed_bytes)
+	// MindCore-Desk clients decode this with sign::verify(server_pub_key, signed_bytes)
 	// which strips the signature and returns the IdPk payload.
 	const maxSignedPayload = 1 << 20 // 1 MiB upper bound for protobuf payload
 	if len(data) > maxSignedPayload {
@@ -95,7 +95,7 @@ func LoadOrGenerateKeyPair(basePath string) (*KeyPair, error) {
 }
 
 // LoadKeyPairFromBase64 loads a key pair from a base64-encoded private key string.
-// This is compatible with RustDesk's key format where the private key is 64 bytes.
+// This is compatible with MindCore-Desk's key format where the private key is 64 bytes.
 func LoadKeyPairFromBase64(b64 string) (*KeyPair, error) {
 	data, err := base64.StdEncoding.DecodeString(b64)
 	if err != nil {

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Node ↔ Go user sync service
+ * MindCore-Desk Console - Node ↔ Go user sync service
  *
  * Background:
  *   The Node.js panel persists users in its own auth.db (or auth schema in
@@ -24,7 +24,7 @@
  */
 
 const crypto = require('crypto');
-const { apiClient } = require('./betterdeskApi');
+const { apiClient } = require('./mindcore-deskApi');
 const { assertSafeApiId } = require('../lib/goApiPath');
 const db = require('./database');
 
@@ -264,7 +264,7 @@ function randomPassword() {
 }
 
 /**
- * Insert a missing Go SQLite user with the panel password_hash so RustDesk
+ * Insert a missing Go SQLite user with the panel password_hash so MindCore-Desk
  * client login (Go /api/login) accepts the same local password as the panel.
  * Returns true on success.
  */
@@ -467,7 +467,7 @@ async function mirrorTotpDisable(username) {
 /**
  * Backfill: ensure every Node panel user has a matching Go-side user record.
  * Called once at startup. On SQLite dual-DB installs, missing Go users are
- * created with the panel password_hash so RustDesk client login accepts the
+ * created with the panel password_hash so MindCore-Desk client login accepts the
  * same local password. Falls back to a random API password only when the hash
  * cannot be copied (then a panel password reset is required for client login).
  * PostgreSQL shared-DB installs normally already share the users table.

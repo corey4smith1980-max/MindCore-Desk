@@ -1,6 +1,6 @@
 # Agent Client — Linux distribution matrix
 
-Validation targets for **betterdesk-agent-client** production readiness (Windows + Linux scope).
+Validation targets for **mindcore-desk-agent-client** production readiness (Windows + Linux scope).
 
 | Distribution | Package | Session | Status |
 |--------------|---------|---------|--------|

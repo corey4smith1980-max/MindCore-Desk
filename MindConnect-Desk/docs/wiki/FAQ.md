@@ -1,24 +1,24 @@
 # FAQ
 
-Frequently asked questions about BetterDesk.
+Frequently asked questions about MindCore-Desk.
 
 ---
 
 ## General
 
-### What is BetterDesk?
+### What is MindCore-Desk?
 
-BetterDesk is a complete RustDesk-compatible remote desktop infrastructure. It replaces the original RustDesk `hbbs` + `hbbr` servers with a single Go binary, adds a Node.js web management console, desktop clients, and an IoT device management protocol (CDAP).
+MindCore-Desk is a complete MindCore-Desk-compatible remote desktop infrastructure. It replaces the original MindCore-Desk `hbbs` + `hbbr` servers with a single Go binary, adds a Node.js web management console, desktop clients, and an IoT device management protocol (CDAP).
 
-### Is BetterDesk compatible with RustDesk clients?
+### Is MindCore-Desk compatible with MindCore-Desk clients?
 
-Yes. BetterDesk is fully compatible with standard RustDesk desktop and mobile clients. No custom client required — just point your existing RustDesk client to your BetterDesk server.
+Yes. MindCore-Desk is fully compatible with standard MindCore-Desk desktop and mobile clients. No custom client required — just point your existing MindCore-Desk client to your MindCore-Desk server.
 
-**Tested baseline:** RustDesk **1.4.7+** (TOTP `email_check` / `tfa_check`, address-book personal probe). **1.4.9** is supported for login, address book, groups, and remote sessions. Richer connection-audit fields from 1.4.9 (controller user attribution, primary auth / 2FA method) are accepted safely but not yet shown in the panel — see the server compatibility notes in `docs/RDCLIENT_VS_RUSTDESK_AUDIT.md`.
+**Tested baseline:** MindCore-Desk **1.4.7+** (TOTP `email_check` / `tfa_check`, address-book personal probe). **1.4.9** is supported for login, address book, groups, and remote sessions. Richer connection-audit fields from 1.4.9 (controller user attribution, primary auth / 2FA method) are accepted safely but not yet shown in the panel — see the server compatibility notes in `docs/RDCLIENT_VS_RUSTDESK_AUDIT.md`.
 
-### What's the difference between BetterDesk and RustDesk Server Pro?
+### What's the difference between MindCore-Desk and MindCore-Desk Server Pro?
 
-BetterDesk is an independent, open-source project that provides features beyond the RustDesk OSS server:
+MindCore-Desk is an independent, open-source project that provides features beyond the MindCore-Desk OSS server:
 - Web management console with dashboard
 - RBAC with 6–7 server roles + organizations and 28 granular permissions
 - TOTP 2FA
@@ -32,7 +32,7 @@ BetterDesk is an independent, open-source project that provides features beyond 
 
 ### Is it free?
 
-Yes. BetterDesk is licensed under **AGPL-3.0**. You may use it freely; if you modify and run it as a network service, AGPL copyleft applies to those modifications. Sponsors at **$50/month+** on [GitHub Sponsors](https://github.com/sponsors/UNITRONIX) may qualify for an optional **Commercial Grant** for private deployment patches — see [[Licensing]].
+Yes. MindCore-Desk is licensed under **AGPL-3.0**. You may use it freely; if you modify and run it as a network service, AGPL copyleft applies to those modifications. Sponsors at **$50/month+** on [GitHub Sponsors](https://github.com/sponsors/UNITRONIX) may qualify for an optional **Commercial Grant** for private deployment patches — see [[Licensing]].
 
 ---
 
@@ -67,7 +67,7 @@ Yes, but the relay server IP must be public (or port-forwarded). Set `RELAY_SERV
 
 Yes. The Go server compiles for `linux/arm64`:
 ```bash
-GOARCH=arm64 go build -o betterdesk-server-linux-arm64 .
+GOARCH=arm64 go build -o mindcore-desk-server-linux-arm64 .
 ```
 
 Docker images are also built for `linux/arm64`.
@@ -80,19 +80,19 @@ Docker images are also built for `linux/arm64`.
 
 ```bash
 # Linux
-sudo ./betterdesk.sh   # Choose option 6
+sudo ./mindcore-desk.sh   # Choose option 6
 
 # Windows
-.\betterdesk.ps1       # Choose option 6
+.\mindcore-desk.ps1       # Choose option 6
 
 # Manual
-cd /opt/BetterDeskConsole && node reset-password.js
+cd /opt/MindCore-DeskConsole && node reset-password.js
 ```
 
 ### How do I switch from SQLite to PostgreSQL?
 
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option M → SQLite to PostgreSQL
 ```
 
@@ -100,19 +100,19 @@ Or manually:
 ```bash
 ./tools/migrate/migrate-linux-amd64 -mode sqlite2pg \
   -src db_v2.sqlite3 \
-  -dst "postgres://user:pass@localhost:5432/betterdesk"
+  -dst "postgres://user:pass@localhost:5432/mindcore-desk"
 ```
 
 Then update `.env`:
 ```env
 DB_TYPE=postgresql
-DATABASE_URL=postgres://user:pass@localhost:5432/betterdesk
+DATABASE_URL=postgres://user:pass@localhost:5432/mindcore-desk
 ```
 
 ### How do I set up TLS/SSL?
 
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option C — SSL Configuration
 ```
 
@@ -134,7 +134,7 @@ Most common causes:
 3. Public key mismatch
 4. Go server not running
 
-Run diagnostics: `sudo ./betterdesk.sh` → option 8.
+Run diagnostics: `sudo ./mindcore-desk.sh` → option 8.
 
 ### How do I rename a device ID?
 
@@ -157,7 +157,7 @@ curl -X POST http://server:21114/api/peers/OLD_ID/change-id \
 
 To bring the same device back: enable **Show deleted devices** → kebab menu → **Restore**.
 
-To free the ID for a fresh registration (e.g. after wiping the client config): enable **Show deleted devices** → kebab menu → **Permanently delete**, then restart the RustDesk client. You can also check **Permanently delete (release ID)** in the delete dialog.
+To free the ID for a fresh registration (e.g. after wiping the client config): enable **Show deleted devices** → kebab menu → **Permanently delete**, then restart the MindCore-Desk client. You can also check **Permanently delete (release ID)** in the delete dialog.
 
 With `?revoke=true` (or the Revoke checkbox): additionally blocks the device ID and disconnects active sessions. That ID cannot reconnect until it is unblocked.
 
@@ -203,7 +203,7 @@ Yes. TOTP (Time-based One-Time Password) compatible with Google Authenticator, A
 
 ## Performance
 
-### How many devices can BetterDesk support?
+### How many devices can MindCore-Desk support?
 
 Depends on server resources:
 - **100 devices:** 1 CPU, 512 MB RAM
@@ -225,7 +225,7 @@ The relay proxies peer-to-peer traffic via `io.Copy`. Each active remote desktop
 
 ### Will updating break my setup?
 
-No. Current panel updates (Settings → Updates or `betterdesk.sh` option 2) keep your data in place:
+No. Current panel updates (Settings → Updates or `mindcore-desk.sh` option 2) keep your data in place:
 - Database files (`db_v2.sqlite3` on fresh installs; legacy `auth.db` only if you still use SQLite auth legacy mode)
 - PostgreSQL configuration
 - SSL certificates
@@ -236,7 +236,7 @@ No. Current panel updates (Settings → Updates or `betterdesk.sh` option 2) kee
 **Native install:**
 ```bash
 git pull
-sudo ./betterdesk.sh   # Choose option 2 — Update
+sudo ./mindcore-desk.sh   # Choose option 2 — Update
 ```
 
 Or use **Settings → Updates** in the web panel (recommended — includes backup and preflight checks). See [[Panel Updates|Panel-Updates]].
@@ -256,17 +256,17 @@ Create a backup before updating (`option 5`), then restore from backup if needed
 
 ### What is CDAP?
 
-Connected Device Automation Protocol — BetterDesk's WebSocket protocol for managing IoT devices, servers, and custom hardware. Provides telemetry, widget rendering, remote commands, terminal, and file management.
+Connected Device Automation Protocol — MindCore-Desk's WebSocket protocol for managing IoT devices, servers, and custom hardware. Provides telemetry, widget rendering, remote commands, terminal, and file management.
 
 ### Do I need CDAP?
 
-Only if you want to manage non-RustDesk devices (sensors, servers, industrial equipment). Standard RustDesk remote desktop works without CDAP.
+Only if you want to manage non-MindCore-Desk devices (sensors, servers, industrial equipment). Standard MindCore-Desk remote desktop works without CDAP.
 
 ### How do I connect a device via CDAP?
 
 Use the Python or Node.js SDK, or the native Go agent:
 ```bash
-betterdesk-agent -server ws://your-server:21122/cdap -api-key your-key
+mindcore-desk-agent -server ws://your-server:21122/cdap -api-key your-key
 ```
 
 See [[CDAP]] for the full protocol specification.
@@ -283,7 +283,7 @@ See [[CDAP]] for the full protocol specification.
 
 ### Where do I report bugs?
 
-[GitHub Issues](https://github.com/UNITRONIX/BetterDesk/issues)
+[GitHub Issues](https://github.com/UNITRONIX/MindCore-Desk/issues)
 
 ### Can I contribute code?
 
@@ -301,7 +301,7 @@ Organizations let you scope devices and users for multi-team or MSP deployments.
 
 Yes. Configure **OIDC / OAuth2** under **Settings → Authentication**. See [[OIDC SSO|OIDC-SSO]].
 
-### Does BetterDesk send my data to the maintainers?
+### Does MindCore-Desk send my data to the maintainers?
 
 No. It is self-hosted. Fleet metrics go to **your** server. Update checks hit GitHub only when you run them. See [[Privacy]].
 
@@ -309,9 +309,9 @@ No. It is self-hosted. Fleet metrics go to **your** server. Update checks hit Gi
 
 `GET http://localhost:21114/metrics` (auth/allowlist). See [[Monitoring]].
 
-### Why do RustDesk clients disconnect after ~24 hours?
+### Why do MindCore-Desk clients disconnect after ~24 hours?
 
-Fixed in v3.3.129+: client sessions are DB-backed (7-day sliding, 30-day max). Update the server, then sign in once in the RustDesk client. Configure TTL under **Settings → Authentication → RustDesk clients**.
+Fixed in v3.3.129+: client sessions are DB-backed (7-day sliding, 30-day max). Update the server, then sign in once in the MindCore-Desk client. Configure TTL under **Settings → Authentication → MindCore-Desk clients**.
 
 ---
 

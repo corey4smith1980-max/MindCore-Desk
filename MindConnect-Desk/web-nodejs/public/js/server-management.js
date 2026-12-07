@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Server Management page (BETA)
+ * MindCore-Desk Console — Server Management page (BETA)
  * Tabs: overview, terminal, files, services
  */
 
@@ -14,7 +14,7 @@
     }
 
     function getCsrfToken() {
-        return (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        return (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
     }
 
     async function api(path, options = {}) {

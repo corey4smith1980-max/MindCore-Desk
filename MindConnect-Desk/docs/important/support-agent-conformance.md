@@ -5,7 +5,7 @@
 **Stock-client black-box conformance: REQUIRED / MANUAL / NOT PASSED.**
 
 GitHub Actions does not download, run, or authenticate a stock desktop client,
-and it does not use a relay, BetterDesk server, signing credential, branded
+and it does not use a relay, MindCore-Desk server, signing credential, branded
 bundle, or any other external test environment. The automated checks described
 below validate only repository-local framing, parser, policy, and build
 contracts. A successful CI run is not evidence of full desktop-client
@@ -17,7 +17,7 @@ claim.
 The `Support Agent CI` workflow runs without repository secrets:
 
 - Linux runs `go vet ./...` and `go test -race -count=1 ./...` for
-  `betterdesk-support-agent` and its shared `betterdesk-agent` dependency.
+  `mindcore-desk-support-agent` and its shared `mindcore-desk-agent` dependency.
 - Short, single-worker Go fuzz smoke tests exercise support-agent peer framing,
   support-agent Annex-B framing, and the shared agent's image, Annex-B, IVF,
   VP9, and AV1 framing/header readers.
@@ -28,7 +28,7 @@ The `Support Agent CI` workflow runs without repository secrets:
 
 These checks do not require a proprietary client, production credentials,
 hardware capture devices, FFmpeg/GStreamer, PipeWire, an X11 display, or a
-network-accessible BetterDesk service.
+network-accessible MindCore-Desk service.
 
 ## Required manual black-box lab
 

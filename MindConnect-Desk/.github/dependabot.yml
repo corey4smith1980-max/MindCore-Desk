@@ -21,12 +21,12 @@ updates:
           - "*"
 
   - package-ecosystem: "gomod"
-    directory: "/betterdesk-server"
+    directory: "/mindcore-desk-server"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
     groups:
-      betterdesk-server-gomod:
+      mindcore-desk-server-gomod:
         patterns:
           - "*"
 

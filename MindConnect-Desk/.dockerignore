@@ -16,14 +16,14 @@ web-nodejs/uploads/
 .github/
 
 # Go build artifacts (binary is built inside Docker)
-betterdesk-server/betterdesk-server
-betterdesk-server/betterdesk-server-*
-betterdesk-server/*.exe
-betterdesk-server/db_v2.sqlite3
-betterdesk-server/id_ed25519
-betterdesk-server/id_ed25519.pub
-betterdesk-server/test_*.go
-betterdesk-server/_test_*
+mindcore-desk-server/mindcore-desk-server
+mindcore-desk-server/mindcore-desk-server-*
+mindcore-desk-server/*.exe
+mindcore-desk-server/db_v2.sqlite3
+mindcore-desk-server/id_ed25519
+mindcore-desk-server/id_ed25519.pub
+mindcore-desk-server/test_*.go
+mindcore-desk-server/_test_*
 
 # Archive (old/deprecated files)
 archive/
@@ -40,12 +40,12 @@ screenshots/
 # Development & testing
 dev_modules/
 TESTING.local.md
-betterdesk-client/
-betterdesk-desktop/
-betterdesk-agent-client/
-betterdesk-agent/
+mindcore-desk-client/
+mindcore-desk-desktop/
+mindcore-desk-agent-client/
+mindcore-desk-agent/
 rdclient-desktop/
-betterdesk-mgmt/
+mindcore-desk-mgmt/
 
 # Sensitive files
 *.key

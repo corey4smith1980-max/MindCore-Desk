@@ -1,4 +1,4 @@
-# BetterDesk Security Test Suite
+# MindCore-Desk Security Test Suite
 
 **Suite version:** see `web-nodejs/tests/security/suite.manifest.js` (`version` field; currently **1.2.0**).
 
@@ -9,14 +9,14 @@ never point this suite at remote or production hosts.
 
 ## Why it exists
 
-Before publishing a BetterDesk version to GitHub, run this suite to re-check:
+Before publishing a MindCore-Desk version to GitHub, run this suite to re-check:
 
 - SQL injection / identifier hygiene
 - XSS output encoding
 - Authorization bypass / RBAC
 - Login brute-force rate limiting
 - CSRF, CORS allowlist, SSRF guards
-- RustDesk Client API (session leak, heartbeat spoofing, server-key exposure)
+- MindCore-Desk Client API (session leak, heartbeat spoofing, server-key exposure)
 - WebSocket / connection CSWSH and BD Bearer-only rules
 - Path traversal / open redirects
 - Go relay tickets, session grants, server IdPk signing (impersonation)
@@ -39,7 +39,7 @@ web-nodejs/tests/security/
   09-deps-audit.test.js
   README.md                  # short how-to for contributors
 
-betterdesk-server/relay/connection_security_test.go
+mindcore-desk-server/relay/connection_security_test.go
   # unauthorized UUID, third-party claim, grant/key impersonation
 
 docs/security/SECURITY_TEST_SUITE.md   # this file
@@ -65,7 +65,7 @@ From `web-nodejs/` only (Jest modules):
 npm run test:security
 ```
 
-Go connection package (from `betterdesk-server/`):
+Go connection package (from `mindcore-desk-server/`):
 
 ```bash
 go test ./relay/ ./sessiongrant/ ./crypto/ -count=1 -run 'ConnectionSecurity|Authorization|SessionGrant|SignIdPk'
@@ -83,7 +83,7 @@ npm run test:security:full   # in web-nodejs/ — invokes script relative to rep
 2. Add `NN-topic.test.js` under `tests/security/` (next free number).
 3. Register the module in `suite.manifest.js` and **bump `version`**.
 4. For Go transport findings, add `TestConnectionSecurity_*` in
-   `betterdesk-server/relay/connection_security_test.go` (or a sibling `*_security_test.go`).
+   `mindcore-desk-server/relay/connection_security_test.go` (or a sibling `*_security_test.go`).
 5. Keep tests **local-only** (loopback / in-process). Do not hardcode WAN URLs.
 
 ## CI / pre-release

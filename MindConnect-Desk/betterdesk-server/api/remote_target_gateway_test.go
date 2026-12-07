@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 func TestGuacInstructionParserHandlesFragmentedInput(t *testing.T) {

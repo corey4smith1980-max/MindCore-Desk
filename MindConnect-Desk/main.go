@@ -1,4 +1,4 @@
-// BetterDesk Server — Clean-room RustDesk-compatible signal + relay server
+// MindCore-Desk Server — Clean-room MindCore-Desk-compatible signal + relay server
 // Single binary replacing both hbbs and hbbr
 package main
 
@@ -16,21 +16,21 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/admin"
-	"github.com/unitronix/betterdesk-server/api"
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/cdap"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/logging"
-	"github.com/unitronix/betterdesk-server/metrics"
-	"github.com/unitronix/betterdesk-server/ratelimit"
-	"github.com/unitronix/betterdesk-server/relay"
-	"github.com/unitronix/betterdesk-server/reload"
-	"github.com/unitronix/betterdesk-server/security"
-	sigServer "github.com/unitronix/betterdesk-server/signal"
+	"github.com/unitronix/mindcore-desk-server/admin"
+	"github.com/unitronix/mindcore-desk-server/api"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/cdap"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/logging"
+	"github.com/unitronix/mindcore-desk-server/metrics"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/reload"
+	"github.com/unitronix/mindcore-desk-server/security"
+	sigServer "github.com/unitronix/mindcore-desk-server/signal"
 )
 
 var (
@@ -46,7 +46,7 @@ func main() {
 	defer logCleanup()
 
 	log.Printf("========================================")
-	log.Printf("  BetterDesk Server %s", Version)
+	log.Printf("  MindCore-Desk Server %s", Version)
 	log.Printf("  Build: %s", BuildDate)
 	log.Printf("========================================")
 	log.Printf("  Mode:       %s", cfg.Mode)
@@ -504,7 +504,7 @@ func parseFlags() *config.Config {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Printf("betterdesk-server %s (built %s)\n", Version, BuildDate)
+		fmt.Printf("mindcore-desk-server %s (built %s)\n", Version, BuildDate)
 		os.Exit(0)
 	}
 

@@ -1,6 +1,6 @@
 /**
- * BetterDesk Web Remote Client - Input Manager
- * Captures keyboard and mouse events and converts them to RustDesk protocol messages
+ * MindCore-Desk Web Remote Client - Input Manager
+ * Captures keyboard and mouse events and converts them to MindCore-Desk protocol messages
  */
 
 /* global RDProtocol, RDKeyboardScancode, RDKeyboardEncoder */
@@ -31,7 +31,7 @@ class RDInput {
         this.peerPlatform = '';
         /**
          * Keyboard wire mode: 'Legacy' | 'Map' | 'Auto'.
-         * Auto resolves to Map (RustDesk native default).
+         * Auto resolves to Map (MindCore-Desk native default).
          * @type {'Legacy'|'Map'|'Auto'}
          */
         this.keyboardMode = 'Auto';

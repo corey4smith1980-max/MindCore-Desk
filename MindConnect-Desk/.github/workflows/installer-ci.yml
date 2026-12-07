@@ -5,10 +5,10 @@ on:
     branches: [main, dev]
     paths:
       - 'install.sh'
-      - 'betterdesk.sh'
-      - 'betterdesk.ps1'
-      - 'betterdesk-docker.sh'
-      - 'scripts/test-betterdesk-node-install.sh'
+      - 'mindcore-desk.sh'
+      - 'mindcore-desk.ps1'
+      - 'mindcore-desk-docker.sh'
+      - 'scripts/test-mindcore-desk-node-install.sh'
       - 'scripts/test-postgresql-hba.sh'
       - 'scripts/test-docker-hardening.sh'
       - 'scripts/installer-protocol-check.js'
@@ -24,10 +24,10 @@ on:
     branches: [main, dev]
     paths:
       - 'install.sh'
-      - 'betterdesk.sh'
-      - 'betterdesk.ps1'
-      - 'betterdesk-docker.sh'
-      - 'scripts/test-betterdesk-node-install.sh'
+      - 'mindcore-desk.sh'
+      - 'mindcore-desk.ps1'
+      - 'mindcore-desk-docker.sh'
+      - 'scripts/test-mindcore-desk-node-install.sh'
       - 'scripts/test-postgresql-hba.sh'
       - 'scripts/test-docker-hardening.sh'
       - 'scripts/installer-protocol-check.js'
@@ -68,24 +68,24 @@ jobs:
             bash -n "$file"
           done < <(printf '%s\n' \
             install.sh \
-            betterdesk.sh \
-            betterdesk-docker.sh \
+            mindcore-desk.sh \
+            mindcore-desk-docker.sh \
             scripts/test-native-installer.sh \
-            scripts/test-betterdesk-node-install.sh \
+            scripts/test-mindcore-desk-node-install.sh \
             scripts/test-postgresql-hba.sh \
             scripts/test-docker-hardening.sh)
       - name: Run ShellCheck
         run: |
           shellcheck --severity=error \
             install.sh \
-            betterdesk.sh \
-            betterdesk-docker.sh \
+            mindcore-desk.sh \
+            mindcore-desk-docker.sh \
             scripts/test-native-installer.sh \
-            scripts/test-betterdesk-node-install.sh \
+            scripts/test-mindcore-desk-node-install.sh \
             scripts/test-postgresql-hba.sh \
             scripts/test-docker-hardening.sh
       - name: Test native Node.js installer recovery
-        run: bash scripts/test-betterdesk-node-install.sh
+        run: bash scripts/test-mindcore-desk-node-install.sh
       - name: Test native installer watchdog and clone recovery
         run: bash scripts/test-native-installer.sh
       - name: Test PostgreSQL pg_hba.conf setup
@@ -101,7 +101,7 @@ jobs:
         shell: pwsh
         run: |
           $files = @(
-            "betterdesk.ps1"
+            "mindcore-desk.ps1"
           )
           foreach ($file in $files) {
             $tokens = $null
@@ -151,8 +151,8 @@ jobs:
         run: |
           set -euo pipefail
           bash install.sh --help >/dev/null
-          bash betterdesk.sh --help >/dev/null
-          bash betterdesk-docker.sh --help >/dev/null
+          bash mindcore-desk.sh --help >/dev/null
+          bash mindcore-desk-docker.sh --help >/dev/null
 
   compose-static:
     name: Docker Compose validation
@@ -182,7 +182,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      BETTERDESK_IMAGE_TAG: ${{ inputs.image_tag || 'latest' }}
+      MINDCORE_DESK_IMAGE_TAG: ${{ inputs.image_tag || 'latest' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Verify hardened bind mounts and restart behavior
@@ -194,7 +194,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      BETTERDESK_IMAGE_TAG: ${{ inputs.image_tag || 'latest' }}
+      MINDCORE_DESK_IMAGE_TAG: ${{ inputs.image_tag || 'latest' }}
       ADMIN_PASSWORD: InstallerSmoke-ChangeMe-9
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

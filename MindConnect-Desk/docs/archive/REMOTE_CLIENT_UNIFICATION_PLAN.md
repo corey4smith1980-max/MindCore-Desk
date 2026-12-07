@@ -2,10 +2,10 @@
 
 > Status: Phase 1, 2.1, 3.1 (partial), 3.2, 3.3 (partial), 3.4, 3.5, 3.6, 3.8 deployed (2026-04-25). Remaining phases pending.
 >
-> Goal: merge the two browser remote desktop clients (`/remote/:id` RustDesk
+> Goal: merge the two browser remote desktop clients (`/remote/:id` MindCore-Desk
 > client + `/remote-cdap/:id` CDAP agent viewer) into a single unified UI that
 > auto-detects the available transport, unlocks richer features when the
-> device runs the BetterDesk CDAP agent, and forwards the full RustDesk
+> device runs the MindCore-Desk CDAP agent, and forwards the full MindCore-Desk
 > feature set (mouse, keyboard, clipboard, audio, multi-monitor, file
 > transfer, recording).
 
@@ -42,8 +42,8 @@ remote.ejs (unified shell)
   │     ├── probe: GET /api/peers/:id → { device_type, cdap_connected, online }
   │     ├── decision tree:
   │     │     • cdap_connected=true                  → CDAPTransport
-  │     │     • device_type=os_agent && offline       → wait + RustDesk fallback
-  │     │     • else                                  → RustDeskTransport
+  │     │     • device_type=os_agent && offline       → wait + MindCore-Desk fallback
+  │     │     • else                                  → MindCore-DeskTransport
   │     └── unified event surface:
   │         videoFrame, cursorUpdate, clipboardUpdate, monitorList,
   │         audioFrame, fileMeta, terminalChunk, ready, end, error
@@ -111,10 +111,10 @@ remote.ejs (unified shell)
 
 ---
 
-## Phase 3 — Full RustDesk feature parity for CDAP
+## Phase 3 — Full MindCore-Desk feature parity for CDAP
 
 When the unified shell is in place, the CDAP transport becomes the place to
-add the small remaining gaps so it matches the RustDesk client byte-for-byte.
+add the small remaining gaps so it matches the MindCore-Desk client byte-for-byte.
 
 ### 3.1 Keyboard map parity ✅ PARTIAL DONE (2026-04-25)
 - `cdap-desktop.js::sendKeyEvent` now drops OS-level auto-repeat
@@ -124,7 +124,7 @@ add the small remaining gaps so it matches the RustDesk client byte-for-byte.
   (Ctrl/Alt/Meta) keep the legacy keyboard path because the agent must
   see modifier presses, not the resolved character.
 - Pending: F13–F24, exotic media keys, dead-key composition, full
-  RustDesk-equivalent modifier flag bit-mask (would land alongside
+  MindCore-Desk-equivalent modifier flag bit-mask (would land alongside
   PR 2.4 input dispatcher).
 
 ### 3.2 Virtual paste fallback ✅ DONE (2026-04-25)
@@ -237,12 +237,12 @@ web-nodejs/
   public/js/cdap-audio.js                           PR 3.8
   public/js/chat.js                                 PR 2.6
 
-betterdesk-server/
+mindcore-desk-server/
   api/cdap_handlers.go                              PR 3.1
   cdap/desktop.go                                   PR 3.5
   cdap/audio.go                                     PR 3.8
 
-betterdesk-agent/
+mindcore-desk-agent/
   agent/desktop.go                                  PR 3.7 (H.264)
   agent/system.go                                   PR 3.10
   agent/clipboard.go                                PR 3.2
@@ -250,4 +250,4 @@ betterdesk-agent/
 
 ---
 
-*Last updated: 2026-04-25 — author: GitHub Copilot during BetterDesk session.*
+*Last updated: 2026-04-25 — author: GitHub Copilot during MindCore-Desk session.*

@@ -9,7 +9,7 @@ import { isNativeResourceUrl } from '@/hooks/native-resource-url'
 // own. The only reliable signal is probing the running browser — never the
 // User-Agent.
 
-export const HEVC_HELP_URL = 'https://plainapp.app/docs/hevc'
+export const HEVC_HELP_URL = 'https://mindcore-desk.app/docs/hevc'
 
 let hevcSupported: boolean | null = null
 

@@ -22,7 +22,7 @@
     <string name="fix">Исправить</string>
     <string name="security">Безопасность</string>
     <string name="http_server_ok">HTTP-сервер запущен</string>
-    <string name="http_server_error">HTTP-сервер не запущен. Перезапустите MindConnect Desk и попробуйте снова. Убедитесь, что нет других приложений, занимающих порты HTTP или HTTPS. Если проблема сохраняется, предоставьте более подробную информацию о проблеме, связавшись с support@plainapp.app.</string>
+    <string name="http_server_error">HTTP-сервер не запущен. Перезапустите MindConnect Desk и попробуйте снова. Убедитесь, что нет других приложений, занимающих порты HTTP или HTTPS. Если проблема сохраняется, предоставьте более подробную информацию о проблеме, связавшись с support@mindcore-desk.app.</string>
     <string name="relaunch_app">Перезапустите приложение</string>
     <string name="require_confirmation">Требовать подтверждение</string>
     <string name="desktop_access">Доступ с ПК</string>

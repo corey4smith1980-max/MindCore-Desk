@@ -1,8 +1,8 @@
-# 🐳 Docker Installation Guide - BetterDesk Console
+# 🐳 Docker Installation Guide - MindCore-Desk Console
 
-Complete guide for running BetterDesk Console with RustDesk in Docker containers.
+Complete guide for running MindCore-Desk Console with MindCore-Desk in Docker containers.
 
-> **Images**: Pre-built images are published to [GitHub Container Registry](https://github.com/UNITRONIX/BetterDesk/pkgs/container/betterdesk-server) (`ghcr.io/unitronix/…`) with version tags aligned to [CHANGELOG.md](../../CHANGELOG.md). Use [DOCKER_QUICKSTART.md](DOCKER_QUICKSTART.md) and `docker-compose.quick.yml` to pull by tag. For custom changes, build locally with `docker compose build` or `docker compose up --build` (not on Docker Hub).
+> **Images**: Pre-built images are published to [GitHub Container Registry](https://github.com/UNITRONIX/MindCore-Desk/pkgs/container/mindcore-desk-server) (`ghcr.io/unitronix/…`) with version tags aligned to [CHANGELOG.md](../../CHANGELOG.md). Use [DOCKER_QUICKSTART.md](DOCKER_QUICKSTART.md) and `docker-compose.quick.yml` to pull by tag. For custom changes, build locally with `docker compose build` or `docker compose up --build` (not on Docker Hub).
 
 ## Table of Contents
 
@@ -31,7 +31,7 @@ chmod +x docker-quickstart.sh
 This script will:
 - ✅ Create docker-compose environment
 - ✅ Set up data directories  
-- ✅ Ask about existing RustDesk data import
+- ✅ Ask about existing MindCore-Desk data import
 - ✅ Start all services
 - ✅ Show access URLs
 
@@ -44,7 +44,7 @@ sudo ./install-docker.sh
 ```
 
 This installer provides:
-- ✅ Path selection for existing RustDesk data
+- ✅ Path selection for existing MindCore-Desk data
 - ✅ Container vs volume installation modes
 - ✅ Database migration
 - ✅ Binary deployment
@@ -53,8 +53,8 @@ This installer provides:
 ### 1. Create Project Directory
 
 ```bash
-mkdir -p /opt/betterdesk-docker
-cd /opt/betterdesk-docker
+mkdir -p /opt/mindcore-desk-docker
+cd /opt/mindcore-desk-docker
 ```
 
 ### 2. Create docker-compose.yml
@@ -63,49 +63,49 @@ cd /opt/betterdesk-docker
 version: '3.8'
 
 services:
-  # RustDesk HBBS (Signal Server) with BetterDesk API
+  # MindCore-Desk HBBS (Signal Server) with MindCore-Desk API
   hbbs:
     image: rustdesk/rustdesk-server:latest
-    container_name: betterdesk-hbbs
+    container_name: mindcore-desk-hbbs
     command: hbbs -k _ --api-port 21114
     ports:
       - "21115:21115"
       - "21116:21116"
       - "21116:21116/udp"
-      - "21114:21114"       # API port for BetterDesk
+      - "21114:21114"       # API port for MindCore-Desk
     volumes:
       - ./data:/root
     environment:
       - ALWAYS_USE_RELAY=N
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
 
-  # RustDesk HBBR (Relay Server)
+  # MindCore-Desk HBBR (Relay Server)
   hbbr:
     image: rustdesk/rustdesk-server:latest
-    container_name: betterdesk-hbbr
+    container_name: mindcore-desk-hbbr
     command: hbbr -k _
     ports:
       - "21117:21117"
     volumes:
       - ./data:/root
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
     depends_on:
       - hbbs
 
-  # BetterDesk Web Console
+  # MindCore-Desk Web Console
   console:
     build:
       context: ./console
       dockerfile: Dockerfile
-    container_name: betterdesk-console
+    container_name: mindcore-desk-console
     ports:
       - "5000:5000"
     volumes:
-      - ./data:/opt/rustdesk:ro    # Read-only access to RustDesk data
+      - ./data:/opt/rustdesk:ro    # Read-only access to MindCore-Desk data
       - ./console-data:/app/data   # Console-specific data
     environment:
       - DB_PATH=/opt/rustdesk/db_v2.sqlite3
@@ -113,13 +113,13 @@ services:
       - PUB_KEY_PATH=/opt/rustdesk/id_ed25519.pub
       - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:?Set FLASK_SECRET_KEY in .env or export it}
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
     depends_on:
       - hbbs
 
 networks:
-  betterdesk-net:
+  mindcore-desk-net:
     driver: bridge
 ```
 
@@ -171,10 +171,10 @@ EOF
 
 ```bash
 # Clone repository first if you haven't
-git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git /tmp/betterdesk
+git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git /tmp/mindcore-desk
 
 # Copy web files
-cp -r /tmp/betterdesk/web/* console/
+cp -r /tmp/mindcore-desk/web/* console/
 ```
 
 ### 6. Start Services
@@ -208,8 +208,8 @@ version: '3.8'
 services:
   hbbs:
     image: rustdesk/rustdesk-server:latest
-    container_name: betterdesk-hbbs
-    hostname: betterdesk-hbbs
+    container_name: mindcore-desk-hbbs
+    hostname: mindcore-desk-hbbs
     command: hbbs -k _ --api-port 21114
     ports:
       - "21115:21115"           # TCP hole punching
@@ -217,13 +217,13 @@ services:
       - "21116:21116/udp"       # UDP hole punching
       - "21114:21114"           # HTTP API
     volumes:
-      - betterdesk-data:/root
+      - mindcore-desk-data:/root
     environment:
       - ALWAYS_USE_RELAY=N
       - ENCRYPTED_ONLY=1
       - DB_URL=./db_v2.sqlite3
     networks:
-      betterdesk-net:
+      mindcore-desk-net:
         aliases:
           - hbbs
     restart: unless-stopped
@@ -235,15 +235,15 @@ services:
 
   hbbr:
     image: rustdesk/rustdesk-server:latest
-    container_name: betterdesk-hbbr
-    hostname: betterdesk-hbbr
+    container_name: mindcore-desk-hbbr
+    hostname: mindcore-desk-hbbr
     command: hbbr -k _
     ports:
       - "21117:21117"           # Relay port
     volumes:
-      - betterdesk-data:/root
+      - mindcore-desk-data:/root
     networks:
-      betterdesk-net:
+      mindcore-desk-net:
         aliases:
           - hbbr
     restart: unless-stopped
@@ -255,12 +255,12 @@ services:
     build:
       context: ./console
       dockerfile: Dockerfile
-    container_name: betterdesk-console
-    hostname: betterdesk-console
+    container_name: mindcore-desk-console
+    hostname: mindcore-desk-console
     ports:
       - "5000:5000"
     volumes:
-      - betterdesk-data:/opt/rustdesk:ro
+      - mindcore-desk-data:/opt/rustdesk:ro
       - console-data:/app/data
     environment:
       - DB_PATH=/opt/rustdesk/db_v2.sqlite3
@@ -270,7 +270,7 @@ services:
       - FLASK_SECRET_KEY=${FLASK_SECRET_KEY}
       - FLASK_ENV=production
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
     depends_on:
       - hbbs
@@ -281,13 +281,13 @@ services:
       retries: 3
 
 volumes:
-  betterdesk-data:
+  mindcore-desk-data:
     driver: local
   console-data:
     driver: local
 
 networks:
-  betterdesk-net:
+  mindcore-desk-net:
     driver: bridge
     ipam:
       config:
@@ -296,7 +296,7 @@ networks:
 
 ---
 
-## Using Pre-built BetterDesk Binaries in Docker
+## Using Pre-built MindCore-Desk Binaries in Docker
 
 If you want to use the enhanced HBBS with ban enforcement:
 
@@ -337,11 +337,11 @@ cp hbbs-patch/bin-with-api/hbbs-v8-api ./hbbs-v8-api
 cp hbbs-patch/bin-with-api/hbbr-v8-api ./hbbr-v8-api
 
 # Build custom image
-docker build -t betterdesk-hbbs:v8 -f Dockerfile.hbbs .
+docker build -t mindcore-desk-hbbs:v8 -f Dockerfile.hbbs .
 
 # Update docker-compose.yml to use custom image
 # Replace: image: rustdesk/rustdesk-server:latest
-# With:    image: betterdesk-hbbs:v8
+# With:    image: mindcore-desk-hbbs:v8
 ```
 
 ---
@@ -352,41 +352,41 @@ docker build -t betterdesk-hbbs:v8 -f Dockerfile.hbbs .
 
 ```bash
 # Create network
-docker network create betterdesk-net
+docker network create mindcore-desk-net
 
 # Create data volume
-docker volume create betterdesk-data
+docker volume create mindcore-desk-data
 
 # Run HBBS
 docker run -d \
-  --name betterdesk-hbbs \
-  --network betterdesk-net \
+  --name mindcore-desk-hbbs \
+  --network mindcore-desk-net \
   -p 21115:21115 \
   -p 21116:21116 \
   -p 21116:21116/udp \
   -p 21114:21114 \
-  -v betterdesk-data:/root \
+  -v mindcore-desk-data:/root \
   rustdesk/rustdesk-server:latest \
   hbbs -k _ --api-port 21114
 
 # Run HBBR
 docker run -d \
-  --name betterdesk-hbbr \
-  --network betterdesk-net \
+  --name mindcore-desk-hbbr \
+  --network mindcore-desk-net \
   -p 21117:21117 \
-  -v betterdesk-data:/root \
+  -v mindcore-desk-data:/root \
   rustdesk/rustdesk-server:latest \
   hbbr -k _
 
 # Run Console (after building)
 docker run -d \
-  --name betterdesk-console \
-  --network betterdesk-net \
+  --name mindcore-desk-console \
+  --network mindcore-desk-net \
   -p 5000:5000 \
-  -v betterdesk-data:/opt/rustdesk:ro \
+  -v mindcore-desk-data:/opt/rustdesk:ro \
   -e DB_PATH=/opt/rustdesk/db_v2.sqlite3 \
   -e FLASK_SECRET_KEY=$(openssl rand -hex 32) \
-  betterdesk-console:latest
+  mindcore-desk-console:latest
 ```
 
 ---
@@ -410,14 +410,14 @@ docker run -d \
 **Solution:**
 ```bash
 # Access HBBS container
-docker exec -it betterdesk-hbbs /bin/sh
+docker exec -it mindcore-desk-hbbs /bin/sh
 
 # Add missing column
 sqlite3 /root/db_v2.sqlite3 "ALTER TABLE peer ADD COLUMN last_online TEXT;"
 sqlite3 /root/db_v2.sqlite3 "ALTER TABLE peer ADD COLUMN is_deleted INTEGER DEFAULT 0;"
 
 # Restart container
-docker restart betterdesk-hbbs betterdesk-console
+docker restart mindcore-desk-hbbs mindcore-desk-console
 ```
 
 ### Issue: Cannot Connect to API
@@ -425,13 +425,13 @@ docker restart betterdesk-hbbs betterdesk-console
 **Solution:**
 ```bash
 # Check if API is responding
-docker exec betterdesk-hbbs curl -s http://localhost:21114/api/health
+docker exec mindcore-desk-hbbs curl -s http://localhost:21114/api/health
 
 # Check logs
-docker logs betterdesk-hbbs --tail 50
+docker logs mindcore-desk-hbbs --tail 50
 
 # Verify port mapping
-docker port betterdesk-hbbs
+docker port mindcore-desk-hbbs
 ```
 
 ### Issue: Console Cannot Access Database
@@ -439,13 +439,13 @@ docker port betterdesk-hbbs
 **Solution:**
 ```bash
 # Check volume mounts
-docker inspect betterdesk-console | grep Mounts -A 20
+docker inspect mindcore-desk-console | grep Mounts -A 20
 
 # Verify database exists
-docker exec betterdesk-hbbs ls -la /root/*.sqlite3
+docker exec mindcore-desk-hbbs ls -la /root/*.sqlite3
 
 # Check permissions
-docker exec betterdesk-console ls -la /opt/rustdesk/
+docker exec mindcore-desk-console ls -la /opt/rustdesk/
 ```
 
 ### Viewing Logs
@@ -459,7 +459,7 @@ docker-compose logs -f hbbs
 docker-compose logs -f console
 
 # Last 100 lines
-docker logs betterdesk-hbbs --tail 100
+docker logs mindcore-desk-hbbs --tail 100
 ```
 
 ---
@@ -470,31 +470,31 @@ docker logs betterdesk-hbbs --tail 100
 
 ```bash
 sudo cp -r /opt/rustdesk /opt/rustdesk-backup
-sudo cp -r /opt/BetterDeskConsole /opt/BetterDeskConsole-backup
+sudo cp -r /opt/MindCore-DeskConsole /opt/MindCore-DeskConsole-backup
 ```
 
 ### 2. Stop Native Services
 
 ```bash
-sudo systemctl stop hbbs hbbr betterdesk
-sudo systemctl disable hbbs hbbr betterdesk
+sudo systemctl stop hbbs hbbr mindcore-desk
+sudo systemctl disable hbbs hbbr mindcore-desk
 ```
 
 ### 3. Copy Data to Docker Volume
 
 ```bash
 # Create directory for Docker data
-mkdir -p /opt/betterdesk-docker/data
+mkdir -p /opt/mindcore-desk-docker/data
 
-# Copy RustDesk data
-sudo cp /opt/rustdesk/db_v2.sqlite3 /opt/betterdesk-docker/data/
-sudo cp /opt/rustdesk/id_ed25519* /opt/betterdesk-docker/data/
-sudo cp /opt/rustdesk/.api_key /opt/betterdesk-docker/data/
+# Copy MindCore-Desk data
+sudo cp /opt/rustdesk/db_v2.sqlite3 /opt/mindcore-desk-docker/data/
+sudo cp /opt/rustdesk/id_ed25519* /opt/mindcore-desk-docker/data/
+sudo cp /opt/rustdesk/.api_key /opt/mindcore-desk-docker/data/
 
 # Set permissions to the container app user (default PUID/PGID 10001)
-sudo chown -R 10001:10001 /opt/betterdesk-docker/data
+sudo chown -R 10001:10001 /opt/mindcore-desk-docker/data
 # Or, if you set PUID/PGID in compose/.env:
-# sudo chown -R "${PUID}:${PGID}" /opt/betterdesk-docker/data
+# sudo chown -R "${PUID}:${PGID}" /opt/mindcore-desk-docker/data
 ```
 
 ### 4. Update docker-compose.yml
@@ -503,7 +503,7 @@ Use bind mount instead of named volume (paths are `/opt/rustdesk` and `/app/data
 
 ```yaml
 volumes:
-  - /opt/betterdesk-docker/data:/opt/rustdesk
+  - /opt/mindcore-desk-docker/data:/opt/rustdesk
 environment:
   - PUID=10001
   - PGID=10001
@@ -512,7 +512,7 @@ environment:
 ### 5. Start Docker Services
 
 ```bash
-cd /opt/betterdesk-docker
+cd /opt/mindcore-desk-docker
 docker-compose up -d
 ```
 
@@ -533,10 +533,10 @@ docker-compose up -d
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name betterdesk.yourdomain.com;
+    server_name mindcore-desk.yourdomain.com;
 
-    ssl_certificate /etc/letsencrypt/live/betterdesk.yourdomain.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/betterdesk.yourdomain.com/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/mindcore-desk.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/mindcore-desk.yourdomain.com/privkey.pem;
 
     location / {
         proxy_pass http://localhost:5000;
@@ -548,17 +548,17 @@ server {
 }
 ```
 
-### Reverse Proxy with WSS (RustDesk Clients)
+### Reverse Proxy with WSS (MindCore-Desk Clients)
 
-When BetterDesk runs in Docker and a reverse proxy (Nginx, Nginx Proxy Manager,
-Caddy, Traefik) terminates HTTPS on the host, the **console** and **RustDesk WSS**
+When MindCore-Desk runs in Docker and a reverse proxy (Nginx, Nginx Proxy Manager,
+Caddy, Traefik) terminates HTTPS on the host, the **console** and **MindCore-Desk WSS**
 endpoints use different upstream ports.
 
 | Public path | Host upstream | Container service | Purpose |
 |-------------|---------------|-------------------|---------|
 | `/` (panel) | `http://HOST:5000` | `console` | Web admin UI |
-| `/ws/id` | `http://HOST:21118` | `server` (Go) | RustDesk signal / rendezvous WSS |
-| `/ws/relay` | `http://HOST:21119` | `server` (Go) | RustDesk relay WSS |
+| `/ws/id` | `http://HOST:21118` | `server` (Go) | MindCore-Desk signal / rendezvous WSS |
+| `/ws/relay` | `http://HOST:21119` | `server` (Go) | MindCore-Desk relay WSS |
 
 Docker Compose publishes `21118` and `21119` on the host by default
 (see `docker-compose.yml`). The proxy on the host should target **`127.0.0.1`**
@@ -616,7 +616,7 @@ curl -i -N \
 Expected: `HTTP/1.1 101 Switching Protocols`.
 
 Full troubleshooting (TLS SNI errors, keepalive timeouts): see
-[HTTPS Setup — RustDesk WSS](../setup/HTTPS_SETUP.md#rustdesk-client-wss-through-nginx).
+[HTTPS Setup — MindCore-Desk WSS](../setup/HTTPS_SETUP.md#rustdesk-client-wss-through-nginx).
 
 ---
 

@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
-	cryptopkg "github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/config"
+	cryptopkg "github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 )
 
 // A peer's own relay value wins over the server-derived one, because the peer

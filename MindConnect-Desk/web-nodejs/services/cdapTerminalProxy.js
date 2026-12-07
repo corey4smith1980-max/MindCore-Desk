@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — CDAP Terminal WebSocket Proxy
+ * MindCore-Desk Console — CDAP Terminal WebSocket Proxy
  * Proxies terminal WebSocket connections from the browser to the Go server's
  * CDAP terminal endpoint.  Authenticates via session cookie.
  *
@@ -74,7 +74,7 @@ function initCdapTerminalProxy(server, sessionMiddleware) {
         console.log(`[CDAP Terminal] Proxy session started for device ${deviceId} by ${username}`);
 
         // Build Go server WebSocket URL
-        const goApiBase = config.betterdeskApiUrl || 'http://localhost:21121/api';
+        const goApiBase = config.mindcore-deskApiUrl || 'http://localhost:21121/api';
         const goWsUrl = goApiBase
             .replace(/^http/, 'ws')
             .replace(/\/api\/?$/, '') +
@@ -83,7 +83,7 @@ function initCdapTerminalProxy(server, sessionMiddleware) {
         // Connect to Go server terminal endpoint
         const goWs = new WebSocket(goWsUrl, ['cdap-terminal'], {
             headers: {
-                'X-API-Key': config.betterdeskApiKey || '',
+                'X-API-Key': config.mindcore-deskApiKey || '',
                 'X-Username': username,
                 'X-Role': role
             },

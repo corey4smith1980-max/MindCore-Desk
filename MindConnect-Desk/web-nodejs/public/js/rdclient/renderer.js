@@ -1,5 +1,5 @@
 /**
- * BetterDesk Web Remote Client - Canvas Renderer
+ * MindCore-Desk Web Remote Client - Canvas Renderer
  * Renders decoded video frames on canvas with cursor overlay
  */
 

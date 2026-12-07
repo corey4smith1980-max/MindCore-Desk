@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - CDAP Widget Renderer
+ * MindCore-Desk Console - CDAP Widget Renderer
  * Renders device widgets based on CDAP manifest and polls state updates.
  * Supports Phase 2 widget types: toggle, gauge, button, led, text, slider, select, chart.
  */
@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    const __ = window.BetterDesk?.translations || {};
+    const __ = window.MindCore-Desk?.translations || {};
     const t = (key) => {
         const parts = key.split('.');
         let val = __;
@@ -30,7 +30,7 @@
     let lastDeviceInfo = null;
     let emptyStateVisible = false;
 
-    // CDAP routes unwrap the { success, data } envelope that betterdeskApi.wrap()
+    // CDAP routes unwrap the { success, data } envelope that mindcore-deskApi.wrap()
     // adds, while some other console APIs still return the envelope. Accept both.
     function payload(json) {
         if (!json || typeof json !== 'object') return null;
@@ -99,7 +99,7 @@
         try {
             const res = await fetch(`/api/devices/${encodeURIComponent(deviceId)}`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
             });
             if (!res.ok) return null;
             const data = await res.json();
@@ -127,7 +127,7 @@
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
             });
             const data = await res.json().catch(() => null);
             info = payload(data);
@@ -269,11 +269,11 @@
             const [manifestRes, stateRes] = await Promise.all([
                 fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/manifest`, {
                     credentials: 'same-origin',
-                    headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                    headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
                 }),
                 fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/state`, {
                     credentials: 'same-origin',
-                    headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                    headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
                 })
             ]);
 
@@ -710,7 +710,7 @@
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/state`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1324,7 +1324,7 @@
     async function pollAlerts() {
         try {
             const res = await fetch(`/api/cdap/alerts?device_id=${encodeURIComponent(deviceId)}`, {
-                headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1375,7 +1375,7 @@
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/linked`, {
                 credentials: 'same-origin',
-                headers: { 'X-CSRF-Token': window.BetterDesk?.csrfToken || '' }
+                headers: { 'X-CSRF-Token': window.MindCore-Desk?.csrfToken || '' }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1435,7 +1435,7 @@
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
-                            'X-CSRF-Token': window.BetterDesk?.csrfToken || ''
+                            'X-CSRF-Token': window.MindCore-Desk?.csrfToken || ''
                         },
                         body: JSON.stringify({ linked_peer_id: '' })
                     });
@@ -1458,7 +1458,7 @@
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-Token': window.BetterDesk?.csrfToken || ''
+                        'X-CSRF-Token': window.MindCore-Desk?.csrfToken || ''
                     },
                     body: JSON.stringify({ linked_peer_id: deviceId })
                 });

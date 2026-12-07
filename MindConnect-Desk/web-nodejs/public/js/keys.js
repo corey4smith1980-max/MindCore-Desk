@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Keys Page
+ * MindCore-Desk Console - Keys Page
  */
 
 (function() {

@@ -9,11 +9,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
-// Validation limits and value sets mirror the Node.js RustDesk client API
+// Validation limits and value sets mirror the Node.js MindCore-Desk client API
 // (web-nodejs/routes/rustdesk-api.routes.js) for behavioural parity.
 const (
 	maxIDLen       = 32
@@ -94,7 +94,7 @@ func queryLimitOffset(r *http.Request) (int, int) {
 
 // ── Audit: Connections ────────────────────────────────────────────────
 
-// handleAuditConnPost records a connection event reported by a RustDesk client.
+// handleAuditConnPost records a connection event reported by a MindCore-Desk client.
 // Public endpoint (no auth) — matches the Node.js behaviour.
 func (s *Server) handleAuditConnPost(w http.ResponseWriter, r *http.Request) {
 	var body map[string]any

@@ -17,9 +17,9 @@ function isFilesystemRoot(dirPath) {
  * Resolve the git / install project root used for Scripts & Docker updates.
  *
  * Layouts:
- * - Repo checkout: `…/BetterDesk/web-nodejs` → parent with `betterdesk-server/go.mod`
- * - Flat console: `…/BetterDeskConsole` with nested `betterdesk-server/go.mod` → console dir
- * - Split Windows install: `C:\BetterDeskConsole` (no nested server) → console dir,
+ * - Repo checkout: `…/MindCore-Desk/web-nodejs` → parent with `mindcore-desk-server/go.mod`
+ * - Flat console: `…/MindCore-DeskConsole` with nested `mindcore-desk-server/go.mod` → console dir
+ * - Split Windows install: `C:\MindCore-DeskConsole` (no nested server) → console dir,
  *   never `C:\` (drive root). Writing installer scripts to the drive root caused
  *   `EPERM: mkdir 'C:\'` and blocked SHA tracking (#272).
  *
@@ -31,7 +31,7 @@ function resolveProjectRoot(rootDir, opts = {}) {
     const exists = opts.existsSync || fs.existsSync;
     const resolvedRoot = path.resolve(rootDir);
 
-    const flatServerMod = path.join(resolvedRoot, 'betterdesk-server', 'go.mod');
+    const flatServerMod = path.join(resolvedRoot, 'mindcore-desk-server', 'go.mod');
     if (exists(flatServerMod)) {
         return resolvedRoot;
     }
@@ -42,10 +42,10 @@ function resolveProjectRoot(rootDir, opts = {}) {
     }
 
     const parentMarkers = [
-        path.join(parentAsRepo, 'betterdesk-server', 'go.mod'),
+        path.join(parentAsRepo, 'mindcore-desk-server', 'go.mod'),
         path.join(parentAsRepo, 'web-nodejs', 'server.js'),
-        path.join(parentAsRepo, 'betterdesk.sh'),
-        path.join(parentAsRepo, 'betterdesk.ps1'),
+        path.join(parentAsRepo, 'mindcore-desk.sh'),
+        path.join(parentAsRepo, 'mindcore-desk.ps1'),
     ];
     if (parentMarkers.some((p) => exists(p))) {
         return parentAsRepo;

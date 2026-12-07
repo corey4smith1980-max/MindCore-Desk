@@ -107,13 +107,13 @@ jobs:
             --no-daemon \
             --max-workers=2 \
             -PabiFilters=arm64-v8a \
-            -PBETTERDESK_ID_SERVER="$ID_SERVER" \
-            -PBETTERDESK_ID_PORT="$ID_PORT" \
-            -PBETTERDESK_RELAY_SERVER="$ID_SERVER" \
-            -PBETTERDESK_RELAY_PORT="$RELAY_PORT" \
-            -PBETTERDESK_API_URL="$API_URL" \
-            -PBETTERDESK_CDAP_WS_URL="$CDAP_WS_URL" \
-            -PBETTERDESK_SERVER_KEY="$SERVER_KEY"
+            -PMINDCORE_DESK_ID_SERVER="$ID_SERVER" \
+            -PMINDCORE_DESK_ID_PORT="$ID_PORT" \
+            -PMINDCORE_DESK_RELAY_SERVER="$ID_SERVER" \
+            -PMINDCORE_DESK_RELAY_PORT="$RELAY_PORT" \
+            -PMINDCORE_DESK_API_URL="$API_URL" \
+            -PMINDCORE_DESK_CDAP_WS_URL="$CDAP_WS_URL" \
+            -PMINDCORE_DESK_SERVER_KEY="$SERVER_KEY"
           cp app/build/outputs/apk/github/debug/app-github-debug.apk MindConnect-Desk-arm64-v8a-debug.apk
           unzip -l MindConnect-Desk-arm64-v8a-debug.apk | grep "lib/arm64-v8a/"
 

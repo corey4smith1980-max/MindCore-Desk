@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console — CDAP SDK Studio
+ * MindCore-Desk Console — CDAP SDK Studio
  * Visual node-based flow editor for building CDAP bridge configurations.
- * Phase 14 of the BetterDesk 3.0 Roadmap.
+ * Phase 14 of the MindCore-Desk 3.0 Roadmap.
  *
  * Architecture:
  *   - Flow state  = { nodes: [], wires: [] } stored as JSON
@@ -891,8 +891,8 @@
     // ─── Flow Persistence (API) ─────────────────────────────────────
 
     function getCsrf() {
-        return window.BetterDesk && window.BetterDesk.csrfToken
-            ? { 'x-csrf-token': window.BetterDesk.csrfToken }
+        return window.MindCore-Desk && window.MindCore-Desk.csrfToken
+            ? { 'x-csrf-token': window.MindCore-Desk.csrfToken }
             : {};
     }
 

@@ -1,19 +1,19 @@
 /**
- * BetterDesk Console - Client-side i18n
+ * MindCore-Desk Console - Client-side i18n
  */
 
 (function() {
     'use strict';
     
-    const translations = window.BetterDesk?.translations || {};
-    const currentLang = window.BetterDesk?.lang || 'en';
-    const availableLanguages = Array.isArray(window.BetterDesk?.availableLanguages)
-        ? window.BetterDesk.availableLanguages
+    const translations = window.MindCore-Desk?.translations || {};
+    const currentLang = window.MindCore-Desk?.lang || 'en';
+    const availableLanguages = Array.isArray(window.MindCore-Desk?.availableLanguages)
+        ? window.MindCore-Desk.availableLanguages
         : [];
     const availableLanguageCodes = new Set(availableLanguages.map(lang => lang.code));
 
     function hasCookieLanguage() {
-        return document.cookie.split(';').some(part => part.trim().startsWith('betterdesk_lang='));
+        return document.cookie.split(';').some(part => part.trim().startsWith('mindcore-desk_lang='));
     }
 
     function isSupportedLanguage(langCode) {
@@ -21,12 +21,12 @@
     }
 
     try {
-        const savedLang = localStorage.getItem('betterdesk_lang');
-        const accountLang = window.BetterDesk?.user?.preferred_language;
+        const savedLang = localStorage.getItem('mindcore-desk_lang');
+        const accountLang = window.MindCore-Desk?.user?.preferred_language;
         if (savedLang && savedLang !== currentLang && isSupportedLanguage(savedLang) && !hasCookieLanguage() && !accountLang) {
-            window.__betterdeskPendingLanguageRestore = savedLang;
+            window.__mindcore-deskPendingLanguageRestore = savedLang;
         } else if (currentLang) {
-            localStorage.setItem('betterdesk_lang', currentLang);
+            localStorage.setItem('mindcore-desk_lang', currentLang);
         }
     } catch (_) { /* localStorage may be disabled */ }
     
@@ -82,7 +82,7 @@
                 throw new Error('Unsupported language');
             }
 
-            try { localStorage.setItem('betterdesk_lang', langCode); } catch (_) {}
+            try { localStorage.setItem('mindcore-desk_lang', langCode); } catch (_) {}
 
             // Set language preference via API
             await Utils.api(`/api/i18n/set/${langCode}`, { method: 'POST' });
@@ -107,9 +107,9 @@
         });
     });
 
-    if (window.__betterdeskPendingLanguageRestore) {
-        const langToRestore = window.__betterdeskPendingLanguageRestore;
-        delete window.__betterdeskPendingLanguageRestore;
+    if (window.__mindcore-deskPendingLanguageRestore) {
+        const langToRestore = window.__mindcore-deskPendingLanguageRestore;
+        delete window.__mindcore-deskPendingLanguageRestore;
         window.changeLanguage(langToRestore);
     }
     

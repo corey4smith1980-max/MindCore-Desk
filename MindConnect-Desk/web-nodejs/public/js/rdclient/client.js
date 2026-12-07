@@ -1,5 +1,5 @@
 /**
- * BetterDesk Web Remote Client - Main Client Orchestrator
+ * MindCore-Desk Web Remote Client - Main Client Orchestrator
  * Ties together all rdclient modules: connection, protocol, crypto,
  * video, audio, renderer, and input.
  *
@@ -135,9 +135,9 @@ class RDClient {
         if (arr) arr.forEach(fn => { try { fn(...args); } catch(e) { console.error(e); } });
     }
 
-    /** @returns {boolean} Verbose relay/auth logging (window.BetterDesk.debugRelay = true) */
+    /** @returns {boolean} Verbose relay/auth logging (window.MindCore-Desk.debugRelay = true) */
     static isRelayDebug() {
-        return typeof window !== 'undefined' && window.BetterDesk && window.BetterDesk.debugRelay === true;
+        return typeof window !== 'undefined' && window.MindCore-Desk && window.MindCore-Desk.debugRelay === true;
     }
 
     static isMobileRuntime() {
@@ -172,7 +172,7 @@ class RDClient {
      * Start connection to remote device
      * Flow: load proto → rendezvous → punch hole → relay → wait for SignedId → key exchange → encrypted session
      *
-     * RustDesk handshake (after relay pairing):
+     * MindCore-Desk handshake (after relay pairing):
      *   1. Target sends SignedId (unencrypted, signed with Ed25519)
      *   2. We verify, extract target's ephemeral Curve25519 pk
      *   3. We generate keypair + symmetric key, encrypt symkey with NaCl box
@@ -399,7 +399,7 @@ class RDClient {
             this._fileConnection = new window.RDFileConnection({
                 deviceId: this.deviceId,
                 serverPubKey: this.opts.serverPubKey || '',
-                myName: this.opts.myName || 'BetterDesk Web',
+                myName: this.opts.myName || 'MindCore-Desk Web',
                 proto: this.proto,
                 connection: this._connectionParams || this.opts.connection || null,
                 rendezvousTimeoutMs: this._rendezvousTimeoutMs,
@@ -473,11 +473,11 @@ class RDClient {
             }
 
             // Build and send LoginRequest
-            // username must be set to target device ID (RustDesk validates: is_ip || is_domain_port || == Config::get_id())
+            // username must be set to target device ID (MindCore-Desk validates: is_ip || is_domain_port || == Config::get_id())
             const loginReq = this.proto.buildLoginRequest(hash, {
                 username: this.deviceId,
-                myId: 'betterdesk-web-' + Date.now().toString(36),
-                myName: this.opts.myName || this.opts.myName || 'BetterDesk Web',
+                myId: 'mindcore-desk-web-' + Date.now().toString(36),
+                myName: this.opts.myName || this.opts.myName || 'MindCore-Desk Web',
                 disableAudio: this.opts.disableAudio || false,
                 fps: this._getInitialStreamFps(),
                 imageQuality: this.opts.imageQuality || 'Best',
@@ -726,7 +726,7 @@ class RDClient {
     }
 
     /**
-     * Handle one raw RustDesk payload from the native relay WebSocket.
+     * Handle one raw MindCore-Desk payload from the native relay WebSocket.
      *
      * Mixed WebSocket/TCP sessions are translated by hbbr, so the browser
      * must not add or decode a TCP length header here.
@@ -924,7 +924,7 @@ class RDClient {
             return;
         }
 
-        // Multi-format clipboard (RustDesk >= 1.3.0)
+        // Multi-format clipboard (MindCore-Desk >= 1.3.0)
         if (msg.multiClipboards) {
             this._handleMultiClipboards(msg.multiClipboards);
             return;
@@ -986,7 +986,7 @@ class RDClient {
 
     _handlePeerPublicKey(pk) {
         // This handler is for the case where the peer sends PublicKey
-        // (non-standard flow). In standard RustDesk flow, the target
+        // (non-standard flow). In standard MindCore-Desk flow, the target
         // sends SignedId first, and WE send PublicKey back.
         this._debugRelay('[RDClient] Received unexpected PublicKey from peer');
     }
@@ -1002,7 +1002,7 @@ class RDClient {
      *   - Plaintext Hash → peer sent Hash before enabling crypto → skip key
      *     exchange entirely, communicate in plaintext.
      *   - Encrypted data → complete the key exchange (send PublicKey, enable
-     *     secretbox). This covers the standard RustDesk flow where the target
+     *     secretbox). This covers the standard MindCore-Desk flow where the target
      *     waits for our PublicKey before sending Hash.
      */
     _handleSignedId(signedId) {
@@ -1028,7 +1028,7 @@ class RDClient {
             .map(b => b.toString(16).padStart(2, '0')).join('');
         this._debugRelay(`[RDClient] Peer ephemeral pk: ${parsed.peerPk.length} bytes [${peerPkHex}...]`);
 
-        // MITM chain (matches RustDesk decode_id_pk):
+        // MITM chain (matches MindCore-Desk decode_id_pk):
         // RelayResponse.pk = IdPk{id, identityPk} signed by server → verify with server Key
         // SignedId         = IdPk{id, ephemeralBoxPk} signed by peer identity → verify with identityPk
         const serverPubKey = this.opts.serverPubKey || '';
@@ -1136,7 +1136,7 @@ class RDClient {
         if (resp.error && resp.error.length > 0) {
             this._debugRelay('[RDClient] Login error: ' + resp.error);
 
-            // RustDesk peer errors: REQUIRE_2FA = "2FA Required", LOGIN_MSG_2FA_WRONG = "Wrong 2FA Code"
+            // MindCore-Desk peer errors: REQUIRE_2FA = "2FA Required", LOGIN_MSG_2FA_WRONG = "Wrong 2FA Code"
             if (this._is2faWrongError(resp.error)) {
                 this._debugRelay('[RDClient] 2FA code rejected: ' + resp.error);
                 this._setState('waiting_2fa');
@@ -1180,7 +1180,7 @@ class RDClient {
 
     async _handleVideoFrame(videoFrame) {
         // Send video_received ack IMMEDIATELY before any decoding
-        // Without this, RustDesk peer throttles down to 1-5 FPS
+        // Without this, MindCore-Desk peer throttles down to 1-5 FPS
         // Sending before decode ensures the ack goes out even if decode is slow
         this._sendPeerMessage(this.proto.buildMisc('videoReceived', true));
 
@@ -1258,7 +1258,7 @@ class RDClient {
 
     _handleTestDelay(testDelay) {
         if (!testDelay.fromClient) {
-            // This is the controlled peer's QoS probe. RustDesk's video QoS
+            // This is the controlled peer's QoS probe. MindCore-Desk's video QoS
             // controller measures the round-trip delay of this exact message to
             // size the target bitrate AND framerate. We MUST echo it back
             // verbatim (same `time`, `from_client` stays false, original
@@ -1591,7 +1591,7 @@ class RDClient {
         this._debugRelay('[RDClient] Session error:', JSON.stringify(this._lastError));
         this._emit('diagnostics', { type: 'error', ...this._lastError });
         // Detect peer-offline scenarios where the agent is reachable through
-        // bd-signal/CDAP but not through the RustDesk relay (no peer registration).
+        // bd-signal/CDAP but not through the MindCore-Desk relay (no peer registration).
         // In that case, signal the UI that a CDAP fallback viewer is available.
         const offlineHint = /target offline|relay refused|peer.*offline|not online|not registered/i.test(msg);
         this._emit('error', msg, { cdapFallback: offlineHint });
@@ -1939,7 +1939,7 @@ class RDClient {
     }
 
     /**
-     * Switch to a specific monitor (RustDesk-compatible).
+     * Switch to a specific monitor (MindCore-Desk-compatible).
      * Sends a SwitchDisplay message followed by a CaptureDisplays message
      * (matching the desktop client's software-render switch path), then
      * forces a fresh keyframe.
@@ -1963,7 +1963,7 @@ class RDClient {
         this._emit('display_switched', monitorIdx);
     }
 
-    // ---- Virtual Displays (RustDesk IDD / Amyuni IDD) ----
+    // ---- Virtual Displays (MindCore-Desk IDD / Amyuni IDD) ----
 
     /**
      * Parse peer info into cached current-display and virtual-display state.
@@ -2015,7 +2015,7 @@ class RDClient {
     }
 
     /**
-     * Switch the controlled Windows session (RustDesk selected_sid).
+     * Switch the controlled Windows session (MindCore-Desk selected_sid).
      * @param {number} sid
      */
     selectWindowsSession(sid) {
@@ -2096,7 +2096,7 @@ class RDClient {
     }
 
     /**
-     * Plug in / plug out a virtual display (RustDesk-compatible).
+     * Plug in / plug out a virtual display (MindCore-Desk-compatible).
      * @param {number} index - Display index. Use -1 to plug out all.
      * @param {boolean} on - True to plug in, false to plug out
      */
@@ -2339,7 +2339,7 @@ class RDClient {
     }
 
     /**
-     * Background FPS for inactive viewer tabs (RustDesk customFps option).
+     * Background FPS for inactive viewer tabs (MindCore-Desk customFps option).
      * @param {number} fps
      */
     setBackgroundFps(fps) {

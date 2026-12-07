@@ -19,7 +19,7 @@ const config = require('../config/config');
 const conn = require('./agentBundleConnection');
 
 // Supported delivery targets. The portal renders one card per entry.
-// BetterDesk Support Generator builds incoming-only Client binaries.
+// MindCore-Desk Support Generator builds incoming-only Client binaries.
 const PLATFORMS = [
     { platform: 'windows', arch: 'x64',   format: 'portable', label: 'Windows x64 portable (.zip)' },
     { platform: 'windows', arch: 'arm64', format: 'portable', label: 'Windows ARM64 portable (.zip)' },
@@ -130,7 +130,7 @@ function validateBranding(input = {}) {
     out.company_name = clip(input.company_name || input.companyName || out.app_name, MAX_NAME);
     // Optional for quick Support creation — defaults to product name.
     if (!out.company_name) {
-        out.company_name = 'BetterDesk Support Agent';
+        out.company_name = 'MindCore-Desk Support Agent';
     }
     if (!out.app_name) {
         out.app_name = out.company_name;
@@ -239,7 +239,7 @@ function validateBranding(input = {}) {
         errors.push('server_host_required');
     }
     // HTTPS/WSS is recommended for public internet; HTTP/WS is allowed for
-    // LAN/IP deployments (RustDesk-style). Session crypto stays on the
+    // LAN/IP deployments (MindCore-Desk-style). Session crypto stays on the
     // signal/relay protocol layer; the signed profile still binds endpoints.
     out.use_https = !!(input.use_https ?? input.useHttps ?? true);
 
@@ -378,7 +378,7 @@ function publicBundleId(row) {
 /** Default branding used as a starting point in the editor. */
 function defaultBranding() {
     return {
-        app_name: 'BetterDesk Support Agent',
+        app_name: 'MindCore-Desk Support Agent',
         company_name: '',
         short_text: '',
         product_label: '',
@@ -425,7 +425,7 @@ function validateRdclientBranding(input = {}) {
     const errors = [];
     const out = {};
 
-    out.company_name = clip(input.company_name || input.companyName || 'BetterDesk RdClient', MAX_NAME);
+    out.company_name = clip(input.company_name || input.companyName || 'MindCore-Desk RdClient', MAX_NAME);
     applyPortalProductFields(input, out);
     out.server_host = clip(input.server_host || input.serverHost, 253);
     out.use_https = input.use_https !== false && input.useHttps !== false;

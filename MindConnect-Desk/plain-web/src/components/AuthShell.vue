@@ -2,7 +2,7 @@
   <header class="header">
     <HeaderActions :logged-in="false" />
   </header>
-  <h1>PlainApp</h1>
+  <h1>MindCore-Desk</h1>
   <div class="login-block">
     <slot />
   </div>

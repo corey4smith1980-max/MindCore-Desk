@@ -2,9 +2,9 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-INSTALLER="$REPO_ROOT/betterdesk.sh"
+INSTALLER="$REPO_ROOT/mindcore-desk.sh"
 TEST_ROOT="$(mktemp -d)"
-FUNCTIONS_FILE="$TEST_ROOT/betterdesk-functions.sh"
+FUNCTIONS_FILE="$TEST_ROOT/mindcore-desk-functions.sh"
 FAKE_BIN="$TEST_ROOT/bin"
 STATE_DIR="$TEST_ROOT/state"
 mkdir -p "$FAKE_BIN" "$STATE_DIR"
@@ -43,13 +43,13 @@ set -euo pipefail
 
 case " $* " in
     *" remove "*)
-        touch "$BETTERDESK_NODE_TEST_STATE/libnode-dev.removed"
+        touch "$MINDCORE_DESK_NODE_TEST_STATE/libnode-dev.removed"
         ;;
     *" install "*)
-        if [ "$BETTERDESK_NODE_TEST_APT" = "fail" ]; then
+        if [ "$MINDCORE_DESK_NODE_TEST_APT" = "fail" ]; then
             exit 42
         fi
-        touch "$BETTERDESK_NODE_TEST_STATE/node22"
+        touch "$MINDCORE_DESK_NODE_TEST_STATE/node22"
         ;;
 esac
 EOF
@@ -58,7 +58,7 @@ cat > "$FAKE_BIN/dpkg-query" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$BETTERDESK_NODE_TEST_CONFLICT" = "true" ]; then
+if [ "$MINDCORE_DESK_NODE_TEST_CONFLICT" = "true" ]; then
     printf '%s\n' 'installed'
 fi
 EOF
@@ -67,7 +67,7 @@ cat > "$FAKE_BIN/node" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ -f "$BETTERDESK_NODE_TEST_STATE/node22" ] || [ "$BETTERDESK_NODE_TEST_NODE" = "22" ]; then
+if [ -f "$MINDCORE_DESK_NODE_TEST_STATE/node22" ] || [ "$MINDCORE_DESK_NODE_TEST_NODE" = "22" ]; then
     printf '%s\n' 'v22.23.2'
 else
     printf '%s\n' 'v12.22.9'
@@ -78,7 +78,7 @@ cat > "$FAKE_BIN/npm" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "$BETTERDESK_NODE_TEST_NPM" = "missing" ]; then
+if [ "$MINDCORE_DESK_NODE_TEST_NPM" = "missing" ]; then
     exit 127
 fi
 printf '%s\n' '10.9.2'
@@ -99,11 +99,11 @@ run_case() {
     output=$(
         PATH="$FAKE_BIN:$PATH" \
         AUTO_MODE=true \
-        BETTERDESK_NODE_TEST_APT="$apt_mode" \
-        BETTERDESK_NODE_TEST_NODE="$node_mode" \
-        BETTERDESK_NODE_TEST_NPM="$npm_mode" \
-        BETTERDESK_NODE_TEST_CONFLICT="$conflict" \
-        BETTERDESK_NODE_TEST_STATE="$STATE_DIR" \
+        MINDCORE_DESK_NODE_TEST_APT="$apt_mode" \
+        MINDCORE_DESK_NODE_TEST_NODE="$node_mode" \
+        MINDCORE_DESK_NODE_TEST_NPM="$npm_mode" \
+        MINDCORE_DESK_NODE_TEST_CONFLICT="$conflict" \
+        MINDCORE_DESK_NODE_TEST_STATE="$STATE_DIR" \
         bash -c 'script="$1"; shift; source "$script" --auto; install_nodejs' -- "$FUNCTIONS_FILE" 2>&1
     )
     status=$?

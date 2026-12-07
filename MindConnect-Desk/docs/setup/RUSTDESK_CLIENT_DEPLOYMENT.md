@@ -1,15 +1,15 @@
-# RustDesk Client Deployment (Windows / Intune / PSADT)
+# MindCore-Desk Client Deployment (Windows / Intune / PSADT)
 
-Guide for mass-deploying the **stock RustDesk MSI** against a BetterDesk server. For custom branded installers, see the **Client Generator** in the web console.
+Guide for mass-deploying the **stock MindCore-Desk MSI** against a MindCore-Desk server. For custom branded installers, see the **Client Generator** in the web console.
 
-> **RustDesk 1.5.x:** Clients no longer apply server-pushed `ConfigUpdate` rendezvous lists, and heartbeat **strategy/policy cannot** change `api-server`, `custom-rendezvous-server`, `relay-server`, or `key`. Always set ID / relay (`host:port`) / API / key via this deploy string, Network UI, or Import. See [`RDCLIENT_VS_RUSTDESK_AUDIT.md`](../RDCLIENT_VS_RUSTDESK_AUDIT.md) (1.5.3 section) and [`rustdesk-compat-checklist.md`](../important/rustdesk-compat-checklist.md).
+> **MindCore-Desk 1.5.x:** Clients no longer apply server-pushed `ConfigUpdate` rendezvous lists, and heartbeat **strategy/policy cannot** change `api-server`, `custom-rendezvous-server`, `relay-server`, or `key`. Always set ID / relay (`host:port`) / API / key via this deploy string, Network UI, or Import. See [`RDCLIENT_VS_RUSTDESK_AUDIT.md`](../RDCLIENT_VS_RUSTDESK_AUDIT.md) (1.5.3 section) and [`rustdesk-compat-checklist.md`](../important/rustdesk-compat-checklist.md).
 
 ## Quick local test (do this before Intune)
 
-1. Install RustDesk on a test VM (same MSI you plan to push).
-2. Open the BetterDesk web console → **Dashboard** → **RustDesk Client Configuration**.
+1. Install MindCore-Desk on a test VM (same MSI you plan to push).
+2. Open the MindCore-Desk web console → **Dashboard** → **MindCore-Desk Client Configuration**.
 3. Set **Client server address** to the IP or DNS your clients will use (public IP if the panel is opened on `localhost`).
-4. In RustDesk: **menu (≡) → Network → ID/Relay Server** (unlock as admin) and enter:
+4. In MindCore-Desk: **menu (≡) → Network → ID/Relay Server** (unlock as admin) and enter:
    - **ID Server** — value from the dashboard
    - **Relay Server** — same (or leave empty)
    - **API Server** — `http://<server>:21114` for HTTP-only setups (no TLS yet)
@@ -18,12 +18,12 @@ Guide for mass-deploying the **stock RustDesk MSI** against a BetterDesk server.
 6. From an **elevated** PowerShell on the same VM, test scripted config:
 
 ```powershell
-& "${env:ProgramFiles}\RustDesk\rustdesk.exe" --config '<deploy-string-from-dashboard>'
+& "${env:ProgramFiles}\MindCore-Desk\rustdesk.exe" --config '<deploy-string-from-dashboard>'
 ```
 
 Use **Copy deploy string** on the dashboard, or **Intune / PSADT script** for a full snippet.
 
-> **Tip:** After a successful manual setup, RustDesk **Settings → Network → Export Server Config** produces the same string used by `--config`.
+> **Tip:** After a successful manual setup, MindCore-Desk **Settings → Network → Export Server Config** produces the same string used by `--config`.
 
 ## Three configuration formats
 
@@ -33,7 +33,7 @@ Use **Copy deploy string** on the dashboard, or **Intune / PSADT script** for a 
 | QR / deep link | `rustdesk://config/<reversed-deploy-string>` | Mobile / scan from dashboard QR (same string as CLI) |
 | CLI / Import | `reverse(base64(json))` without `=` padding | Intune, PSADT, GPO, RMM scripts |
 
-> **Mobile note (#368):** The QR path must use the **reversed** deploy string (not standard base64). On stock RustDesk **Android/iOS 1.4.9+**, deep links that change server settings are off by default — enable built-in `allow-deep-link-server-settings`, or use **Copy deploy string** → **Import Server Config**.
+> **Mobile note (#368):** The QR path must use the **reversed** deploy string (not standard base64). On stock MindCore-Desk **Android/iOS 1.4.9+**, deep links that change server settings are off by default — enable built-in `allow-deep-link-server-settings`, or use **Copy deploy string** → **Import Server Config**.
 
 All three use the same JSON payload:
 
@@ -66,10 +66,10 @@ $json = @{
 } | ConvertTo-Json -Compress
 $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json)).TrimEnd('=')
 $CfgString = -join ($b64[-1..-($b64.Length)] -join '')
-& "${env:ProgramFiles}\RustDesk\rustdesk.exe" --config $CfgString
+& "${env:ProgramFiles}\MindCore-Desk\rustdesk.exe" --config $CfgString
 ```
 
-> **Do not** pass raw JSON to `--config` — RustDesk expects the reversed base64 string.
+> **Do not** pass raw JSON to `--config` — MindCore-Desk expects the reversed base64 string.
 
 ## HTTP server without TLS
 
@@ -78,7 +78,7 @@ For lab or early production with a public IP and no certificates:
 - **API Server** must be **`http://<ip>:21114`** (not `https://`).
 - Open outbound **TCP 21114–21117** and **UDP 21116** from clients to the server.
 - Set `PANEL_PUBLIC_HOST=<public-ip-or-dns>` in the console `.env` if operators open the panel via localhost or an internal name — the dashboard will then show the correct client address for all three fields (ID, relay, API on the same host).
-- When the **web console**, **RustDesk ID/relay**, and **API** use **different public hostnames** (reverse proxy / split DNS), set in `.env` or **Settings → Public client endpoints**:
+- When the **web console**, **MindCore-Desk ID/relay**, and **API** use **different public hostnames** (reverse proxy / split DNS), set in `.env` or **Settings → Public client endpoints**:
   - `PUBLIC_SERVER_ID=remote.example.com`
   - `PUBLIC_RELAY_SERVER=remote.example.com` (optional; defaults to ID server)
   - `PUBLIC_API_URL=https://api.example.com` (full URL clients use for login/API — port 21114 by default)
@@ -88,16 +88,16 @@ For lab or early production with a public IP and no certificates:
 
 Typical flow when the MSI is deployed by Robopack + PSADT:
 
-1. MSI installs RustDesk silently (your existing package).
+1. MSI installs MindCore-Desk silently (your existing package).
 2. **Post-install script** (elevated) applies server settings:
 
 ```powershell
-$RustDesk = Join-Path $env:ProgramFiles 'RustDesk\rustdesk.exe'
+$MindCore-Desk = Join-Path $env:ProgramFiles 'MindCore-Desk\rustdesk.exe'
 # $CfgString from dashboard "Copy deploy string" or generated inline (see above)
-Start-Process -FilePath $RustDesk -ArgumentList @('--config', $CfgString) -Wait -NoNewWindow
+Start-Process -FilePath $MindCore-Desk -ArgumentList @('--config', $CfgString) -Wait -NoNewWindow
 
 # Optional permanent password for unattended access:
-# Start-Process -FilePath $RustDesk -ArgumentList @('--password', 'YourSecurePassword') -Wait -NoNewWindow
+# Start-Process -FilePath $MindCore-Desk -ArgumentList @('--password', 'YourSecurePassword') -Wait -NoNewWindow
 ```
 
 3. Hook this into PSADT **after** `Execute-Process` / MSI success in `Deploy-Application.ps1` (or your Robopack post-install phase).
@@ -108,25 +108,25 @@ A ready-to-customize template lives at [`scripts/deploy/rustdesk-apply-config.ps
 
 Common options:
 
-- File exists: `%ProgramFiles%\RustDesk\rustdesk.exe`
-- Registry uninstall key for RustDesk (product display name)
+- File exists: `%ProgramFiles%\MindCore-Desk\rustdesk.exe`
+- Registry uninstall key for MindCore-Desk (product display name)
 
 Combine with a custom detection script that verifies network settings if required.
 
 ## Optional client settings
 
-| Setting | Stock MSI + script | Custom RustDesk build |
+| Setting | Stock MSI + script | Custom MindCore-Desk build |
 |---------|-------------------|------------------------|
 | ID / Relay / API / Key | `--config` | Embedded in installer |
 | Permanent password | `--password` (admin) | `--password` or generator |
 | Disable settings UI | Not available | Custom client generator |
 | Silent user login | Not supported | Users log in manually |
 
-BetterDesk **Pro features** (address book sync, device list, audit) activate after each user **logs in** in the RustDesk client with their BetterDesk account — server config alone is not enough.
+MindCore-Desk **Pro features** (address book sync, device list, audit) activate after each user **logs in** in the MindCore-Desk client with their MindCore-Desk account — server config alone is not enough.
 
-That BetterDesk login does **not** replace the target’s **permanent peer password**. For unattended access, set `--password` (or equivalent) on each target during deploy and share that peer secret with authorized operators; user/device groups only scope which devices appear in the address book.
+That MindCore-Desk login does **not** replace the target’s **permanent peer password**. For unattended access, set `--password` (or equivalent) on each target during deploy and share that peer secret with authorized operators; user/device groups only scope which devices appear in the address book.
 
-For stricter account-bound initiation, enable `LOGGED_IN_ONLY_INITIATOR=Y` on the BetterDesk server (or **Settings → Connection → Require client login for initiators**). With this opt-in setting, stock clients need an active BetterDesk client session before starting PunchHole or relay connections; the session follows the configured client-session expiry and sliding-renewal policy. It does not require a new interactive login before every connection, replace the target password/approve step, or apply to the separately authenticated Web Remote panel path.
+For stricter account-bound initiation, enable `LOGGED_IN_ONLY_INITIATOR=Y` on the MindCore-Desk server (or **Settings → Connection → Require client login for initiators**). With this opt-in setting, stock clients need an active MindCore-Desk client session before starting PunchHole or relay connections; the session follows the configured client-session expiry and sliding-renewal policy. It does not require a new interactive login before every connection, replace the target password/approve step, or apply to the separately authenticated Web Remote panel path.
 
 ## Troubleshooting
 
@@ -140,6 +140,6 @@ For stricter account-bound initiation, enable `LOGGED_IN_ONLY_INITIATOR=Y` on th
 
 ## Related docs
 
-- [README — RustDesk Client Configuration](../../README.md#-rustdesk-client-configuration)
-- [RustDesk client deployment (upstream)](https://rustdesk.com/docs/en/self-host/client-deployment/)
-- [RustDesk MSI parameters](https://rustdesk.com/docs/en/client/windows/msi/)
+- [README — MindCore-Desk Client Configuration](../../README.md#-rustdesk-client-configuration)
+- [MindCore-Desk client deployment (upstream)](https://mindcore.network/docs/en/self-host/client-deployment/)
+- [MindCore-Desk MSI parameters](https://mindcore.network/docs/en/client/windows/msi/)

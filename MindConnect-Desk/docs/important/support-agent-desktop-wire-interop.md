@@ -2,8 +2,8 @@
 
 ## Status and scope
 
-`betterdesk-support-agent/internal/interoperability` establishes a
-BetterDesk-owned adapter contract and a lossy black-box conformance harness.
+`mindcore-desk-support-agent/internal/interoperability` establishes a
+MindCore-Desk-owned adapter contract and a lossy black-box conformance harness.
 It does **not** implement a desktop-client wire protocol, register a production
 adapter, or demonstrate compatibility with any stock desktop client.
 
@@ -36,13 +36,13 @@ present a transient `Admission` to `SessionAuthorizer` before target-side
 services are used. The grant presentation is opaque and must never be retained
 in an adapter result, audit event, log entry, or conformance record.
 
-The current `signalhost`, `betterdesk-server/codec`, and
-`betterdesk-server/proto` path is listed by
+The current `signalhost`, `mindcore-desk-server/codec`, and
+`mindcore-desk-server/proto` path is listed by
 `TemporaryAuditedSurfaces()` as a **temporary audited compatibility surface**.
 That inventory is not provenance approval and must not be used as a dependency
 or implementation template for a replacement adapter. New adapter code belongs
-under `betterdesk-support-agent/internal/interoperability/` and must be written
-from a reviewed BetterDesk specification and the safe observations below.
+under `mindcore-desk-support-agent/internal/interoperability/` and must be written
+from a reviewed MindCore-Desk specification and the safe observations below.
 
 No production wiring has been added yet. Wiring a placeholder adapter to the
 current relay would bypass the purpose of the boundary because there is no
@@ -51,9 +51,9 @@ path.
 
 ## Safe observed-wire vectors
 
-The harness models a vector as a sequence of BetterDesk semantic observations:
+The harness models a vector as a sequence of MindCore-Desk semantic observations:
 
-- vector ID and BetterDesk specification revision;
+- vector ID and MindCore-Desk specification revision;
 - `black_box` or `synthetic` kind;
 - direction, generic phase, and bounded payload size for each step;
 - an optional SHA-256 fingerprint only for independently generated synthetic
@@ -71,7 +71,7 @@ the `BlackBoxProbe` interface. The resulting `RunResult` contains only the
 vector identifier and lossy observations. The harness has no disk writer and
 does not persist a raw payload.
 
-Use a `synthetic` vector only for BetterDesk-generated test bytes. It cannot be
+Use a `synthetic` vector only for MindCore-Desk-generated test bytes. It cannot be
 relabelled as evidence of stock-client behavior. Use a `black_box` vector only
 after a lab operator has observed the scenario against a stock binary and has
 recorded metadata with no client payloads retained in the repository.
@@ -88,7 +88,7 @@ any desktop-client version.
    secret, and desktop data. Keep packet captures outside the repository and
    delete them according to the lab's retention policy after the metadata
    record is prepared.
-3. Assign the run a BetterDesk specification revision and a `black_box` vector
+3. Assign the run a MindCore-Desk specification revision and a `black_box` vector
    ID. The probe may classify each event with the generic phases
    `transport_opened`, `handshake`, `authentication`, `capability`, `desktop`,
    `input`, `rejected`, and `transport_closed`; it must record stock traffic
@@ -118,7 +118,7 @@ manual release gate in
 
 Before adding a real adapter implementation:
 
-- publish and review a BetterDesk-owned observed-wire specification revision;
+- publish and review a MindCore-Desk-owned observed-wire specification revision;
 - add a safe vector and its lab record for each new behavior;
 - keep the implementation free of imports from the temporary audited surfaces,
   external desktop-client source trees, and copied schemas or fixtures;
@@ -135,7 +135,7 @@ licensable code until the separate provenance and release gates are complete.
 ## Local verification
 
 ```powershell
-cd betterdesk-support-agent
+cd mindcore-desk-support-agent
 go test ./internal/interoperability/...
 ```
 

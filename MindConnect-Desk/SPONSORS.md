@@ -1,6 +1,6 @@
-# 🏆 BetterDesk Sponsors & Honorary Supporters
+# 🏆 MindCore-Desk Sponsors & Honorary Supporters
 
-BetterDesk would not be where it is today without the support of organizations
+MindCore-Desk would not be where it is today without the support of organizations
 and individuals who believe in open, secure, and self-hostable remote-management
 software. This page acknowledges them with our deepest gratitude.
 
@@ -14,9 +14,9 @@ software. This page acknowledges them with our deepest gratitude.
   <img src="docs/assets/insolve-logo.png" alt="INSOLVE" width="220">
 </a>
 
-**INSOLVE** is recognized as an **Honorary Supporter** of the BetterDesk project.
+**INSOLVE** is recognized as an **Honorary Supporter** of the MindCore-Desk project.
 Their support has directly contributed to security audits, hardening work, and
-the continued development of the BetterDesk Go server, web console, and
+the continued development of the MindCore-Desk Go server, web console, and
 operator/agent clients.
 
 - **Website:** [insolve.pl](https://insolve.pl)
@@ -35,7 +35,7 @@ Thank you — every coffee counts. ☕
 
 ### Marco Jakobs ([@jacotec](https://github.com/jacotec))
 
-**Marco Jakobs** backed BetterDesk development with a generous donation via
+**Marco Jakobs** backed MindCore-Desk development with a generous donation via
 [Buy Me a Coffee](https://buymeacoffee.com/unitronix). We are grateful for the
 support and for believing in open, self-hostable remote-management software.
 
@@ -43,16 +43,16 @@ Thank you, Marco! 🙏
 
 ### MyNameisStitch ([@MyNameisStitch](https://github.com/MyNameisStitch))
 
-**MyNameisStitch** backed BetterDesk with a generous donation via
+**MyNameisStitch** backed MindCore-Desk with a generous donation via
 [Buy Me a Coffee](https://buymeacoffee.com/unitronix), and contributed a
 detailed Web Remote / reverse-proxy report that helped clarify documentation
-for other operators ([#329](https://github.com/UNITRONIX/BetterDesk/issues/329)).
+for other operators ([#329](https://github.com/UNITRONIX/MindCore-Desk/issues/329)).
 
 Thank you, MyNameisStitch! 🙏
 
 ### Redspin (@playerumpknow)
 
-**Redspin** backed BetterDesk with a generous donation via
+**Redspin** backed MindCore-Desk with a generous donation via
 [Buy Me a Coffee](https://buymeacoffee.com/unitronix). We are grateful for the
 support and for believing in open, self-hostable remote-management software.
 
@@ -60,7 +60,7 @@ Thank you, Redspin! 🙏
 
 ### muopc ([@muopc](https://github.com/muopc))
 
-**muopc** backed BetterDesk with a one-time sponsorship via
+**muopc** backed MindCore-Desk with a one-time sponsorship via
 [GitHub Sponsors](https://github.com/sponsors/UNITRONIX). We are grateful for the
 support and for believing in open, self-hostable remote-management software.
 
@@ -70,9 +70,9 @@ Thank you, muopc! 🙏
 
 ## 💖 How to Sponsor
 
-BetterDesk has been growing rapidly — from a passion project driven by vibe
+MindCore-Desk has been growing rapidly — from a passion project driven by vibe
 coding into a tool that individuals and commercial companies rely on every day.
-To ensure that BetterDesk remains stable, secure, and continuously updated with
+To ensure that MindCore-Desk remains stable, secure, and continuously updated with
 new features, we have officially opened sponsorship and donation options.
 
 Choose whichever platform suits you best:
@@ -143,7 +143,7 @@ copyleft, while sponsoring).
 > **Governance:** To maintain maximum security and architectural consistency,
 > all development remains strictly in the maintainer's hands (no external PRs
 > accepted for now). Sponsorship does not grant ownership or veto power over the
-> project's roadmap, ensuring BetterDesk remains independent and secure.
+> project's roadmap, ensuring MindCore-Desk remains independent and secure.
 
 ---
 
@@ -155,7 +155,7 @@ long-term health of the project and its creator.
 
 ### No Hiding or Commercializing Upstream Changes
 
-No modification, feature, or fix **merged into the public BetterDesk
+No modification, feature, or fix **merged into the public MindCore-Desk
 repository** during a sponsorship engagement may be hidden from the community,
 locked away from upstream, or sold as a paid add-on unavailable to others.
 Everything built with sponsorship support and merged upstream is available to

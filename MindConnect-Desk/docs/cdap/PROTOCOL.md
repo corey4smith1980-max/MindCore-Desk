@@ -1,8 +1,8 @@
 # CDAP Protocol Specification
 
-> Version 0.4.0 — BetterDesk Desktop desktop-session interoperability
+> Version 0.4.0 — MindCore-Desk Desktop desktop-session interoperability
 >
-> The Go implementation in `betterdesk-server/cdap` is the normative wire
+> The Go implementation in `mindcore-desk-server/cdap` is the normative wire
 > contract. This document describes the public subset used by native clients.
 
 ## Transport
@@ -52,9 +52,9 @@ After auth, the device sends a `register` message containing its manifest:
   "manifest": {
     "manifest_version": "1.0",
     "device": {
-      "name": "BetterDesk Desktop",
+      "name": "MindCore-Desk Desktop",
       "type": "desktop",
-      "vendor": "BetterDesk"
+      "vendor": "MindCore-Desk"
     },
     "capabilities": [
       "remote_desktop", "keyboard_input", "mouse_input",

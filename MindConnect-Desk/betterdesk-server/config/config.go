@@ -1,4 +1,4 @@
-// Package config provides configuration management for BetterDesk server.
+// Package config provides configuration management for MindCore-Desk server.
 // Supports CLI flags, environment variables, and sensible defaults.
 package config
 
@@ -27,7 +27,7 @@ type Config struct {
 	// Network
 	SignalPort int // UDP+TCP signal port (default 21116)
 	RelayPort  int // TCP relay port (default 21117)
-	APIPort    int // HTTP API / RustDesk client-API port (default 21114, signal_port-2)
+	APIPort    int // HTTP API / MindCore-Desk client-API port (default 21114, signal_port-2)
 
 	// Mode
 	Mode string // "all", "signal", "relay"
@@ -77,7 +77,7 @@ type Config struct {
 	// GuacdAddress is the loopback address of the managed Guacamole daemon.
 	GuacdAddress            string
 	JWTExpiry               int    // JWT token expiry in hours (default 24)
-	ClientSessionExpiryDays int    // RustDesk client session TTL in days (default 7)
+	ClientSessionExpiryDays int    // MindCore-Desk client session TTL in days (default 7)
 	ClientSessionSliding    bool   // Extend client session on activity (default true)
 	ClientSessionMaxDays    int    // Max sliding session lifetime from login (default 30)
 	AdminPassword           string // Password for admin TCP interface (required when AdminPort is enabled)
@@ -89,7 +89,7 @@ type Config struct {
 	TrustedProxies []*net.IPNet
 	// PanelSignalProxyCIDRs is the allowlist of source IPs for the Node panel
 	// WebSocket→TCP proxy (/ws/rendezvous → hbbs). Web Remote never registers
-	// as a RustDesk peer; PunchHole/RequestRelay from these CIDRs are treated
+	// as a MindCore-Desk peer; PunchHole/RequestRelay from these CIDRs are treated
 	// as panel-authorized initiators (#302 regression fix). Default: loopback.
 	PanelSignalProxyCIDRs []*net.IPNet
 	RelayMaxConnsIP       int    // Max relay connections per IP (0 = unlimited)
@@ -101,7 +101,7 @@ type Config struct {
 	// (set to 0 to disable rate limiting entirely).
 	SignalRateLimitPerIP int
 
-	// AllowLegacyOutbound permits controller-only stock RustDesk clients to
+	// AllowLegacyOutbound permits controller-only stock MindCore-Desk clients to
 	// start sessions without first registering a local device identity. This is
 	// deliberately opt-in because the server cannot apply initiator device
 	// policy to an anonymous controller. It is honored only in open enrollment.
@@ -121,16 +121,16 @@ type Config struct {
 	// (#302). Default: disabled.
 	AllowSharedNATInitiator bool
 
-	// LoggedInOnlyInitiator requires a valid BetterDesk RustDesk client
+	// LoggedInOnlyInitiator requires a valid MindCore-Desk MindCore-Desk client
 	// session token for outbound PunchHole/RequestRelay initiation. The
 	// panel Web Remote proxy remains an explicit exception. Default: disabled.
 	LoggedInOnlyInitiator bool
-	// OperatorOnlyOutbound requires a valid BetterDesk client session whose
+	// OperatorOnlyOutbound requires a valid MindCore-Desk client session whose
 	// user has device.connect permission for outbound PunchHole/RequestRelay.
 	// It also disables address-based initiator fallbacks. Default: disabled.
 	OperatorOnlyOutbound bool
 
-	// P2PFirst enables the classic RustDesk hole-punching handshake: instead
+	// P2PFirst enables the classic MindCore-Desk hole-punching handshake: instead
 	// of immediately answering the initiator with the target's (still
 	// un-punched) address, the server forwards PunchHole to the target and
 	// waits for its PunchHoleSent before delivering the genuine
@@ -521,7 +521,7 @@ func (c *Config) LoadEnv() {
 			connection.AllowSharedNATInitiator = false
 		}
 	}
-	// Issue #414: require a valid BetterDesk client login token for stock
+	// Issue #414: require a valid MindCore-Desk client login token for stock
 	// PunchHole/RequestRelay initiators. Panel Web Remote remains allowed via
 	// PANEL_SIGNAL_PROXY_CIDRS.
 	if v := os.Getenv("LOGGED_IN_ONLY_INITIATOR"); v != "" {
@@ -782,7 +782,7 @@ func (c *Config) GetRelayServers() []string {
 // ConfigUpdate advertisements. Entries get the signal port when it is missing.
 //
 // ConfigUpdate.rendezvous_servers tells the client which ID server to talk to,
-// so it must never be populated with relay addresses: a RustDesk client that
+// so it must never be populated with relay addresses: a MindCore-Desk client that
 // honours ConfigUpdate would reconnect its signal socket to the relay port
 // (21117), stop answering punch/relay requests, and every session would fail
 // with a relay pair timeout.
@@ -885,7 +885,7 @@ func (c *Config) RelayTLSEnabled() bool {
 
 // APITLSEnabled returns true if TLS should be used for the HTTP API server.
 // Requires explicit --tls-api flag and valid cert/key.
-// NOTE: --force-https does NOT imply API TLS because RustDesk desktop clients
+// NOTE: --force-https does NOT imply API TLS because MindCore-Desk desktop clients
 // always send plain HTTP to signal_port-2 (the API port). Enabling TLS on the
 // API would return HTTP 400 to every client and prevent device registration.
 func (c *Config) APITLSEnabled() bool {

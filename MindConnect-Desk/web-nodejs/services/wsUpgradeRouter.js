@@ -1,5 +1,5 @@
 /**
- * Shared WebSocket upgrade router for the BetterDesk console HTTP server.
+ * Shared WebSocket upgrade router for the MindCore-Desk console HTTP server.
  *
  * Previously each WS service called server.on('upgrade'), which stacked 11
  * listeners and triggered Node's MaxListenersExceededWarning (default max=10).

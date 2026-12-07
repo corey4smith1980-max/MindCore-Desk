@@ -6,13 +6,13 @@ import (
 	"net"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // resolveRegistrationPeerID maps a registration ID to the effective peer ID.
 //
 // When id was renamed via the panel/API, the same physical device may still
-// heartbeat under the old ID until the RustDesk client adopts the new one.
+// heartbeat under the old ID until the MindCore-Desk client adopts the new one.
 // Redirect matching devices to the successor row instead of recreating the
 // old ID (which desynchronizes the panel and Go backend).
 //

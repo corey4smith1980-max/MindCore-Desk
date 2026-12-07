@@ -1,6 +1,6 @@
-# RETIRED — desktop clients are built and released in UNITRONIX/BetterDesk-Client.
+# RETIRED — desktop clients are built and released in UNITRONIX/MindCore-Desk-Client.
 # This monorepo imports signed GitHub Releases (generic agent / generator templates)
-# and must not build betterdesk-desktop here (tree is archived as *_old).
+# and must not build mindcore-desk-desktop here (tree is archived as *_old).
 #
 # Historical workflow name kept so GitHub Actions UI shows the retirement clearly.
 
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Desktop builds moved to BetterDesk-Client
+      - name: Desktop builds moved to MindCore-Desk-Client
         run: |
-          echo "Desktop client CI lives in https://github.com/UNITRONIX/BetterDesk-Client"
-          echo "BetterDesk console imports signed releases; it does not build clients in this repo."
+          echo "Desktop client CI lives in https://github.com/UNITRONIX/MindCore-Desk-Client"
+          echo "MindCore-Desk console imports signed releases; it does not build clients in this repo."

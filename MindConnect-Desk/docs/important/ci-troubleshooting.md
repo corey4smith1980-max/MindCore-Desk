@@ -21,7 +21,7 @@ Merges to `main` add tag + release + server binary builds. This is expected; fai
 
 ## Common failures
 
-### Version Verify — `betterdesk.sh: expected X, got Y`
+### Version Verify — `mindcore-desk.sh: expected X, got Y`
 
 Version drift in installer scripts. Fix:
 
@@ -38,7 +38,7 @@ Operator fingerprints must not appear in tracked sources:
 - Developer home paths under `/home/...` (build machines must not leak into commits)
 - SSH `user@internal-ip` patterns from private runbooks
 
-Sidecar binaries under `betterdesk-agent-client/src-tauri/binaries/` are **not** committed; they are built locally/CI with `go build -trimpath` via `build.rs`.
+Sidecar binaries under `mindcore-desk-agent-client/src-tauri/binaries/` are **not** committed; they are built locally/CI with `go build -trimpath` via `build.rs`.
 
 ### Web Console CI — Jest failures
 
@@ -62,7 +62,7 @@ Concurrent pushes to `dev`. Workflow retries with `git pull --rebase`. If it per
 
 ### Release server — Go version mismatch
 
-[`release-server.yml`](../../.github/workflows/release-server.yml) uses `go-version-file: betterdesk-server/go.mod` (same as Go Server CI).
+[`release-server.yml`](../../.github/workflows/release-server.yml) uses `go-version-file: mindcore-desk-server/go.mod` (same as Go Server CI).
 
 ## Pre-merge checklist (`dev` → `main`)
 

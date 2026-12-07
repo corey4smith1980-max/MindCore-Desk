@@ -11,7 +11,7 @@ const patches = {
     ar: {
         synced_detail: 'الساعة متزامنة للفوترة',
         ntp_servers: 'خوادم NTP',
-        ntp_servers_hint: 'أسماء مضيفة أو عناوين IP مفصولة بفواصل. تُطبَّق على خادم Go (betterdesk-server).',
+        ntp_servers_hint: 'أسماء مضيفة أو عناوين IP مفصولة بفواصل. تُطبَّق على خادم Go (mindcore-desk-server).',
         max_skew_ms: 'أقصى انحراف للساعة (مللي ثانية)',
         require_sync: 'اشتراط ساعة متزامنة للجلسات القابلة للفوترة',
         trust_os: 'الثقة بـ NTP للنظام عند فشل الاستعلامات المباشرة',
@@ -29,7 +29,7 @@ const patches = {
     cs: {
         synced_detail: 'Hodiny synchronizovány pro fakturaci',
         ntp_servers: 'NTP servery',
-        ntp_servers_hint: 'Názvy hostitelů nebo IP oddělené čárkou. Platí pro Go server (betterdesk-server).',
+        ntp_servers_hint: 'Názvy hostitelů nebo IP oddělené čárkou. Platí pro Go server (mindcore-desk-server).',
         max_skew_ms: 'Maximální odchylka hodin (ms)',
         require_sync: 'Vyžadovat synchronizované hodiny pro fakturovatelné relace',
         trust_os: 'Důvěřovat OS NTP při selhání přímých dotazů',
@@ -47,7 +47,7 @@ const patches = {
     da: {
         synced_detail: 'Ur synkroniseret til fakturering',
         ntp_servers: 'NTP-servere',
-        ntp_servers_hint: 'Kommaseparerede værtsnavne eller IP. Gælder Go-serveren (betterdesk-server).',
+        ntp_servers_hint: 'Kommaseparerede værtsnavne eller IP. Gælder Go-serveren (mindcore-desk-server).',
         max_skew_ms: 'Maks. urafvigelse (ms)',
         require_sync: 'Kræv synkroniseret ur for fakturerbare sessioner',
         trust_os: 'Stol på OS NTP når direkte forespørgsler fejler',
@@ -65,7 +65,7 @@ const patches = {
     de: {
         synced_detail: 'Uhr für Abrechnung synchronisiert',
         ntp_servers: 'NTP-Server',
-        ntp_servers_hint: 'Kommagetrennte Hostnamen oder IPs. Gilt für den Go-Server (betterdesk-server).',
+        ntp_servers_hint: 'Kommagetrennte Hostnamen oder IPs. Gilt für den Go-Server (mindcore-desk-server).',
         max_skew_ms: 'Maximale Uhrabweichung (ms)',
         require_sync: 'Synchronisierte Uhr für abrechenbare Sitzungen erforderlich',
         trust_os: 'OS-NTP vertrauen, wenn direkte Abfragen fehlschlagen',
@@ -83,7 +83,7 @@ const patches = {
     es: {
         synced_detail: 'Reloj sincronizado para facturación',
         ntp_servers: 'Servidores NTP',
-        ntp_servers_hint: 'Nombres de host o IP separados por comas. Aplica al servidor Go (betterdesk-server).',
+        ntp_servers_hint: 'Nombres de host o IP separados por comas. Aplica al servidor Go (mindcore-desk-server).',
         max_skew_ms: 'Desviación máxima del reloj (ms)',
         require_sync: 'Exigir reloj sincronizado para sesiones facturables',
         trust_os: 'Confiar en NTP del SO si fallan las consultas directas',
@@ -101,7 +101,7 @@ const patches = {
     fi: {
         synced_detail: 'Kello synkronoitu laskutusta varten',
         ntp_servers: 'NTP-palvelimet',
-        ntp_servers_hint: 'Pilkuilla erotetut isäntänimet tai IP:t. Koskee Go-palvelinta (betterdesk-server).',
+        ntp_servers_hint: 'Pilkuilla erotetut isäntänimet tai IP:t. Koskee Go-palvelinta (mindcore-desk-server).',
         max_skew_ms: 'Suurin kelloero (ms)',
         require_sync: 'Vaadi synkronoitu kello laskutettaville istunnoille',
         trust_os: 'Luota OS NTP:hen kun suorat kyselyt epäonnistuvat',
@@ -119,7 +119,7 @@ const patches = {
     fr: {
         synced_detail: 'Horloge synchronisée pour la facturation',
         ntp_servers: 'Serveurs NTP',
-        ntp_servers_hint: 'Noms d\'hôte ou IP séparés par des virgules. Appliqué au serveur Go (betterdesk-server).',
+        ntp_servers_hint: 'Noms d\'hôte ou IP séparés par des virgules. Appliqué au serveur Go (mindcore-desk-server).',
         max_skew_ms: 'Décalage horaire max. (ms)',
         require_sync: 'Exiger une horloge synchronisée pour les sessions facturables',
         trust_os: 'Faire confiance au NTP OS si les requêtes directes échouent',
@@ -137,7 +137,7 @@ const patches = {
     hi: {
         synced_detail: 'बिलिंग के लिए घड़ी सिंक',
         ntp_servers: 'NTP सर्वर',
-        ntp_servers_hint: 'अल्पविराम से अलग होस्टनाम या IP। Go सर्वर (betterdesk-server) पर लागू।',
+        ntp_servers_hint: 'अल्पविराम से अलग होस्टनाम या IP। Go सर्वर (mindcore-desk-server) पर लागू।',
         max_skew_ms: 'अधिकतम घड़ी विचलन (ms)',
         require_sync: 'बिल योग्य सत्रों के लिए सिंक घड़ी आवश्यक',
         trust_os: 'प्रत्यक्ष क्वेरी विफल होने पर OS NTP पर भरोसा करें',
@@ -155,7 +155,7 @@ const patches = {
     hu: {
         synced_detail: 'Óra szinkronizálva számlázáshoz',
         ntp_servers: 'NTP szerverek',
-        ntp_servers_hint: 'Vesszővel elválasztott hostnevek vagy IP-k. A Go szerverre (betterdesk-server) vonatkozik.',
+        ntp_servers_hint: 'Vesszővel elválasztott hostnevek vagy IP-k. A Go szerverre (mindcore-desk-server) vonatkozik.',
         max_skew_ms: 'Max. óraeltérés (ms)',
         require_sync: 'Szinkronizált óra kötelező számlázható munkamenetekhez',
         trust_os: 'Bízzon az OS NTP-ben, ha a közvetlen lekérdezések sikertelenek',
@@ -173,7 +173,7 @@ const patches = {
     id: {
         synced_detail: 'Jam disinkronkan untuk penagihan',
         ntp_servers: 'Server NTP',
-        ntp_servers_hint: 'Nama host atau IP dipisah koma. Berlaku untuk server Go (betterdesk-server).',
+        ntp_servers_hint: 'Nama host atau IP dipisah koma. Berlaku untuk server Go (mindcore-desk-server).',
         max_skew_ms: 'Selisih jam maksimum (ms)',
         require_sync: 'Wajib jam tersinkron untuk sesi berbayar',
         trust_os: 'Percayai NTP OS jika kueri langsung gagal',
@@ -191,7 +191,7 @@ const patches = {
     it: {
         synced_detail: 'Orologio sincronizzato per la fatturazione',
         ntp_servers: 'Server NTP',
-        ntp_servers_hint: 'Hostname o IP separati da virgola. Si applica al server Go (betterdesk-server).',
+        ntp_servers_hint: 'Hostname o IP separati da virgola. Si applica al server Go (mindcore-desk-server).',
         max_skew_ms: 'Scostamento orario massimo (ms)',
         require_sync: 'Richiedi orologio sincronizzato per sessioni fatturabili',
         trust_os: 'Affidati all\'NTP del SO se le query dirette falliscono',
@@ -209,7 +209,7 @@ const patches = {
     ja: {
         synced_detail: '課金用に時計が同期されています',
         ntp_servers: 'NTPサーバー',
-        ntp_servers_hint: 'カンマ区切りのホスト名またはIP。Goサーバー（betterdesk-server）に適用されます。',
+        ntp_servers_hint: 'カンマ区切りのホスト名またはIP。Goサーバー（mindcore-desk-server）に適用されます。',
         max_skew_ms: '最大時刻ずれ (ms)',
         require_sync: '課金セッションに同期時計を必須にする',
         trust_os: '直接クエリ失敗時はOS NTPを信頼',
@@ -227,7 +227,7 @@ const patches = {
     ko: {
         synced_detail: '과금을 위해 시계가 동기화됨',
         ntp_servers: 'NTP 서버',
-        ntp_servers_hint: '쉼표로 구분된 호스트명 또는 IP. Go 서버(betterdesk-server)에 적용됩니다.',
+        ntp_servers_hint: '쉼표로 구분된 호스트명 또는 IP. Go 서버(mindcore-desk-server)에 적용됩니다.',
         max_skew_ms: '최대 시계 오차 (ms)',
         require_sync: '과금 세션에 동기화된 시계 필요',
         trust_os: '직접 쿼리 실패 시 OS NTP 신뢰',
@@ -245,7 +245,7 @@ const patches = {
     nb: {
         synced_detail: 'Klokke synkronisert for fakturering',
         ntp_servers: 'NTP-servere',
-        ntp_servers_hint: 'Kommaseparerte vertsnavn eller IP. Gjelder Go-serveren (betterdesk-server).',
+        ntp_servers_hint: 'Kommaseparerte vertsnavn eller IP. Gjelder Go-serveren (mindcore-desk-server).',
         max_skew_ms: 'Maks klokkeavvik (ms)',
         require_sync: 'Krev synkronisert klokke for fakturerbare økter',
         trust_os: 'Stol på OS NTP når direkte forespørsler feiler',
@@ -263,7 +263,7 @@ const patches = {
     nl: {
         synced_detail: 'Klok gesynchroniseerd voor facturering',
         ntp_servers: 'NTP-servers',
-        ntp_servers_hint: 'Kommagescheiden hostnamen of IP\'s. Geldt voor de Go-server (betterdesk-server).',
+        ntp_servers_hint: 'Kommagescheiden hostnamen of IP\'s. Geldt voor de Go-server (mindcore-desk-server).',
         max_skew_ms: 'Maximale klokafwijking (ms)',
         require_sync: 'Gesynchroniseerde klok vereisen voor factureerbare sessies',
         trust_os: 'Vertrouw OS NTP wanneer directe queries falen',
@@ -281,7 +281,7 @@ const patches = {
     pl: {
         synced_detail: 'Zegar zsynchronizowany do rozliczeń',
         ntp_servers: 'Serwery NTP',
-        ntp_servers_hint: 'Nazwy hostów lub IP oddzielone przecinkami. Dotyczy serwera Go (betterdesk-server).',
+        ntp_servers_hint: 'Nazwy hostów lub IP oddzielone przecinkami. Dotyczy serwera Go (mindcore-desk-server).',
         max_skew_ms: 'Maksymalne odchylenie zegara (ms)',
         require_sync: 'Wymagaj zsynchronizowanego zegara dla sesji płatnych',
         trust_os: 'Ufaj NTP systemu, gdy bezpośrednie zapytania zawiodą',
@@ -299,7 +299,7 @@ const patches = {
     pt: {
         synced_detail: 'Relógio sincronizado para faturação',
         ntp_servers: 'Servidores NTP',
-        ntp_servers_hint: 'Nomes de host ou IP separados por vírgula. Aplica-se ao servidor Go (betterdesk-server).',
+        ntp_servers_hint: 'Nomes de host ou IP separados por vírgula. Aplica-se ao servidor Go (mindcore-desk-server).',
         max_skew_ms: 'Desvio máximo do relógio (ms)',
         require_sync: 'Exigir relógio sincronizado para sessões faturáveis',
         trust_os: 'Confiar no NTP do SO quando consultas diretas falharem',
@@ -317,7 +317,7 @@ const patches = {
     ro: {
         synced_detail: 'Ceas sincronizat pentru facturare',
         ntp_servers: 'Servere NTP',
-        ntp_servers_hint: 'Nume gazdă sau IP separate prin virgulă. Se aplică serverului Go (betterdesk-server).',
+        ntp_servers_hint: 'Nume gazdă sau IP separate prin virgulă. Se aplică serverului Go (mindcore-desk-server).',
         max_skew_ms: 'Abatere maximă ceas (ms)',
         require_sync: 'Cere ceas sincronizat pentru sesiuni facturabile',
         trust_os: 'Ai încredere în NTP OS când interogările directe eșuează',
@@ -335,7 +335,7 @@ const patches = {
     sv: {
         synced_detail: 'Klocka synkroniserad för fakturering',
         ntp_servers: 'NTP-servrar',
-        ntp_servers_hint: 'Kommaseparerade värdnamn eller IP. Gäller Go-servern (betterdesk-server).',
+        ntp_servers_hint: 'Kommaseparerade värdnamn eller IP. Gäller Go-servern (mindcore-desk-server).',
         max_skew_ms: 'Max klockavvikelse (ms)',
         require_sync: 'Kräv synkad klocka för fakturerbara sessioner',
         trust_os: 'Lita på OS NTP när direkta frågor misslyckas',
@@ -353,7 +353,7 @@ const patches = {
     th: {
         synced_detail: 'นาฬิกาซิงค์สำหรับการเรียกเก็บเงิน',
         ntp_servers: 'เซิร์ฟเวอร์ NTP',
-        ntp_servers_hint: 'ชื่อโฮสต์หรือ IP คั่นด้วยจุลภาค ใช้กับเซิร์ฟเวอร์ Go (betterdesk-server)',
+        ntp_servers_hint: 'ชื่อโฮสต์หรือ IP คั่นด้วยจุลภาค ใช้กับเซิร์ฟเวอร์ Go (mindcore-desk-server)',
         max_skew_ms: 'ความคลาดเคลื่อนสูงสุดของนาฬิกา (ms)',
         require_sync: 'ต้องมีนาฬิกาซิงค์สำหรับเซสชันที่เรียกเก็บเงิน',
         trust_os: 'เชื่อถือ NTP ของ OS เมื่อการสอบถามโดยตรงล้มเหลว',
@@ -371,7 +371,7 @@ const patches = {
     tr: {
         synced_detail: 'Faturalandırma için saat senkronize',
         ntp_servers: 'NTP sunucuları',
-        ntp_servers_hint: 'Virgülle ayrılmış ana bilgisayar adları veya IP. Go sunucusuna (betterdesk-server) uygulanır.',
+        ntp_servers_hint: 'Virgülle ayrılmış ana bilgisayar adları veya IP. Go sunucusuna (mindcore-desk-server) uygulanır.',
         max_skew_ms: 'Maksimum saat sapması (ms)',
         require_sync: 'Faturalandırılabilir oturumlar için senkron saat gerekli',
         trust_os: 'Doğrudan sorgular başarısız olursa OS NTP\'ye güven',
@@ -389,7 +389,7 @@ const patches = {
     uk: {
         synced_detail: 'Годинник синхронізовано для білінгу',
         ntp_servers: 'NTP-сервери',
-        ntp_servers_hint: 'Імена хостів або IP через кому. Застосовується до Go-сервера (betterdesk-server).',
+        ntp_servers_hint: 'Імена хостів або IP через кому. Застосовується до Go-сервера (mindcore-desk-server).',
         max_skew_ms: 'Максимальне відхилення годинника (мс)',
         require_sync: 'Вимагати синхронізований годинник для платних сесій',
         trust_os: 'Довіряти OS NTP, якщо прямі запити не вдаються',
@@ -407,7 +407,7 @@ const patches = {
     vi: {
         synced_detail: 'Đồng hồ đã đồng bộ cho tính phí',
         ntp_servers: 'Máy chủ NTP',
-        ntp_servers_hint: 'Tên máy chủ hoặc IP cách nhau bằng dấu phẩy. Áp dụng cho máy chủ Go (betterdesk-server).',
+        ntp_servers_hint: 'Tên máy chủ hoặc IP cách nhau bằng dấu phẩy. Áp dụng cho máy chủ Go (mindcore-desk-server).',
         max_skew_ms: 'Độ lệch đồng hồ tối đa (ms)',
         require_sync: 'Yêu cầu đồng hồ đồng bộ cho phiên tính phí',
         trust_os: 'Tin cậy NTP OS khi truy vấn trực tiếp thất bại',
@@ -425,7 +425,7 @@ const patches = {
     zh: {
         synced_detail: '时钟已同步，可用于计费',
         ntp_servers: 'NTP 服务器',
-        ntp_servers_hint: '逗号分隔的主机名或 IP。应用于 Go 服务器（betterdesk-server）。',
+        ntp_servers_hint: '逗号分隔的主机名或 IP。应用于 Go 服务器（mindcore-desk-server）。',
         max_skew_ms: '最大时钟偏差 (ms)',
         require_sync: '可计费会话要求时钟同步',
         trust_os: '直接查询失败时信任 OS NTP',
@@ -443,7 +443,7 @@ const patches = {
     'zh-TW': {
         synced_detail: '時鐘已同步，可用於計費',
         ntp_servers: 'NTP 伺服器',
-        ntp_servers_hint: '逗號分隔的主機名稱或 IP。套用至 Go 伺服器（betterdesk-server）。',
+        ntp_servers_hint: '逗號分隔的主機名稱或 IP。套用至 Go 伺服器（mindcore-desk-server）。',
         max_skew_ms: '最大時鐘偏差 (ms)',
         require_sync: '可計費工作階段要求時鐘同步',
         trust_os: '直接查詢失敗時信任 OS NTP',

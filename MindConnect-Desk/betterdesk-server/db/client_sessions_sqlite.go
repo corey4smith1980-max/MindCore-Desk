@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// clientSessionsSQLiteDDL creates the RustDesk client session table (#242 / #284).
+// clientSessionsSQLiteDDL creates the MindCore-Desk client session table (#242 / #284).
 const clientSessionsSQLiteDDL = `CREATE TABLE IF NOT EXISTS client_sessions (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
 			token_hash TEXT UNIQUE NOT NULL,
@@ -40,7 +40,7 @@ func (s *SQLiteDB) EnsureClientSessionsSchema() error {
 	return nil
 }
 
-// CreateClientSession inserts a new RustDesk client session.
+// CreateClientSession inserts a new MindCore-Desk client session.
 func (s *SQLiteDB) CreateClientSession(sess *ClientSession) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -81,7 +81,7 @@ func (s *SQLiteDB) GetClientSessionByTokenHash(tokenHash string) (*ClientSession
 	return sess, nil
 }
 
-// GetActiveClientSessionByClient returns the newest active session for a RustDesk
+// GetActiveClientSessionByClient returns the newest active session for a MindCore-Desk
 // client id and/or uuid, or nil when none match.
 func (s *SQLiteDB) GetActiveClientSessionByClient(clientID, clientUUID string) (*ClientSession, error) {
 	clientID = strings.TrimSpace(clientID)

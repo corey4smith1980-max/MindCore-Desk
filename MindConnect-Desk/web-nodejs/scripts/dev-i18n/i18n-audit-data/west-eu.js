@@ -6,7 +6,7 @@
  * from the target locales as of the June 2026 i18n audit.
  *
  * Rules applied:
- *  - BetterDesk, RustDesk, LDAP, OIDC, WebSocket, CDAP kept as-is.
+ *  - MindCore-Desk, MindCore-Desk, LDAP, OIDC, WebSocket, CDAP kept as-is.
  *  - Tier names BRONZE / IRON / TITANIUM / PLATINUM / OBSIDIAN kept as-is.
  *  - Placeholders {count}, {{ready}}, {{building}}, {{pending}}, {{failed}},
  *    {{provider}} preserved verbatim.
@@ -43,7 +43,7 @@ const de = {
   remote: {
     use_cdap_fallback: "CDAP-Viewer verwenden",
     cdap_fallback_hint:
-      "Öffnet den einfachen JPEG-Polling-Viewer, der bd-signal/CDAP statt des RustDesk-Relays verwendet. Nützlich, wenn der Peer auf dem Relay offline, aber über den Agent-Verwaltungskanal erreichbar ist."
+      "Öffnet den einfachen JPEG-Polling-Viewer, der bd-signal/CDAP statt des MindCore-Desk-Relays verwendet. Nützlich, wenn der Peer auf dem Relay offline, aber über den Agent-Verwaltungskanal erreichbar ist."
   },
 
   backup: {
@@ -76,9 +76,9 @@ const de = {
   branding: {
     agent_desc:
       "Das öffentliche Agent-Downloadportal für Endbenutzer anpassen.",
-    agent_show_powered: "\"Powered by BetterDesk\" anzeigen",
+    agent_show_powered: "\"Powered by MindCore-Desk\" anzeigen",
     agent_show_powered_hint:
-      "Die BetterDesk-Zuschreibung in der Fußzeile des Downloadportals anzeigen.",
+      "Die MindCore-Desk-Zuschreibung in der Fußzeile des Downloadportals anzeigen.",
     agent_title: "Agent-Downloadseite",
     background_desc:
       "Ein Konsolen-Hintergrundbild, Farbverlauf oder einfarbigen Hintergrund festlegen. Karten schweben darüber.",
@@ -128,9 +128,9 @@ const de = {
     login_subheading_placeholder: "Bei Ihrem Konto anmelden",
     login_title: "Anmeldeseite",
     powered_by: "Entwickelt von",
-    show_powered: "BetterDesk-Zuschreibung anzeigen",
+    show_powered: "MindCore-Desk-Zuschreibung anzeigen",
     show_powered_hint:
-      "Den BetterDesk-Namen und die Version in der Anmeldefußzeile und Seitenleiste anzeigen."
+      "Den MindCore-Desk-Namen und die Version in der Anmeldefußzeile und Seitenleiste anzeigen."
   },
 
   cross_platform: {
@@ -138,7 +138,7 @@ const de = {
     feat_session_recording: "Sitzungsaufzeichnung",
     feat_unattended_access: "Unbeaufsichtigter Zugriff",
     limit_linux_unprivileged:
-      "Dienste laufen unter dem dedizierten unprivilegierten Konto 'betterdesk' mit systemd-Härtung (NoNewPrivileges, ProtectSystem=strict).",
+      "Dienste laufen unter dem dedizierten unprivilegierten Konto 'mindcore-desk' mit systemd-Härtung (NoNewPrivileges, ProtectSystem=strict).",
     limit_win_virtual_account:
       "Dienste laufen unter isolierten virtuellen Konten anstelle von LocalSystem; benutzerdefinierte Protokollpfade müssen möglicherweise ACL-Anpassungen vorgenommen werden."
   },
@@ -183,7 +183,7 @@ const de = {
     rebuilding_all: "Neubuilds werden eingereiht…",
     server_host: "Öffentliche Serveradresse",
     server_host_hint:
-      "Domainname oder öffentliche IP-Adresse, unter der Endbenutzer Ihren BetterDesk-Server erreichen. Port wird aus der Konsolenkonfiguration übernommen.",
+      "Domainname oder öffentliche IP-Adresse, unter der Endbenutzer Ihren MindCore-Desk-Server erreichen. Port wird aus der Konsolenkonfiguration übernommen.",
     server_host_placeholder: "support.example.com oder 203.0.113.10",
     status_ready_color: "Farbe des Bereit-Indikators",
     surface_color: "Kartenhintergrund",
@@ -197,7 +197,7 @@ const de = {
     banner_locked_mode:
       "Registrierung ist gesperrt — nur token-gebundene Geräte können sich registrieren. Der verwaltete Modus ist für die Genehmigung unbekannter Clients durch den Operator erforderlich.",
     banner_open_mode:
-      "Registrierung ist offen — neue RustDesk-Clients registrieren sich ohne Genehmigung des Operators. Verwalteten Modus in den Einstellungen festlegen, um diese Warteschlange zu nutzen.",
+      "Registrierung ist offen — neue MindCore-Desk-Clients registrieren sich ohne Genehmigung des Operators. Verwalteten Modus in den Einstellungen festlegen, um diese Warteschlange zu nutzen.",
     enrollment_settings_link: "Registrierungseinstellungen",
     field_folder: "Ordner",
     field_folder_none: "Kein Ordner",
@@ -225,7 +225,7 @@ const de = {
     tab_advanced: "Erweitert",
     connection_mode_title: "Verbindungsstrategie",
     connection_mode_desc:
-      "Steuern, wie RustDesk-Desktop-Clients verbinden: direktes P2P (Hole Punch) wenn möglich oder immer über Relay.",
+      "Steuern, wie MindCore-Desk-Desktop-Clients verbinden: direktes P2P (Hole Punch) wenn möglich oder immer über Relay.",
     connection_mode_label: "Standard-Verbindungsmodus",
     connection_mode_p2p_first:
       "P2P zuerst (empfohlen) — direkte Verbindung versuchen, auf Relay zurückfallen",
@@ -265,7 +265,7 @@ const de = {
     advanced_restart_after_save:
       "Konfiguration gespeichert. Den betroffenen Dienst jetzt neu starten, damit die Änderungen wirksam werden?",
     advanced_restart_confirm:
-      "Die zugehörigen BetterDesk-Dienste neu starten? Aktive Verbindungen können kurz unterbrochen werden.",
+      "Die zugehörigen MindCore-Desk-Dienste neu starten? Aktive Verbindungen können kurz unterbrochen werden.",
     advanced_restart_console_confirm:
       "Den Webkonsolendienst neu starten? Ihre Browsersitzung wird kurz getrennt und die Seite wird neu geladen, wenn die Konsole wieder verfügbar ist.",
     advanced_restart_started: "Dienstneustart eingeleitet",
@@ -290,9 +290,9 @@ const de = {
       "Neue Datei — Inhalt hinzufügen und speichern",
     advanced_backup_created: "Sicherung erstellt",
     advanced_restart_console:
-      "Den Webkonsolendienst neu starten (z. B. systemctl restart betterdesk-console), damit .env-Änderungen wirksam werden.",
+      "Den Webkonsolendienst neu starten (z. B. systemctl restart mindcore-desk-console), damit .env-Änderungen wirksam werden.",
     advanced_restart_goserver:
-      "Den BetterDesk Go-Server neu starten, damit Blocklist-Änderungen geladen werden.",
+      "Den MindCore-Desk Go-Server neu starten, damit Blocklist-Änderungen geladen werden.",
     advanced_restart_systemd:
       "Nach dem Bearbeiten von systemd-Units ausführen: systemctl daemon-reload && systemctl restart <service>",
     advanced_restart_generic:
@@ -312,21 +312,21 @@ const de = {
       "Konsolen-Überschreibungen (.env.local)",
     "advanced_file_go-blocklist":
       "Go-Server-Blocklist (blocklist.txt)",
-    "advanced_file_systemd-console": "systemd: betterdesk-console",
-    "advanced_file_systemd-server": "systemd: betterdesk-server",
+    "advanced_file_systemd-console": "systemd: mindcore-desk-console",
+    "advanced_file_systemd-server": "systemd: mindcore-desk-server",
     "advanced_file_console-session-secret":
       "Konsolensitzungsgeheimnis (.session_secret)",
     "advanced_file_go-audit-log":
       "Go-Server-Auditprotokoll (audit.jsonl)",
     "advanced_file_build-env":
-      "Agent-Build-Umgebung (/etc/betterdesk/build.env)",
+      "Agent-Build-Umgebung (/etc/mindcore-desk/build.env)",
     "advanced_file_docker-supervisord": "Docker: supervisord.conf",
     "advanced_file_docker-compose": "Docker: docker-compose.yml",
     advanced_restart_none:
       "Für diese Datei ist kein Dienstneustart erforderlich.",
-    enrollment_title: "Geräteregistrierung (RustDesk)",
+    enrollment_title: "Geräteregistrierung (MindCore-Desk)",
     enrollment_desc:
-      "Steuern, wie sich neue RustDesk-Clients registrieren und wie Operatoren sie auf der Seite mit den Registrierungsanfragen genehmigen.",
+      "Steuern, wie sich neue MindCore-Desk-Clients registrieren und wie Operatoren sie auf der Seite mit den Registrierungsanfragen genehmigen.",
     enrollment_require_approval:
       "Genehmigung des Operators erforderlich (Verwalteter Modus)",
     enrollment_require_approval_hint:
@@ -382,7 +382,7 @@ const de = {
     docker_note:
       "Hinweis: In Docker können CPU/RAM-Metriken Containergrenzen anstatt des physischen Hosts widerspiegeln.",
     badge_tooltip:
-      "BetterDesk Server-Attestierung — Server-Leistungszertifizierung",
+      "MindCore-Desk Server-Attestierung — Server-Leistungszertifizierung",
     confirm_run:
       "Dieser Benchmark führt einen Lasttest des Servers mit simulierten Verbindungen durch. Fortfahren?",
     starting: "Wird gestartet…",
@@ -531,7 +531,7 @@ const fr = {
   remote: {
     use_cdap_fallback: "Utiliser le viewer CDAP",
     cdap_fallback_hint:
-      "Ouvre le viewer JPEG léger qui utilise bd-signal/CDAP au lieu du relais RustDesk. Utile quand le pair est hors ligne sur le relais mais joignable via le canal de gestion de l'agent."
+      "Ouvre le viewer JPEG léger qui utilise bd-signal/CDAP au lieu du relais MindCore-Desk. Utile quand le pair est hors ligne sur le relais mais joignable via le canal de gestion de l'agent."
   },
 
   backup: {
@@ -564,9 +564,9 @@ const fr = {
   branding: {
     agent_desc:
       "Personnalisez le portail de téléchargement d'agent public affiché aux utilisateurs finaux.",
-    agent_show_powered: "Afficher « Propulsé par BetterDesk »",
+    agent_show_powered: "Afficher « Propulsé par MindCore-Desk »",
     agent_show_powered_hint:
-      "Afficher l'attribution BetterDesk dans le pied de page du portail de téléchargement.",
+      "Afficher l'attribution MindCore-Desk dans le pied de page du portail de téléchargement.",
     agent_title: "Page de téléchargement de l'agent",
     background_desc:
       "Définissez un fond d'écran, un dégradé ou un fond uni pour la console. Les cartes flottent au-dessus.",
@@ -617,9 +617,9 @@ const fr = {
     login_subheading_placeholder: "Connectez-vous à votre compte",
     login_title: "Page de connexion",
     powered_by: "Propulsé par",
-    show_powered: "Afficher l'attribution « BetterDesk »",
+    show_powered: "Afficher l'attribution « MindCore-Desk »",
     show_powered_hint:
-      "Afficher le nom et la version de BetterDesk dans le pied de page de connexion et la barre latérale."
+      "Afficher le nom et la version de MindCore-Desk dans le pied de page de connexion et la barre latérale."
   },
 
   cross_platform: {
@@ -627,7 +627,7 @@ const fr = {
     feat_session_recording: "Enregistrement de session",
     feat_unattended_access: "Accès sans surveillance",
     limit_linux_unprivileged:
-      "Les services fonctionnent sous le compte non privilégié dédié « betterdesk » avec durcissement systemd (NoNewPrivileges, ProtectSystem=strict).",
+      "Les services fonctionnent sous le compte non privilégié dédié « mindcore-desk » avec durcissement systemd (NoNewPrivileges, ProtectSystem=strict).",
     limit_win_virtual_account:
       "Les services fonctionnent sous des comptes virtuels isolés au lieu de LocalSystem ; les chemins de journaux personnalisés peuvent nécessiter des ajustements ACL."
   },
@@ -675,7 +675,7 @@ const fr = {
     rebuilding_all: "Mise en file d'attente des reconstructions…",
     server_host: "Adresse publique du serveur",
     server_host_hint:
-      "Nom de domaine ou IP publique où les utilisateurs finaux joignent votre serveur BetterDesk. Le port est pris dans la configuration de la console.",
+      "Nom de domaine ou IP publique où les utilisateurs finaux joignent votre serveur MindCore-Desk. Le port est pris dans la configuration de la console.",
     server_host_placeholder: "support.example.com ou 203.0.113.10",
     status_ready_color: "Couleur de l'indicateur prêt",
     surface_color: "Arrière-plan de la carte",
@@ -689,7 +689,7 @@ const fr = {
     banner_locked_mode:
       "L'inscription est verrouillée — seuls les appareils liés à un jeton peuvent s'inscrire. Le mode géré est requis pour l'approbation des clients inconnus par l'opérateur.",
     banner_open_mode:
-      "L'inscription est ouverte — les nouveaux clients RustDesk s'inscrivent sans approbation de l'opérateur. Définissez le mode géré dans les paramètres pour utiliser cette file d'attente.",
+      "L'inscription est ouverte — les nouveaux clients MindCore-Desk s'inscrivent sans approbation de l'opérateur. Définissez le mode géré dans les paramètres pour utiliser cette file d'attente.",
     enrollment_settings_link: "Paramètres d'inscription",
     field_folder: "Dossier",
     field_folder_none: "Aucun dossier",
@@ -717,7 +717,7 @@ const fr = {
     tab_advanced: "Avancé",
     connection_mode_title: "Stratégie de connexion",
     connection_mode_desc:
-      "Contrôlez comment les clients de bureau RustDesk se connectent : P2P direct (hole punch) si possible, ou toujours via relais.",
+      "Contrôlez comment les clients de bureau MindCore-Desk se connectent : P2P direct (hole punch) si possible, ou toujours via relais.",
     connection_mode_label: "Mode de connexion par défaut",
     connection_mode_p2p_first:
       "P2P en premier (recommandé) — essayer la connexion directe, se rabattre sur le relais",
@@ -760,7 +760,7 @@ const fr = {
     advanced_restart_after_save:
       "Configuration enregistrée. Redémarrer le service concerné maintenant pour que les modifications prennent effet ?",
     advanced_restart_confirm:
-      "Redémarrer le(s) service(s) BetterDesk concerné(s) ? Les connexions actives peuvent être brièvement interrompues.",
+      "Redémarrer le(s) service(s) MindCore-Desk concerné(s) ? Les connexions actives peuvent être brièvement interrompues.",
     advanced_restart_console_confirm:
       "Redémarrer le service de console web ? Votre session de navigateur se déconnectera brièvement et la page se rechargera lorsque la console sera de retour.",
     advanced_restart_started: "Redémarrage du service initié",
@@ -786,9 +786,9 @@ const fr = {
       "Nouveau fichier — ajoutez du contenu et enregistrez",
     advanced_backup_created: "sauvegarde créée",
     advanced_restart_console:
-      "Redémarrez le service de console web (p. ex. systemctl restart betterdesk-console) pour que les modifications .env prennent effet.",
+      "Redémarrez le service de console web (p. ex. systemctl restart mindcore-desk-console) pour que les modifications .env prennent effet.",
     advanced_restart_goserver:
-      "Redémarrez le serveur Go BetterDesk pour que les modifications de la liste de blocage soient chargées.",
+      "Redémarrez le serveur Go MindCore-Desk pour que les modifications de la liste de blocage soient chargées.",
     advanced_restart_systemd:
       "Après avoir modifié des unités systemd, exécutez : systemctl daemon-reload && systemctl restart <service>",
     advanced_restart_generic:
@@ -808,21 +808,21 @@ const fr = {
       "Substitutions de la console (.env.local)",
     "advanced_file_go-blocklist":
       "Liste de blocage du serveur Go (blocklist.txt)",
-    "advanced_file_systemd-console": "systemd: betterdesk-console",
-    "advanced_file_systemd-server": "systemd: betterdesk-server",
+    "advanced_file_systemd-console": "systemd: mindcore-desk-console",
+    "advanced_file_systemd-server": "systemd: mindcore-desk-server",
     "advanced_file_console-session-secret":
       "Secret de session de la console (.session_secret)",
     "advanced_file_go-audit-log":
       "Journal d'audit du serveur Go (audit.jsonl)",
     "advanced_file_build-env":
-      "Environnement de compilation de l'agent (/etc/betterdesk/build.env)",
+      "Environnement de compilation de l'agent (/etc/mindcore-desk/build.env)",
     "advanced_file_docker-supervisord": "Docker: supervisord.conf",
     "advanced_file_docker-compose": "Docker: docker-compose.yml",
     advanced_restart_none:
       "Aucun redémarrage de service n'est requis pour ce fichier.",
-    enrollment_title: "Inscription de l'appareil (RustDesk)",
+    enrollment_title: "Inscription de l'appareil (MindCore-Desk)",
     enrollment_desc:
-      "Contrôlez comment les nouveaux clients RustDesk s'inscrivent et comment les opérateurs les approuvent dans la page des demandes d'inscription.",
+      "Contrôlez comment les nouveaux clients MindCore-Desk s'inscrivent et comment les opérateurs les approuvent dans la page des demandes d'inscription.",
     enrollment_require_approval:
       "Approbation de l'opérateur requise (mode géré)",
     enrollment_require_approval_hint:
@@ -878,7 +878,7 @@ const fr = {
     docker_note:
       "Remarque : dans Docker, les métriques CPU/RAM peuvent refléter les limites du conteneur plutôt que l'hôte physique.",
     badge_tooltip:
-      "Attestation du serveur BetterDesk — certification de performance du serveur",
+      "Attestation du serveur MindCore-Desk — certification de performance du serveur",
     confirm_run:
       "Ce benchmark effectuera un test de charge du serveur avec des connexions simulées. Continuer ?",
     starting: "Démarrage…",
@@ -1031,7 +1031,7 @@ const es = {
   remote: {
     use_cdap_fallback: "Usar el visor CDAP",
     cdap_fallback_hint:
-      "Abre el visor JPEG ligero que usa bd-signal/CDAP en lugar del relay de RustDesk. Útil cuando el par está desconectado del relay pero es accesible a través del canal de gestión del agente."
+      "Abre el visor JPEG ligero que usa bd-signal/CDAP en lugar del relay de MindCore-Desk. Útil cuando el par está desconectado del relay pero es accesible a través del canal de gestión del agente."
   },
 
   backup: {
@@ -1064,9 +1064,9 @@ const es = {
   branding: {
     agent_desc:
       "Personaliza el portal de descarga de agentes público que se muestra a los usuarios finales.",
-    agent_show_powered: "Mostrar «Desarrollado por BetterDesk»",
+    agent_show_powered: "Mostrar «Desarrollado por MindCore-Desk»",
     agent_show_powered_hint:
-      "Mostrar la atribución de BetterDesk en el pie de página del portal de descargas.",
+      "Mostrar la atribución de MindCore-Desk en el pie de página del portal de descargas.",
     agent_title: "Página de descarga del agente",
     background_desc:
       "Establece un fondo de pantalla, degradado o color sólido para la consola. Las tarjetas flotan sobre él.",
@@ -1117,9 +1117,9 @@ const es = {
     login_subheading_placeholder: "Iniciar sesión en su cuenta",
     login_title: "Página de inicio de sesión",
     powered_by: "Desarrollado por",
-    show_powered: "Mostrar atribución «BetterDesk»",
+    show_powered: "Mostrar atribución «MindCore-Desk»",
     show_powered_hint:
-      "Mostrar el nombre y la versión de BetterDesk en el pie de página de inicio de sesión y en la barra lateral."
+      "Mostrar el nombre y la versión de MindCore-Desk en el pie de página de inicio de sesión y en la barra lateral."
   },
 
   cross_platform: {
@@ -1127,7 +1127,7 @@ const es = {
     feat_session_recording: "Grabación de sesión",
     feat_unattended_access: "Acceso desatendido",
     limit_linux_unprivileged:
-      "Los servicios se ejecutan bajo la cuenta sin privilegios dedicada «betterdesk» con endurecimiento de systemd (NoNewPrivileges, ProtectSystem=strict).",
+      "Los servicios se ejecutan bajo la cuenta sin privilegios dedicada «mindcore-desk» con endurecimiento de systemd (NoNewPrivileges, ProtectSystem=strict).",
     limit_win_virtual_account:
       "Los servicios se ejecutan bajo cuentas virtuales aisladas en lugar de LocalSystem; las rutas de registro personalizadas pueden necesitar ajuste de ACL."
   },
@@ -1174,7 +1174,7 @@ const es = {
     rebuilding_all: "Poniendo en cola las reconstrucciones…",
     server_host: "Dirección pública del servidor",
     server_host_hint:
-      "Nombre de dominio o IP pública donde los usuarios finales acceden a su servidor BetterDesk. El puerto se toma de la configuración de la consola.",
+      "Nombre de dominio o IP pública donde los usuarios finales acceden a su servidor MindCore-Desk. El puerto se toma de la configuración de la consola.",
     server_host_placeholder:
       "support.example.com o 203.0.113.10",
     status_ready_color: "Color del indicador de listo",
@@ -1189,7 +1189,7 @@ const es = {
     banner_locked_mode:
       "La inscripción está bloqueada — solo los dispositivos vinculados a un token pueden registrarse. El modo administrado es necesario para que el operador apruebe clientes desconocidos.",
     banner_open_mode:
-      "La inscripción está abierta — los nuevos clientes RustDesk se registran sin aprobación del operador. Establece el modo administrado en Configuración para usar esta cola.",
+      "La inscripción está abierta — los nuevos clientes MindCore-Desk se registran sin aprobación del operador. Establece el modo administrado en Configuración para usar esta cola.",
     enrollment_settings_link: "Configuración de inscripción",
     field_folder: "Carpeta",
     field_folder_none: "Sin carpeta",
@@ -1218,7 +1218,7 @@ const es = {
     tab_advanced: "Avanzado",
     connection_mode_title: "Estrategia de conexión",
     connection_mode_desc:
-      "Controla cómo se conectan los clientes de escritorio RustDesk: P2P directo (hole punch) cuando sea posible, o siempre a través de retransmisión.",
+      "Controla cómo se conectan los clientes de escritorio MindCore-Desk: P2P directo (hole punch) cuando sea posible, o siempre a través de retransmisión.",
     connection_mode_label: "Modo de conexión predeterminado",
     connection_mode_p2p_first:
       "P2P primero (recomendado) — intentar conexión directa, usar retransmisión como alternativa",
@@ -1261,7 +1261,7 @@ const es = {
     advanced_restart_after_save:
       "Configuración guardada. ¿Reiniciar el servicio afectado ahora para que los cambios surtan efecto?",
     advanced_restart_confirm:
-      "¿Reiniciar el(los) servicio(s) BetterDesk relacionado(s)? Las conexiones activas pueden interrumpirse brevemente.",
+      "¿Reiniciar el(los) servicio(s) MindCore-Desk relacionado(s)? Las conexiones activas pueden interrumpirse brevemente.",
     advanced_restart_console_confirm:
       "¿Reiniciar el servicio de consola web? La sesión del navegador se desconectará brevemente y la página se recargará cuando la consola vuelva.",
     advanced_restart_started: "Reinicio del servicio iniciado",
@@ -1287,9 +1287,9 @@ const es = {
       "Nuevo archivo — agrega contenido y guarda",
     advanced_backup_created: "copia de seguridad creada",
     advanced_restart_console:
-      "Reinicia el servicio de consola web (p. ej. systemctl restart betterdesk-console) para que los cambios en .env surtan efecto.",
+      "Reinicia el servicio de consola web (p. ej. systemctl restart mindcore-desk-console) para que los cambios en .env surtan efecto.",
     advanced_restart_goserver:
-      "Reinicia el servidor Go de BetterDesk para que se carguen los cambios en la lista de bloqueo.",
+      "Reinicia el servidor Go de MindCore-Desk para que se carguen los cambios en la lista de bloqueo.",
     advanced_restart_systemd:
       "Después de editar las unidades de systemd, ejecuta: systemctl daemon-reload && systemctl restart <service>",
     advanced_restart_generic:
@@ -1309,21 +1309,21 @@ const es = {
       "Anulaciones de la consola (.env.local)",
     "advanced_file_go-blocklist":
       "Lista de bloqueo del servidor Go (blocklist.txt)",
-    "advanced_file_systemd-console": "systemd: betterdesk-console",
-    "advanced_file_systemd-server": "systemd: betterdesk-server",
+    "advanced_file_systemd-console": "systemd: mindcore-desk-console",
+    "advanced_file_systemd-server": "systemd: mindcore-desk-server",
     "advanced_file_console-session-secret":
       "Secreto de sesión de la consola (.session_secret)",
     "advanced_file_go-audit-log":
       "Registro de auditoría del servidor Go (audit.jsonl)",
     "advanced_file_build-env":
-      "Entorno de compilación del agente (/etc/betterdesk/build.env)",
+      "Entorno de compilación del agente (/etc/mindcore-desk/build.env)",
     "advanced_file_docker-supervisord": "Docker: supervisord.conf",
     "advanced_file_docker-compose": "Docker: docker-compose.yml",
     advanced_restart_none:
       "No se requiere reinicio del servicio para este archivo.",
-    enrollment_title: "Inscripción de dispositivo (RustDesk)",
+    enrollment_title: "Inscripción de dispositivo (MindCore-Desk)",
     enrollment_desc:
-      "Controla cómo se registran los nuevos clientes RustDesk y cómo los operadores los aprueban en la página de solicitudes de inscripción.",
+      "Controla cómo se registran los nuevos clientes MindCore-Desk y cómo los operadores los aprueban en la página de solicitudes de inscripción.",
     enrollment_require_approval:
       "Requiere aprobación del operador (modo administrado)",
     enrollment_require_approval_hint:
@@ -1379,7 +1379,7 @@ const es = {
     docker_note:
       "Nota: en Docker, las métricas de CPU/RAM pueden reflejar los límites del contenedor en lugar del host físico.",
     badge_tooltip:
-      "Certificación del servidor BetterDesk — certificación de rendimiento del servidor",
+      "Certificación del servidor MindCore-Desk — certificación de rendimiento del servidor",
     confirm_run:
       "Este benchmark realizará una prueba de carga del servidor con conexiones simuladas. ¿Continuar?",
     starting: "Iniciando…",

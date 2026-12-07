@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Registration Requests Routes
+ * MindCore-Desk Console — Registration Requests Routes
  *
  * Handles LAN discovery registration workflow:
  *
@@ -29,7 +29,7 @@ const caps = require('../services/subscriptionCaps');
 
 const config = require('../config/config');
 const { requirePermission } = require('../middleware/auth');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 const deviceGroupService = require('../services/deviceGroupService');
 const serverBackend = require('../services/serverBackend');
 const { publishPanelEvent } = require('../services/deviceStatusPush');
@@ -246,7 +246,7 @@ router.get('/api/registrations/count', requirePermission('enrollment.approve'), 
 
         let enrollmentCount = 0;
         try {
-            const pending = await betterdeskApi.getEnrollmentPending();
+            const pending = await mindcore-deskApi.getEnrollmentPending();
             enrollmentCount = (pending && pending.count) || 0;
         } catch (_) {
             enrollmentCount = 0;
@@ -263,7 +263,7 @@ router.get('/api/registrations/count', requirePermission('enrollment.approve'), 
  */
 router.get('/api/registrations/enrollment-ui', requirePermission('enrollment.approve'), async (req, res) => {
     try {
-        const modeResult = await betterdeskApi.getEnrollmentMode();
+        const modeResult = await mindcore-deskApi.getEnrollmentMode();
         const mode = (modeResult.success && modeResult.data?.mode) ? modeResult.data.mode : 'open';
         const richVal = await db.getSetting(ENROLLMENT_SETTING_RICH);
         const tagVal = await db.getSetting(ENROLLMENT_SETTING_TAG_PICKER);
@@ -347,11 +347,11 @@ router.put('/api/registrations/:id/approve', requirePermission('enrollment.appro
                 const peer = await serverBackend.getDeviceById(deviceId);
                 if (peer) {
                     if (displayName) {
-                        await betterdeskApi.updatePeer(deviceId, { note: displayName, display_name: displayName });
+                        await mindcore-deskApi.updatePeer(deviceId, { note: displayName, display_name: displayName });
                     }
                     if (tagsStr) {
                         const tagList = tagsStr.split(',').map(t => t.trim()).filter(Boolean);
-                        if (tagList.length) await betterdeskApi.setPeerTags(deviceId, tagList);
+                        if (tagList.length) await mindcore-deskApi.setPeerTags(deviceId, tagList);
                     }
                 }
             } catch (e) {
@@ -454,7 +454,7 @@ router.delete('/api/registrations/:id', requirePermission('enrollment.manage'), 
  */
 router.get('/api/enrollment/pending', requirePermission('enrollment.approve'), async (req, res) => {
     try {
-        const result = await betterdeskApi.getEnrollmentPending();
+        const result = await mindcore-deskApi.getEnrollmentPending();
         res.json(result);
     } catch (err) {
         console.error('Get enrollment pending error:', err);
@@ -469,7 +469,7 @@ router.get('/api/enrollment/pending', requirePermission('enrollment.approve'), a
 router.get('/api/enrollment/history', requirePermission('enrollment.approve'), async (req, res) => {
     try {
         const status = typeof req.query.status === 'string' ? req.query.status : '';
-        const result = await betterdeskApi.getEnrollmentHistory(status);
+        const result = await mindcore-deskApi.getEnrollmentHistory(status);
         res.json(result);
     } catch (err) {
         console.error('Get enrollment history error:', err);
@@ -544,7 +544,7 @@ router.post('/api/enrollment/approve/:id', requirePermission('enrollment.approve
 
         const deviceId = req.params.id;
         const { display_name, sync_mode, tags, folder_id, group_guids } = req.body || {};
-        const result = await betterdeskApi.approveEnrollment(deviceId, display_name, sync_mode, tags);
+        const result = await mindcore-deskApi.approveEnrollment(deviceId, display_name, sync_mode, tags);
 
         if (result.success) {
             const folderId = parseInt(folder_id, 10);
@@ -594,7 +594,7 @@ router.post('/api/enrollment/reject/:id', requirePermission('enrollment.approve'
     try {
         const deviceId = req.params.id;
         const ban = !!(req.body && req.body.ban);
-        const result = await betterdeskApi.rejectEnrollment(deviceId, ban);
+        const result = await mindcore-deskApi.rejectEnrollment(deviceId, ban);
 
         if (result.success) {
             try {
@@ -620,7 +620,7 @@ router.post('/api/enrollment/reject/:id', requirePermission('enrollment.approve'
 router.post('/api/enrollment/clear-rejection/:id', requirePermission('enrollment.approve'), async (req, res) => {
     try {
         const deviceId = req.params.id;
-        const result = await betterdeskApi.clearEnrollmentRejection(deviceId);
+        const result = await mindcore-deskApi.clearEnrollmentRejection(deviceId);
 
         if (result.success) {
             try {
@@ -666,7 +666,7 @@ router.get('/api/help/requests', requirePermission('chat.access'), async (req, r
         if (req.query.status) filter.status = String(req.query.status);
         if (req.query.device_id) filter.device_id = String(req.query.device_id);
 
-        const result = await betterdeskApi.listHelpRequests(filter);
+        const result = await mindcore-deskApi.listHelpRequests(filter);
         if (!result.success) {
             console.warn('[help] List help requests Go proxy failed:', result.error);
             return res.json({ success: true, requests: [] });
@@ -686,7 +686,7 @@ router.get('/api/help/requests', requirePermission('chat.access'), async (req, r
 
 router.post('/api/help/requests/:id/accept', requirePermission('chat.access'), async (req, res) => {
     try {
-        const result = await betterdeskApi.acknowledgeHelpRequest(req.params.id);
+        const result = await mindcore-deskApi.acknowledgeHelpRequest(req.params.id);
         if (!result.success) {
             return res.status(502).json({ success: false, error: result.error || 'Failed to accept' });
         }
@@ -699,7 +699,7 @@ router.post('/api/help/requests/:id/accept', requirePermission('chat.access'), a
 
 router.post('/api/help/requests/:id/resolve', requirePermission('chat.access'), async (req, res) => {
     try {
-        const result = await betterdeskApi.resolveHelpRequest(req.params.id);
+        const result = await mindcore-deskApi.resolveHelpRequest(req.params.id);
         if (!result.success) {
             return res.status(502).json({ success: false, error: result.error || 'Failed to resolve' });
         }

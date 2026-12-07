@@ -12,7 +12,7 @@ object LogCat {
     @HiddenFromObjC const val ERROR = 6
     @HiddenFromObjC const val ASSERT = 7
 
-    private const val TAG = "PlainApp"
+    private const val TAG = "MindCore-Desk"
 
     private val printer = LoggerPrinter()
 

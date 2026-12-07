@@ -1,4 +1,4 @@
-// WebSocket framing adapter for RustDesk protobuf messages.
+// WebSocket framing adapter for MindCore-Desk protobuf messages.
 // WebSocket provides its own message framing, so we do NOT add
 // the 2-byte length header used by TCP — raw protobuf goes directly
 // into binary WS frames.
@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -85,7 +85,7 @@ func (c *WSConn) WriteRaw(data []byte) error {
 	return c.WS.Write(c.Ctx, websocket.MessageBinary, data)
 }
 
-// WriteKeepAlive sends an empty binary WS frame. RustDesk clients treat empty
+// WriteKeepAlive sends an empty binary WS frame. MindCore-Desk clients treat empty
 // signal-stream frames as keepalive pings and reply with an empty frame.
 func (c *WSConn) WriteKeepAlive() error {
 	return c.WriteRaw(nil)

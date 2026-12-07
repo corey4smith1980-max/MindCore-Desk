@@ -26,14 +26,14 @@
 
     function _(key) {
         try {
-            return (window.BetterDesk && window._) ? window._(key) : key;
+            return (window.MindCore-Desk && window._) ? window._(key) : key;
         } catch {
             return key;
         }
     }
 
     function csrf() {
-        return (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        return (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
     }
 
     function formatTime(iso) {
@@ -219,7 +219,7 @@
     }
 
     function attachPanelEvents() {
-        window.addEventListener('betterdesk:panel-event', (event) => {
+        window.addEventListener('mindcore-desk:panel-event', (event) => {
             const payload = event.detail || {};
             if (payload.type === 'help_request') {
                 onHelpRequestEvent(payload);
@@ -235,8 +235,8 @@
     function toggleDropdown(open) {
         if (!dom) return;
         const isOpen = open !== undefined ? open : dom.dropdown.hidden;
-        if (isOpen && window.BetterDesk && typeof window.BetterDesk.closeAllTopbarPopovers === 'function') {
-            window.BetterDesk.closeAllTopbarPopovers(dom.dropdown);
+        if (isOpen && window.MindCore-Desk && typeof window.MindCore-Desk.closeAllTopbarPopovers === 'function') {
+            window.MindCore-Desk.closeAllTopbarPopovers(dom.dropdown);
         }
         dom.dropdown.hidden = !isOpen;
         dom.btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');

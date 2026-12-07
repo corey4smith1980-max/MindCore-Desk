@@ -1,9 +1,9 @@
-# BetterDesk Console - Docker Compose Setup (source build / local images)
+# MindCore-Desk Console - Docker Compose Setup (source build / local images)
 # Architecture: Go server (single binary) + Node.js web console
 #
 # ============================================================================
-# THIS FILE builds images locally (betterdesk-*:local, pull_policy: never).
-# `docker compose pull` does NOT refresh BetterDesk — it never pulls *:local.
+# THIS FILE builds images locally (mindcore-desk-*:local, pull_policy: never).
+# `docker compose pull` does NOT refresh MindCore-Desk — it never pulls *:local.
 #
 # Update path (source build):
 #   git pull
@@ -11,32 +11,32 @@
 #   # or: docker compose build --no-cache && docker compose up -d --force-recreate
 #
 # PREBUILT GHCR (no local build) — use instead:
-#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml -o docker-compose.yml
+#   curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.yml -o docker-compose.yml
 #   docker compose pull && docker compose up -d
 # Prefer the official all-in-one image: docker-compose.quick.single.yml
 #
 # Port map (split layout):
 #   :5000  — web panel (Node)
-#   :21114 — Go Client API (RustDesk /api/login, AB) — preferred for new clients
+#   :21114 — Go Client API (MindCore-Desk /api/login, AB) — preferred for new clients
 #   :21121 — Node → Go compat proxy (legacy client API URLs)
-#   :21118 / :21119 — native RustDesk WSS signal / relay
+#   :21118 / :21119 — native MindCore-Desk WSS signal / relay
 # ============================================================================
 #
 # The Go server replaces separate hbbs/hbbr — it handles signal, relay,
 # and HTTP API in a single process.
 
 services:
-  # BetterDesk Server (Go) — replaces hbbs + hbbr
+  # MindCore-Desk Server (Go) — replaces hbbs + hbbr
   # Single binary: signal (21116), relay (21117), API (21114), NAT test (21115)
   server:
     build:
       context: .
       dockerfile: Dockerfile.server
-    image: betterdesk-server:local
+    image: mindcore-desk-server:local
     pull_policy: never
-    container_name: betterdesk-server
-    hostname: betterdesk-server
-    command: ["/usr/local/bin/betterdesk-server", "-mode", "all", "-api-port", "21114", "-key-file", "/opt/rustdesk/id_ed25519"]
+    container_name: mindcore-desk-server
+    hostname: mindcore-desk-server
+    command: ["/usr/local/bin/mindcore-desk-server", "-mode", "all", "-api-port", "21114", "-key-file", "/opt/rustdesk/id_ed25519"]
     ports:
       - "21114:21114"           # Go HTTP API (default — direct client + REST)
       - "21115:21115"           # NAT type test
@@ -79,11 +79,11 @@ services:
       - BILLING_MAX_CLOCK_SKEW_MS=${BILLING_MAX_CLOCK_SKEW_MS:-2000}
       - BILLING_REQUIRE_SYNCED_CLOCK=${BILLING_REQUIRE_SYNCED_CLOCK:-1}
       - BILLING_TRUST_OS_NTP=${BILLING_TRUST_OS_NTP:-Y}
-      # Optional: map betterdesk to host bind-mount owner (Synology etc.). Default 10001.
+      # Optional: map mindcore-desk to host bind-mount owner (Synology etc.). Default 10001.
       - PUID=${PUID:-10001}
       - PGID=${PGID:-10001}
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
     # SECURITY (audit fix L-02, 2026-04-10): drop all capabilities except
     # those needed by the entrypoint to chown volumes + su-exec to non-root.
@@ -103,15 +103,15 @@ services:
       retries: 3
       start_period: 60s
 
-  # BetterDesk Console — Node.js Web Interface
+  # MindCore-Desk Console — Node.js Web Interface
   console:
     build:
       context: .
       dockerfile: Dockerfile.console
-    image: betterdesk-console:local
+    image: mindcore-desk-console:local
     pull_policy: never
-    container_name: betterdesk-console
-    hostname: betterdesk-console
+    container_name: mindcore-desk-console
+    hostname: mindcore-desk-console
     ports:
       - "5000:5000"             # Web console (admin panel)
       - "21121:21121"           # Backward compat proxy → Go :21114
@@ -129,15 +129,15 @@ services:
       - API_PORT=21121
       - RUSTDESK_API_PROXY=true
       - GO_API_PORT=21114
-      - SERVER_BACKEND=betterdesk
-      - HBBS_API_URL=http://betterdesk-server:21114/api
-      - BETTERDESK_API_URL=http://betterdesk-server:21114/api
+      - SERVER_BACKEND=mindcore-desk
+      - HBBS_API_URL=http://mindcore-desk-server:21114/api
+      - MINDCORE_DESK_API_URL=http://mindcore-desk-server:21114/api
       - RUSTDESK_PATH=/opt/rustdesk
       - DATA_DIR=/app/data
-      - BETTERDESK_CLIENT_REPO=${BETTERDESK_CLIENT_REPO:-UNITRONIX/BetterDesk-Client}
-      - BETTERDESK_CLIENT_RELEASE_TAG=${BETTERDESK_CLIENT_RELEASE_TAG:-}
-      - BETTERDESK_GITHUB_TOKEN=${BETTERDESK_GITHUB_TOKEN:-}
-      - BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=${BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED:-}
+      - MINDCORE_DESK_CLIENT_REPO=${MINDCORE_DESK_CLIENT_REPO:-UNITRONIX/MindCore-Desk-Client}
+      - MINDCORE_DESK_CLIENT_RELEASE_TAG=${MINDCORE_DESK_CLIENT_RELEASE_TAG:-}
+      - MINDCORE_DESK_GITHUB_TOKEN=${MINDCORE_DESK_GITHUB_TOKEN:-}
+      - MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED=${MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED:-}
       - AGENT_ARTIFACT_DIR=/app/data/agent-builds
       - AGENT_BUILD_WORKER=${AGENT_BUILD_WORKER:-on}
       - AGENT_BUILD_POLL_MS=${AGENT_BUILD_POLL_MS:-5000}
@@ -156,16 +156,16 @@ services:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
       - DEFAULT_ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
       - DEFAULT_ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
-      - WS_HBBS_HOST=betterdesk-server
+      - WS_HBBS_HOST=mindcore-desk-server
       - WS_HBBS_PORT=21116
-      - WS_HBBR_HOST=betterdesk-server
+      - WS_HBBR_HOST=mindcore-desk-server
       - WS_HBBR_PORT=21117
       - DOCKER=true
-      # Optional: map betterdesk to host bind-mount owner (Synology etc.). Default 10001.
+      # Optional: map mindcore-desk to host bind-mount owner (Synology etc.). Default 10001.
       - PUID=${PUID:-10001}
       - PGID=${PGID:-10001}
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
     # SECURITY (audit fix L-02, 2026-04-10): drop all caps except those
     # needed by su-exec (SETUID/SETGID) and volume permission fixes (CHOWN/FOWNER).
@@ -191,7 +191,7 @@ services:
   # Nginx Reverse Proxy (Optional — only with --profile nginx)
   nginx:
     image: nginx:alpine
-    container_name: betterdesk-nginx
+    container_name: mindcore-desk-nginx
     ports:
       - "80:80"
       - "443:443"
@@ -199,7 +199,7 @@ services:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./ssl:/etc/nginx/ssl:ro
     networks:
-      - betterdesk-net
+      - mindcore-desk-net
     restart: unless-stopped
     depends_on:
       - console
@@ -218,7 +218,7 @@ volumes:
     driver: local
 
 networks:
-  betterdesk-net:
+  mindcore-desk-net:
     driver: bridge
     ipam:
       config:

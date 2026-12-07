@@ -1,6 +1,6 @@
 # CDAP — Connected Device Automation Protocol
 
-> **Audience:** integrators and developers. Most BetterDesk installs only need the Go server, web console, and stock RustDesk clients. Enable CDAP if you run IoT/SCADA devices, Support Agent / native agents, or custom bridges.
+> **Audience:** integrators and developers. Most MindCore-Desk installs only need the Go server, web console, and stock MindCore-Desk clients. Enable CDAP if you run IoT/SCADA devices, Support Agent / native agents, or custom bridges.
 
 CDAP talks to devices over WebSocket (`:21122` by default): metrics, widgets, commands, terminal, files.
 
@@ -10,11 +10,11 @@ CDAP talks to devices over WebSocket (`:21122` by default): metrics, widgets, co
 
 | You want… | Use CDAP? |
 |-----------|-----------|
-| Normal remote desktop with RustDesk | No |
+| Normal remote desktop with MindCore-Desk | No |
 | Support Agent / Web Remote inbound support | Yes (Generator builds use CDAP) |
 | Custom sensors / IoT bridges | Yes |
 
-Quick path: [[BetterDesk Agents|Client-Generator]] → Import Support Agent, or [SDK docs](https://github.com/UNITRONIX/BetterDesk/tree/dev/docs/sdk).
+Quick path: [[MindCore-Desk Agents|Client-Generator]] → Import Support Agent, or [SDK docs](https://github.com/UNITRONIX/MindCore-Desk/tree/dev/docs/sdk).
 
 ---
 
@@ -53,7 +53,7 @@ Device / Bridge                    Go Server                  Web Console
 
 ```bash
 # CLI flag
-betterdesk-server -cdap
+mindcore-desk-server -cdap
 
 # Environment variable
 CDAP_ENABLED=Y
@@ -232,10 +232,10 @@ See the dedicated [[SDK]] page for Python and Node.js installation, bridge examp
 
 ```bash
 # Python
-pip install betterdesk-cdap
+pip install mindcore-desk-cdap
 
 # Node.js
-npm install betterdesk-cdap
+npm install mindcore-desk-cdap
 ```
 
 ---
@@ -314,4 +314,4 @@ The web console renders widgets based on type:
 
 - [[SDK]] — Python and Node.js CDAP SDK
 - [[Web Console|Web-Console]] — CDAP device pages in the panel
-- [CDAP docs in repo](https://github.com/UNITRONIX/BetterDesk/tree/main/docs/cdap)
+- [CDAP docs in repo](https://github.com/UNITRONIX/MindCore-Desk/tree/main/docs/cdap)

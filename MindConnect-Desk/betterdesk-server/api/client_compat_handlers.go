@@ -3,12 +3,12 @@ package api
 import (
 	"net/http"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
-// ── RustDesk client compatibility shims ───────────────────────────────
-// These endpoints round out the API surface so the RustDesk desktop client
+// ── MindCore-Desk client compatibility shims ───────────────────────────────
+// These endpoints round out the API surface so the MindCore-Desk desktop client
 // (which now talks to the Go server on the consolidated client-API port,
 // 21121 by default) receives the same responses it previously got from the
 // Node.js console. They mirror the shapes in
@@ -62,7 +62,7 @@ func (s *Server) handleClientUserGroup(w http.ResponseWriter, r *http.Request) {
 }
 
 // handleClientAuditSummary returns a combined recent-audit snapshot used by the
-// RustDesk client's audit view and the panel audit widgets.
+// MindCore-Desk client's audit view and the panel audit widgets.
 // GET /api/audit — requires the audit.view permission.
 func (s *Server) handleClientAuditSummary(w http.ResponseWriter, r *http.Request) {
 	f := db.AuditFilter{Limit: 50}

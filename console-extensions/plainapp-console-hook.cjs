@@ -3,8 +3,8 @@
 const Module = require('module');
 const origRequire = Module.prototype.require;
 
-const { PLAINAPP_SECTION, PLAINAPP_PANEL_ENTRY } = require('./plainapp-nav-catalog.cjs');
-const plainAppRoutes = require('./plainapp-routes.cjs');
+const { PLAINAPP_SECTION, PLAINAPP_PANEL_ENTRY } = require('./mindcore-desk-nav-catalog.cjs');
+const plainAppRoutes = require('./mindcore-desk-routes.cjs');
 const agentUpdateRoutes = require('./agent-update-routes.cjs');
 
 function escapeHtml(s) {
@@ -15,7 +15,7 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;');
 }
 
-function buildUx35PlainAppSidebarHtml(currentHref) {
+function buildUx35MindCore-DeskSidebarHtml(currentHref) {
     let lastGroup = '';
     const itemsHtml = PLAINAPP_SECTION.pages.map((p) => {
         let groupHtml = '';
@@ -24,13 +24,13 @@ function buildUx35PlainAppSidebarHtml(currentHref) {
             groupHtml = `<div style="padding:8px 14px 4px;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;opacity:0.55;font-weight:600;">${escapeHtml(p.group)}</div>`;
         }
         const isActive = currentHref === p.href;
-        return `${groupHtml}<a href="${escapeHtml(p.href)}" class="ux35-sidebar-item${isActive ? ' active' : ''}" data-plainapp-nav="${escapeHtml(p.page)}"><span class="material-icons" aria-hidden="true">${escapeHtml(p.icon)}</span><span>${escapeHtml(p.label)}</span></a>`;
+        return `${groupHtml}<a href="${escapeHtml(p.href)}" class="ux35-sidebar-item${isActive ? ' active' : ''}" data-mindcore-desk-nav="${escapeHtml(p.page)}"><span class="material-icons" aria-hidden="true">${escapeHtml(p.icon)}</span><span>${escapeHtml(p.label)}</span></a>`;
     }).join('\n');
 
     return `
         <!-- MindCore-Desk Control -->
-        <div class="ux35-sidebar-section" data-panel="plainapp">
-            <button type="button" class="ux35-sidebar-heading ux35-sidebar-heading-toggle" data-section-toggle="plainapp" aria-expanded="true">
+        <div class="ux35-sidebar-section" data-panel="mindcore-desk">
+            <button type="button" class="ux35-sidebar-heading ux35-sidebar-heading-toggle" data-section-toggle="mindcore-desk" aria-expanded="true">
                 <span>MindCore-Desk Control</span>
                 <span class="material-icons ux35-section-chevron" aria-hidden="true">expand_less</span>
             </button>
@@ -44,7 +44,7 @@ Module.prototype.require = function (id) {
 
     try {
         if (typeof id === 'string') {
-            // 0. Hook express.response.render globally so UX 3.5 sidebar gets PlainApp Control on every page
+            // 0. Hook express.response.render globally so UX 3.5 sidebar gets MindCore-Desk Control on every page
             if (id === 'express' && res && res.response && !res.response.__plainAppRenderPatched) {
                 res.response.__plainAppRenderPatched = true;
                 const origRender = res.response.render;
@@ -64,16 +64,16 @@ Module.prototype.require = function (id) {
                         if (
                             typeof out === 'string' &&
                             out.includes('id="ux35-sidebar-nav"') &&
-                            !out.includes('data-panel="plainapp"')
+                            !out.includes('data-panel="mindcore-desk"')
                         ) {
                             const hasAccess = typeof resObj.locals?.hasSectionAccess === 'function'
-                                ? resObj.locals.hasSectionAccess('plainapp', 'read')
+                                ? resObj.locals.hasSectionAccess('mindcore-desk', 'read')
                                 : true;
                             if (hasAccess) {
                                 const navStart = out.indexOf('id="ux35-sidebar-nav"');
                                 const markerIdx = out.indexOf('</nav>', navStart);
                                 if (markerIdx !== -1) {
-                                    const sectionHtml = buildUx35PlainAppSidebarHtml(reqObj ? reqObj.path : '');
+                                    const sectionHtml = buildUx35MindCore-DeskSidebarHtml(reqObj ? reqObj.path : '');
                                     out = out.slice(0, markerIdx) + sectionHtml + out.slice(markerIdx);
                                 }
                             }
@@ -105,15 +105,15 @@ Module.prototype.require = function (id) {
                     };
                     return origRender.call(resObj, view, options, wrappedCb);
                 };
-                console.log('[PlainAppHook] Attached global UX 3.5 sidebar injector to express.response.render');
+                console.log('[MindCore-DeskHook] Attached global UX 3.5 sidebar injector to express.response.render');
             }
 
             // 1. Hook consoleNav.js (UX 3.6 sidebar & Ctrl+K search)
             if (id.endsWith('consoleNav.js') || id.endsWith('consoleNav')) {
                 if (res && Array.isArray(res.SECTIONS)) {
-                    if (!res.SECTIONS.some(s => s.id === 'plainapp')) {
+                    if (!res.SECTIONS.some(s => s.id === 'mindcore-desk')) {
                         res.SECTIONS.push(PLAINAPP_SECTION);
-                        console.log('[PlainAppHook] Attached PlainApp Control section to consoleNav.SECTIONS');
+                        console.log('[MindCore-DeskHook] Attached MindCore-Desk Control section to consoleNav.SECTIONS');
                     }
                 }
             }
@@ -123,64 +123,64 @@ Module.prototype.require = function (id) {
                 if (res && res.getCatalogEntry) {
                     const origGet = res.getCatalogEntry;
                     res.getCatalogEntry = function (key) {
-                        if (key === 'plainapp') return PLAINAPP_PANEL_ENTRY;
+                        if (key === 'mindcore-desk') return PLAINAPP_PANEL_ENTRY;
                         return origGet.apply(this, arguments);
                     };
                     const origPanelCatalog = res.panelCatalog;
                     res.panelCatalog = function () {
                         const cat = origPanelCatalog.apply(this, arguments);
                         if (cat && Array.isArray(cat.sections)) {
-                            if (!cat.sections.some(s => s.key === 'plainapp')) {
+                            if (!cat.sections.some(s => s.key === 'mindcore-desk')) {
                                 cat.sections.push(PLAINAPP_PANEL_ENTRY);
                             }
                         }
                         return cat;
                     };
-                    console.log('[PlainAppHook] Attached PlainApp permissions to panelAccessCatalog');
+                    console.log('[MindCore-DeskHook] Attached MindCore-Desk permissions to panelAccessCatalog');
                 }
             }
 
-            // 3. Hook panelAccessPolicyService.js so 'plainapp' maps cleanly alongside 'devices'
+            // 3. Hook panelAccessPolicyService.js so 'mindcore-desk' maps cleanly alongside 'devices'
             if (id.endsWith('panelAccessPolicyService.js') || id.endsWith('panelAccessPolicyService')) {
                 if (res && typeof res.accessAllows === 'function' && !res.__plainAppAccessPatched) {
                     res.__plainAppAccessPatched = true;
                     const origAccessAllows = res.accessAllows;
                     res.accessAllows = function (policy, section, level) {
-                        if (section === 'plainapp') {
+                        if (section === 'mindcore-desk') {
                             return origAccessAllows(policy, 'devices', level);
                         }
                         return origAccessAllows.apply(this, arguments);
                     };
-                    console.log('[PlainAppHook] Attached PlainApp access policy fallback');
+                    console.log('[MindCore-DeskHook] Attached MindCore-Desk access policy fallback');
                 }
             }
 
             // 4. Hook middleware/panelAccess.js
             if (id.endsWith('panelAccess.js') || id.endsWith('panelAccess')) {
                 if (res && Array.isArray(res.ROUTE_RULES)) {
-                    if (!res.ROUTE_RULES.some(r => r.section === 'plainapp')) {
-                        res.ROUTE_RULES.unshift({ prefix: '/plainapp', section: 'plainapp' });
-                        res.ROUTE_RULES.unshift({ prefix: '/api/plainapp', section: 'plainapp' });
-                        console.log('[PlainAppHook] Attached PlainApp route rules to panelAccess');
+                    if (!res.ROUTE_RULES.some(r => r.section === 'mindcore-desk')) {
+                        res.ROUTE_RULES.unshift({ prefix: '/mindcore-desk', section: 'mindcore-desk' });
+                        res.ROUTE_RULES.unshift({ prefix: '/api/mindcore-desk', section: 'mindcore-desk' });
+                        console.log('[MindCore-DeskHook] Attached MindCore-Desk route rules to panelAccess');
                     }
                 }
             }
 
-            // 5. Hook routes/index.js (attach PlainApp router)
+            // 5. Hook routes/index.js (attach MindCore-Desk router)
             if (id.endsWith('routes/index.js') || id === './routes' || id === '../routes') {
                 if (res && typeof res.use === 'function') {
                     res.use('/', plainAppRoutes);
                     res.use('/', agentUpdateRoutes);
-                    console.log('[PlainAppHook] Attached PlainApp router to Express routes');
-                    console.log('[PlainAppHook] Attached Android app-update router');
+                    console.log('[MindCore-DeskHook] Attached MindCore-Desk router to Express routes');
+                    console.log('[MindCore-DeskHook] Attached Android app-update router');
                 }
             }
         }
     } catch (err) {
-        console.error('[PlainAppHook] Error applying hook to', id, err.message);
+        console.error('[MindCore-DeskHook] Error applying hook to', id, err.message);
     }
 
     return res;
 };
 
-console.log('[PlainAppHook] Extension hook loaded successfully.');
+console.log('[MindCore-DeskHook] Extension hook loaded successfully.');

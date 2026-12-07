@@ -74,9 +74,9 @@ export function useAudioPlaylist(audioRef: Ref<HTMLAudioElement | undefined>) {
       return
     }
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: item.title || item.path.split('/').pop() || 'PlainApp',
-      artist: item.artist || app.value?.deviceName || 'PlainApp',
-      album: 'PlainApp',
+      title: item.title || item.path.split('/').pop() || 'MindCore-Desk',
+      artist: item.artist || app.value?.deviceName || 'MindCore-Desk',
+      album: 'MindCore-Desk',
       artwork: [
         { src: '/icons/192.png', sizes: '192x192', type: 'image/png' },
         { src: '/icons/512.png', sizes: '512x512', type: 'image/png' },

@@ -1,8 +1,8 @@
-# Audyt bezpieczeństwa BetterDesk pod produkcję firmową (2026-04-10)
+# Audyt bezpieczeństwa MindCore-Desk pod produkcję firmową (2026-04-10)
 
-**Zakres:** serwer Go (`betterdesk-server/`), konsola web Node.js (`web-nodejs/`), skrypty ALL-IN-ONE, obrazy Docker, zależności, konfiguracja deploymentu.
+**Zakres:** serwer Go (`mindcore-desk-server/`), konsola web Node.js (`web-nodejs/`), skrypty ALL-IN-ONE, obrazy Docker, zależności, konfiguracja deploymentu.
 
-**Poza zakresem (na życzenie):** `betterdesk-mgmt/`, `betterdesk-agent-client/`, `betterdesk-agent/` — klienci desktop w fazie alpha.
+**Poza zakresem (na życzenie):** `mindcore-desk-mgmt/`, `mindcore-desk-agent-client/`, `mindcore-desk-agent/` — klienci desktop w fazie alpha.
 
 **Metodologia:** statyczna analiza kodu, mapowanie powierzchni ataku, weryfikacja OWASP Top 10 2021, sprawdzenie zależności i konfiguracji domyślnych.
 
@@ -25,8 +25,8 @@
 | 🟡 ŚR  | M-01 | Go (`auth/jwt.go`) | Ręczna implementacja JWT — brak walidacji `nbf`, `aud`, `iss`; brak rotacji secret JWT |
 | 🟡 ŚR  | M-02 | Node.js (`middleware/security.js`) | CSP ma `'unsafe-inline'` dla `scriptSrcAttr` i `'unsafe-eval'` dla `/remote*` |
 | 🟡 ŚR  | M-03 | Node.js (`middleware/rateLimiter.js`) | `apiLimiter.skip()` pomija limit dla widgetów na podstawie `Referer` (kontrolowany przez klienta) |
-| 🟡 ŚR  | M-04 | Skrypty (`betterdesk.sh:4569`) | `eval "$cmd"` w narzędziu migracji — potencjalne shell injection przy ścieżkach ze spacjami / metaznakami |
-| 🟡 ŚR  | M-05 | Skrypty (`betterdesk.sh:1515, 3108`) | Hasła admina generowane `openssl rand -base64 12 \| tr -d '/+=' \| head -c 16` — efektywnie ~88 bit i czasem <16 znaków |
+| 🟡 ŚR  | M-04 | Skrypty (`mindcore-desk.sh:4569`) | `eval "$cmd"` w narzędziu migracji — potencjalne shell injection przy ścieżkach ze spacjami / metaznakami |
+| 🟡 ŚR  | M-05 | Skrypty (`mindcore-desk.sh:1515, 3108`) | Hasła admina generowane `openssl rand -base64 12 \| tr -d '/+=' \| head -c 16` — efektywnie ~88 bit i czasem <16 znaków |
 | 🟡 ŚR  | M-06 | Node.js (`routes/system.routes.js`) | `/api/logs/recent`, `/api/system/info`, `/api/database/stats`, `/api/docker/containers` wymagają tylko `requireAuth` — wycieki informacji do roli `viewer` |
 | 🟡 ŚR  | M-07 | Go (`api/auth_handlers.go`) | `tryGoServerAuth`/PBKDF2 fallback przyjmuje hasła do 128 znaków; brak globalnego limitu prób per-user (tylko per-IP) |
 | 🟢 NIS | L-01 | Konfig (`server.js`) | `TRUST_PROXY=false` domyślnie — za reverse proxy rate-limit i audit log używają błędnego IP |
@@ -85,7 +85,7 @@ Dla połączeń z Tauri (klienty bez Origin) → wymagać Bearer token zamiast c
 
 **Konsekwencje:** CSRF bypass dla wszystkich endpointów mutujących, jeśli atakujący wykona żądanie z dowolnego klienta non-browser. Mniej krytyczne niż klasyczne CSRF (atakujący nie ma sesyjnego ciasteczka ofiary z zewnątrz), ale **w połączeniu z C-01 lub XSS** pozwala na pełen łańcuch ataku.
 
-**Naprawa:** Zamiast zwolnienia po `Origin`, zwolnić po obecności nagłówka `X-BetterDesk-Client: tauri` ustawionego z sekretem (HMAC tokena instalacji). Albo — preferowane — wymagać CSRF tokena dla wszystkich klientów, w tym Tauri (Tauri może go pobrać z `/api/auth/me`).
+**Naprawa:** Zamiast zwolnienia po `Origin`, zwolnić po obecności nagłówka `X-MindCore-Desk-Client: tauri` ustawionego z sekretem (HMAC tokena instalacji). Albo — preferowane — wymagać CSRF tokena dla wszystkich klientów, w tym Tauri (Tauri może go pobrać z `/api/auth/me`).
 
 ---
 
@@ -107,7 +107,7 @@ Dla połączeń z Tauri (klienty bez Origin) → wymagać Bearer token zamiast c
 1. Podbić `multer` do `^2.0.0`, `express` do `^4.21.2`, naprawić `protobufjs` na `^7.4.0`.
 2. Uruchomić `npm audit --omit=dev` i naprawić wszystkie HIGH/CRITICAL.
 3. Dodać do CI: `npm audit --omit=dev --audit-level=high` jako blokujący krok.
-4. Dla `betterdesk-server/go.mod` uruchomić `govulncheck ./...` w CI.
+4. Dla `mindcore-desk-server/go.mod` uruchomić `govulncheck ./...` w CI.
 
 ---
 
@@ -119,7 +119,7 @@ Dla połączeń z Tauri (klienty bez Origin) → wymagać Bearer token zamiast c
 
 **Opis:** Jeżeli logowanie do lokalnej bazy Node nie powiedzie się, `authService` próbuje auth przez serwer Go (`/api/auth/login`). Po sukcesie **automatycznie tworzy lokalne konto** z rolą zwróconą przez Go. Oznacza to: kompromitacja serwera Go = automatyczne tworzenie kont admin w panelu Node.
 
-**Naprawa:** Wyłączyć auto-create domyślnie. Dodać flagę `BETTERDESK_AUTH_AUTOCREATE=false` jako default. Wymagać explicit provisioning konta przez admina przed pierwszym logowaniem.
+**Naprawa:** Wyłączyć auto-create domyślnie. Dodać flagę `MINDCORE_DESK_AUTH_AUTOCREATE=false` jako default. Wymagać explicit provisioning konta przez admina przed pierwszym logowaniem.
 
 ### H-02 — CSRF wyłączony dla `/api/bd/*` przy auth sesyjnej
 
@@ -131,7 +131,7 @@ Dla połączeń z Tauri (klienty bez Origin) → wymagać Bearer token zamiast c
 
 ### H-03 — Publiczne endpointy Go bez per-endpoint rate-limitu
 
-**Plik:** [betterdesk-server/api/auth_handlers.go](betterdesk-server/api/auth_handlers.go#L850)
+**Plik:** [mindcore-desk-server/api/auth_handlers.go](mindcore-desk-server/api/auth_handlers.go#L850)
 
 **Lista publiczna:** `/api/health`, `/metrics`, `/api/auth/login`, `/api/auth/login/2fa`, `/api/server/pubkey`, `/api/server/stats`, `/api/login`, `/api/login-options`, `/api/logout`, `/api/heartbeat`, `/api/sysinfo`, `/api/sysinfo_ver`, `/api/branding`, `/api/org/login`, `/ws/bd-mgmt/*`, `/api/devices/register`, `/api/devices/register/status`.
 
@@ -143,7 +143,7 @@ Większość ma rate-limit (loginLimiter, heartbeatLimiter), ale `/metrics`, `/a
 
 **Plik:** [web-nodejs/config/config.js](web-nodejs/config/config.js)
 
-**Opis:** Issue #104 wprowadziło flagę `RUSTDESK_API_DISABLE_TOTP=true` która **wyłącza TOTP wyłącznie na porcie 21121 (RustDesk Client API, WAN-facing)**. Konsola panelu (5000) nadal wymaga TOTP. Komentarz w kodzie ostrzega o ryzyku, ale operator może to ustawić nieświadomie.
+**Opis:** Issue #104 wprowadziło flagę `RUSTDESK_API_DISABLE_TOTP=true` która **wyłącza TOTP wyłącznie na porcie 21121 (MindCore-Desk Client API, WAN-facing)**. Konsola panelu (5000) nadal wymaga TOTP. Komentarz w kodzie ostrzega o ryzyku, ale operator może to ustawić nieświadomie.
 
 **Naprawa:** 
 1. Wymagać dodatkowej flagi `RUSTDESK_API_DISABLE_TOTP_ACKNOWLEDGED=true` w `.env`.
@@ -152,7 +152,7 @@ Większość ma rate-limit (loginLimiter, heartbeatLimiter), ale `/metrics`, `/a
 
 ### H-05 — Własny PBKDF2, niska liczba iteracji
 
-**Plik:** [betterdesk-server/auth/password.go](betterdesk-server/auth/password.go#L15)
+**Plik:** [mindcore-desk-server/auth/password.go](mindcore-desk-server/auth/password.go#L15)
 
 **Opis:** `pbkdfIterations = 100_000` z SHA-256. OWASP 2023 dla PBKDF2-SHA256 rekomenduje **600 000**. Dodatkowo to **własna implementacja PBKDF2** zamiast stdlib `golang.org/x/crypto/pbkdf2`.
 
@@ -166,7 +166,7 @@ Większość ma rate-limit (loginLimiter, heartbeatLimiter), ale `/metrics`, `/a
 ## 4. Średnie (skrócona lista)
 
 ### M-01 — Ręczny JWT bez `nbf`/`iss`/`aud`
-**Plik:** [betterdesk-server/auth/jwt.go](betterdesk-server/auth/jwt.go). Polecam `github.com/golang-jwt/jwt/v5`. Dodać `iss=betterdesk`, `aud` per service, walidację `nbf`.
+**Plik:** [mindcore-desk-server/auth/jwt.go](mindcore-desk-server/auth/jwt.go). Polecam `github.com/golang-jwt/jwt/v5`. Dodać `iss=mindcore-desk`, `aud` per service, walidację `nbf`.
 
 ### M-02 — CSP: `unsafe-inline` dla `scriptSrcAttr`, `unsafe-eval` dla `/remote*`
 **Plik:** [web-nodejs/middleware/security.js](web-nodejs/middleware/security.js). Refaktoryzować inline event handlers w EJS do nazwanych funkcji JS i dołączać `addEventListener`. Dla `/remote*` rozważyć WASM-only protobuf żeby zlikwidować `unsafe-eval`.
@@ -174,8 +174,8 @@ Większość ma rate-limit (loginLimiter, heartbeatLimiter), ale `/metrics`, `/a
 ### M-03 — `apiLimiter.skip()` po `Referer`
 **Plik:** [web-nodejs/middleware/rateLimiter.js](web-nodejs/middleware/rateLimiter.js). `Referer` jest kontrolowany przez klienta. Zamiast tego: dedykowany endpoint widgetów z osobnym limiterem (np. 600/min) bez `skip`.
 
-### M-04 — `eval "$cmd"` w `betterdesk.sh`
-**Plik:** [betterdesk.sh:4569](betterdesk.sh#L4569). Przepisać na array execution:
+### M-04 — `eval "$cmd"` w `mindcore-desk.sh`
+**Plik:** [mindcore-desk.sh:4569](mindcore-desk.sh#L4569). Przepisać na array execution:
 ```bash
 local args=("-mode" "nodejs2go" "-src" "$src_db")
 [ -f "$auth_db" ] && args+=("-node-auth" "$auth_db")
@@ -184,13 +184,13 @@ local args=("-mode" "nodejs2go" "-src" "$src_db")
 ```
 
 ### M-05 — Słabsze hasła admina z `head -c 16`
-**Pliki:** [betterdesk.sh:1515](betterdesk.sh#L1515), [betterdesk.sh:3108](betterdesk.sh#L3108). Generować: `openssl rand -base64 24 | tr -d '/+=' | head -c 20` (≥120 bit entropii). Albo `openssl rand -hex 16` (128 bit, jednoznaczna długość 32 znaków).
+**Pliki:** [mindcore-desk.sh:1515](mindcore-desk.sh#L1515), [mindcore-desk.sh:3108](mindcore-desk.sh#L3108). Generować: `openssl rand -base64 24 | tr -d '/+=' | head -c 20` (≥120 bit entropii). Albo `openssl rand -hex 16` (128 bit, jednoznaczna długość 32 znaków).
 
 ### M-06 — Endpointy systemowe dostępne dla `viewer`
 **Plik:** [web-nodejs/routes/system.routes.js](web-nodejs/routes/system.routes.js#L111). Dodać `requirePermission('metrics.view')` lub `requireRole('operator')` do `/api/logs/recent`, `/api/system/info`, `/api/database/stats`, `/api/docker/containers`.
 
 ### M-07 — Brak per-username rate-limitu dla loginów
-**Plik:** [betterdesk-server/api/auth_handlers.go](betterdesk-server/api/auth_handlers.go). `loginLimiter.Allow(clientIP)` — przy NAT cała sieć dzieli limit. Dodać równoległy `loginLimiter.Allow("user:"+body.Username)`.
+**Plik:** [mindcore-desk-server/api/auth_handlers.go](mindcore-desk-server/api/auth_handlers.go). `loginLimiter.Allow(clientIP)` — przy NAT cała sieć dzieli limit. Dodać równoległy `loginLimiter.Allow("user:"+body.Username)`.
 
 ---
 
@@ -227,7 +227,7 @@ local args=("-mode" "nodejs2go" "-src" "$src_db")
 **Operacyjne (deployment hardening):**
 - Reverse proxy nginx / Caddy z TLS terminacją, HTTP/2, HSTS preload.
 - `TRUST_PROXY=true` + nginx `proxy_set_header X-Real-IP`.
-- WAF przed portem 21121 (RustDesk Client API).
+- WAF przed portem 21121 (MindCore-Desk Client API).
 - Firewall: 5000 tylko lokalnie, 21114/21116/21117/21118/21119 publiczne, 21121 z whitelistą lub VPN.
 - `STORE_ADMIN_CREDENTIALS=false` (default secure od Phase 15).
 - Konfiguracja `WS_ALLOWED_ORIGINS=https://panel.firma.pl,tauri://localhost`.
@@ -248,10 +248,10 @@ local args=("-mode" "nodejs2go" "-src" "$src_db")
 
 ## 7. Podsumowanie wykonawcze
 
-BetterDesk **nie nadaje się** w obecnym stanie (commit `2026-04-21`) do **bezpośredniej ekspozycji na publiczny Internet** w środowisku produkcyjnym firmy.
+MindCore-Desk **nie nadaje się** w obecnym stanie (commit `2026-04-21`) do **bezpośredniej ekspozycji na publiczny Internet** w środowisku produkcyjnym firmy.
 
 Po naprawie 6 pozycji blokujących (C-01, C-02, C-03, H-01, H-02, H-05) projekt **kwalifikuje się do wdrożenia za reverse-proxy z TLS i WAF**, przy obowiązkowym wdrożeniu wszystkich pozycji "Should-have" w pierwszym miesiącu.
 
 Pozytywne aspekty: solidne RBAC (Phase 52/52b: 7 ról + 28 uprawnień), prawidłowo zaimplementowane CSRF (double-submit), audit log z ring buffer, parametryzowane zapytania SQL (allowlista kolumn w `UpdatePeerFields`), zarządzanie kluczami (klucze 0600), regeneracja sesji po loginie i TOTP, timing-safe porównanie haseł, walidacja peer ID przez regex, HSTS, `httpOnly` cookies, multi-stage Docker images z non-root user.
 
-Następne kroki: wpiąć `npm audit` i `govulncheck` do CI, włączyć Dependabot dla `web-nodejs/package.json` i `betterdesk-server/go.mod`, wykonać external pentest po naprawie pozycji blokujących.
+Następne kroki: wpiąć `npm audit` i `govulncheck` do CI, włączyć Dependabot dla `web-nodejs/package.json` i `mindcore-desk-server/go.mod`, wykonać external pentest po naprawie pozycji blokujących.

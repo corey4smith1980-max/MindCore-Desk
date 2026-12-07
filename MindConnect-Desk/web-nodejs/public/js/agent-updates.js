@@ -3,7 +3,7 @@
     'use strict';
     var root = document.getElementById('au-root');
     if (!root) return;
-    var csrf = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+    var csrf = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
     var state = { status: null, releases: [] };
 
     function $(id) { return document.getElementById(id); }

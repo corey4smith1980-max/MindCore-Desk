@@ -21,7 +21,7 @@ import (
 	"net/http"
 	"sort"
 
-	"github.com/unitronix/betterdesk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/auth"
 )
 
 // panelSection is one entry of the console's navigation contract.

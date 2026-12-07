@@ -17,7 +17,7 @@
     var FILECONTENTS_RANGE = 0x2;
 
     function isDesktopBridge() {
-        return window.__BETTERDESK_RDCLIENT_DESKTOP__ === true
+        return window.__MINDCORE_DESK_RDCLIENT_DESKTOP__ === true
             && window.__TAURI__
             && window.__TAURI__.core
             && typeof window.__TAURI__.core.invoke === 'function';
@@ -69,7 +69,7 @@
         }
     }
 
-    /** Let video / ping / input run between Cliprdr chunks (RustDesk keeps this off the UI thread). */
+    /** Let video / ping / input run between Cliprdr chunks (MindCore-Desk keeps this off the UI thread). */
     function yieldToUi() {
         return new Promise(function (resolve) {
             setTimeout(resolve, 0);
@@ -84,7 +84,7 @@
     }
 
     function debugLog() {
-        if (typeof window !== 'undefined' && window.BetterDesk && window.BetterDesk.debugRelay) {
+        if (typeof window !== 'undefined' && window.MindCore-Desk && window.MindCore-Desk.debugRelay) {
             console.log.apply(console, ['[RDCliprdr]'].concat(Array.prototype.slice.call(arguments)));
         }
     }
@@ -199,7 +199,7 @@
 
         /**
          * Convert a stuck remote Explorer file-drag into Cliprdr + local OLE drag.
-         * RustDesk only advertises files via clipboard FormatList (Copy), not OLE.
+         * MindCore-Desk only advertises files via clipboard FormatList (Copy), not OLE.
          */
         static _beginDragOutConversion(client) {
             if (!RDCliprdr.isSupported() || !client) return;
@@ -735,7 +735,7 @@
             var data = await wait;
             if (!data || data.length < 8) return 0;
             var view = new DataView(data.buffer, data.byteOffset, data.byteLength);
-            // RustDesk / our outbound encode size as u64 LE (not two u32s with high first).
+            // MindCore-Desk / our outbound encode size as u64 LE (not two u32s with high first).
             var lo = view.getUint32(0, true);
             var hi = view.getUint32(4, true);
             return hi * 0x100000000 + lo;

@@ -10,16 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	cryptopkg "github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
-	"github.com/unitronix/betterdesk-server/ratelimit"
-	"github.com/unitronix/betterdesk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	cryptopkg "github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/relay"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -745,7 +745,7 @@ func TestProcessIDChangeRejectsWithoutIdentityProof(t *testing.T) {
 	}
 }
 
-// Stock RustDesk change-ID sends no pk but the machine UUID; that path stays
+// Stock MindCore-Desk change-ID sends no pk but the machine UUID; that path stays
 // supported so ID changes keep working for real clients.
 func TestProcessIDChangeAcceptsMatchingUUIDWithoutPK(t *testing.T) {
 	srv, database := newTestSignalServer(t, config.EnrollmentModeOpen)
@@ -803,7 +803,7 @@ func TestResolveRegistrationPeerIDRedirectsSameDevice(t *testing.T) {
 	}
 }
 
-func TestTCPIDChangeEmptyPKRustDesk147(t *testing.T) {
+func TestTCPIDChangeEmptyPKMindCore-Desk147(t *testing.T) {
 	srv, database := newTestSignalServer(t, config.EnrollmentModeOpen)
 
 	storedPK := bytes.Repeat([]byte{0x42}, 32)
@@ -823,7 +823,7 @@ func TestTCPIDChangeEmptyPKRustDesk147(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Stock RustDesk 1.4.x sends no pk on change-ID; the machine UUID is the
+	// Stock MindCore-Desk 1.4.x sends no pk on change-ID; the machine UUID is the
 	// identity proof (audit C2, 2026-11-13).
 	resp := srv.handleRegisterPkTCP(&pb.RegisterPk{
 		OldId: "MACPRO1",
@@ -1713,7 +1713,7 @@ func TestInboundOnlyAgentCanBeConnectionTarget(t *testing.T) {
 	srv, database := newTestSignalServer(t, config.EnrollmentModeOpen)
 	if err := database.UpsertPeer(&db.Peer{
 		ID:         "CLIENTIN1",
-		DeviceType: "betterdesk",
+		DeviceType: "mindcore-desk",
 		Status:     "ONLINE",
 		IP:         "198.51.100.102",
 	}); err != nil {
@@ -1963,7 +1963,7 @@ func TestExactAddrInitiatorAuthorized(t *testing.T) {
 }
 
 func TestSingleIPFallbackAuthorizesDifferentPort(t *testing.T) {
-	// Stock RustDesk PunchHole uses a new TCP port; with exactly one live peer
+	// Stock MindCore-Desk PunchHole uses a new TCP port; with exactly one live peer
 	// at the public IP, authorize via FindAllByIP (3.5.15 / regression after 3.5.16).
 	srv, database := newTestSignalServer(t, config.EnrollmentModeOpen)
 	if err := database.UpsertPeer(&db.Peer{ID: "SOLEINIT1", Status: "ONLINE", IP: "78.31.94.73"}); err != nil {

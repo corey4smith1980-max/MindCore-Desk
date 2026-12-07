@@ -3,7 +3,7 @@
     <div class="about-card">
       <div class="logo-wrap">
         <div class="logo-glow" />
-        <img class="logo" src="/logo.svg" alt="PlainApp" draggable="false" />
+        <img class="logo" src="/logo.svg" alt="MindCore-Desk" draggable="false" />
       </div>
 
       <p class="version">{{ $t('version') }} {{ version }}</p>

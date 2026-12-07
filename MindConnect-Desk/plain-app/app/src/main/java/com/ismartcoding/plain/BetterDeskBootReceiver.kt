@@ -3,10 +3,10 @@ package com.ismartcoding.plain
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import com.ismartcoding.plain.agent.BetterDeskAgentConfig
-import com.ismartcoding.plain.agent.BetterDeskAgentService
+import com.ismartcoding.plain.agent.MindCore-DeskAgentConfig
+import com.ismartcoding.plain.agent.MindCore-DeskAgentService
 
-class BetterDeskBootReceiver : BroadcastReceiver() {
+class MindCore-DeskBootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val action = intent?.action ?: return
         if (
@@ -14,17 +14,17 @@ class BetterDeskBootReceiver : BroadcastReceiver() {
             action == "android.intent.action.QUICKBOOT_POWERON" ||
             action == Intent.ACTION_MY_PACKAGE_REPLACED
         ) {
-            BetterDeskAgentConfig.configure(
-                idServer = BuildConfig.BETTERDESK_ID_SERVER,
-                idPort = BuildConfig.BETTERDESK_ID_PORT,
-                relayServer = BuildConfig.BETTERDESK_RELAY_SERVER,
-                relayPort = BuildConfig.BETTERDESK_RELAY_PORT,
-                apiUrl = BuildConfig.BETTERDESK_API_URL,
-                cdapWsUrl = BuildConfig.BETTERDESK_CDAP_WS_URL,
-                serverPublicKey = BuildConfig.BETTERDESK_SERVER_KEY,
+            MindCore-DeskAgentConfig.configure(
+                idServer = BuildConfig.MINDCORE_DESK_ID_SERVER,
+                idPort = BuildConfig.MINDCORE_DESK_ID_PORT,
+                relayServer = BuildConfig.MINDCORE_DESK_RELAY_SERVER,
+                relayPort = BuildConfig.MINDCORE_DESK_RELAY_PORT,
+                apiUrl = BuildConfig.MINDCORE_DESK_API_URL,
+                cdapWsUrl = BuildConfig.MINDCORE_DESK_CDAP_WS_URL,
+                serverPublicKey = BuildConfig.MINDCORE_DESK_SERVER_KEY,
                 appVersion = BuildConfig.VERSION_NAME,
             )
-            BetterDeskAgentService.start(context.applicationContext)
+            MindCore-DeskAgentService.start(context.applicationContext)
         }
     }
 }

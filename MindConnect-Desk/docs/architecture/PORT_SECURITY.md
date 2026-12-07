@@ -1,4 +1,4 @@
-# 🔒 Secure Port Configuration - BetterDesk Console
+# 🔒 Secure Port Configuration - MindCore-Desk Console
 
 > ## ⚠️ HISTORICAL — DO NOT USE FOR DEPLOYMENT
 >
@@ -13,11 +13,11 @@
 
 ---
 
-## 📊 Analiza Portów RustDesk (Oficjalna Dokumentacja)
+## 📊 Analiza Portów MindCore-Desk (Oficjalna Dokumentacja)
 
 ### 🌍 **PORTY PUBLICZNE** (muszą być wystawione do internetu)
 
-Zgodnie z [oficjalną dokumentacją RustDesk](https://rustdesk.com/docs/en/self-host/):
+Zgodnie z [oficjalną dokumentacją MindCore-Desk](https://mindcore.network/docs/en/self-host/):
 
 ```
 TCP 21115 - HBBS Signal Server (główny port sygnałowy)
@@ -32,13 +32,13 @@ TCP 21119 - WebSocket relay dla web client
 
 **Minimalne wymaganie:** TCP 21115-21117 + UDP 21116
 
-### ⚠️ **PORT KONFLIKTOWY** (RustDesk Pro)
+### ⚠️ **PORT KONFLIKTOWY** (MindCore-Desk Pro)
 
 ```
-TCP 21114 - HTTP API (tylko w RustDesk Pro, wymaga SSL proxy!)
+TCP 21114 - HTTP API (tylko w MindCore-Desk Pro, wymaga SSL proxy!)
 ```
 
-**Problem:** RustDesk Pro używa portu 21114 dla swojego API, który:
+**Problem:** MindCore-Desk Pro używa portu 21114 dla swojego API, który:
 - Jest przeznaczony do ekspozycji publicznej (z SSL proxy)
 - Koliduje z naszym lokalnym API
 - Nie jest bezpieczny bez autentykacji
@@ -59,7 +59,7 @@ let addr = SocketAddr::from(([127, 0, 0, 1], port));  // 127.0.0.1 TYLKO!
 ```
 
 **Dlaczego 21120?**
-- ✅ Nie koliduje z żadnym portem RustDesk (21114-21119)
+- ✅ Nie koliduje z żadnym portem MindCore-Desk (21114-21119)
 - ✅ W zakresie prywatnym (powyżej 21119)
 - ✅ Łatwy do zapamiętania (21120 = 211**20**)
 - ✅ Nie wymaga ekspozycji do internetu
@@ -125,12 +125,12 @@ let addr = SocketAddr::from(([127, 0, 0, 1], port));  // 127.0.0.1 TYLKO!
 # Działa TYLKO lokalnie
 ❯ ssh server
 ❯ curl http://localhost:21120/api/health
-# {"success":true,"data":"RustDesk API is running"}
+# {"success":true,"data":"MindCore-Desk API is running"}
 ```
 
-### 2. **Brak Kolizji z RustDesk Pro**
+### 2. **Brak Kolizji z MindCore-Desk Pro**
 
-Jeśli kiedykolwiek zdecydujesz się na upgrade do RustDesk Pro:
+Jeśli kiedykolwiek zdecydujesz się na upgrade do MindCore-Desk Pro:
 - Ich API na 21114 ✅ działa
 - Nasze API na 21120 ✅ działa
 - Zero konfliktów!
@@ -236,7 +236,7 @@ server {
     ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
 
     # Autentykacja Basic Auth
-    auth_basic "RustDesk Admin";
+    auth_basic "MindCore-Desk Admin";
     auth_basic_user_file /etc/nginx/.htpasswd;
 
     location / {
@@ -315,7 +315,7 @@ Po wdrożeniu sprawdź:
 - [ ] Flask konsola działa przez SSH tunnel
 - [ ] Firewall przepuszcza tylko 21115-21117 (nie 21120)
 - [ ] Logi nie pokazują błędów bindu
-- [ ] RustDesk klienci łączą się normalnie (21115-21117)
+- [ ] MindCore-Desk klienci łączą się normalnie (21115-21117)
 
 ---
 
@@ -335,12 +335,12 @@ HTTP API 21120 → 127.0.0.1 → Tylko localhost → ✅ Bezpieczne
 
 ### Rezultat:
 - 🟢 **Zero ekspozycji API na internet**
-- 🟢 **Brak kolizji z RustDesk Pro**
+- 🟢 **Brak kolizji z MindCore-Desk Pro**
 - 🟢 **Secure by default**
 - 🟢 **Żadnych zmian w firewallu**
 - 🟢 **Konsola dostępna przez SSH tunnel**
 
-**To jest idealne rozwiązanie dla self-hosted RustDesk!** 🎉
+**To jest idealne rozwiązanie dla self-hosted MindCore-Desk!** 🎉
 
 ---
 

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — RdClient desktop build worker (Tauri)
+ * MindCore-Desk Console — RdClient desktop build worker (Tauri)
  *
  * Builds branded RdClient installers when generator bundles have product_type=rdclient.
  */
@@ -22,7 +22,7 @@ const {
 } = require('../lib/generatorBuildTypes');
 
 try {
-    const envFile = process.env.BETTERDESK_BUILD_ENV_FILE || '/etc/betterdesk/build.env';
+    const envFile = process.env.MINDCORE_DESK_BUILD_ENV_FILE || '/etc/mindcore-desk/build.env';
     if (fs.existsSync(envFile)) {
         const txt = fs.readFileSync(envFile, 'utf8');
         for (const line of txt.split(/\r?\n/)) {
@@ -37,10 +37,10 @@ try {
 }
 
 const BUILD_CACHE_DIR = process.env.BUILD_CACHE_DIR
-    || path.join(config.dataDir || '/opt/BetterDeskConsole/data', 'build-cache');
+    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'build-cache');
 const WORK_ROOT = path.join(BUILD_CACHE_DIR, 'rdclient-work');
 const ARTIFACT_ROOT = process.env.RDCLIENT_ARTIFACT_DIR
-    || path.join(config.dataDir || '/opt/BetterDeskConsole/data', 'rdclient-builds');
+    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'rdclient-builds');
 const POLL_INTERVAL_MS = parseInt(process.env.RDCLIENT_BUILD_POLL_MS || '8000', 10);
 const BUILD_TIMEOUT_MS = parseInt(process.env.RDCLIENT_BUILD_TIMEOUT_MS || (45 * 60 * 1000), 10);
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
@@ -56,7 +56,7 @@ const BUILD_PROFILES = {
 };
 
 function _isRdclientBundle(_bundle) {
-    // Product types collapsed to betterdesk-support; rdclient worker is unused.
+    // Product types collapsed to mindcore-desk-support; rdclient worker is unused.
     return false;
 }
 
@@ -213,7 +213,7 @@ async function _materialiseWorkDir(hash, branding) {
         bundle_id: branding.bundle_id || '',
     };
     await fsp.writeFile(
-        path.join(workDir, 'betterdesk-rdclient.json'),
+        path.join(workDir, 'mindcore-desk-rdclient.json'),
         JSON.stringify(embed, null, 2),
         'utf8'
     );
@@ -248,14 +248,14 @@ async function _findArtifact(workDir, profile, key) {
         if (msi) return path.join(msiDir, msi);
     }
     if (profile.artifact === 'exe') {
-        const names = ['betterdesk-rdclient.exe', 'BetterDesk RdClient.exe', 'rdclient-desktop.exe'];
+        const names = ['mindcore-desk-rdclient.exe', 'MindCore-Desk RdClient.exe', 'rdclient-desktop.exe'];
         for (const n of names) {
             const p = path.join(releaseDir, n);
             if (fs.existsSync(p)) return p;
         }
     }
     if (profile.artifact === 'tgz') {
-        const names = ['betterdesk-rdclient', 'BetterDesk RdClient', 'rdclient-desktop'];
+        const names = ['mindcore-desk-rdclient', 'MindCore-Desk RdClient', 'rdclient-desktop'];
         for (const n of names) {
             const bin = path.join(releaseDir, n);
             if (fs.existsSync(bin)) {

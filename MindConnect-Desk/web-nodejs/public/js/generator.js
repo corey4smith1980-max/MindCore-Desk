@@ -1,5 +1,5 @@
 /* =========================================================================
-   BetterDesk Support Generator
+   MindCore-Desk Support Generator
    Module install gate + simple custom.txt template bundles.
    ========================================================================= */
 
@@ -35,7 +35,7 @@
         return msg;
     };
     const notify = window.Notifications || { success: console.log, error: console.error, warning: console.warn, info: console.info };
-    const csrf = () => (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+    const csrf = () => (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
     async function api(method, url, body) {
         const headers = { Accept: 'application/json' };
@@ -94,7 +94,7 @@
         buildReady: false,
         moduleStatus: null,
         platformCapabilities: null,
-        productType: 'betterdesk-support',
+        productType: 'mindcore-desk-support',
     };
 
     const $ = (id) => document.getElementById(id);
@@ -136,7 +136,7 @@
                     const status = data.data || {};
                     const phase = status.phase || status.status || 'working';
                     const phaseText = {
-                        syncing_source: 'Downloading BetterDesk-Client source…',
+                        syncing_source: 'Downloading MindCore-Desk-Client source…',
                         syncing_submodules: 'Downloading Client submodules…',
                         ready: 'Source synchronization complete.',
                         error: status.error || 'Builder reported an error.',
@@ -531,7 +531,7 @@
         state.currentBundle = null;
         state.currentBuilds = [];
         state.slugManual = false;
-        state.productType = 'betterdesk-support';
+        state.productType = 'mindcore-desk-support';
         setEditorVisible(true);
         applyLegacyEditorMode(false);
         els['gen-editor-title'].textContent = t('generator.new_bundle', 'New MindCore-Desk Support');
@@ -558,7 +558,7 @@
             state.currentBundle = bundle;
             state.currentBuilds = bundle.builds || [];
             state.slugManual = true;
-            state.productType = 'betterdesk-support';
+            state.productType = 'mindcore-desk-support';
             setEditorVisible(true);
             applyLegacyEditorMode(isLegacyBundle(bundle));
             els['gen-editor-title'].textContent = bundle.name;
@@ -603,7 +603,7 @@
         const payload = {
             name,
             slug: readSlugInput(),
-            product_type: 'betterdesk-support',
+            product_type: 'mindcore-desk-support',
             branding: readBranding(),
             platforms: selectedPlatformPayload(),
         };
@@ -687,10 +687,10 @@
                 : t('generator.module_terms_pending', 'Terms not accepted'),
             status.templatesPresent
                 ? (embedded
-                    ? 'BetterDesk-Client source present'
+                    ? 'MindCore-Desk-Client source present'
                     : t('generator.module_templates_ok', 'Templates present'))
                 : (embedded
-                    ? 'BetterDesk-Client source missing'
+                    ? 'MindCore-Desk-Client source missing'
                     : t('generator.module_templates_missing', 'Templates missing')),
             status.installedVersion
                 ? t('generator.module_version', 'Version {{v}}').replace('{{v}}', status.installedVersion)
@@ -737,7 +737,7 @@
                 : seedMissing
                     ? 'Configure signing seed first'
                 : (embedded
-                    ? 'Sync BetterDesk-Client source'
+                    ? 'Sync MindCore-Desk-Client source'
                     : t('generator.module_install', 'Install from GitHub'));
             if (installLabel) installLabel.textContent = label;
             else {
@@ -955,11 +955,11 @@
                 try {
                     els['gen-install-module'].disabled = true;
                     showOperationModal(
-                        'Synchronizing BetterDesk-Client',
+                        'Synchronizing MindCore-Desk-Client',
                         'The server is downloading the pinned Client source and submodules. This can take several minutes.',
                         { poll: true }
                     );
-                    notify.info('Synchronizing BetterDesk-Client source…');
+                    notify.info('Synchronizing MindCore-Desk-Client source…');
                     await api('POST', '/api/generator/module/install', {});
                     notify.success(t('generator.module_installed', 'Module installed'));
                     await refreshModuleStatus();

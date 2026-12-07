@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 func strategyPayload(st *db.Strategy, summary *db.StrategyAssignmentSummary) map[string]any {
@@ -152,7 +152,7 @@ func (s *Server) handleStrategiesStatus(w http.ResponseWriter, r *http.Request) 
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
-// handleProDevicesList returns {total,data:[{id,guid}]} for RustDesk Pro admin scripts.
+// handleProDevicesList returns {total,data:[{id,guid}]} for MindCore-Desk Pro admin scripts.
 func (s *Server) handleProDevicesList(w http.ResponseWriter, r *http.Request) {
 	idFilter := truncStr(r.URL.Query().Get("id"), maxIDLen)
 	limit := 50

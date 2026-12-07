@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Instant Chat WebSocket Relay (v2)
+ * MindCore-Desk Console — Instant Chat WebSocket Relay (v2)
  *
  * Bridges agent WebSocket connections with server-side persistent storage.
  * Messages are persisted via the Go server REST API so they survive restarts.
@@ -51,7 +51,7 @@ const rooms = new Map();
 // separate index so device-originated events can reach the chat inbox.
 const panelOperators = new Set();
 
-// Reference to betterdeskApi for Go server calls
+// Reference to mindcore-deskApi for Go server calls
 let goApi = null;
 
 function getRoom(deviceId) {
@@ -686,7 +686,7 @@ function guestTokenFromUpgrade(req, url) {
         url.searchParams.get('guest') ||
         url.searchParams.get('t') ||
         cookies['bd.guest'] ||
-        cookies['betterdesk.guest'] ||
+        cookies['mindcore-desk.guest'] ||
         ''
     ).trim();
 }
@@ -715,10 +715,10 @@ async function authorizeGuestChatOperator(req, url, deviceId) {
 
 // --- Init ---
 
-function initChatRelay(server, sessionMiddleware, betterdeskApi) {
+function initChatRelay(server, sessionMiddleware, mindcore-deskApi) {
     // Store API reference for persistence
-    if (betterdeskApi) {
-        goApi = betterdeskApi;
+    if (mindcore-deskApi) {
+        goApi = mindcore-deskApi;
         log.info('Chat persistence enabled via Go server API');
     }
 

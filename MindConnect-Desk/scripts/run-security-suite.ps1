@@ -1,4 +1,4 @@
-# BetterDesk unified security suite (local only).
+# MindCore-Desk unified security suite (local only).
 # Run before publishing a release to GitHub.
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
@@ -6,7 +6,7 @@ if (-not (Test-Path (Join-Path $Root 'web-nodejs'))) {
     throw "Cannot locate repo root from $PSScriptRoot"
 }
 
-Write-Host "== BetterDesk security suite ==" -ForegroundColor Cyan
+Write-Host "== MindCore-Desk security suite ==" -ForegroundColor Cyan
 Write-Host "Root: $Root"
 
 Push-Location (Join-Path $Root 'web-nodejs')
@@ -18,7 +18,7 @@ try {
     Pop-Location
 }
 
-Push-Location (Join-Path $Root 'betterdesk-server')
+Push-Location (Join-Path $Root 'mindcore-desk-server')
 try {
     Write-Host "`n-- Go: relay / sessiongrant / crypto connection security --" -ForegroundColor Yellow
     go test ./relay/ ./sessiongrant/ ./crypto/ ./auth/ -count=1 -run 'ConnectionSecurity|AuthorizationRegistry|SignIdPk|IssueAndVerify|VerifyRejects|JWT'

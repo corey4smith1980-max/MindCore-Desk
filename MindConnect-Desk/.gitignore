@@ -1,5 +1,5 @@
 # ============================================================
-# BetterDesk Console — .gitignore
+# MindCore-Desk Console — .gitignore
 # Organized by category, no duplicate patterns
 # ============================================================
 
@@ -21,7 +21,7 @@ eggs/
 .eggs/
 # Python distutils 'lib/' build output (root-level only — must NOT match
 # Tauri/SolidJS client src/lib directories like
-# betterdesk-agent-client/src/lib or betterdesk-mgmt/src/lib).
+# mindcore-desk-agent-client/src/lib or mindcore-desk-mgmt/src/lib).
 /lib/
 /lib64/
 parts/
@@ -164,55 +164,55 @@ _write_readme.py
 web-nodejs/_test_*.sh
 web-nodejs/_fix_*.sh
 
-# --- BetterDesk desktop clients / agents (legacy local trees — not shipped via panel) ---
+# --- MindCore-Desk desktop clients / agents (legacy local trees — not shipped via panel) ---
 # Active sources may live only on disk as *_old after local renames; keep out of git.
-betterdesk-mgmt/
-betterdesk-mgmt_old/
-betterdesk-agent/
-betterdesk-agent_old/
-betterdesk-agent-client/
-betterdesk-agent-client_old/
-betterdesk-desktop/
-betterdesk-desktop_old/
+mindcore-desk-mgmt/
+mindcore-desk-mgmt_old/
+mindcore-desk-agent/
+mindcore-desk-agent_old/
+mindcore-desk-agent-client/
+mindcore-desk-agent-client_old/
+mindcore-desk-desktop/
+mindcore-desk-desktop_old/
 rdclient-desktop/
 rdclient-desktop_old/
-# betterdesk-agent-client/ binaries (if tree is restored later)
-betterdesk-agent-client/src-tauri/binaries/**
-!betterdesk-agent-client/src-tauri/binaries/.gitkeep
-betterdesk-agent-client_old/src-tauri/binaries/**
-!betterdesk-agent-client_old/src-tauri/binaries/.gitkeep
+# mindcore-desk-agent-client/ binaries (if tree is restored later)
+mindcore-desk-agent-client/src-tauri/binaries/**
+!mindcore-desk-agent-client/src-tauri/binaries/.gitkeep
+mindcore-desk-agent-client_old/src-tauri/binaries/**
+!mindcore-desk-agent-client_old/src-tauri/binaries/.gitkeep
 
-# --- BetterDesk Agent binaries & config (compiled locally) ---
-betterdesk-agent/betterdesk-agent
-betterdesk-agent/betterdesk-agent-*
-betterdesk-agent/*.exe
-betterdesk-agent/deploy-config.json
-betterdesk-agent/*.json
-betterdesk-agent/create_key.py
-betterdesk-agent/fix_devid.py
-betterdesk-agent/fix_type.py
-betterdesk-agent/update_config.py
-!betterdesk-agent/package.json
-betterdesk-agent_old/betterdesk-agent
-betterdesk-agent_old/betterdesk-agent-*
-betterdesk-agent_old/*.exe
-betterdesk-agent_old/*.json
-!betterdesk-agent_old/package.json
+# --- MindCore-Desk Agent binaries & config (compiled locally) ---
+mindcore-desk-agent/mindcore-desk-agent
+mindcore-desk-agent/mindcore-desk-agent-*
+mindcore-desk-agent/*.exe
+mindcore-desk-agent/deploy-config.json
+mindcore-desk-agent/*.json
+mindcore-desk-agent/create_key.py
+mindcore-desk-agent/fix_devid.py
+mindcore-desk-agent/fix_type.py
+mindcore-desk-agent/update_config.py
+!mindcore-desk-agent/package.json
+mindcore-desk-agent_old/mindcore-desk-agent
+mindcore-desk-agent_old/mindcore-desk-agent-*
+mindcore-desk-agent_old/*.exe
+mindcore-desk-agent_old/*.json
+!mindcore-desk-agent_old/package.json
 
-# --- BetterDesk Go server binaries (compiled locally) ---
-betterdesk-server/betterdesk-server
-betterdesk-server/betterdesk-server-*
-betterdesk-server/*.exe
-betterdesk-server/*.key
-betterdesk-server/*.pem
-betterdesk-server/id_ed25519*
-betterdesk-server/test_*.go
-betterdesk-server/_test_*
+# --- MindCore-Desk Go server binaries (compiled locally) ---
+mindcore-desk-server/mindcore-desk-server
+mindcore-desk-server/mindcore-desk-server-*
+mindcore-desk-server/*.exe
+mindcore-desk-server/*.key
+mindcore-desk-server/*.pem
+mindcore-desk-server/id_ed25519*
+mindcore-desk-server/test_*.go
+mindcore-desk-server/_test_*
 
 # --- Root-level image duplicates (originals in web-nodejs/public/img/) ---
-/betterdesk.png
-/betterdesk_icon.png
-/betterdesk_wallpaper.png
+/mindcore-desk.png
+/mindcore-desk_icon.png
+/mindcore-desk_wallpaper.png
 
 # --- Screenshots ---
 screenshots/*.png
@@ -230,7 +230,7 @@ web-nodejs/wallpapers/
 
 # --- Operator-only runbooks (copy from *.example.md into docs/private/) ---
 docs/private/
-docs/important/betterdesk-server-deploy-paths.md
+docs/important/mindcore-desk-server-deploy-paths.md
 
 # --- Internal dev/analysis documents (not for public repo) ---
 .github/audyt_bezpieczenstwa.md

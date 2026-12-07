@@ -1,5 +1,5 @@
 # check=skip=SecretsUsedInArgOrEnv
-# Dockerfile for BetterDesk Console (Node.js)
+# Dockerfile for MindCore-Desk Console (Node.js)
 # Multi-stage build for smaller production image
 #
 # Stage 1: Install dependencies (cached layer)
@@ -27,7 +27,7 @@ RUN npm ci --omit=dev
 FROM node:22.23.2-alpine3.24
 
 LABEL maintainer="UNITRONIX"
-LABEL description="BetterDesk Console - Web Management Panel"
+LABEL description="MindCore-Desk Console - Web Management Panel"
 LABEL version="3.5.272"
 
 WORKDIR /app
@@ -40,8 +40,8 @@ RUN apk add --no-cache \
     su-exec \
     shadow \
     || { sleep 2 && apk add --no-cache sqlite curl tini su-exec shadow; } \
-    && addgroup -g 10001 -S betterdesk \
-    && adduser -u 10001 -S -G betterdesk betterdesk
+    && addgroup -g 10001 -S mindcore-desk \
+    && adduser -u 10001 -S -G mindcore-desk mindcore-desk
 
 # The production image never runs npm; remove its bundled CLI and transitive
 # package tree (including tar) from the runtime attack surface.
@@ -52,12 +52,12 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY web-nodejs/ .
 COPY --from=build /app/node_modules ./node_modules/
 
-ARG BETTERDESK_COMMIT_SHA=unknown
-ARG BETTERDESK_IMAGE_VERSION=unknown
-ENV BETTERDESK_IMAGE_SHA=${BETTERDESK_COMMIT_SHA}
-ENV BETTERDESK_IMAGE_VERSION=${BETTERDESK_IMAGE_VERSION}
-ENV BETTERDESK_UPDATE_MODE=image
-RUN printf '%s\n' "${BETTERDESK_COMMIT_SHA}" > /app/.image-commit
+ARG MINDCORE_DESK_COMMIT_SHA=unknown
+ARG MINDCORE_DESK_IMAGE_VERSION=unknown
+ENV MINDCORE_DESK_IMAGE_SHA=${MINDCORE_DESK_COMMIT_SHA}
+ENV MINDCORE_DESK_IMAGE_VERSION=${MINDCORE_DESK_IMAGE_VERSION}
+ENV MINDCORE_DESK_UPDATE_MODE=image
+RUN printf '%s\n' "${MINDCORE_DESK_COMMIT_SHA}" > /app/.image-commit
 
 # Copy entrypoint scripts
 COPY docker/ensure-app-user.sh /ensure-app-user.sh
@@ -65,12 +65,12 @@ COPY docker-entrypoint.sh /app/docker-entrypoint.sh
 COPY docker/console-entrypoint.sh /console-entrypoint.sh
 COPY docker/bootstrap-admin-credentials.sh /docker/bootstrap-admin-credentials.sh
 COPY docker/guard-sqlite-auth-split.sh /docker/guard-sqlite-auth-split.sh
-COPY docker/show-admin-credentials.sh /usr/local/bin/betterdesk-show-admin-credentials
-RUN chmod +x /ensure-app-user.sh /app/docker-entrypoint.sh /console-entrypoint.sh /docker/bootstrap-admin-credentials.sh /docker/guard-sqlite-auth-split.sh /usr/local/bin/betterdesk-show-admin-credentials
+COPY docker/show-admin-credentials.sh /usr/local/bin/mindcore-desk-show-admin-credentials
+RUN chmod +x /ensure-app-user.sh /app/docker-entrypoint.sh /console-entrypoint.sh /docker/bootstrap-admin-credentials.sh /docker/guard-sqlite-auth-split.sh /usr/local/bin/mindcore-desk-show-admin-credentials
 
 # Create data directories
 RUN mkdir -p /app/data /opt/rustdesk && \
-    chown -R betterdesk:betterdesk /app /opt/rustdesk
+    chown -R mindcore-desk:mindcore-desk /app /opt/rustdesk
 
 # Environment variables (defaults)
 ENV NODE_ENV=production
@@ -82,7 +82,7 @@ ENV RUSTDESK_PATH=/opt/rustdesk
 ENV DB_PATH=/app/data/db_v2.sqlite3
 ENV PUB_KEY_PATH=/opt/rustdesk/id_ed25519.pub
 ENV API_KEY_PATH=/opt/rustdesk/.api_key
-ENV SERVER_BACKEND=betterdesk
+ENV SERVER_BACKEND=mindcore-desk
 # API consolidated onto the Go server (21121); the console proxies to it and
 # does not run its own client API listener.
 ENV API_ENABLED=false
@@ -97,7 +97,7 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
 EXPOSE 5000
 
 # Note: Container starts as root so console-entrypoint.sh can fix volume permissions.
-# It drops to betterdesk user via su-exec before running docker-entrypoint.sh.
+# It drops to mindcore-desk user via su-exec before running docker-entrypoint.sh.
 
 # Use tini as init to handle signals properly
 ENTRYPOINT ["/sbin/tini", "--"]

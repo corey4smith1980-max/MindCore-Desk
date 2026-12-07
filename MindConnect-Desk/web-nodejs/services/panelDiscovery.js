@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console — mDNS panel discovery (optional)
+ * MindCore-Desk Console — mDNS panel discovery (optional)
  *
- * Publishes `_betterdesk._tcp` on the LAN so RdClient desktop can browse
+ * Publishes `_mindcore-desk._tcp` on the LAN so RdClient desktop can browse
  * for panels. Disable with PANEL_MDNS=off.
  *
  * UDP LAN discovery remains in lanDiscovery.js (port 21119).
@@ -54,7 +54,7 @@ function startPanelMdns() {
     bonjourInstance = new Bonjour();
     published = bonjourInstance.publish({
         name: config.appName || 'MindCore-Desk',
-        type: 'betterdesk',
+        type: 'mindcore-desk',
         protocol: 'tcp',
         port,
         txt: {
@@ -63,7 +63,7 @@ function startPanelMdns() {
         },
     });
 
-    console.log(`  mDNS discovery published _betterdesk._tcp port ${port} (${panelUrl})`);
+    console.log(`  mDNS discovery published _mindcore-desk._tcp port ${port} (${panelUrl})`);
     return bonjourInstance;
 }
 

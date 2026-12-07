@@ -1,16 +1,16 @@
-# 🚀 Docker Quick Start for BetterDesk Console
+# 🚀 Docker Quick Start for MindCore-Desk Console
 
-## Problem: "Pull Access Denied" for betterdesk-hbbs / betterdesk-hbbr
+## Problem: "Pull Access Denied" for mindcore-desk-hbbs / mindcore-desk-hbbr
 
 ### Symptom
 ```
-! Image betterdesk-hbbs:latest pull access denied for betterdesk-hbbs, repository does not exist
-! Image betterdesk-hbbr:latest pull access denied for betterdesk-hbbr, repository does not exist
-Error response from daemon: pull access denied for betterdesk-hbbr, repository does not exist
+! Image mindcore-desk-hbbs:latest pull access denied for mindcore-desk-hbbs, repository does not exist
+! Image mindcore-desk-hbbr:latest pull access denied for mindcore-desk-hbbr, repository does not exist
+Error response from daemon: pull access denied for mindcore-desk-hbbr, repository does not exist
 ```
 
 ### Cause
-BetterDesk images are **NOT published to Docker Hub**. They must be **built locally** from the provided Dockerfiles.
+MindCore-Desk images are **NOT published to Docker Hub**. They must be **built locally** from the provided Dockerfiles.
 
 > **Note**: This issue is now fixed in the latest docker-compose.yml with `pull_policy: never`. If you still see this error, update your files.
 
@@ -37,7 +37,7 @@ chmod +x docker-quickstart.sh
 ```
 
 This is the expected behavior - the images are built from:
-- `Dockerfile.hbbs` - Signal server with BetterDesk API
+- `Dockerfile.hbbs` - Signal server with MindCore-Desk API
 - `Dockerfile.hbbr` - Relay server
 - `Dockerfile.console` - Web console
 
@@ -53,12 +53,12 @@ Error loading devices: no such table: peer
 Or HTTP 500 errors to `/api/*` endpoints.
 
 ### Cause
-This happens when you're using **original RustDesk binaries** instead of **BetterDesk enhanced binaries**. The original binaries don't create the `peer` table with the columns BetterDesk Console expects.
+This happens when you're using **original MindCore-Desk binaries** instead of **MindCore-Desk enhanced binaries**. The original binaries don't create the `peer` table with the columns MindCore-Desk Console expects.
 
 **Root causes:**
 1. Using an outdated Dockerfile that copies from `rustdesk/rustdesk-server:latest`
 2. Not rebuilding images after updating the repository
-3. Manual installation with original RustDesk binaries
+3. Manual installation with original MindCore-Desk binaries
 
 ### ✅ Solution
 
@@ -69,9 +69,9 @@ git pull origin main
 
 # 2. Remove old images
 docker compose down
-docker rmi betterdesk-hbbs:local betterdesk-hbbr:local 2>/dev/null || true
+docker rmi mindcore-desk-hbbs:local mindcore-desk-hbbr:local 2>/dev/null || true
 
-# 3. Rebuild with new BetterDesk binaries
+# 3. Rebuild with new MindCore-Desk binaries
 docker compose build --no-cache
 
 # 4. Start fresh
@@ -90,7 +90,7 @@ sudo ./install-improved.sh --fix
 sudo ./install-improved.sh
 ```
 
-The BetterDesk binaries in `hbbs-patch-v2/` include:
+The MindCore-Desk binaries in `hbbs-patch-v2/` include:
 - HTTP API on port 21114
 - Extended `peer` table with `is_banned`, `is_deleted`, `last_online` columns
 - Device tracking and management features
@@ -102,7 +102,7 @@ The BetterDesk binaries in `hbbs-patch-v2/` include:
 ### Symptom
 ```
 /bin/sh: 1: cannot create /etc/resolv.conf: Read-only file system
-target betterdesk-console: failed to solve: process "/bin/sh -c echo \"nameserver 8.8.8.8\" >> /etc/resolv.conf...
+target mindcore-desk-console: failed to solve: process "/bin/sh -c echo \"nameserver 8.8.8.8\" >> /etc/resolv.conf...
 ```
 
 ### Cause
@@ -149,7 +149,7 @@ sudo systemctl restart docker
 ### Symptom
 ```
 => => # Temporary failure resolving 'deb.debian.org'
-target betterdesk-console: failed to solve: ...exit code: 100
+target mindcore-desk-console: failed to solve: ...exit code: 100
 ```
 
 ### Cause
@@ -177,9 +177,9 @@ docker compose build --no-cache
 **Option 2: Use host network during build**
 ```bash
 # Build with host network
-docker build --network=host -f Dockerfile.console -t betterdesk-console:local .
-docker build --network=host -f Dockerfile.hbbs -t betterdesk-hbbs:local .
-docker build --network=host -f Dockerfile.hbbr -t betterdesk-hbbr:local .
+docker build --network=host -f Dockerfile.console -t mindcore-desk-console:local .
+docker build --network=host -f Dockerfile.hbbs -t mindcore-desk-hbbs:local .
+docker build --network=host -f Dockerfile.hbbr -t mindcore-desk-hbbr:local .
 
 # Then start normally
 docker compose up -d
@@ -224,7 +224,7 @@ volumes:
 
 **Option 2: Set PUID/PGID for bind mounts (#376)**
 
-Map the in-container `betterdesk` user to the host directory owner (linuxserver-style). Defaults remain `10001:10001`.
+Map the in-container `mindcore-desk` user to the host directory owner (linuxserver-style). Defaults remain `10001:10001`.
 
 ```yaml
 environment:
@@ -239,7 +239,7 @@ Restart the stack after changing these values so the entrypoint can remount owne
 If you must use bind mounts (host paths), add the `:z` suffix:
 ```yaml
 volumes:
-  - /opt/betterdesk:/opt/rustdesk:z     # :z makes it SELinux-compatible
+  - /opt/mindcore-desk:/opt/rustdesk:z     # :z makes it SELinux-compatible
   - /opt/console-data:/app/data:z
 ```
 
@@ -248,8 +248,8 @@ volumes:
 # Apply container-compatible SELinux context to directories
 sudo chcon -Rt svirt_sandbox_file_t /path/to/data/directory
 
-# Example for BetterDesk
-sudo chcon -Rt svirt_sandbox_file_t /opt/betterdesk
+# Example for MindCore-Desk
+sudo chcon -Rt svirt_sandbox_file_t /opt/mindcore-desk
 sudo chcon -Rt svirt_sandbox_file_t /opt/console-data
 ```
 
@@ -265,26 +265,26 @@ docker compose up -d
 sudo setenforce 1
 ```
 
-> **Note:** The `betterdesk-docker.sh` script automatically handles SELinux contexts for RHEL-based systems.
+> **Note:** The `mindcore-desk-docker.sh` script automatically handles SELinux contexts for RHEL-based systems.
 
 ---
 
 ## Problem: Missing Admin Login Credentials
 
-If you started BetterDesk Console using Docker Compose following "Option 2" and don't see admin login credentials in the logs, it means the **database migration was not automatically executed**.
+If you started MindCore-Desk Console using Docker Compose following "Option 2" and don't see admin login credentials in the logs, it means the **database migration was not automatically executed**.
 
 ## ✅ Quick Solution
 
 ### Step 1: Check container status
 ```bash
 docker compose ps
-docker compose logs betterdesk-console | grep -i admin
+docker compose logs mindcore-desk-console | grep -i admin
 ```
 
 ### Step 2: Run migration manually
 ```bash
 # Run migration directly in the console container
-docker compose exec betterdesk-console python3 -c "
+docker compose exec mindcore-desk-console python3 -c "
 import sqlite3
 import secrets
 import bcrypt
@@ -295,7 +295,7 @@ DB_PATH = '/opt/rustdesk/db_v2.sqlite3'
 DEFAULT_ADMIN_USERNAME = 'admin'
 DEFAULT_ADMIN_PASSWORD = secrets.token_urlsafe(12)
 
-print('📦 Running BetterDesk Console migration...')
+print('📦 Running MindCore-Desk Console migration...')
 
 # Connect to database
 conn = sqlite3.connect(DB_PATH)
@@ -403,7 +403,7 @@ Replace your current `Dockerfile.console` with the improved version that automat
 ### 2. Rebuild container
 ```bash
 docker compose down
-docker compose build betterdesk-console
+docker compose build mindcore-desk-console
 docker compose up -d
 ```
 
@@ -424,18 +424,18 @@ docker compose exec console sh -c 'cat /opt/rustdesk/.admin_credentials'
 # cat: can't open '/opt/rustdesk/.admin_credentials': Permission denied
 ```
 
-**Cause:** Hardened Docker images use `cap_drop: [ALL]`. `docker compose exec` runs as root, but without `CAP_DAC_OVERRIDE` root cannot read `.admin_credentials` (mode `0600`, owned by the `betterdesk` user). The web panel still works because Node.js runs as `betterdesk`.
+**Cause:** Hardened Docker images use `cap_drop: [ALL]`. `docker compose exec` runs as root, but without `CAP_DAC_OVERRIDE` root cannot read `.admin_credentials` (mode `0600`, owned by the `mindcore-desk` user). The web panel still works because Node.js runs as `mindcore-desk`.
 
 **Fix (recommended):**
 
 ```bash
-docker compose exec console betterdesk-show-admin-credentials
+docker compose exec console mindcore-desk-show-admin-credentials
 ```
 
 **Fix (works on images before the helper was added):**
 
 ```bash
-docker compose exec -u betterdesk console sh -c 'cat /opt/rustdesk/.admin_credentials 2>/dev/null || cat /app/data/.admin_credentials'
+docker compose exec -u mindcore-desk console sh -c 'cat /opt/rustdesk/.admin_credentials 2>/dev/null || cat /app/data/.admin_credentials'
 ```
 
 **Do not** run `chmod 777` on the credentials file — that makes the bootstrap password world-readable.
@@ -444,15 +444,15 @@ If no file is found yet, wait for first boot to finish and check `docker compose
 
 ### Problem: Panel login fails but `/opt/rustdesk/.admin_credentials` looks correct (#385)
 
-**Symptom:** Fresh Docker install (`docker-compose.single.yml`, `docker-compose.quick.yml`, or `install.sh`). You read the bootstrap password from `/opt/rustdesk/.admin_credentials` (or `betterdesk-show-admin-credentials`), but the web panel at `:5000` returns **Invalid username or password**.
+**Symptom:** Fresh Docker install (`docker-compose.single.yml`, `docker-compose.quick.yml`, or `install.sh`). You read the bootstrap password from `/opt/rustdesk/.admin_credentials` (or `mindcore-desk-show-admin-credentials`), but the web panel at `:5000` returns **Invalid username or password**.
 
 **Cause:** On first boot without `ADMIN_PASSWORD`, the Go server and Node.js console could each generate a random password. The credentials file then did not match the password hash stored for the admin user. Fresh SQLite installations use the centralized `/opt/rustdesk/db_v2.sqlite3` store (and PostgreSQL installations use the primary PostgreSQL database); `auth.db` is only a legacy migration path.
 
-**Also common:** wiping only the `/opt/rustdesk` bind mount or volume while keeping `/app/data` (`console-data`). An old `auth.db` forces legacy panel authentication with a stale password hash, while bootstrap regenerates `.admin_credentials` on the RustDesk volume. Current `:dev` images fail fast on the most dangerous split state at container start.
+**Also common:** wiping only the `/opt/rustdesk` bind mount or volume while keeping `/app/data` (`console-data`). An old `auth.db` forces legacy panel authentication with a stale password hash, while bootstrap regenerates `.admin_credentials` on the MindCore-Desk volume. Current `:dev` images fail fast on the most dangerous split state at container start.
 
 **Also common:** commenting out `INIT_ADMIN_PASS` / `DEFAULT_ADMIN_PASSWORD` / `ADMIN_PASSWORD` in `docker-compose*.yml`. `ADMIN_PASSWORD=… docker compose up -d` on the host only passes the password into the container when those `${ADMIN_PASSWORD}` lines are present in the compose file.
 
-**Also common on ARM64:** after a failed ARM CI phase, `:dev` / tip tags may briefly be **amd64-only** (soft-merge keeps the amd64 channel publishing). Confirm with `docker buildx imagetools inspect ghcr.io/unitronix/betterdesk:dev` — expect both `linux/amd64` and `linux/arm64` on a healthy publish. If only amd64 is listed, wait for the next green Docker publish or use split compose / a local AIO build meanwhile.
+**Also common on ARM64:** after a failed ARM CI phase, `:dev` / tip tags may briefly be **amd64-only** (soft-merge keeps the amd64 channel publishing). Confirm with `docker buildx imagetools inspect ghcr.io/unitronix/mindcore-desk:dev` — expect both `linux/amd64` and `linux/arm64` on a healthy publish. If only amd64 is listed, wait for the next green Docker publish or use split compose / a local AIO build meanwhile.
 
 **Workaround (existing broken install):**
 
@@ -462,7 +462,7 @@ docker compose down
 # Named volumes:
 docker compose down -v
 # Bind mounts — wipe both directories, e.g.:
-# rm -rf ./betterdesk-data/* ./betterdesk-console-data/*
+# rm -rf ./mindcore-desk-data/* ./mindcore-desk-console-data/*
 ADMIN_PASSWORD='YourSecurePassword123' docker compose up -d
 ```
 
@@ -560,9 +560,9 @@ directory. Do not point the console at `/app/data/db_v2.sqlite3` while the
 server uses `/opt/rustdesk/db_v2.sqlite3`; those are independent SQLite files
 even when both containers share the same host deployment.
 
-### Problem: `betterdesk-show-admin-credentials: executable file not found`
+### Problem: `mindcore-desk-show-admin-credentials: executable file not found`
 
-**Symptom:** After `install.sh` or `docker compose exec … betterdesk-show-admin-credentials`:
+**Symptom:** After `install.sh` or `docker compose exec … mindcore-desk-show-admin-credentials`:
 
 ```text
 OCI runtime exec failed: exec failed: … executable file not found in $PATH
@@ -574,39 +574,39 @@ OCI runtime exec failed: exec failed: … executable file not found in $PATH
 
 ```bash
 # Pull the current tag (match VERSION / compose default), then recreate:
-cd /opt/betterdesk/docker   # or your compose directory
-# Ensure .env has BETTERDESK_IMAGE_TAG=<current VERSION>, e.g. 3.5.37
+cd /opt/mindcore-desk/docker   # or your compose directory
+# Ensure .env has MINDCORE_DESK_IMAGE_TAG=<current VERSION>, e.g. 3.5.37
 docker compose pull && docker compose up -d
 
 # Official single-container service name:
-docker compose exec betterdesk betterdesk-show-admin-credentials
+docker compose exec mindcore-desk mindcore-desk-show-admin-credentials
 
 # Until you can pull a newer image:
-docker compose exec -u betterdesk betterdesk \
+docker compose exec -u mindcore-desk mindcore-desk \
   sh -c 'cat /opt/rustdesk/.admin_credentials 2>/dev/null || cat /app/data/.admin_credentials'
 ```
 
-For the legacy two-container layout, replace `betterdesk` with `console`.
+For the legacy two-container layout, replace `mindcore-desk` with `console`.
 
-### Problem: Password reset says `No such container: betterdesk-console`
+### Problem: Password reset says `No such container: mindcore-desk-console`
 
-**Symptom:** `betterdesk-docker.sh` → reset admin password fails with:
+**Symptom:** `mindcore-desk-docker.sh` → reset admin password fails with:
 
 ```text
-Error response from daemon: No such container: betterdesk-console
+Error response from daemon: No such container: mindcore-desk-console
 ```
 
-**Cause:** Official install uses the all-in-one container named `betterdesk`. Older script paths always exec'd `betterdesk-console` (#299).
+**Cause:** Official install uses the all-in-one container named `mindcore-desk`. Older script paths always exec'd `mindcore-desk-console` (#299).
 
 **Fix:** Update to a build that includes `resolve_panel_container`, or reset manually:
 
 ```bash
-docker exec betterdesk node /app/scripts/reset-password.js 'YourNewPassword' admin
+docker exec mindcore-desk node /app/scripts/reset-password.js 'YourNewPassword' admin
 ```
 
 ### Problem: Split layout console exits with `SQLITE_READONLY` / `readonly database`
 
-**Symptom:** `betterdesk-console` logs:
+**Symptom:** `mindcore-desk-console` logs:
 
 ```text
 Failed to start server: SqliteError: attempt to write a readonly database
@@ -638,7 +638,7 @@ contains names ('ENV_NTP_SERVERS') which cannot be expanded.
 **Workaround (until you can update the image):** add the vars to your compose/stack (official `docker-compose.quick.single.yml` already includes them), then:
 
 ```bash
-cd /opt/betterdesk/docker   # or your compose directory
+cd /opt/mindcore-desk/docker   # or your compose directory
 docker compose up -d --force-recreate
 ```
 
@@ -650,7 +650,7 @@ docker run ... \
   -e BILLING_MAX_CLOCK_SKEW_MS=2000 \
   -e BILLING_REQUIRE_SYNCED_CLOCK=1 \
   -e BILLING_TRUST_OS_NTP=Y \
-  ghcr.io/unitronix/betterdesk:<tag>
+  ghcr.io/unitronix/mindcore-desk:<tag>
 ```
 
 ### Problem: Hardened bind mounts regenerate `.api_key` or restart after credentials cleanup (#424)
@@ -675,7 +675,7 @@ docker compose pull
 docker compose up -d --force-recreate
 ```
 
-Current entrypoints perform data-file existence checks as `betterdesk` and
+Current entrypoints perform data-file existence checks as `mindcore-desk` and
 export empty admin defaults when no replacement password is appropriate. Do
 not add `DAC_READ_SEARCH` just to work around this issue and do not delete
 `.admin_credentials` to change a password; use the normal password-reset flow.
@@ -684,21 +684,21 @@ configured `PUID`/`PGID` (defaults to `10001:10001`) and keep it private, for
 example:
 
 ```bash
-chown -R 10001:10001 ./betterdesk-data
-chmod 700 ./betterdesk-data
+chown -R 10001:10001 ./mindcore-desk-data
+chmod 700 ./mindcore-desk-data
 ```
 
 **Verify after updating:**
 
 ```bash
-first_key=$(docker compose exec -T -u betterdesk betterdesk \
+first_key=$(docker compose exec -T -u mindcore-desk mindcore-desk \
   sh -c 'cat /opt/rustdesk/.api_key')
-docker compose restart betterdesk
+docker compose restart mindcore-desk
 docker compose up -d --wait
-second_key=$(docker compose exec -T -u betterdesk betterdesk \
+second_key=$(docker compose exec -T -u mindcore-desk mindcore-desk \
   sh -c 'cat /opt/rustdesk/.api_key')
 test "$first_key" = "$second_key"
-docker compose logs betterdesk 2>&1 \
+docker compose logs mindcore-desk 2>&1 \
   | grep -E 'ENV_(DEFAULT_ADMIN|INIT_ADMIN)|Auto-generated API key' || true
 ```
 
@@ -736,7 +736,7 @@ Chrome/Edge often report `ERR_SSL_PROTOCOL_ERROR` for the same case.
 ### Problem: "Database not found"
 ```bash
 # Check volumes
-docker compose exec betterdesk-console ls -la /opt/rustdesk/
+docker compose exec mindcore-desk-console ls -la /opt/rustdesk/
 
 # Check if HBBS created database
 docker compose exec hbbs ls -la /root/
@@ -745,7 +745,7 @@ docker compose exec hbbs ls -la /root/
 ### Problem: "bcrypt not available"
 ```bash
 # Install bcrypt in container
-docker compose exec betterdesk-console pip install bcrypt
+docker compose exec mindcore-desk-console pip install bcrypt
 ```
 
 ### Problem: Container won't start
@@ -761,19 +761,19 @@ docker compose ps
 
 ```bash
 # Check console container logs
-docker compose logs -f betterdesk-console
+docker compose logs -f mindcore-desk-console
 
 # Access container
-docker compose exec betterdesk-console bash
+docker compose exec mindcore-desk-console bash
 
 # Restart entire stack
 docker compose restart
 
 # Check database status
-docker compose exec betterdesk-console sqlite3 /opt/rustdesk/db_v2.sqlite3 ".tables"
+docker compose exec mindcore-desk-console sqlite3 /opt/rustdesk/db_v2.sqlite3 ".tables"
 
 # Check users in database
-docker compose exec betterdesk-console sqlite3 /opt/rustdesk/db_v2.sqlite3 "SELECT username, role FROM users;"
+docker compose exec mindcore-desk-console sqlite3 /opt/rustdesk/db_v2.sqlite3 "SELECT username, role FROM users;"
 ```
 
 ## 🔒 Security & Updates
@@ -789,8 +789,8 @@ docker compose exec betterdesk-console sqlite3 /opt/rustdesk/db_v2.sqlite3 "SELE
 docker-compose pull && docker-compose down && docker-compose up -d
 
 # Method 2: Update specific services
-docker-compose pull betterdesk-console
-docker-compose up -d betterdesk-console
+docker-compose pull mindcore-desk-console
+docker-compose up -d mindcore-desk-console
 
 # Method 3: Check for updates first
 docker images --format "table {{.Repository}}\t{{.Tag}}\t{{.CreatedAt}}\t{{.Size}}"
@@ -810,7 +810,7 @@ Instead of Watchtower, consider modern secure alternatives:
 ```bash
 # Weekly security check (add to cron)
 #!/bin/bash
-cd /path/to/BetterDesk-Console
+cd /path/to/MindCore-Desk-Console
 docker-compose pull --quiet
 if [ $? -eq 0 ]; then
     echo "Updates available - review and apply manually"
@@ -842,7 +842,7 @@ Desktop↔desktop may still work. Single-container (AIO) installs are usually un
 
 ### Cause
 
-Web Remote PunchHole is proxied by the **console** container to Go `:21116`. The panel never registers as a RustDesk peer, so Go accepts those punches only when the source IP is in `PANEL_SIGNAL_PROXY_CIDRS` (Go default: loopback only). In the **split** layout the console source IP is the bridge address, so every browser session is denied (#465 / #313 / #302).
+Web Remote PunchHole is proxied by the **console** container to Go `:21116`. The panel never registers as a MindCore-Desk peer, so Go accepts those punches only when the source IP is in `PANEL_SIGNAL_PROXY_CIDRS` (Go default: loopback only). In the **split** layout the console source IP is the bridge address, so every browser session is denied (#465 / #313 / #302).
 
 ### Solution
 
@@ -861,7 +861,7 @@ docker compose up -d
 On a **shared Docker host**, prefer the console container IP `/32` instead of the whole `172.16.0.0/12` range:
 
 ```bash
-docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' betterdesk-console
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' mindcore-desk-console
 # then: PANEL_SIGNAL_PROXY_CIDRS=<that-ip>/32,127.0.0.0/8,::1/128
 ```
 
@@ -876,7 +876,7 @@ docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' bet
 
 ### Symptom
 
-- RustDesk desktop connects when **logged out**, but fails when **logged in**.
+- MindCore-Desk desktop connects when **logged out**, but fails when **logged in**.
 - Go / audit logs show:
 
 ```text
@@ -890,7 +890,7 @@ Approving the **target** device does not fix this — the reject is about the **
 
 The signal server received a 64-character opaque client login token on PunchHole/RequestRelay, but that token hash is missing, expired, or revoked in the **same** database Go uses (`client_sessions`). Common Docker/VPS causes:
 
-1. **Source-build compose not rebuilt** — `docker-compose.yml` uses `betterdesk-*:local` + `pull_policy: never`. `docker compose pull` does not update those images; use `git pull` + `docker compose up -d --build`, or switch to `docker-compose.quick.yml` (GHCR) and pull there.
+1. **Source-build compose not rebuilt** — `docker-compose.yml` uses `mindcore-desk-*:local` + `pull_policy: never`. `docker compose pull` does not update those images; use `git pull` + `docker compose up -d --build`, or switch to `docker-compose.quick.yml` (GHCR) and pull there.
 2. **Wrong Client API URL** — API Server pointed at panel `:5000` or only a partial Nginx path (e.g. `/api/ws/` → Go while `/api/login` still hits the panel). Login may “succeed” in the UI without writing a Go `client_sessions` row that PunchHole can validate.
 3. **Split DB / stale token** — Go and console not on the same SQLite/Postgres store, or an old local token after image/DB recreate. Env paths alone (`DB_URL` / `DB_PATH`) are not enough; both containers must see the same file/DSN content.
 4. **Misconfigured TLS on Go behind Nginx** — `TLS_API=Y` (or signal/relay TLS) without certs, or double TLS when the reverse proxy already terminates HTTPS. Upstream to Go should stay plain HTTP.
@@ -918,7 +918,7 @@ curl -sS http://127.0.0.1:21114/api/health   # split Go API
 docker compose ps
 ```
 
-2. **Point the RustDesk client at the Client API, not the panel**
+2. **Point the MindCore-Desk client at the Client API, not the panel**
 
 | Layout | API Server |
 |--------|------------|
@@ -941,7 +941,7 @@ Both services should share the volume that mounts `/opt/rustdesk` (writable for 
 
 4. **Re-login after recreate**
 
-In the Windows RustDesk client: sign out → sign in again with a panel user allowed to connect. Old tokens after image/DB changes produce exactly this log line.
+In the Windows MindCore-Desk client: sign out → sign in again with a panel user allowed to connect. Old tokens after image/DB changes produce exactly this log line.
 
 5. **Reverse-proxy / production env hygiene**
 
@@ -970,11 +970,11 @@ A healthy logged-in flow shows a successful `/api/login` (or `issueClientSession
 Redact passwords, keys, and bearer tokens. Include:
 
 - single vs split compose (and whether images are `ghcr.io/…` or `*:local`)
-- RustDesk client version; ID / Relay / API host+ports only (no key)
+- MindCore-Desk client version; ID / Relay / API host+ports only (no key)
 - whether a reverse proxy fronts WSS / API
 - a few log lines around the next `initiator_token_rejected` plus any `/api/login` / `issueClientSession` lines from the same attempt
 
-Related: [API port consolidation](../important/betterdesk-api-port-consolidation.md), [REVERSE_PROXY.md](../setup/REVERSE_PROXY.md), [Client Setup — login](../wiki/Client-Setup.md#client-login).
+Related: [API port consolidation](../important/mindcore-desk-api-port-consolidation.md), [REVERSE_PROXY.md](../setup/REVERSE_PROXY.md), [Client Setup — login](../wiki/Client-Setup.md#client-login).
 
 ---
 
@@ -990,8 +990,8 @@ OCI runtime exec failed: exec failed: unable to start container process: exec: "
 The official `rustdesk/rustdesk-server:latest` image is based on `FROM scratch` which contains only the binaries without any shell or utilities.
 
 ### Solution
-BetterDesk Console now uses custom Dockerfiles (`Dockerfile.hbbs` and `Dockerfile.hbbr`) that:
-1. Copy binaries from the official RustDesk image
+MindCore-Desk Console now uses custom Dockerfiles (`Dockerfile.hbbs` and `Dockerfile.hbbr`) that:
+1. Copy binaries from the official MindCore-Desk image
 2. Use `busybox:musl` as base for shell support
 3. Provide essential tools: `sh`, `nc`, `wget`, `cat`, `ls`, `echo`, etc.
 

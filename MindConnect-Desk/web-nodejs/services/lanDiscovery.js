@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - LAN Discovery Service
+ * MindCore-Desk Console - LAN Discovery Service
  *
  * UDP broadcast responder on port 21119.
  * Clients send a JSON probe; the server replies with its identity
@@ -7,10 +7,10 @@
  *
  * Protocol:
  *   Client → broadcast 255.255.255.255:21119
- *     { "type": "betterdesk-discover", "version": 1 }
+ *     { "type": "mindcore-desk-discover", "version": 1 }
  *
  *   Server → unicast reply to client
- *     { "type": "betterdesk-announce", "version": 1, "server": { ... } }
+ *     { "type": "mindcore-desk-announce", "version": 1, "server": { ... } }
  *
  * @module services/lanDiscovery
  */
@@ -56,7 +56,7 @@ function buildAnnouncement() {
         || `${protocol}://${host}${(protocol === 'https' && port === 443) || (protocol === 'http' && port === 80) ? '' : `:${port}`}`;
 
     return {
-        type: 'betterdesk-announce',
+        type: 'mindcore-desk-announce',
         version: PROTOCOL_VERSION,
         server: {
             name: os.hostname(),
@@ -86,7 +86,7 @@ function startDiscoveryService() {
     udpServer.on('message', (msg, rinfo) => {
         try {
             const data = JSON.parse(msg.toString('utf8'));
-            if (data.type !== 'betterdesk-discover') return;
+            if (data.type !== 'mindcore-desk-discover') return;
 
             const announcement = buildAnnouncement();
             const reply = Buffer.from(JSON.stringify(announcement), 'utf8');

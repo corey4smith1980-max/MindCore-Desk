@@ -7,7 +7,7 @@ Monitors PLC registers and exposes them as CDAP widgets.
 ```python
 # bridges/modbus/bridge.py
 import asyncio, os
-from betterdesk_cdap import CDAPBridge, Widget
+from mindcore-desk_cdap import CDAPBridge, Widget
 
 class ModbusBridge(CDAPBridge):
     def __init__(self, config):
@@ -49,7 +49,7 @@ Polls SNMP OIDs from network devices.
 ```python
 # bridges/snmp/bridge.py
 import asyncio
-from betterdesk_cdap import CDAPBridge, Widget
+from mindcore-desk_cdap import CDAPBridge, Widget
 
 class SNMPBridge(CDAPBridge):
     def __init__(self, config):
@@ -92,7 +92,7 @@ Periodically fetches data from a REST API.
 
 ```javascript
 // bridges/rest-webhook/bridge.js
-const { CDAPBridge, Widget } = require('betterdesk-cdap');
+const { CDAPBridge, Widget } = require('mindcore-desk-cdap');
 
 const bridge = new CDAPBridge({
     serverUrl: process.env.CDAP_SERVER,
@@ -133,7 +133,7 @@ One bridge process managing multiple hardware devices:
 
 ```python
 import asyncio
-from betterdesk_cdap import CDAPBridge, Widget
+from mindcore-desk_cdap import CDAPBridge, Widget
 
 async def main():
     bridges = []

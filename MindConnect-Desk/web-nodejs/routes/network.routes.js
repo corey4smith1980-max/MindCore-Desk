@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Network Monitoring API Routes
+ * MindCore-Desk Console — Network Monitoring API Routes
  *
  * CRUD for monitoring targets, check results, and manual checks.
  *

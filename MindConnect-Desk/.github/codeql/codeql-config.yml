@@ -1,4 +1,4 @@
-name: BetterDesk CodeQL
+name: MindCore-Desk CodeQL
 
 # Dev-only tooling and test harnesses are not production attack surface.
 paths-ignore:
@@ -7,9 +7,9 @@ paths-ignore:
   - web-nodejs/scripts/patch-role-scope-i18n.js
   - scripts/bump-version.js
   - scripts/local-gate.js
-  - betterdesk-mgmt
+  - mindcore-desk-mgmt
   # MeshAgent tunnel TLS pin (checkServerIdentity); not default chain validation.
-  - betterdesk-server/meshcentral/assets/bettercore.js
+  - mindcore-desk-server/meshcentral/assets/bettercore.js
   # EJS layout slot; child views escape user data with <%=
   - web-nodejs/views/layouts/main.ejs
   # Vendored wry cookie read helpers (copy Secure from platform cookies).
@@ -50,7 +50,7 @@ query-filters:
   - exclude:
       id: go/request-forgery
       paths:
-        - betterdesk-server/auth/oidc_url.go
+        - mindcore-desk-server/auth/oidc_url.go
 
   # --- Local diagnostic gate only (never production) ---
   - exclude:
@@ -88,20 +88,20 @@ query-filters:
       id: js/disabling-certificate-validation
       paths:
         - web-nodejs/routes/toolkit.routes.js
-        - betterdesk-server/meshcentral/assets/bettercore.js
+        - mindcore-desk-server/meshcentral/assets/bettercore.js
 
   # --- Legacy / protocol-required hashing (documented; not password storage) ---
   - exclude:
       id: go/weak-sensitive-data-hashing
       paths:
-        - betterdesk-server/api/auth_handlers.go
-        - betterdesk-server/main.go
+        - mindcore-desk-server/api/auth_handlers.go
+        - mindcore-desk-server/main.go
 
   # --- Agent mTLS / self-signed relay in controlled deployments ---
   - exclude:
       id: go/disabled-certificate-check
       paths:
-        - betterdesk-agent/agent/agent.go
+        - mindcore-desk-agent/agent/agent.go
         # API cert pinning uses VerifyPeerCertificate; development-only
         # insecure TLS is additionally gated by !release and explicit opt-in.
 
@@ -109,16 +109,16 @@ query-filters:
   - exclude:
       id: rust/disabled-certificate-check
       paths:
-        - betterdesk-agent-client/src-tauri/src/tls.rs
+        - mindcore-desk-agent-client/src-tauri/src/tls.rs
         - rdclient-desktop/src-tauri/src/server_probe.rs
 
   # --- Test golden vectors + Tauri handler registration FP (not production secrets) ---
   - exclude:
       id: rust/hard-coded-cryptographic-value
       paths:
-        - betterdesk-desktop/src/crypto.rs
-        - betterdesk-agent-client/src-tauri/src/settings_lock.rs
-        - betterdesk-agent-client/src-tauri/src/lib.rs
+        - mindcore-desk-desktop/src/crypto.rs
+        - mindcore-desk-agent-client/src-tauri/src/settings_lock.rs
+        - mindcore-desk-agent-client/src-tauri/src/lib.rs
 
   # --- Vendored wry: copies Secure flag from platform cookies (read path) ---
   - exclude:
@@ -182,12 +182,12 @@ query-filters:
   - exclude:
       id: go/incorrect-integer-conversion
       paths:
-        - betterdesk-server/main.go
+        - mindcore-desk-server/main.go
 
   - exclude:
       id: go/incorrect-conversion-between-integer-types
       paths:
-        - betterdesk-server/main.go
+        - mindcore-desk-server/main.go
 
   # --- Dev-only i18n audit script (not shipped to production) ---
   - exclude:

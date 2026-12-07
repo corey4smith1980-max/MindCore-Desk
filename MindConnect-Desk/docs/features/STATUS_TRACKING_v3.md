@@ -1,4 +1,4 @@
-# BetterDesk Server v3.0 - Ulepszony System Statusu
+# MindCore-Desk Server v3.0 - Ulepszony System Statusu
 
 ## Przegląd Zmian
 
@@ -233,7 +233,7 @@ cp hbbs-patch-v2/src/http_api_v3.rs hbbs-patch-v2/src/http_api.rs
 
 Następnie skompiluj:
 ```bash
-./build-betterdesk.sh --auto
+./build-mindcore-desk.sh --auto
 ```
 
 ---
@@ -242,7 +242,7 @@ Następnie skompiluj:
 
 1. **Zmiany konfiguracji przez API** wymagają restartu dla niektórych parametrów
 2. **WebSocket real-time push** nie jest jeszcze zaimplementowany (planowane w v3.1)
-3. **Zmiana ID urządzeń** jest przygotowana w bazie danych ale wymaga zmian w kliencie RustDesk
+3. **Zmiana ID urządzeń** jest przygotowana w bazie danych ale wymaga zmian w kliencie MindCore-Desk
 
 ---
 

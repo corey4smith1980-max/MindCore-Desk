@@ -3,8 +3,8 @@ package signal
 import (
 	"log"
 
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/relay"
 )
 
 // revokeBannedPeerAccess removes the access state that this package can revoke

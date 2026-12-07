@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — WebSocket Origin validation
+ * MindCore-Desk Console — WebSocket Origin validation
  *
  * Mitigates Cross-Site WebSocket Hijacking (CSWSH).
  *
@@ -51,7 +51,7 @@ function validateOrigin(request) {
     if (!origin) {
         // No Origin: browsers always send it. Allow only when there is no
         // session cookie (token-based client) OR when explicitly opted-in.
-        const hasSessionCookie = /bd\.sid=|betterdesk\.sid=/.test(cookies);
+        const hasSessionCookie = /bd\.sid=|mindcore-desk\.sid=/.test(cookies);
         if (!hasSessionCookie || ALLOW_MISSING_ORIGIN) {
             return { ok: true };
         }

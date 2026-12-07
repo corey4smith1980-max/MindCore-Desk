@@ -217,7 +217,7 @@ func ConsolidateSQLiteAuth(opts SQLiteAuthConsolidationOptions) (*SQLiteAuthCons
 // code path means the dry run fails exactly where the real run would, without
 // touching either database.
 func dryRunConsolidation(targetPath, sourcePath, sourceHash string, report *SQLiteAuthConsolidationReport, mergeOpts userMergeOptions) (*SQLiteAuthConsolidationReport, error) {
-	tempDir, err := os.MkdirTemp("", "betterdesk-auth-dry-run-")
+	tempDir, err := os.MkdirTemp("", "mindcore-desk-auth-dry-run-")
 	if err != nil {
 		return nil, fmt.Errorf("create dry run directory: %w", err)
 	}
@@ -300,12 +300,12 @@ func SQLiteAuthConsolidated(dbPath string) (bool, error) {
 	}
 	defer db.Close()
 	var count int
-	err = db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='betterdesk_migrations'`).Scan(&count)
+	err = db.QueryRow(`SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='mindcore-desk_migrations'`).Scan(&count)
 	if err != nil || count == 0 {
 		return false, nil
 	}
 	var marker int
-	err = db.QueryRow(`SELECT COUNT(*) FROM betterdesk_migrations WHERE name = ? AND status = 'complete'`, sqliteAuthConsolidationName).Scan(&marker)
+	err = db.QueryRow(`SELECT COUNT(*) FROM mindcore-desk_migrations WHERE name = ? AND status = 'complete'`, sqliteAuthConsolidationName).Scan(&marker)
 	if err != nil {
 		return false, nil
 	}
@@ -328,7 +328,7 @@ func migrateLegacyAuthIntoCandidate(candidate *sql.DB, sourcePath, sourceHash st
 	// discarded. Avoid a long explicit transaction across an attached database:
 	// it can self-deadlock with SQLite driver connection pooling.
 	if _, err := candidate.Exec(`
-		CREATE TABLE IF NOT EXISTS betterdesk_migrations (
+		CREATE TABLE IF NOT EXISTS mindcore-desk_migrations (
 			name TEXT PRIMARY KEY,
 			status TEXT NOT NULL,
 			source_sha256 TEXT NOT NULL DEFAULT '',
@@ -338,7 +338,7 @@ func migrateLegacyAuthIntoCandidate(candidate *sql.DB, sourcePath, sourceHash st
 		return err
 	}
 	if _, err := candidate.Exec(`
-		INSERT INTO betterdesk_migrations (name, status, source_sha256, details)
+		INSERT INTO mindcore-desk_migrations (name, status, source_sha256, details)
 		VALUES (?, 'running', ?, 'auth.db to db_v2.sqlite3 consolidation')
 		ON CONFLICT(name) DO UPDATE SET status='running', source_sha256=excluded.source_sha256,
 			completed_at=datetime('now')`, sqliteAuthConsolidationName, sourceHash); err != nil {
@@ -441,7 +441,7 @@ func migrateLegacyAuthIntoCandidate(candidate *sql.DB, sourcePath, sourceHash st
 		return err
 	}
 	if _, err := candidate.Exec(`
-		UPDATE betterdesk_migrations
+		UPDATE mindcore-desk_migrations
 		SET status='complete', completed_at=datetime('now')
 		WHERE name = ?`, sqliteAuthConsolidationName); err != nil {
 		return err

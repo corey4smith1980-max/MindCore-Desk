@@ -1,6 +1,6 @@
 # Migration Guide
 
-BetterDesk provides migration tools for moving between databases and from legacy RustDesk deployments.
+MindCore-Desk provides migration tools for moving between databases and from legacy MindCore-Desk deployments.
 
 ---
 
@@ -10,10 +10,10 @@ The migration tool supports 5 modes:
 
 | Mode | Source | Target | Description |
 |------|--------|--------|-------------|
-| `rust2go` | RustDesk Rust `db_v2.sqlite3` | BetterDesk Go SQLite | Migrate from original RustDesk server |
-| `sqlite2pg` | BetterDesk Go SQLite | PostgreSQL | Move to PostgreSQL for production |
-| `pg2sqlite` | PostgreSQL | BetterDesk Go SQLite | Reverse migration for backup/testing |
-| `nodejs2go` | Node.js console SQLite | BetterDesk Go SQLite | Merge Node.js console data |
+| `rust2go` | MindCore-Desk Rust `db_v2.sqlite3` | MindCore-Desk Go SQLite | Migrate from original MindCore-Desk server |
+| `sqlite2pg` | MindCore-Desk Go SQLite | PostgreSQL | Move to PostgreSQL for production |
+| `pg2sqlite` | PostgreSQL | MindCore-Desk Go SQLite | Reverse migration for backup/testing |
+| `nodejs2go` | Node.js console SQLite | MindCore-Desk Go SQLite | Merge Node.js console data |
 | `backup` | Any SQLite | SQLite copy | Create timestamped backup |
 
 ---
@@ -24,11 +24,11 @@ The simplest way to migrate:
 
 ```bash
 # Linux
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option M — Migrate databases
 
 # Windows
-.\betterdesk.ps1
+.\mindcore-desk.ps1
 # Choose option M — Migrate databases
 ```
 
@@ -48,10 +48,10 @@ The script:
 
 ```bash
 # Linux
-./betterdesk-server/tools/migrate/migrate-linux-amd64
+./mindcore-desk-server/tools/migrate/migrate-linux-amd64
 
 # Or compile from source
-cd betterdesk-server/tools/migrate
+cd mindcore-desk-server/tools/migrate
 go build -o migrate .
 ```
 
@@ -63,12 +63,12 @@ go build -o migrate .
 
 ### Examples
 
-#### RustDesk → BetterDesk Go
+#### MindCore-Desk → MindCore-Desk Go
 
 ```bash
 ./migrate -mode rust2go \
   -src /path/to/rustdesk/db_v2.sqlite3 \
-  -dst /opt/betterdesk/db_v2.sqlite3
+  -dst /opt/mindcore-desk/db_v2.sqlite3
 ```
 
 This handles schema differences:
@@ -80,8 +80,8 @@ This handles schema differences:
 
 ```bash
 ./migrate -mode sqlite2pg \
-  -src /opt/betterdesk/db_v2.sqlite3 \
-  -dst "postgres://betterdesk:password@localhost:5432/betterdesk?sslmode=disable"
+  -src /opt/mindcore-desk/db_v2.sqlite3 \
+  -dst "postgres://mindcore-desk:password@localhost:5432/mindcore-desk?sslmode=disable"
 ```
 
 Migrated data:
@@ -97,8 +97,8 @@ Migrated data:
 
 ```bash
 ./migrate -mode pg2sqlite \
-  -src "postgres://betterdesk:password@localhost:5432/betterdesk" \
-  -dst /opt/betterdesk/db_v2.sqlite3
+  -src "postgres://mindcore-desk:password@localhost:5432/mindcore-desk" \
+  -dst /opt/mindcore-desk/db_v2.sqlite3
 ```
 
 Useful for creating portable backups or moving to a smaller deployment.
@@ -107,9 +107,9 @@ Useful for creating portable backups or moving to a smaller deployment.
 
 ```bash
 ./migrate -mode nodejs2go \
-  -src /opt/BetterDeskConsole/data/auth.db \
-  -dst /opt/betterdesk/db_v2.sqlite3 \
-  -node-auth /opt/BetterDeskConsole/data/auth.db
+  -src /opt/MindCore-DeskConsole/data/auth.db \
+  -dst /opt/mindcore-desk/db_v2.sqlite3 \
+  -node-auth /opt/MindCore-DeskConsole/data/auth.db
 ```
 
 Merges:
@@ -143,23 +143,23 @@ The migration tool preserves:
 
 ## Docker Migration
 
-### Migrate from RustDesk Docker
+### Migrate from MindCore-Desk Docker
 
 ```bash
-./betterdesk-docker.sh
-# Choose option M — Migrate from RustDesk Docker
+./mindcore-desk-docker.sh
+# Choose option M — Migrate from MindCore-Desk Docker
 ```
 
 The script:
-1. Detects existing RustDesk containers and volumes
+1. Detects existing MindCore-Desk containers and volumes
 2. Copies `db_v2.sqlite3` and `id_ed25519` from old volumes
 3. Runs `rust2go` migration
-4. Creates BetterDesk containers with migrated data
+4. Creates MindCore-Desk containers with migrated data
 
 ### Migrate Docker to PostgreSQL
 
 ```bash
-./betterdesk-docker.sh
+./mindcore-desk-docker.sh
 # Choose option P — Migrate to PostgreSQL
 ```
 
@@ -167,9 +167,9 @@ Adds a PostgreSQL container, runs `sqlite2pg` migration, and updates services.
 
 ---
 
-## Upgrading from RustDesk Rust Server
+## Upgrading from MindCore-Desk Rust Server
 
-If you're running the original RustDesk hbbs+hbbr:
+If you're running the original MindCore-Desk hbbs+hbbr:
 
 ### Step 1: Stop Old Services
 
@@ -179,17 +179,17 @@ sudo systemctl stop rustdesksignal rustdeskrelay
 sudo systemctl stop hbbs hbbr
 ```
 
-### Step 2: Install BetterDesk
+### Step 2: Install MindCore-Desk
 
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option 1 — New installation
 ```
 
 ### Step 3: Migrate Data
 
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option M — Migrate databases
 # Select "Rust → Go" migration
 ```
@@ -220,12 +220,12 @@ Always create a backup before migrating:
 
 ```bash
 # Using the installer
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option 5 — Backup
 
 # Manual backup
-cp /opt/betterdesk/db_v2.sqlite3 /opt/betterdesk/db_v2.sqlite3.backup
-cp /opt/BetterDeskConsole/data/auth.db /opt/BetterDeskConsole/data/auth.db.backup
+cp /opt/mindcore-desk/db_v2.sqlite3 /opt/mindcore-desk/db_v2.sqlite3.backup
+cp /opt/MindCore-DeskConsole/data/auth.db /opt/MindCore-DeskConsole/data/auth.db.backup
 ```
 
 ---
@@ -236,7 +236,7 @@ cp /opt/BetterDeskConsole/data/auth.db /opt/BetterDeskConsole/data/auth.db.backu
 
 ```bash
 # If Go is installed, compile from source
-cd betterdesk-server/tools/migrate
+cd mindcore-desk-server/tools/migrate
 go build -o migrate .
 ```
 
@@ -246,7 +246,7 @@ The installer checks if the binary supports the `-mode` flag. If not:
 
 ```bash
 # Rebuild
-cd betterdesk-server/tools/migrate
+cd mindcore-desk-server/tools/migrate
 go build -o migrate .
 ```
 
@@ -257,7 +257,7 @@ go build -o migrate .
 sudo systemctl status postgresql
 
 # Test connection
-psql "postgres://betterdesk:password@localhost:5432/betterdesk"
+psql "postgres://mindcore-desk:password@localhost:5432/mindcore-desk"
 
 # Check firewall
 sudo ufw allow 5432/tcp
@@ -265,7 +265,7 @@ sudo ufw allow 5432/tcp
 
 ### PostgreSQL authentication failed during local installation
 
-On Rocky Linux, RHEL, and similar distributions, PostgreSQL may be running while its default `pg_hba.conf` does not permit the BetterDesk role to authenticate over localhost. A current native installer adds narrow loopback rules automatically. For an older installer or a manually managed database, find the active file and add rules for the BetterDesk database and role:
+On Rocky Linux, RHEL, and similar distributions, PostgreSQL may be running while its default `pg_hba.conf` does not permit the MindCore-Desk role to authenticate over localhost. A current native installer adds narrow loopback rules automatically. For an older installer or a manually managed database, find the active file and add rules for the MindCore-Desk database and role:
 
 ```bash
 sudo -u postgres psql -Atqc 'SHOW hba_file;'
@@ -275,15 +275,15 @@ sudoedit /path/from/show/hba_file
 Add these entries before broader localhost rules, then reload PostgreSQL:
 
 ```text
-host    betterdesk    betterdesk    127.0.0.1/32    scram-sha-256
-host    betterdesk    betterdesk    ::1/128         scram-sha-256
+host    mindcore-desk    mindcore-desk    127.0.0.1/32    scram-sha-256
+host    mindcore-desk    mindcore-desk    ::1/128         scram-sha-256
 ```
 
 ```bash
 sudo systemctl reload postgresql
 ```
 
-The rules should remain limited to the BetterDesk database, role, and loopback addresses. Do not replace them with `trust` or a network-wide rule.
+The rules should remain limited to the MindCore-Desk database, role, and loopback addresses. Do not replace them with `trust` or a network-wide rule.
 
 ### Duplicate key errors
 
@@ -295,4 +295,4 @@ If migrating to a database that already has data, the migration tool uses `INSER
 
 - [[Installation]] — PostgreSQL setup
 - [[Troubleshooting]] — migration failures
-- [Server migration guide](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/troubleshooting/SERVER_MIGRATION.md)
+- [Server migration guide](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/troubleshooting/SERVER_MIGRATION.md)

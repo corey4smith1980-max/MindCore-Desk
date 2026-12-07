@@ -141,11 +141,11 @@ function applyCatalog(payload) {
 async function refreshPanelCatalog({ force = false } = {}) {
     if (!force && liveCatalog && Date.now() - liveCatalogAt < LIVE_CATALOG_TTL_MS) return liveCatalog;
     try {
-        // Required lazily: betterdeskApi pulls in config and axios, which this
+        // Required lazily: mindcore-deskApi pulls in config and axios, which this
         // module must not need just to be imported by a view or a test.
-        const betterdeskApi = require('../services/betterdeskApi');
-        if (typeof betterdeskApi.getPanelCatalog !== 'function') return liveCatalog;
-        const result = await betterdeskApi.getPanelCatalog();
+        const mindcore-deskApi = require('../services/mindcore-deskApi');
+        if (typeof mindcore-deskApi.getPanelCatalog !== 'function') return liveCatalog;
+        const result = await mindcore-deskApi.getPanelCatalog();
         if (result && result.success && applyCatalog(result.data)) return liveCatalog;
     } catch (_) { /* keep the last good copy */ }
     return liveCatalog;

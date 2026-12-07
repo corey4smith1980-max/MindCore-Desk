@@ -20,7 +20,7 @@ object SmsProviderContract {
     fun smsSentIntentIdentity(packageName: String, requestId: String, partIndex: Int): SmsSentIntentIdentity {
         return SmsSentIntentIdentity(
             action = "$packageName.SMS_SENT.$requestId.$partIndex",
-            data = "plainapp://sms/sent/$requestId/$partIndex",
+            data = "mindcore-desk://sms/sent/$requestId/$partIndex",
         )
     }
 

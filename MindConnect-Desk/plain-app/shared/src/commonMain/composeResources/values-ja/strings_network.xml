@@ -22,7 +22,7 @@
     <string name="fix">修正</string>
     <string name="security">セキュリティ</string>
     <string name="http_server_ok">HTTPサーバーが起動しました</string>
-    <string name="http_server_error">HTTPサーバーが起動していません。MindConnect Deskを再起動して、もう一度試してみてください。HTTPまたはHTTPSポートを占有している他のアプリケーションがないことを確認してください。問題が解決しない場合は、support@plainapp.app に連絡して問題の詳細を提供してください。</string>
+    <string name="http_server_error">HTTPサーバーが起動していません。MindConnect Deskを再起動して、もう一度試してみてください。HTTPまたはHTTPSポートを占有している他のアプリケーションがないことを確認してください。問題が解決しない場合は、support@mindcore-desk.app に連絡して問題の詳細を提供してください。</string>
     <string name="relaunch_app">アプリを再起動</string>
     <string name="require_confirmation">確認が必要</string>
     <string name="desktop_access">デスクトップアクセス</string>

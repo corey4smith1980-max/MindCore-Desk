@@ -18,7 +18,7 @@ type StrategyAssignmentSummary struct {
 	Groups           []string `json:"groups,omitempty"`
 }
 
-// ProDeviceRef is the minimal device record for RustDesk Pro admin scripts.
+// ProDeviceRef is the minimal device record for MindCore-Desk Pro admin scripts.
 type ProDeviceRef struct {
 	ID   string `json:"id"`
 	GUID string `json:"guid"`

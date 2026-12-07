@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — server P2P / relay connection mode configuration.
+ * MindCore-Desk Console — server P2P / relay connection mode configuration.
  *
  * Persists global connection strategy via the split-Docker Go API, systemd
  * Environment= lines, or docker-compose.yml server environment variables.
@@ -16,13 +16,13 @@ const {
     canUsePrivilegedUpdate,
     invokePrivilegedUpdate,
 } = require('../lib/privilegedUpdateHelper');
-const { apiClient } = require('./betterdeskApi');
+const { apiClient } = require('./mindcore-deskApi');
 
 const CONSOLE_ROOT = path.join(__dirname, '..');
 const REPO_ROOT = path.join(CONSOLE_ROOT, '..');
-const SYSTEMD_SERVER_UNIT = '/etc/systemd/system/betterdesk-server.service';
+const SYSTEMD_SERVER_UNIT = '/etc/systemd/system/mindcore-desk-server.service';
 /** Drop-in written by privileged broker — overrides unit Environment= lines. */
-const SYSTEMD_CONNECTION_DROPIN = '/etc/systemd/system/betterdesk-server.service.d/50-betterdesk-connection.conf';
+const SYSTEMD_CONNECTION_DROPIN = '/etc/systemd/system/mindcore-desk-server.service.d/50-mindcore-desk-connection.conf';
 const DOCKER_COMPOSE_PATH = path.join(REPO_ROOT, 'docker-compose.yml');
 
 const MANAGED_ENV_KEYS = [
@@ -50,7 +50,7 @@ function isDockerRuntime() {
 
 function isDockerSplitDeployment() {
     return config.isDocker === true
-        && String(process.env.BETTERDESK_DOCKER_LAYOUT || '').trim().toLowerCase() === 'split';
+        && String(process.env.MINDCORE_DESK_DOCKER_LAYOUT || '').trim().toLowerCase() === 'split';
 }
 
 function systemdUnitExists() {
@@ -408,7 +408,7 @@ async function writeSystemdSettings(settings) {
     const vars = envVarsFromSettings(settings);
 
     // Prefer a systemd drop-in via the fixed root broker. Direct writes to the
-    // main unit fail with EACCES when the console runs as betterdesk (typical).
+    // main unit fail with EACCES when the console runs as mindcore-desk (typical).
     if (canUsePrivilegedUpdate()) {
         const result = invokePrivilegedUpdate({
             action: 'write_connection_env',
@@ -430,7 +430,7 @@ async function writeSystemdSettings(settings) {
         if (err.code === 'EACCES' || err.code === 'EPERM') {
             throw new Error(
                 `Cannot write systemd connection settings (permission denied on ${SYSTEMD_SERVER_UNIT}). `
-                + 'Run once as root: sudo node /opt/BetterDeskConsole/scripts/linux-ensure-console-user.js '
+                + 'Run once as root: sudo node /opt/MindCore-DeskConsole/scripts/linux-ensure-console-user.js '
                 + 'then retry — or set ALLOW_SHARED_NAT_INITIATOR via a systemd drop-in.'
             );
         }
@@ -501,11 +501,11 @@ function restartServer() {
                 timeout: 120000,
                 stdio: 'pipe'
             });
-            result.restarts.push({ component: 'server', service: 'betterdesk-server', success: true });
+            result.restarts.push({ component: 'server', service: 'mindcore-desk-server', success: true });
         } catch (err) {
             result.restarts.push({
                 component: 'server',
-                service: 'betterdesk-server',
+                service: 'mindcore-desk-server',
                 success: false,
                 error: err.message
             });

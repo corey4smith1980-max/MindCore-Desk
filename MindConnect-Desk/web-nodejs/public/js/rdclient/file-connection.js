@@ -1,6 +1,6 @@
 /**
- * BetterDesk Web Remote — dedicated FILE_TRANSFER relay connection.
- * RustDesk peers only handle FileAction on ConnType::FILE_TRANSFER sessions.
+ * MindCore-Desk Web Remote — dedicated FILE_TRANSFER relay connection.
+ * MindCore-Desk peers only handle FileAction on ConnType::FILE_TRANSFER sessions.
  */
 
 /* global RDConnection, RDProtocol, RDCrypto, RDPunchHoleResponse, RDConnectionParams */
@@ -226,8 +226,8 @@ class RDFileConnection {
         );
         const loginReq = this.proto.buildFileTransferLoginRequest(hash, {
             username: this.deviceId,
-            myId: 'betterdesk-web-ft-' + Date.now().toString(36),
-            myName: this.opts.myName || 'BetterDesk Web',
+            myId: 'mindcore-desk-web-ft-' + Date.now().toString(36),
+            myName: this.opts.myName || 'MindCore-Desk Web',
             showHidden: false
         });
         this._sendPeerMessageRaw(loginReq);

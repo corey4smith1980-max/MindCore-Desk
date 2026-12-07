@@ -1,5 +1,5 @@
 /**
- * BetterDesk — RdClient operator dashboard (/remote)
+ * MindCore-Desk — RdClient operator dashboard (/remote)
  * Address book with folders, groups, tags — synced from server.
  */
 
@@ -28,9 +28,9 @@
     function renderBrandLogo() {
         var el = document.getElementById('rd-desk-logo');
         if (!el) return;
-        var b = (window.BetterDesk && window.BetterDesk.branding) || {};
+        var b = (window.MindCore-Desk && window.MindCore-Desk.branding) || {};
         var nameEl = document.getElementById('rd-desk-brand-name');
-        var brandName = b.appName || (window.BetterDesk && window.BetterDesk.appName) || 'MindCore-Desk';
+        var brandName = b.appName || (window.MindCore-Desk && window.MindCore-Desk.appName) || 'MindCore-Desk';
 
         if (nameEl) {
             if (b.logoType === 'text' && b.logoText) {
@@ -65,7 +65,7 @@
 
     function renderUser() {
         var el = document.getElementById('rd-desk-user');
-        var user = window.BetterDesk && window.BetterDesk.user;
+        var user = window.MindCore-Desk && window.MindCore-Desk.user;
         if (el && user) el.textContent = user.username || user.name || '';
     }
 
@@ -117,7 +117,7 @@
     }
 
     function isRdClientDesktop() {
-        if (window.__BETTERDESK_RDCLIENT_DESKTOP__) return true;
+        if (window.__MINDCORE_DESK_RDCLIENT_DESKTOP__) return true;
         return !!(window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === 'function');
     }
 
@@ -246,7 +246,7 @@
         var viewerUrl = '/remote/' + encodeURIComponent(String(deviceId));
         var viewerWindow = null;
         try {
-            viewerWindow = window.open('', 'betterdesk-rdviewer', 'width=1600,height=950');
+            viewerWindow = window.open('', 'mindcore-desk-rdviewer', 'width=1600,height=950');
         } catch (_) {
             viewerWindow = null;
         }
@@ -271,10 +271,10 @@
             return;
         }
 
-        var operatorKey = window.BetterDesk && window.BetterDesk.user
-            ? (window.BetterDesk.user.id || window.BetterDesk.user.username || 'current')
+        var operatorKey = window.MindCore-Desk && window.MindCore-Desk.user
+            ? (window.MindCore-Desk.user.id || window.MindCore-Desk.user.username || 'current')
             : 'current';
-        var queueKey = 'betterdesk.remote.pendingSessions.' +
+        var queueKey = 'mindcore-desk.remote.pendingSessions.' +
             encodeURIComponent(String(operatorKey));
         var drain = function () {
             try {
@@ -293,7 +293,7 @@
             return;
         }
 
-        var bc = new BroadcastChannel('betterdesk-remote');
+        var bc = new BroadcastChannel('mindcore-desk-remote');
         var handled = false;
 
         bc.onmessage = function (ev) {
@@ -324,7 +324,7 @@
                 viewerWindow.location.href = viewerUrl;
                 viewerWindow.focus();
             } catch (_) {
-                window.open(viewerUrl, 'betterdesk-rdviewer', 'width=1600,height=950');
+                window.open(viewerUrl, 'mindcore-desk-rdviewer', 'width=1600,height=950');
             }
         }, 300);
     }

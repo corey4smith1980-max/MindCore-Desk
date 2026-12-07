@@ -2,8 +2,8 @@
 
 const { execFileSync } = require('child_process');
 
-const PRIVILEGED_UPDATE_HELPER_PATH = '/usr/local/libexec/betterdesk/betterdesk-privileged-update.js';
-const ALLOWED_SERVICES = new Set(['betterdesk-console', 'betterdesk-server']);
+const PRIVILEGED_UPDATE_HELPER_PATH = '/usr/local/libexec/mindcore-desk/mindcore-desk-privileged-update.js';
+const ALLOWED_SERVICES = new Set(['mindcore-desk-console', 'mindcore-desk-server']);
 
 /**
  * Broker protocol version this panel expects (audit H10, 2026-11-13).

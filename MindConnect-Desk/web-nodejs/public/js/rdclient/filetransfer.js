@@ -1,8 +1,8 @@
 /**
- * BetterDesk Web Remote Client - File Transfer Module
- * Handles RustDesk file transfer protocol: browse, download, upload, manage
+ * MindCore-Desk Web Remote Client - File Transfer Module
+ * Handles MindCore-Desk file transfer protocol: browse, download, upload, manage
  *
- * Protocol flow (RustDesk client io_loop — operator pulls from / pushes to peer):
+ * Protocol flow (MindCore-Desk client io_loop — operator pulls from / pushes to peer):
  *   Browse:   FileAction.read_dir → FileResponse.dir
  *   Download: FileAction.send (full remote file path) → FileResponse.digest → FileAction.send_confirm → FileResponse.block* → FileResponse.done
  *   Upload:   FileAction.receive → FileResponse.digest (operator) → FileAction.send_confirm (peer) → FileResponse.block* → FileResponse.done
@@ -84,7 +84,7 @@ class RDFileTransfer {
     }
 
     _supportsStreamDownload() {
-        return !!(window.__BETTERDESK_RDCLIENT_DESKTOP__
+        return !!(window.__MINDCORE_DESK_RDCLIENT_DESKTOP__
             && window.__TAURI__
             && window.__TAURI__.core
             && typeof window.__TAURI__.core.invoke === 'function'
@@ -145,7 +145,7 @@ class RDFileTransfer {
         return out;
     }
 
-    /** Extensions that skip zstd compression (RustDesk is_compressed_file parity) */
+    /** Extensions that skip zstd compression (MindCore-Desk is_compressed_file parity) */
     static get COMPRESSED_EXTENSIONS() {
         return new Set(['xz', 'gz', 'zip', '7z', 'rar', 'bz2', 'tgz', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'mp4', 'mp3', 'avi', 'mkv']);
     }
@@ -172,7 +172,7 @@ class RDFileTransfer {
     }
 
     /**
-     * Build full remote destination path for upload (RustDesk expects file path, not directory).
+     * Build full remote destination path for upload (MindCore-Desk expects file path, not directory).
      * @param {string} remoteDir
      * @param {string} fileName
      * @returns {string}
@@ -1610,7 +1610,7 @@ class RDFileTransfer {
     }
 
     /**
-     * Decompress a zstd block from the RustDesk peer (when compressed=true).
+     * Decompress a zstd block from the MindCore-Desk peer (when compressed=true).
      * @param {Uint8Array|Buffer|Array} data
      * @returns {Promise<Uint8Array>}
      */

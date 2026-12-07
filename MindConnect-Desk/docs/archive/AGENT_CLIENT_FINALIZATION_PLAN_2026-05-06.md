@@ -1,14 +1,14 @@
-# BetterDesk Agent Client Finalization Plan — 2026-05-06
+# MindCore-Desk Agent Client Finalization Plan — 2026-05-06
 
 ## Current Runtime Decision
 
 The selected stable architecture is:
 
 - Tauri remains the endpoint UI, tray, setup wizard, policy surface, notification layer, and consent broker.
-- The bundled Go `betterdesk-agent` is the active CDAP and remote-session engine.
+- The bundled Go `mindcore-desk-agent` is the active CDAP and remote-session engine.
 - The native Rust `CdapClient` remains available for lightweight telemetry/future migration work, but it is no longer the preferred runtime for remote desktop parity.
 
-This path is lower risk for the final agent because `betterdesk-agent/agent/desktop*.go`, `input*.go`, monitor handling, Wayland capture support, consent handling, terminal, file browser, clipboard, heartbeat, and reconnect already exist in the Go agent codebase.
+This path is lower risk for the final agent because `mindcore-desk-agent/agent/desktop*.go`, `input*.go`, monitor handling, Wayland capture support, consent handling, terminal, file browser, clipboard, heartbeat, and reconnect already exist in the Go agent codebase.
 
 ## Fixes Applied In This Pass
 
@@ -23,17 +23,17 @@ This path is lower risk for the final agent because `betterdesk-agent/agent/desk
 9. The managed Go sidecar was wired back into `AgentState` as the active CDAP runtime.
 10. Sidecar config now passes `require_consent` into the Go agent JSON config.
 11. Sidecar stdout consent reader now restarts after sidecar process recovery, preserving supervised-session prompts after crashes/restarts.
-12. Sidecar binary discovery now supports Tauri externalBin target-triple filenames such as `betterdesk-agent-x86_64-unknown-linux-gnu`.
+12. Sidecar binary discovery now supports Tauri externalBin target-triple filenames such as `mindcore-desk-agent-x86_64-unknown-linux-gnu`.
 13. Unregister and explicit quit now stop both the Go sidecar and the native Rust CDAP client to avoid stale background connections.
 
 ## Final Agent Requirements
 
-The final BetterDesk Client Agent must support:
+The final MindCore-Desk Client Agent must support:
 
 - Supervised access: user consent prompt before a session if policy requires it.
 - Unattended access: policy-controlled connection without user consent when explicitly enabled.
 - RDClient feature parity: high-resolution streaming, remote input, clipboard sync, file transfer, monitor selection, quality presets, reconnect, and audit events.
-- RustDesk desktop client compatibility where protocol boundaries allow it.
+- MindCore-Desk desktop client compatibility where protocol boundaries allow it.
 - Linux X11 and Wayland, Windows, macOS, and later Android.
 - Hardware-accelerated codecs where available, with safe software fallback.
 - Background resilience after reboot, including autostart, CDAP reconnect, heartbeat, sysinfo refresh, and operator-visible status.
@@ -115,8 +115,8 @@ Required acceptance tests:
 3. Windows 10/11: reboot/autostart, UAC-safe background mode, screen capture, input, tray, notifications.
 4. macOS: permissions prompts, screen recording, accessibility, launch agent, notification.
 5. Web console and RDClient: same device, same status, same capabilities, no duplicate online records.
-6. RustDesk desktop client compatibility: login, address book/ID visibility, relay, connection negotiation, encryption, and failure diagnostics.
+6. MindCore-Desk desktop client compatibility: login, address book/ID visibility, relay, connection negotiation, encryption, and failure diagnostics.
 
 ## Immediate Next Code Step
 
-Finish the sidecar runtime hardening: packaged binary verification, sidecar diagnostics, UI health reporting, and end-to-end supervised/unattended session tests against the web console. Until these pass, the agent should not be described as a final RDClient/RustDesk-compatible remote desktop agent.
+Finish the sidecar runtime hardening: packaged binary verification, sidecar diagnostics, UI health reporting, and end-to-end supervised/unattended session tests against the web console. Until these pass, the agent should not be described as a final RDClient/MindCore-Desk-compatible remote desktop agent.

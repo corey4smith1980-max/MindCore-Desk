@@ -12,7 +12,7 @@ const LANG_DIR = path.join(__dirname, '..', 'lang');
 const PANEL = {
     en: {
         title: 'Help & Supporters',
-        thanks: 'BetterDesk is free and open source thanks to people and organizations who believe in self-hostable remote management. Thank you.',
+        thanks: 'MindCore-Desk is free and open source thanks to people and organizations who believe in self-hostable remote management. Thank you.',
         honorary: 'Honorary Supporters',
         backers: 'Individual Backers',
         sponsor_cta: 'Support the project',
@@ -26,7 +26,7 @@ const PANEL = {
     },
     pl: {
         title: 'Pomoc i wspierający',
-        thanks: 'BetterDesk jest darmowy i open source dzięki osobom i organizacjom, które wierzą w samodzielnie hostowane zarządzanie zdalne. Dziękujemy.',
+        thanks: 'MindCore-Desk jest darmowy i open source dzięki osobom i organizacjom, które wierzą w samodzielnie hostowane zarządzanie zdalne. Dziękujemy.',
         honorary: 'Wsparcie honorowe',
         backers: 'Indywidualni wspierający',
         sponsor_cta: 'Wesprzyj projekt',
@@ -40,7 +40,7 @@ const PANEL = {
     },
     de: {
         title: 'Hilfe & Unterstützer',
-        thanks: 'BetterDesk ist kostenlos und Open Source dank Menschen und Organisationen, die an selbst hostbare Fernverwaltung glauben. Danke.',
+        thanks: 'MindCore-Desk ist kostenlos und Open Source dank Menschen und Organisationen, die an selbst hostbare Fernverwaltung glauben. Danke.',
         honorary: 'Ehrenunterstützer',
         backers: 'Einzelne Unterstützer',
         sponsor_cta: 'Projekt unterstützen',
@@ -54,7 +54,7 @@ const PANEL = {
     },
     fr: {
         title: 'Aide et soutiens',
-        thanks: 'BetterDesk est libre et open source grâce aux personnes et organisations qui croient en une gestion à distance auto-hébergée. Merci.',
+        thanks: 'MindCore-Desk est libre et open source grâce aux personnes et organisations qui croient en une gestion à distance auto-hébergée. Merci.',
         honorary: 'Soutiens honoraires',
         backers: 'Soutiens individuels',
         sponsor_cta: 'Soutenir le projet',
@@ -68,7 +68,7 @@ const PANEL = {
     },
     es: {
         title: 'Ayuda y patrocinadores',
-        thanks: 'BetterDesk es gratuito y de código abierto gracias a personas y organizaciones que creen en la gestión remota autoalojada. Gracias.',
+        thanks: 'MindCore-Desk es gratuito y de código abierto gracias a personas y organizaciones que creen en la gestión remota autoalojada. Gracias.',
         honorary: 'Patrocinadores honorarios',
         backers: 'Patrocinadores individuales',
         sponsor_cta: 'Apoyar el proyecto',
@@ -82,7 +82,7 @@ const PANEL = {
     },
     it: {
         title: 'Aiuto e sostenitori',
-        thanks: 'BetterDesk è gratuito e open source grazie a persone e organizzazioni che credono nella gestione remota self-hosted. Grazie.',
+        thanks: 'MindCore-Desk è gratuito e open source grazie a persone e organizzazioni che credono nella gestione remota self-hosted. Grazie.',
         honorary: 'Sostenitori onorari',
         backers: 'Sostenitori individuali',
         sponsor_cta: 'Sostieni il progetto',
@@ -96,7 +96,7 @@ const PANEL = {
     },
     pt: {
         title: 'Ajuda e apoiadores',
-        thanks: 'O BetterDesk é gratuito e open source graças a pessoas e organizações que acreditam em gestão remota auto-hospedada. Obrigado.',
+        thanks: 'O MindCore-Desk é gratuito e open source graças a pessoas e organizações que acreditam em gestão remota auto-hospedada. Obrigado.',
         honorary: 'Apoiadores honorários',
         backers: 'Apoiadores individuais',
         sponsor_cta: 'Apoiar o projeto',
@@ -110,7 +110,7 @@ const PANEL = {
     },
     nl: {
         title: 'Help & supporters',
-        thanks: 'BetterDesk is gratis en open source dankzij mensen en organisaties die geloven in zelf-gehoste remote management. Dank je.',
+        thanks: 'MindCore-Desk is gratis en open source dankzij mensen en organisaties die geloven in zelf-gehoste remote management. Dank je.',
         honorary: 'Ere-supporters',
         backers: 'Individuele supporters',
         sponsor_cta: 'Steun het project',
@@ -124,7 +124,7 @@ const PANEL = {
     },
     cs: {
         title: 'Nápověda a podporovatelé',
-        thanks: 'BetterDesk je zdarma a open source díky lidem a organizacím, které věří v self-hostovanou vzdálenou správu. Děkujeme.',
+        thanks: 'MindCore-Desk je zdarma a open source díky lidem a organizacím, které věří v self-hostovanou vzdálenou správu. Děkujeme.',
         honorary: 'Čestní podporovatelé',
         backers: 'Individuální podporovatelé',
         sponsor_cta: 'Podpořit projekt',
@@ -138,7 +138,7 @@ const PANEL = {
     },
     da: {
         title: 'Hjælp og støtter',
-        thanks: 'BetterDesk er gratis og open source takket være mennesker og organisationer, der tror på selvhostet fjernstyring. Tak.',
+        thanks: 'MindCore-Desk er gratis og open source takket være mennesker og organisationer, der tror på selvhostet fjernstyring. Tak.',
         honorary: 'Æresstøtter',
         backers: 'Individuelle støtter',
         sponsor_cta: 'Støt projektet',
@@ -152,7 +152,7 @@ const PANEL = {
     },
     fi: {
         title: 'Ohje ja tukijat',
-        thanks: 'BetterDesk on ilmainen ja avointa lähdekoodia ihmisten ja organisaatioiden ansiosta, jotka uskovat itse isännöityyn etähallintaan. Kiitos.',
+        thanks: 'MindCore-Desk on ilmainen ja avointa lähdekoodia ihmisten ja organisaatioiden ansiosta, jotka uskovat itse isännöityyn etähallintaan. Kiitos.',
         honorary: 'Kunniatukijat',
         backers: 'Yksittäiset tukijat',
         sponsor_cta: 'Tue projektia',
@@ -166,7 +166,7 @@ const PANEL = {
     },
     hu: {
         title: 'Súgó és támogatók',
-        thanks: 'A BetterDesk ingyenes és nyílt forráskódú azoknak az embereknek és szervezeteknek köszönhetően, akik hisznek az önállóan üzemeltetett távoli kezelésben. Köszönjük.',
+        thanks: 'A MindCore-Desk ingyenes és nyílt forráskódú azoknak az embereknek és szervezeteknek köszönhetően, akik hisznek az önállóan üzemeltetett távoli kezelésben. Köszönjük.',
         honorary: 'Tiszteletbeli támogatók',
         backers: 'Egyéni támogatók',
         sponsor_cta: 'Támogasd a projektet',
@@ -180,7 +180,7 @@ const PANEL = {
     },
     nb: {
         title: 'Hjelp og støttespillere',
-        thanks: 'BetterDesk er gratis og åpen kildekode takket være mennesker og organisasjoner som tror på selvhostet fjernstyring. Takk.',
+        thanks: 'MindCore-Desk er gratis og åpen kildekode takket være mennesker og organisasjoner som tror på selvhostet fjernstyring. Takk.',
         honorary: 'Æresstøttespillere',
         backers: 'Individuelle støttespillere',
         sponsor_cta: 'Støtt prosjektet',
@@ -194,7 +194,7 @@ const PANEL = {
     },
     ro: {
         title: 'Ajutor și susținători',
-        thanks: 'BetterDesk este gratuit și open source datorită oamenilor și organizațiilor care cred în managementul remote self-hosted. Mulțumim.',
+        thanks: 'MindCore-Desk este gratuit și open source datorită oamenilor și organizațiilor care cred în managementul remote self-hosted. Mulțumim.',
         honorary: 'Susținători de onoare',
         backers: 'Susținători individuali',
         sponsor_cta: 'Susține proiectul',
@@ -208,7 +208,7 @@ const PANEL = {
     },
     sv: {
         title: 'Hjälp och sponsorer',
-        thanks: 'BetterDesk är gratis och öppen källkod tack vare människor och organisationer som tror på självhostad fjärrhantering. Tack.',
+        thanks: 'MindCore-Desk är gratis och öppen källkod tack vare människor och organisationer som tror på självhostad fjärrhantering. Tack.',
         honorary: 'Hederssponsorer',
         backers: 'Individuella sponsorer',
         sponsor_cta: 'Stöd projektet',
@@ -222,7 +222,7 @@ const PANEL = {
     },
     tr: {
         title: 'Yardım ve destekçiler',
-        thanks: 'BetterDesk, kendi barındırılan uzaktan yönetime inanan kişi ve kuruluşlar sayesinde ücretsiz ve açık kaynaktır. Teşekkürler.',
+        thanks: 'MindCore-Desk, kendi barındırılan uzaktan yönetime inanan kişi ve kuruluşlar sayesinde ücretsiz ve açık kaynaktır. Teşekkürler.',
         honorary: 'Onur destekçileri',
         backers: 'Bireysel destekçiler',
         sponsor_cta: 'Projeyi destekle',
@@ -236,7 +236,7 @@ const PANEL = {
     },
     uk: {
         title: 'Довідка та спонсори',
-        thanks: 'BetterDesk є безкоштовним і відкритим завдяки людям і організаціям, які вірять у самостійно розміщене віддалене керування. Дякуємо.',
+        thanks: 'MindCore-Desk є безкоштовним і відкритим завдяки людям і організаціям, які вірять у самостійно розміщене віддалене керування. Дякуємо.',
         honorary: 'Почесні спонсори',
         backers: 'Індивідуальні спонсори',
         sponsor_cta: 'Підтримати проєкт',
@@ -250,7 +250,7 @@ const PANEL = {
     },
     ar: {
         title: 'المساعدة والداعمون',
-        thanks: 'BetterDesk مجاني ومفتوح المصدر بفضل الأشخاص والمؤسسات الذين يؤمنون بالإدارة عن بُعد المستضافة ذاتيًا. شكرًا لكم.',
+        thanks: 'MindCore-Desk مجاني ومفتوح المصدر بفضل الأشخاص والمؤسسات الذين يؤمنون بالإدارة عن بُعد المستضافة ذاتيًا. شكرًا لكم.',
         honorary: 'داعمون فخريون',
         backers: 'داعمون أفراد',
         sponsor_cta: 'ادعم المشروع',
@@ -264,7 +264,7 @@ const PANEL = {
     },
     hi: {
         title: 'सहायता और समर्थक',
-        thanks: 'BetterDesk उन लोगों और संगठनों की बदौलत मुफ़्त और ओपन सोर्स है जो स्व-होस्टेड रिमोट प्रबंधन में विश्वास करते हैं। धन्यवाद।',
+        thanks: 'MindCore-Desk उन लोगों और संगठनों की बदौलत मुफ़्त और ओपन सोर्स है जो स्व-होस्टेड रिमोट प्रबंधन में विश्वास करते हैं। धन्यवाद।',
         honorary: 'मानद समर्थक',
         backers: 'व्यक्तिगत समर्थक',
         sponsor_cta: 'परियोजना का समर्थन करें',
@@ -278,7 +278,7 @@ const PANEL = {
     },
     id: {
         title: 'Bantuan & pendukung',
-        thanks: 'BetterDesk gratis dan open source berkat orang serta organisasi yang percaya pada manajemen jarak jauh yang dihosting sendiri. Terima kasih.',
+        thanks: 'MindCore-Desk gratis dan open source berkat orang serta organisasi yang percaya pada manajemen jarak jauh yang dihosting sendiri. Terima kasih.',
         honorary: 'Pendukung kehormatan',
         backers: 'Pendukung individu',
         sponsor_cta: 'Dukung proyek',
@@ -292,7 +292,7 @@ const PANEL = {
     },
     ja: {
         title: 'ヘルプとサポーター',
-        thanks: 'BetterDesk は、セルフホスト型のリモート管理を信じる人々と組織のおかげで無料のオープンソースです。ありがとうございます。',
+        thanks: 'MindCore-Desk は、セルフホスト型のリモート管理を信じる人々と組織のおかげで無料のオープンソースです。ありがとうございます。',
         honorary: '名誉サポーター',
         backers: '個人サポーター',
         sponsor_cta: 'プロジェクトを支援',
@@ -306,7 +306,7 @@ const PANEL = {
     },
     ko: {
         title: '도움말 및 후원자',
-        thanks: 'BetterDesk는 셀프호스팅 원격 관리를 믿는 사람들과 조직 덕분에 무료 오픈소스입니다. 감사합니다.',
+        thanks: 'MindCore-Desk는 셀프호스팅 원격 관리를 믿는 사람들과 조직 덕분에 무료 오픈소스입니다. 감사합니다.',
         honorary: '명예 후원자',
         backers: '개인 후원자',
         sponsor_cta: '프로젝트 후원',
@@ -320,7 +320,7 @@ const PANEL = {
     },
     th: {
         title: 'ความช่วยเหลือและผู้สนับสนุน',
-        thanks: 'BetterDesk เป็นซอฟต์แวร์ฟรีและโอเพนซอร์สด้วยผู้คนและองค์กรที่เชื่อในการจัดการระยะไกลแบบโฮสต์เอง ขอบคุณครับ',
+        thanks: 'MindCore-Desk เป็นซอฟต์แวร์ฟรีและโอเพนซอร์สด้วยผู้คนและองค์กรที่เชื่อในการจัดการระยะไกลแบบโฮสต์เอง ขอบคุณครับ',
         honorary: 'ผู้สนับสนุนกิตติมศักดิ์',
         backers: 'ผู้สนับสนุนรายบุคคล',
         sponsor_cta: 'สนับสนุนโครงการ',
@@ -334,7 +334,7 @@ const PANEL = {
     },
     vi: {
         title: 'Trợ giúp & nhà tài trợ',
-        thanks: 'BetterDesk miễn phí và mã nguồn mở nhờ những người và tổ chức tin vào quản lý từ xa tự lưu trữ. Cảm ơn bạn.',
+        thanks: 'MindCore-Desk miễn phí và mã nguồn mở nhờ những người và tổ chức tin vào quản lý từ xa tự lưu trữ. Cảm ơn bạn.',
         honorary: 'Nhà tài trợ danh dự',
         backers: 'Nhà tài trợ cá nhân',
         sponsor_cta: 'Hỗ trợ dự án',
@@ -348,7 +348,7 @@ const PANEL = {
     },
     zh: {
         title: '帮助与支持者',
-        thanks: 'BetterDesk 能保持免费开源，离不开相信自托管远程管理的个人与组织。感谢你们。',
+        thanks: 'MindCore-Desk 能保持免费开源，离不开相信自托管远程管理的个人与组织。感谢你们。',
         honorary: '荣誉支持者',
         backers: '个人支持者',
         sponsor_cta: '支持本项目',
@@ -362,7 +362,7 @@ const PANEL = {
     },
     'zh-TW': {
         title: '說明與支持者',
-        thanks: 'BetterDesk 能維持免費開源，多虧相信自行託管遠端管理的人們與組織。感謝你們。',
+        thanks: 'MindCore-Desk 能維持免費開源，多虧相信自行託管遠端管理的人們與組織。感謝你們。',
         honorary: '榮譽支持者',
         backers: '個人支持者',
         sponsor_cta: '支持本專案',

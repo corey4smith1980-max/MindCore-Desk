@@ -1,5 +1,5 @@
 /**
- * BetterDesk RdClient — operator login (/remote/login)
+ * MindCore-Desk RdClient — operator login (/remote/login)
  * UX 3.6 (beta) shell
  */
 
@@ -18,7 +18,7 @@
     }
 
     function returnUrl() {
-        var u = (window.BetterDesk && window.BetterDesk.returnUrl) || '/remote';
+        var u = (window.MindCore-Desk && window.MindCore-Desk.returnUrl) || '/remote';
         if (typeof u !== 'string' || !u.startsWith('/remote')) return '/remote';
         return u;
     }
@@ -67,7 +67,7 @@
     }
 
     function checkSessionExpired() {
-        if (!(window.BetterDesk && window.BetterDesk.sessionExpired)) return;
+        if (!(window.MindCore-Desk && window.MindCore-Desk.sessionExpired)) return;
         showError(
             document.getElementById('rdclient-error'),
             document.getElementById('rdclient-error-text'),
@@ -134,7 +134,7 @@
         var errorText = document.getElementById('rdclient-error-text');
         var passwordToggle = document.getElementById('rdclient-password-toggle');
         var passwordInput = document.getElementById('rdclient-password');
-        var csrfToken = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        var csrfToken = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
         if (passwordToggle && passwordInput) {
             passwordToggle.addEventListener('click', function () {
@@ -231,7 +231,7 @@
         var errorEl = document.getElementById('rdclient-totp-error');
         var errorText = document.getElementById('rdclient-totp-error-text');
         var backLink = document.getElementById('rdclient-totp-back-link');
-        var csrfToken = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        var csrfToken = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
         if (!form) return;
 

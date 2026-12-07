@@ -1,6 +1,6 @@
 'use strict';
 
-/** FPS sent to the peer for inactive viewer tabs (RustDesk customFps / CDAP quality_set). */
+/** FPS sent to the peer for inactive viewer tabs (MindCore-Desk customFps / CDAP quality_set). */
 const BACKGROUND_FPS = 1;
 
 const QUALITY_TO_PRESET = {
@@ -73,7 +73,7 @@ function getActiveFpsForMode(mode, quality) {
 
 function storageKey(userId) {
     const id = userId != null ? String(userId) : 'anonymous';
-    return 'betterdesk_remote_prefs_' + id;
+    return 'mindcore-desk_remote_prefs_' + id;
 }
 
 function loadRemoteViewerPrefs(userId, storage) {

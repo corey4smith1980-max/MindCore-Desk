@@ -1,6 +1,6 @@
 /**
- * BetterDesk Web Remote Client - zstd compression helpers
- * Shared by file transfer and clipboard sync (RustDesk wire format).
+ * MindCore-Desk Web Remote Client - zstd compression helpers
+ * Shared by file transfer and clipboard sync (MindCore-Desk wire format).
  */
 
 // eslint-disable-next-line no-unused-vars
@@ -34,7 +34,7 @@ class RDCompress {
     }
 
     /**
-     * Decompress RustDesk zstd payload.
+     * Decompress MindCore-Desk zstd payload.
      * @param {Uint8Array|ArrayBuffer|Array} data
      * @param {Object} [opts]
      * @param {boolean} [opts.force] - decompress even without magic bytes
@@ -89,7 +89,7 @@ class RDCompress {
     }
 
     /**
-     * Compress bytes with zstd when beneficial (RustDesk clipboard/file parity).
+     * Compress bytes with zstd when beneficial (MindCore-Desk clipboard/file parity).
      * @param {Uint8Array} bytes
      * @returns {Promise<{ content: Uint8Array, compress: boolean }>}
      */

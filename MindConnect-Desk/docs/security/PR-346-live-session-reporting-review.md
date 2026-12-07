@@ -1,12 +1,12 @@
 # Live Session Reporting Review for PR #346
 
-This is the implementation gate for [#283](https://github.com/UNITRONIX/BetterDesk/pull/283)
-and [#423](https://github.com/UNITRONIX/BetterDesk/pull/423). The feature is
+This is the implementation gate for [#283](https://github.com/UNITRONIX/MindCore-Desk/pull/283)
+and [#423](https://github.com/UNITRONIX/MindCore-Desk/pull/423). The feature is
 useful, but neither large PR is approved for direct merge.
 
 ## Security findings to resolve first
 
-1. **Attribution must be server-trusted.** A RustDesk audit payload can contain
+1. **Attribution must be server-trusted.** A MindCore-Desk audit payload can contain
    controller names and peer fields. A client-provided display name must never
    become the operator identity when the server cannot bind it to an
    authenticated session.
@@ -40,9 +40,9 @@ useful, but neither large PR is approved for direct merge.
 
 Files:
 
-- `betterdesk-server/db/database.go`
-- `betterdesk-server/db/sqlite.go`
-- `betterdesk-server/db/postgres.go`
+- `mindcore-desk-server/db/database.go`
+- `mindcore-desk-server/db/sqlite.go`
+- `mindcore-desk-server/db/postgres.go`
 - new `device_online_sessions` and `remote_access_sessions` modules
 
 Scope:
@@ -62,17 +62,17 @@ Required tests:
 - restart/offline cleanup;
 - rename and hard-delete behavior;
 - retention deletion;
-- PostgreSQL integration when `BETTERDESK_TEST_POSTGRES_DSN` is present.
+- PostgreSQL integration when `MINDCORE_DESK_TEST_POSTGRES_DSN` is present.
 
 ### Phase B — authenticated server API
 
 Files:
 
-- `betterdesk-server/api/remote_session_handlers.go`
-- `betterdesk-server/api/device_activity_handlers.go`
-- `betterdesk-server/api/relay_session_handlers.go`
-- `betterdesk-server/api/server.go`
-- `betterdesk-server/signal/handler.go`
+- `mindcore-desk-server/api/remote_session_handlers.go`
+- `mindcore-desk-server/api/device_activity_handlers.go`
+- `mindcore-desk-server/api/relay_session_handlers.go`
+- `mindcore-desk-server/api/server.go`
+- `mindcore-desk-server/signal/handler.go`
 - relay callback code
 
 Scope:
@@ -99,7 +99,7 @@ Required tests:
 Files:
 
 - `web-nodejs/routes/devices.routes.js`
-- `web-nodejs/services/betterdeskApi.js`
+- `web-nodejs/services/mindcore-deskApi.js`
 - `web-nodejs/routes/rustdesk-api.routes.js`
 
 Scope:

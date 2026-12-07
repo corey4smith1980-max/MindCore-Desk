@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console — Agent Client build worker (Tauri + Go sidecar)
+ * MindCore-Desk Console — Agent Client build worker (Tauri + Go sidecar)
  *
- * Builds branded betterdesk-agent-client installers when generator bundles
+ * Builds branded mindcore-desk-agent-client installers when generator bundles
  * have product_type=agent-client.
  */
 
@@ -23,7 +23,7 @@ const {
 } = require('../lib/generatorBuildTypes');
 
 try {
-    const envFile = process.env.BETTERDESK_BUILD_ENV_FILE || '/etc/betterdesk/build.env';
+    const envFile = process.env.MINDCORE_DESK_BUILD_ENV_FILE || '/etc/mindcore-desk/build.env';
     if (fs.existsSync(envFile)) {
         const txt = fs.readFileSync(envFile, 'utf8');
         for (const line of txt.split(/\r?\n/)) {
@@ -37,14 +37,14 @@ try {
     console.warn('[agentClientBuildWorker] could not load build env file:', e.message);
 }
 
-const BUILD_USER = process.env.BUILD_USER || 'betterdesk';
+const BUILD_USER = process.env.BUILD_USER || 'mindcore-desk';
 const BUILD_CACHE_DIR = process.env.CARGO_TARGET_DIR
     || process.env.BUILD_CACHE_DIR
-    || path.join(config.dataDir || '/opt/BetterDeskConsole/data', 'build-cache');
+    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'build-cache');
 const WORK_ROOT = path.join(BUILD_CACHE_DIR, 'agent-client-work');
 const AGENT_LIB_CACHE = path.join(BUILD_CACHE_DIR, 'agent-client-lib');
 const ARTIFACT_ROOT = process.env.AGENT_CLIENT_ARTIFACT_DIR
-    || path.join(config.dataDir || '/opt/BetterDeskConsole/data', 'agent-client-builds');
+    || path.join(config.dataDir || '/opt/MindCore-DeskConsole/data', 'agent-client-builds');
 const POLL_INTERVAL_MS = parseInt(process.env.AGENT_CLIENT_BUILD_POLL_MS || '8000', 10);
 const BUILD_TIMEOUT_MS = parseInt(process.env.AGENT_CLIENT_BUILD_TIMEOUT_MS || (45 * 60 * 1000), 10);
 const IS_WINDOWS = process.platform === 'win32';
@@ -53,8 +53,8 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 function _resolveSourceRoot() {
     if (process.env.AGENT_CLIENT_SOURCE_DIR) return process.env.AGENT_CLIENT_SOURCE_DIR;
     const candidates = [
-        path.join(REPO_ROOT, 'betterdesk-agent-client'),
-        '/opt/BetterDeskConsole/agent-source/betterdesk-agent-client',
+        path.join(REPO_ROOT, 'mindcore-desk-agent-client'),
+        '/opt/MindCore-DeskConsole/agent-source/mindcore-desk-agent-client',
     ];
     for (const c of candidates) {
         if (fs.existsSync(path.join(c, 'src-tauri', 'Cargo.toml'))) return c;
@@ -65,8 +65,8 @@ function _resolveSourceRoot() {
 function _resolveAgentLibRoot() {
     if (process.env.AGENT_LIB_DIR) return process.env.AGENT_LIB_DIR;
     const candidates = [
-        path.join(REPO_ROOT, 'betterdesk-agent'),
-        '/opt/BetterDeskConsole/agent-source/betterdesk-agent',
+        path.join(REPO_ROOT, 'mindcore-desk-agent'),
+        '/opt/MindCore-DeskConsole/agent-source/mindcore-desk-agent',
     ];
     for (const c of candidates) {
         if (fs.existsSync(path.join(c, 'go.mod'))) return c;
@@ -121,12 +121,12 @@ const BUILD_PROFILES = {
 };
 
 const SIDECAR_NAMES = {
-    'linux/x64': 'betterdesk-agent-x86_64-unknown-linux-gnu',
-    'windows/x64': 'betterdesk-agent-x86_64-pc-windows-msvc.exe',
+    'linux/x64': 'mindcore-desk-agent-x86_64-unknown-linux-gnu',
+    'windows/x64': 'mindcore-desk-agent-x86_64-pc-windows-msvc.exe',
 };
 
 function _isAgentClientBundle(_bundle) {
-    // Product types collapsed to betterdesk-support; agent-client worker is unused.
+    // Product types collapsed to mindcore-desk-support; agent-client worker is unused.
     return false;
 }
 
@@ -176,8 +176,8 @@ function _agentClientBranding(branding) {
     delete b.has_enrollment_token;
     delete b.enrollment_token_masked;
     return {
-        product_name: b.product_name || b.company_name || 'BetterDesk Agent',
-        company_name: b.company_name || 'BetterDesk',
+        product_name: b.product_name || b.company_name || 'MindCore-Desk Agent',
+        company_name: b.company_name || 'MindCore-Desk',
         tagline: b.short_text || b.tagline || '',
         short_text: b.short_text || b.tagline || '',
         support_email: b.contact_email || b.support_email || '',
@@ -200,7 +200,7 @@ function _agentClientBranding(branding) {
 
 async function _ensureAgentLib() {
     if (!fs.existsSync(path.join(AGENT_LIB_ROOT, 'go.mod'))) {
-        throw new Error(`betterdesk-agent source missing at ${AGENT_LIB_ROOT}`);
+        throw new Error(`mindcore-desk-agent source missing at ${AGENT_LIB_ROOT}`);
     }
     if (fs.existsSync(AGENT_LIB_CACHE)) {
         await fsp.rm(AGENT_LIB_CACHE, { recursive: true, force: true });
@@ -242,14 +242,14 @@ async function _materialiseWorkDir(hash, branding, profile) {
     const sidecarKey = `${profile.os}/${profile.target ? 'x64' : 'x64'}`;
     const sidecarName = SIDECAR_NAMES[sidecarKey]
         || (profile.os === 'windows'
-            ? 'betterdesk-agent-x86_64-pc-windows-msvc.exe'
-            : 'betterdesk-agent-x86_64-unknown-linux-gnu');
+            ? 'mindcore-desk-agent-x86_64-pc-windows-msvc.exe'
+            : 'mindcore-desk-agent-x86_64-unknown-linux-gnu');
     const binariesDir = path.join(workDir, 'src-tauri', 'binaries');
     await fsp.mkdir(binariesDir, { recursive: true });
     const sidecarDest = path.join(binariesDir, sidecarName);
     await _buildSidecar(profile, sidecarDest);
 
-    const agentLibSibling = path.join(path.dirname(workDir), 'betterdesk-agent');
+    const agentLibSibling = path.join(path.dirname(workDir), 'mindcore-desk-agent');
     if (fs.existsSync(agentLibSibling)) {
         await fsp.rm(agentLibSibling, { recursive: true, force: true });
     }
@@ -302,13 +302,13 @@ async function _findArtifact(workDir, profile, key) {
         const files = fs.existsSync(nsisDir) ? await fsp.readdir(nsisDir) : [];
         const exe = files.find((f) => f.endsWith('-setup.exe') || f.endsWith('.exe'));
         if (exe) return path.join(nsisDir, exe);
-        for (const n of ['betterdesk-agent-client.exe', 'BetterDesk Agent.exe']) {
+        for (const n of ['mindcore-desk-agent-client.exe', 'MindCore-Desk Agent.exe']) {
             const p = path.join(releaseDir, n);
             if (fs.existsSync(p)) return p;
         }
     }
     if (profile.artifact === 'tgz') {
-        const names = ['betterdesk-agent-client', 'BetterDesk Agent'];
+        const names = ['mindcore-desk-agent-client', 'MindCore-Desk Agent'];
         for (const n of names) {
             const bin = path.join(releaseDir, n);
             if (fs.existsSync(bin)) {
@@ -538,7 +538,7 @@ async function _tick() {
 function startWorker() {
     if (_pollTimer) return;
     if (!fs.existsSync(path.join(SOURCE_ROOT, 'src-tauri', 'Cargo.toml'))) {
-        console.warn('[agentClientBuildWorker] betterdesk-agent-client source not found — worker disabled');
+        console.warn('[agentClientBuildWorker] mindcore-desk-agent-client source not found — worker disabled');
         return;
     }
     fsp.mkdir(WORK_ROOT, { recursive: true }).catch(() => {});

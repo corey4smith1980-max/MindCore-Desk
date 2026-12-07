@@ -66,7 +66,7 @@ class MainActivity : AppCompatActivity() {
     internal val agentScreenCapture = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
         if (result.resultCode == Activity.RESULT_OK && data != null) {
-            com.ismartcoding.plain.agent.BetterDeskAgentService.grantScreenCapture(this, result.resultCode, data)
+            com.ismartcoding.plain.agent.MindCore-DeskAgentService.grantScreenCapture(this, result.resultCode, data)
         }
     }
     internal val recordAudioForMirror = registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
@@ -153,8 +153,8 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         HttpServerForegroundService.start(this)
-        com.ismartcoding.plain.agent.BetterDeskAgentService.start(this)
-        com.ismartcoding.plain.agent.BetterDeskCdapAgent.refreshPermissions(this)
+        com.ismartcoding.plain.agent.MindCore-DeskAgentService.start(this)
+        com.ismartcoding.plain.agent.MindCore-DeskCdapAgent.refreshPermissions(this)
     }
 
     override fun onDestroy() {

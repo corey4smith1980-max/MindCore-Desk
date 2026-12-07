@@ -1,6 +1,6 @@
 # Branching and versioning
 
-BetterDesk uses two Git branches and automated product versioning across the repository.
+MindCore-Desk uses two Git branches and automated product versioning across the repository.
 
 ## Branches
 
@@ -40,8 +40,8 @@ Every automated bump updates these together:
 
 - `VERSION`
 - `web-nodejs/package.json` (npm mirror; panel reads root `VERSION` via `web-nodejs/lib/productVersion.js`)
-- `betterdesk-server/VERSION` and `betterdesk-server/internal/productversion/VERSION` (Go `go:embed` + builds)
-- `betterdesk.sh`, `betterdesk.ps1`, `betterdesk-docker.sh`
+- `mindcore-desk-server/VERSION` and `mindcore-desk-server/internal/productversion/VERSION` (Go `go:embed` + builds)
+- `mindcore-desk.sh`, `mindcore-desk.ps1`, `mindcore-desk-docker.sh`
 - `CHANGELOG.md` (moves `[Unreleased]` → new section)
 - `README.md` (version badge)
 
@@ -53,7 +53,7 @@ Every automated bump updates these together:
 
 The web console and Go server should report the **same product semver** after a normal install, panel update, or release build. Settings → Server Information shows both the product version and the live Go server version from `/api/health`.
 
-Sub-project versions (`betterdesk-mgmt`, `betterdesk-agent-client`, SDKs) are **not** bumped with the main product unless explicitly requested.
+Sub-project versions (`mindcore-desk-mgmt`, `mindcore-desk-agent-client`, SDKs) are **not** bumped with the main product unless explicitly requested.
 
 ### Maintainer commands
 
@@ -96,9 +96,9 @@ After switching channel, run **Check for updates** — the tracked commit SHA is
 
 ### Installer scripts
 
-- **Linux:** `betterdesk.sh` → Update → **Switch update channel**
-- **Windows:** `betterdesk.ps1` → Update → **Switch update channel**
-- **Docker:** `betterdesk-docker.sh` → Update → **Switch update channel**
+- **Linux:** `mindcore-desk.sh` → Update → **Switch update channel**
+- **Windows:** `mindcore-desk.ps1` → Update → **Switch update channel**
+- **Docker:** `mindcore-desk-docker.sh` → Update → **Switch update channel**
 
 Environment variable (all paths):
 

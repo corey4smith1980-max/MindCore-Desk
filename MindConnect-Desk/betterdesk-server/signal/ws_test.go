@@ -10,12 +10,12 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -124,7 +124,7 @@ func TestWSSignalHealthCheckProxyPath(t *testing.T) {
 	}
 }
 
-func TestWSSignalRustDeskKeepAlive(t *testing.T) {
+func TestWSSignalMindCore-DeskKeepAlive(t *testing.T) {
 	oldInterval := setWSSignalKeepAliveInterval(50 * time.Millisecond)
 	defer setWSSignalKeepAliveInterval(oldInterval)
 
@@ -759,7 +759,7 @@ func TestWSSignalDesktopRegisterPkDelayed(t *testing.T) {
 	}
 	defer ws.CloseNow()
 
-	// RustDesk desktop waits ~1s after WSS upgrade before sending RegisterPk.
+	// MindCore-Desk desktop waits ~1s after WSS upgrade before sending RegisterPk.
 	time.Sleep(time.Second)
 
 	reg := &pb.RendezvousMessage{

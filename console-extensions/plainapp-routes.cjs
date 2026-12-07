@@ -2,7 +2,7 @@
 
 const express = require('express');
 const router = express.Router();
-const bridge = require('./plainapp-bridge-service.cjs');
+const bridge = require('./mindcore-desk-bridge-service.cjs');
 
 // Companion tools runtime state (synchronized with connected Android device via CDAP / GraphQL when online)
 const companionState = {
@@ -35,7 +35,7 @@ const companionState = {
     ],
     nearby: [
         { id: 'dev_pixel', name: 'MindCore-Desk Android Agent', transport: 'CDAP / Wi-Fi Aware', status: 'paired', rssi: -54, ip: '192.168.1.50:8443' },
-        { id: 'dev_tablet', name: 'Operations Tablet', transport: 'mDNS (_plainapp._tcp)', status: 'discovered', rssi: -63, ip: '192.168.1.72:8443' },
+        { id: 'dev_tablet', name: 'Operations Tablet', transport: 'mDNS (_mindcore-desk._tcp)', status: 'discovered', rssi: -63, ip: '192.168.1.72:8443' },
     ],
     tags: [
         { id: 't_1', name: 'Work', category: 'NOTE', count: 12 },
@@ -86,7 +86,7 @@ function requireConsoleAuth(req, res, next) {
     }
     const role = req.session.user.role;
     if (role === 'subscriber' || role === 'pro') {
-        console.log(`[AUDIT] admin_area user_id=${req.session.userId} username=${req.session.user.username || '-'} role=${role} method=${req.method} path=${req.path} result=deny reason=plainapp`);
+        console.log(`[AUDIT] admin_area user_id=${req.session.userId} username=${req.session.user.username || '-'} role=${role} method=${req.method} path=${req.path} result=deny reason=mindcore-desk`);
         if (req.path.startsWith('/api/')) {
             return res.status(403).json({ success: false, error: 'Admin access required', code: 'admin_workspace_denied' });
         }
@@ -411,7 +411,7 @@ function renderCompanionHtml(tool, res) {
                     <span class="material-icons" style="color:#10B981;">file_download</span>
                     <span>Downloads & Transfer Queue</span>
                 </div>
-                <a href="/plainapp/files" style="background:#2563EB; color:#FFF; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:13px;">Open Files Explorer</a>
+                <a href="/mindcore-desk/files" style="background:#2563EB; color:#FFF; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:13px;">Open Files Explorer</a>
             </div>
             <table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left;">
                 <thead>
@@ -443,7 +443,7 @@ function renderCompanionHtml(tool, res) {
                     <span class="material-icons" style="color:#38BDF8;">share</span>
                     <span>Active Resource Shares</span>
                 </div>
-                <a href="/plainapp/files" style="background:#2563EB; color:#FFF; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:13px;">Manage File Shares</a>
+                <a href="/mindcore-desk/files" style="background:#2563EB; color:#FFF; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:13px;">Manage File Shares</a>
             </div>
             <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
                 <input type="text" id="share-label" placeholder="Share label..." style="background:#0F172A; color:#F1F5F9; border:1px solid #475569; padding:7px 12px; border-radius:6px; font-size:13px;" />
@@ -471,11 +471,11 @@ function renderCompanionHtml(tool, res) {
                     <span class="material-icons" style="color:#F59E0B;">star</span>
                     <span>Favorite Storage Folders</span>
                 </div>
-                <a href="/plainapp/files" style="background:#2563EB; color:#FFF; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:13px;">Browse All Volumes</a>
+                <a href="/mindcore-desk/files" style="background:#2563EB; color:#FFF; text-decoration:none; padding:6px 14px; border-radius:6px; font-size:13px;">Browse All Volumes</a>
             </div>
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px;">
                 ${companionState.favorites.map((f) => `
-                <a href="/plainapp/files" style="background:#0F172A; padding:16px; border-radius:8px; border:1px solid #334155; text-decoration:none; color:#F1F5F9; display:flex; align-items:center; gap:12px;">
+                <a href="/mindcore-desk/files" style="background:#0F172A; padding:16px; border-radius:8px; border:1px solid #334155; text-decoration:none; color:#F1F5F9; display:flex; align-items:center; gap:12px;">
                     <span class="material-icons" style="color:#F59E0B;">folder_special</span>
                     <div>
                         <div style="font-weight:600; font-size:14px;">${esc(f.alias)}</div>
@@ -493,11 +493,11 @@ function renderCompanionHtml(tool, res) {
     </div>`;
 }
 
-function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTool = null) {
+function renderMindCore-DeskShell(req, res, pageKey, title, deepLinkPath, companionTool = null) {
     const nonce = res.locals.cspNonce || '';
     const esc = (s) => (res.locals.escapeHtml ? res.locals.escapeHtml(s) : escapeAttr(s));
     const normalizedPath = !deepLinkPath || deepLinkPath === '/' ? '/' : deepLinkPath;
-    const iframeSrc = `/plainapp-web${normalizedPath}`;
+    const iframeSrc = `/mindcore-desk-web${normalizedPath}`;
     const activeDevice = typeof req.query.device === 'string' ? req.query.device : '';
     const csrfToken = res.locals.csrfToken || '';
 
@@ -505,9 +505,9 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
         title: `MindCore-Desk · ${title}`,
         currentPage: pageKey,
         pageStyles: [],
-        pageScripts: ['plainapp-workspace'],
+        pageScripts: ['mindcore-desk-workspace'],
         breadcrumb: [
-            { label: 'MindCore-Desk Control', href: '/plainapp' },
+            { label: 'MindCore-Desk Control', href: '/mindcore-desk' },
             { label: title },
         ],
         body: `
@@ -518,26 +518,26 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                     <div>
                         <div style="font-weight:600; font-size:15px; display:flex; align-items:center; gap:8px;">
                             <span>${esc(title)}</span>
-                            <span id="plainapp-link-status" style="font-size:11px; color:#A7F3D0; font-weight:500;">CDAP Tunnel Ready</span>
+                            <span id="mindcore-desk-link-status" style="font-size:11px; color:#A7F3D0; font-weight:500;">CDAP Tunnel Ready</span>
                         </div>
                         <div style="font-size:12px; color:#94A3B8;">Remote Android Device Gateway · CDAP + Direct LAN Fallback</div>
                     </div>
                 </div>
 
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <select id="plainapp-device-select" data-selected="${escapeAttr(activeDevice)}" style="background:#0F172A; color:#F1F5F9; border:1px solid #475569; border-radius:6px; padding:6px 10px; font-size:13px; outline:none;">
+                    <select id="mindcore-desk-device-select" data-selected="${escapeAttr(activeDevice)}" style="background:#0F172A; color:#F1F5F9; border:1px solid #475569; border-radius:6px; padding:6px 10px; font-size:13px; outline:none;">
                         <option value="">Loading enrolled devices...</option>
                     </select>
 
-                    <input type="text" id="plainapp-lan-host" placeholder="LAN IP:Port (e.g. 192.168.1.50:8443)" style="background:#0F172A; color:#F1F5F9; border:1px solid #475569; border-radius:6px; padding:6px 10px; font-size:12px; width:190px; outline:none;" />
-                    <button type="button" id="plainapp-lan-probe-btn" style="background:#0F766E; color:#F0FDFA; border:none; border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; white-space:nowrap;">Test LAN</button>
+                    <input type="text" id="mindcore-desk-lan-host" placeholder="LAN IP:Port (e.g. 192.168.1.50:8443)" style="background:#0F172A; color:#F1F5F9; border:1px solid #475569; border-radius:6px; padding:6px 10px; font-size:12px; width:190px; outline:none;" />
+                    <button type="button" id="mindcore-desk-lan-probe-btn" style="background:#0F766E; color:#F0FDFA; border:none; border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; white-space:nowrap;">Test LAN</button>
 
-                    <button type="button" id="plainapp-openweb-btn" title="Open the full Plain web app for the selected phone in a new window" style="background:#7C3AED; color:#F5F3FF; border:none; border-radius:6px; padding:6px 12px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+                    <button type="button" id="mindcore-desk-openweb-btn" title="Open the full Plain web app for the selected phone in a new window" style="background:#7C3AED; color:#F5F3FF; border:none; border-radius:6px; padding:6px 12px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
                         <span class="material-icons" style="font-size:16px;">open_in_new</span>
                         <span>Open web app</span>
                     </button>
 
-                    <button type="button" id="plainapp-sync-btn" style="background:#334155; color:#F8FAFC; border:none; border-radius:6px; padding:6px 12px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+                    <button type="button" id="mindcore-desk-sync-btn" style="background:#334155; color:#F8FAFC; border:none; border-radius:6px; padding:6px 12px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
                         <span class="material-icons" style="font-size:16px;">refresh</span>
                         <span>Sync</span>
                     </button>
@@ -552,7 +552,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
 
             <div style="flex:1; position:relative; overflow:auto; display:flex; flex-direction:column;">
                 ${companionTool ? renderCompanionHtml(companionTool, res) : `
-                <div id="plainapp-workspace" data-page="${escapeAttr(pageKey)}" data-title="${escapeAttr(title)}" style="flex:1; overflow:auto; background:#0F172A;"></div>
+                <div id="mindcore-desk-workspace" data-page="${escapeAttr(pageKey)}" data-title="${escapeAttr(title)}" style="flex:1; overflow:auto; background:#0F172A;"></div>
                 `}
             </div>
         </div>
@@ -561,23 +561,23 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
         (function () {
             const csrfToken = ${JSON.stringify(csrfToken)};
             window.__csrfToken = csrfToken;
-            const devSelect = document.getElementById('plainapp-device-select');
-            const lanHostInput = document.getElementById('plainapp-lan-host');
-            const lanProbeBtn = document.getElementById('plainapp-lan-probe-btn');
-            const syncBtn = document.getElementById('plainapp-sync-btn');
-            const openWebBtn = document.getElementById('plainapp-openweb-btn');
+            const devSelect = document.getElementById('mindcore-desk-device-select');
+            const lanHostInput = document.getElementById('mindcore-desk-lan-host');
+            const lanProbeBtn = document.getElementById('mindcore-desk-lan-probe-btn');
+            const syncBtn = document.getElementById('mindcore-desk-sync-btn');
+            const openWebBtn = document.getElementById('mindcore-desk-openweb-btn');
             if (openWebBtn) {
                 openWebBtn.addEventListener('click', function () {
                     const id = devSelect ? devSelect.value : '';
                     if (!id) { alert('Select a phone first.'); return; }
-                    const w = window.open('/plainapp-web/?device=' + encodeURIComponent(id), 'mcpw_' + id.replace(/[^A-Za-z0-9_]/g, '_'), 'popup=yes,width=1440,height=920');
+                    const w = window.open('/mindcore-desk-web/?device=' + encodeURIComponent(id), 'mcpw_' + id.replace(/[^A-Za-z0-9_]/g, '_'), 'popup=yes,width=1440,height=920');
                     if (!w) alert('Your browser blocked the new window. Allow pop-ups for this site and try again.');
                 });
             }
-            const statusEl = document.getElementById('plainapp-link-status');
+            const statusEl = document.getElementById('mindcore-desk-link-status');
 
             try {
-                const savedLan = localStorage.getItem('plainapp_lan_host');
+                const savedLan = localStorage.getItem('mindcore-desk_lan_host');
                 if (savedLan && lanHostInput) lanHostInput.value = savedLan;
             } catch (_) {}
 
@@ -608,7 +608,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                 if (!devSelect) return;
                 const wanted = devSelect.getAttribute('data-selected') || devSelect.value || '';
                 try {
-                    const resp = await fetch('/api/plainapp/devices');
+                    const resp = await fetch('/api/mindcore-desk/devices');
                     const data = await resp.json();
                     const all = Array.isArray(data.devices) ? data.devices : [];
                     const list = all.filter(isAndroidDevice);
@@ -618,7 +618,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                     if (shown.length === 0) {
                         const opt = document.createElement('option');
                         opt.value = '';
-                        opt.textContent = 'No enrolled Android / Plain App devices';
+                        opt.textContent = 'No enrolled Android / MindCore-Desk devices';
                         devSelect.appendChild(opt);
                         if (statusEl) {
                             statusEl.textContent = 'Waiting for APK enrollment';
@@ -664,7 +664,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
 
             if (lanHostInput) {
                 lanHostInput.addEventListener('change', () => {
-                    try { localStorage.setItem('plainapp_lan_host', lanHostInput.value.trim()); } catch (_) {}
+                    try { localStorage.setItem('mindcore-desk_lan_host', lanHostInput.value.trim()); } catch (_) {}
                 });
             }
 
@@ -675,10 +675,10 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                         if (statusEl) { statusEl.textContent = 'Enter a LAN IP:Port first'; statusEl.style.color = '#FCA5A5'; }
                         return;
                     }
-                    try { localStorage.setItem('plainapp_lan_host', host); } catch (_) {}
+                    try { localStorage.setItem('mindcore-desk_lan_host', host); } catch (_) {}
                     if (statusEl) { statusEl.textContent = 'Probing ' + host + '...'; statusEl.style.color = '#93C5FD'; }
                     try {
-                        const r = await postJson('/api/plainapp/lan-proxy', {
+                        const r = await postJson('/api/mindcore-desk/lan-proxy', {
                             baseUrl: host,
                             path: '/graphql',
                             method: 'POST',
@@ -696,7 +696,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
 
             if (syncBtn) {
                 syncBtn.addEventListener('click', function () {
-                    const frame = document.getElementById('plainapp-frame');
+                    const frame = document.getElementById('mindcore-desk-frame');
                     if (frame && frame.contentWindow) frame.contentWindow.location.reload();
                     else loadDevices();
                 });
@@ -724,17 +724,17 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                     if (!pomoTimer) {
                         pomoTimer = setInterval(() => { if (sec > 0) { sec--; renderPomo(); } else { clearInterval(pomoTimer); pomoTimer = null; } }, 1000);
                     }
-                    const r = await postJson('/api/plainapp/companion/pomodoro', { deviceId: getSelectedDeviceId(), action: 'start', remainingSec: sec });
+                    const r = await postJson('/api/mindcore-desk/companion/pomodoro', { deviceId: getSelectedDeviceId(), action: 'start', remainingSec: sec });
                     if (pomoMsg) pomoMsg.textContent = r.cdapSynced ? 'Synced timer START over CDAP' : 'Running locally in console (connect device for push alert)';
                 });
                 document.getElementById('pomo-pause-btn')?.addEventListener('click', async () => {
                     clearInterval(pomoTimer); pomoTimer = null;
-                    await postJson('/api/plainapp/companion/pomodoro', { deviceId: getSelectedDeviceId(), action: 'pause', remainingSec: sec });
+                    await postJson('/api/mindcore-desk/companion/pomodoro', { deviceId: getSelectedDeviceId(), action: 'pause', remainingSec: sec });
                     if (pomoMsg) pomoMsg.textContent = 'Timer paused.';
                 });
                 document.getElementById('pomo-reset-btn')?.addEventListener('click', async () => {
                     clearInterval(pomoTimer); pomoTimer = null; sec = 1500; renderPomo();
-                    await postJson('/api/plainapp/companion/pomodoro', { deviceId: getSelectedDeviceId(), action: 'reset', remainingSec: sec });
+                    await postJson('/api/mindcore-desk/companion/pomodoro', { deviceId: getSelectedDeviceId(), action: 'reset', remainingSec: sec });
                     if (pomoMsg) pomoMsg.textContent = 'Timer reset to 25:00.';
                 });
             }
@@ -744,7 +744,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
             if (dbPollBtn) {
                 dbPollBtn.addEventListener('click', async () => {
                     const st = document.getElementById('db-status');
-                    const r = await postJson('/api/plainapp/companion/sound-meter', { deviceId: getSelectedDeviceId(), action: 'sample' });
+                    const r = await postJson('/api/mindcore-desk/companion/sound-meter', { deviceId: getSelectedDeviceId(), action: 'sample' });
                     if (r.soundMeter) {
                         const d = document.getElementById('db-display');
                         const bar = document.getElementById('db-bar');
@@ -756,7 +756,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                     if (st) st.textContent = r.cdapSynced ? 'Live sample pulled via CDAP' : 'CDAP device offline — showing last buffered telemetry';
                 });
                 document.getElementById('db-reset-btn')?.addEventListener('click', async () => {
-                    await postJson('/api/plainapp/companion/sound-meter', { action: 'reset' });
+                    await postJson('/api/mindcore-desk/companion/sound-meter', { action: 'reset' });
                     window.location.reload();
                 });
             }
@@ -766,7 +766,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                 const inp = document.getElementById('qr-new-text');
                 const val = inp ? inp.value.trim() : '';
                 if (!val) return;
-                await postJson('/api/plainapp/companion/qr-add', { text: val });
+                await postJson('/api/mindcore-desk/companion/qr-add', { text: val });
                 window.location.reload();
             });
             document.querySelectorAll('.qr-copy-btn').forEach((btn) => {
@@ -797,7 +797,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
             document.querySelectorAll('.acl-toggle').forEach((chk) => {
                 chk.addEventListener('change', async () => {
                     const aclStatus = document.getElementById('acl-save-status');
-                    const r = await postJson('/api/plainapp/access-control', {
+                    const r = await postJson('/api/mindcore-desk/access-control', {
                         deviceId: getSelectedDeviceId(),
                         feature: chk.getAttribute('data-feature'),
                         enabled: chk.checked,
@@ -811,43 +811,43 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
             // DLNA bindings
             document.querySelectorAll('.dlna-select-btn').forEach((btn) => {
                 btn.addEventListener('click', async () => {
-                    await postJson('/api/plainapp/companion/dlna', { action: 'select', rendererId: btn.getAttribute('data-renderer') });
+                    await postJson('/api/mindcore-desk/companion/dlna', { action: 'select', rendererId: btn.getAttribute('data-renderer') });
                     window.location.reload();
                 });
             });
             document.getElementById('dlna-scan-btn')?.addEventListener('click', async () => {
                 const st = document.getElementById('dlna-status');
-                const r = await postJson('/api/plainapp/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'scan' });
+                const r = await postJson('/api/mindcore-desk/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'scan' });
                 if (st) st.textContent = r.cdapSynced ? 'Device DLNA scan complete' : 'Local renderer cache refreshed (no live CDAP phone connected)';
             });
             document.getElementById('dlna-cast-btn')?.addEventListener('click', async () => {
                 const url = document.getElementById('dlna-media-input')?.value.trim() || '';
                 const st = document.getElementById('dlna-status');
-                const r = await postJson('/api/plainapp/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'cast', mediaUrl: url });
+                const r = await postJson('/api/mindcore-desk/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'cast', mediaUrl: url });
                 if (st) st.textContent = 'State: playing (' + (r.cdapSynced ? 'CDAP Dispatched' : 'Queued for Device') + ')';
             });
             document.getElementById('dlna-pause-btn')?.addEventListener('click', async () => {
-                await postJson('/api/plainapp/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'pause' });
+                await postJson('/api/mindcore-desk/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'pause' });
                 window.location.reload();
             });
             document.getElementById('dlna-stop-btn')?.addEventListener('click', async () => {
-                await postJson('/api/plainapp/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'stop' });
+                await postJson('/api/mindcore-desk/companion/dlna', { deviceId: getSelectedDeviceId(), action: 'stop' });
                 window.location.reload();
             });
 
             // Notifications bindings
             document.getElementById('notif-refresh-btn')?.addEventListener('click', async () => {
                 const st = document.getElementById('notif-status');
-                const r = await postJson('/api/plainapp/companion/notifications', { deviceId: getSelectedDeviceId(), action: 'pull' });
+                const r = await postJson('/api/mindcore-desk/companion/notifications', { deviceId: getSelectedDeviceId(), action: 'pull' });
                 if (st) st.textContent = r.cdapSynced ? 'Synced live notifications from Android' : 'Using buffered feed (connect CDAP agent to stream new notifications)';
             });
             document.getElementById('notif-clear-btn')?.addEventListener('click', async () => {
-                await postJson('/api/plainapp/companion/notifications', { action: 'clear' });
+                await postJson('/api/mindcore-desk/companion/notifications', { action: 'clear' });
                 window.location.reload();
             });
             document.querySelectorAll('.notif-dismiss-btn').forEach((btn) => {
                 btn.addEventListener('click', async () => {
-                    await postJson('/api/plainapp/companion/notifications', { action: 'dismiss', id: btn.getAttribute('data-id') });
+                    await postJson('/api/mindcore-desk/companion/notifications', { action: 'dismiss', id: btn.getAttribute('data-id') });
                     window.location.reload();
                 });
             });
@@ -856,13 +856,13 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
             document.getElementById('clip-push-btn')?.addEventListener('click', async () => {
                 const text = document.getElementById('clip-text')?.value || '';
                 const st = document.getElementById('clip-status');
-                const r = await postJson('/api/plainapp/companion/clipboard', { deviceId: getSelectedDeviceId(), action: 'push', text });
+                const r = await postJson('/api/mindcore-desk/companion/clipboard', { deviceId: getSelectedDeviceId(), action: 'push', text });
                 if (st) st.textContent = r.cdapSynced ? 'Pushed to Android clipboard over CDAP' : 'Saved to console clipboard history (CDAP device offline)';
             });
             document.getElementById('clip-pull-btn')?.addEventListener('click', async () => {
                 const box = document.getElementById('clip-text');
                 const st = document.getElementById('clip-status');
-                const r = await postJson('/api/plainapp/companion/clipboard', { deviceId: getSelectedDeviceId(), action: 'pull' });
+                const r = await postJson('/api/mindcore-desk/companion/clipboard', { deviceId: getSelectedDeviceId(), action: 'pull' });
                 if (box && typeof r.text === 'string') box.value = r.text;
                 if (st) st.textContent = r.cdapSynced ? 'Pulled latest clipboard from Android' : 'Pulled latest entry from console cache (CDAP device offline)';
             });
@@ -870,7 +870,7 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
             // Nearby bindings
             document.getElementById('nearby-scan-btn')?.addEventListener('click', async () => {
                 const st = document.getElementById('nearby-status');
-                const r = await postJson('/api/plainapp/companion/nearby', { deviceId: getSelectedDeviceId(), action: 'scan' });
+                const r = await postJson('/api/mindcore-desk/companion/nearby', { deviceId: getSelectedDeviceId(), action: 'scan' });
                 if (st) st.textContent = r.cdapSynced ? 'Mesh scan synced with device' : 'Checked CDAP + LAN peer registry (' + (r.peersCount || 0) + ' known peers)';
             });
 
@@ -879,18 +879,18 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
                 const name = document.getElementById('tag-new-name')?.value.trim() || '';
                 const category = document.getElementById('tag-new-cat')?.value || 'NOTE';
                 if (!name) return;
-                await postJson('/api/plainapp/companion/tags', { deviceId: getSelectedDeviceId(), action: 'add', name, category });
+                await postJson('/api/mindcore-desk/companion/tags', { deviceId: getSelectedDeviceId(), action: 'add', name, category });
                 window.location.reload();
             });
             document.querySelectorAll('.tag-del-btn').forEach((btn) => {
                 btn.addEventListener('click', async () => {
-                    await postJson('/api/plainapp/companion/tags', { action: 'delete', id: btn.getAttribute('data-id') });
+                    await postJson('/api/mindcore-desk/companion/tags', { action: 'delete', id: btn.getAttribute('data-id') });
                     window.location.reload();
                 });
             });
             document.getElementById('tags-sync-btn')?.addEventListener('click', async () => {
                 const st = document.getElementById('tags-status');
-                const r = await postJson('/api/plainapp/companion/tags', { deviceId: getSelectedDeviceId(), action: 'sync' });
+                const r = await postJson('/api/mindcore-desk/companion/tags', { deviceId: getSelectedDeviceId(), action: 'sync' });
                 if (st) st.textContent = r.cdapSynced ? 'Tags synced with Android GraphQL store' : 'Showing local tag catalog (select an online CDAP device to sync)';
             });
 
@@ -898,12 +898,12 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
             document.getElementById('share-create-btn')?.addEventListener('click', async () => {
                 const label = document.getElementById('share-label')?.value.trim() || 'Shared Folder';
                 const pathVal = document.getElementById('share-path')?.value.trim() || '/';
-                await postJson('/api/plainapp/companion/shares', { action: 'create', label, path: pathVal });
+                await postJson('/api/mindcore-desk/companion/shares', { action: 'create', label, path: pathVal });
                 window.location.reload();
             });
             document.querySelectorAll('.share-revoke-btn').forEach((btn) => {
                 btn.addEventListener('click', async () => {
-                    await postJson('/api/plainapp/companion/shares', { action: 'revoke', id: btn.getAttribute('data-id') });
+                    await postJson('/api/mindcore-desk/companion/shares', { action: 'revoke', id: btn.getAttribute('data-id') });
                     window.location.reload();
                 });
             });
@@ -915,131 +915,131 @@ function renderPlainAppShell(req, res, pageKey, title, deepLinkPath, companionTo
     });
 }
 
-// ── Register All 34 PlainApp Control Console Routes ──────────────────────────
+// ── Register All 34 MindCore-Desk Control Console Routes ──────────────────────────
 
 // 1. Control Hub
-router.get('/plainapp', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-home', 'Control Hub', '/');
+router.get('/mindcore-desk', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-home', 'Control Hub', '/');
 });
-router.get('/plainapp/search', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-search', 'Global Search', '/search');
+router.get('/mindcore-desk/search', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-search', 'Global Search', '/search');
 });
 
 // 2. Files & Storage
-router.get('/plainapp/files', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-files', 'Files Explorer', '/files');
+router.get('/mindcore-desk/files', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-files', 'Files Explorer', '/files');
 });
-router.get('/plainapp/files/recent', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-recent', 'Recent Files', '/files/recent');
+router.get('/mindcore-desk/files/recent', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-recent', 'Recent Files', '/files/recent');
 });
-router.get('/plainapp/trash', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-trash', 'Trash Bin', '/files/trash');
+router.get('/mindcore-desk/trash', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-trash', 'Trash Bin', '/files/trash');
 });
-router.get('/plainapp/files/apps', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-appfiles', 'App Files', '/chat/app-files');
+router.get('/mindcore-desk/files/apps', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-appfiles', 'App Files', '/chat/app-files');
 });
-router.get('/plainapp/downloads', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-downloads', 'Downloads', '', 'downloads');
+router.get('/mindcore-desk/downloads', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-downloads', 'Downloads', '', 'downloads');
 });
-router.get('/plainapp/shares', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-shares', 'Shares', '', 'shares');
+router.get('/mindcore-desk/shares', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-shares', 'Shares', '', 'shares');
 });
-router.get('/plainapp/favorites', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-favorites', 'Favorites', '', 'favorites');
+router.get('/mindcore-desk/favorites', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-favorites', 'Favorites', '', 'favorites');
 });
 
 // 3. Media & Creative
-router.get('/plainapp/images', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-images', 'Photos & Images', '/images');
+router.get('/mindcore-desk/images', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-images', 'Photos & Images', '/images');
 });
-router.get('/plainapp/videos', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-videos', 'Videos', '/videos');
+router.get('/mindcore-desk/videos', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-videos', 'Videos', '/videos');
 });
-router.get('/plainapp/audios', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-audios', 'Audio & Music', '/audios');
+router.get('/mindcore-desk/audios', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-audios', 'Audio & Music', '/audios');
 });
-router.get('/plainapp/docs', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-docs', 'Documents', '/docs');
+router.get('/mindcore-desk/docs', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-docs', 'Documents', '/docs');
 });
-router.get('/plainapp/image-editor', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-image-editor', 'Image Editor', '/image-editor');
+router.get('/mindcore-desk/image-editor', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-image-editor', 'Image Editor', '/image-editor');
 });
-router.get('/plainapp/dlna', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-dlna', 'DLNA TV Cast', '', 'dlna');
+router.get('/mindcore-desk/dlna', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-dlna', 'DLNA TV Cast', '', 'dlna');
 });
 
 // 4. Communications
-router.get('/plainapp/messages', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-messages', 'Messages (SMS)', '/messages');
+router.get('/mindcore-desk/messages', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-messages', 'Messages (SMS)', '/messages');
 });
-router.get('/plainapp/calls', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-calls', 'Calls & Dialer', '/calls');
+router.get('/mindcore-desk/calls', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-calls', 'Calls & Dialer', '/calls');
 });
-router.get('/plainapp/contacts', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-contacts', 'Contacts', '/contacts');
+router.get('/mindcore-desk/contacts', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-contacts', 'Contacts', '/contacts');
 });
-router.get('/plainapp/chat', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-chat', 'Device Chat & Channels', '/chat');
+router.get('/mindcore-desk/chat', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-chat', 'Device Chat & Channels', '/chat');
 });
-router.get('/plainapp/notifications', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-notifications', 'Notifications Stream', '', 'notifications');
+router.get('/mindcore-desk/notifications', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-notifications', 'Notifications Stream', '', 'notifications');
 });
 
 // 5. Productivity & Tools
-router.get('/plainapp/notes', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-notes', 'Markdown Notes', '/notes');
+router.get('/mindcore-desk/notes', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-notes', 'Markdown Notes', '/notes');
 });
-router.get('/plainapp/feeds', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-feeds', 'RSS Feeds', '/feeds');
+router.get('/mindcore-desk/feeds', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-feeds', 'RSS Feeds', '/feeds');
 });
-router.get('/plainapp/clipboard', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-clipboard', 'Clipboard Sync', '', 'clipboard');
+router.get('/mindcore-desk/clipboard', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-clipboard', 'Clipboard Sync', '', 'clipboard');
 });
-router.get('/plainapp/screen-mirror', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-screen-mirror', 'Screen Mirror', '/screen-mirror');
+router.get('/mindcore-desk/screen-mirror', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-screen-mirror', 'Screen Mirror', '/screen-mirror');
 });
-router.get('/plainapp/pomodoro', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-pomodoro', 'Pomodoro Timer', '', 'pomodoro');
+router.get('/mindcore-desk/pomodoro', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-pomodoro', 'Pomodoro Timer', '', 'pomodoro');
 });
-router.get('/plainapp/sound-meter', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-sound-meter', 'Sound Meter', '', 'sound-meter');
+router.get('/mindcore-desk/sound-meter', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-sound-meter', 'Sound Meter', '', 'sound-meter');
 });
-router.get('/plainapp/qr-history', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-qr-history', 'QR Scanner History', '', 'qr-history');
+router.get('/mindcore-desk/qr-history', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-qr-history', 'QR Scanner History', '', 'qr-history');
 });
-router.get('/plainapp/exchange-rate', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-exchange-rate', 'Exchange Rates', '', 'exchange-rate');
+router.get('/mindcore-desk/exchange-rate', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-exchange-rate', 'Exchange Rates', '', 'exchange-rate');
 });
 
 // 6. Device & Network
-router.get('/plainapp/apps', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-apps', 'Apps & Packages', '/apps');
+router.get('/mindcore-desk/apps', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-apps', 'Apps & Packages', '/apps');
 });
-router.get('/plainapp/nearby', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-nearby', 'Nearby Discovery', '', 'nearby');
+router.get('/mindcore-desk/nearby', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-nearby', 'Nearby Discovery', '', 'nearby');
 });
-router.get('/plainapp/tags', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-tags', 'Tags & Key-Value', '', 'tags');
+router.get('/mindcore-desk/tags', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-tags', 'Tags & Key-Value', '', 'tags');
 });
-router.get('/plainapp/access-control', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-access-control', 'Web Access Control', '', 'access-control');
+router.get('/mindcore-desk/access-control', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-access-control', 'Web Access Control', '', 'access-control');
 });
-router.get('/plainapp/sessions', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-sessions', 'Active Sessions', '/settings/sessions');
+router.get('/mindcore-desk/sessions', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-sessions', 'Active Sessions', '/settings/sessions');
 });
-router.get('/plainapp/device-info', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-device-info', 'Device Info & Hardware', '/settings/device-info');
+router.get('/mindcore-desk/device-info', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-device-info', 'Device Info & Hardware', '/settings/device-info');
 });
-router.get('/plainapp/logs', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-logs', 'Events & System Logs', '/settings/events');
+router.get('/mindcore-desk/logs', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-logs', 'Events & System Logs', '/settings/events');
 });
-router.get('/plainapp/prefs', requireConsoleAuth, (req, res) => {
-    renderPlainAppShell(req, res, 'plainapp-prefs', 'Preferences & Database', '/settings/prefs');
+router.get('/mindcore-desk/prefs', requireConsoleAuth, (req, res) => {
+    renderMindCore-DeskShell(req, res, 'mindcore-desk-prefs', 'Preferences & Database', '/settings/prefs');
 });
 
 // ── Bridge API Routes ────────────────────────────────────────────────────────
 
-router.get('/api/plainapp/devices', requireConsoleAuth, async (req, res) => {
+router.get('/api/mindcore-desk/devices', requireConsoleAuth, async (req, res) => {
     try {
         const devices = await bridge.getEnrolledDevices();
         res.json({ success: true, devices });
@@ -1048,7 +1048,7 @@ router.get('/api/plainapp/devices', requireConsoleAuth, async (req, res) => {
     }
 });
 
-router.post('/api/plainapp/access-control', requireConsoleAuth, async (req, res) => {
+router.post('/api/mindcore-desk/access-control', requireConsoleAuth, async (req, res) => {
     const { deviceId, feature, enabled } = req.body || {};
     if (typeof feature !== 'string' || !Object.prototype.hasOwnProperty.call(companionState.accessControl, feature)) {
         return res.status(400).json({ success: false, error: 'Invalid access feature key' });
@@ -1066,7 +1066,7 @@ router.post('/api/plainapp/access-control', requireConsoleAuth, async (req, res)
     return res.json({ success: true, cdapSynced, accessControl: companionState.accessControl });
 });
 
-router.post('/api/plainapp/companion/:tool', requireConsoleAuth, async (req, res) => {
+router.post('/api/mindcore-desk/companion/:tool', requireConsoleAuth, async (req, res) => {
     const tool = req.params.tool;
     const body = req.body || {};
     const deviceId = typeof body.deviceId === 'string' ? body.deviceId.trim() : '';
@@ -1215,12 +1215,12 @@ router.post('/api/plainapp/companion/:tool', requireConsoleAuth, async (req, res
 
 // Used by the gateway (console-extensions/plainweb-tunnel.cjs) to check the admin session before
 // serving the Plain web window or relaying its traffic to a phone.
-router.get('/api/plainapp/web-authz', requireConsoleAuth, (req, res) => {
+router.get('/api/mindcore-desk/web-authz', requireConsoleAuth, (req, res) => {
     res.set('Cache-Control', 'no-store');
     res.json({ success: true, user: req.session.user.username || String(req.session.userId || ''), role: req.session.user.role || '' });
 });
 
-router.post('/api/plainapp/lan-proxy', requireConsoleAuth, async (req, res) => {
+router.post('/api/mindcore-desk/lan-proxy', requireConsoleAuth, async (req, res) => {
     try {
         const { baseUrl, path: reqPath, method, headers, body } = req.body || {};
         const result = await bridge.proxyLanRequest({ baseUrl, reqPath, method, headers, body });
@@ -1230,7 +1230,7 @@ router.post('/api/plainapp/lan-proxy', requireConsoleAuth, async (req, res) => {
     }
 });
 
-router.post('/api/plainapp/graphql', requireConsoleAuth, async (req, res) => {
+router.post('/api/mindcore-desk/graphql', requireConsoleAuth, async (req, res) => {
     try {
         const { deviceId, query, variables } = req.body || {};
         const result = await bridge.executeGraphqlOverCdap(deviceId, query, variables);
@@ -1240,7 +1240,7 @@ router.post('/api/plainapp/graphql', requireConsoleAuth, async (req, res) => {
     }
 });
 
-router.post('/api/plainapp/rpc', requireConsoleAuth, async (req, res) => {
+router.post('/api/mindcore-desk/rpc', requireConsoleAuth, async (req, res) => {
     try {
         const { deviceId, method, params } = req.body || {};
         const result = await bridge.executeRpcOverCdap(deviceId, method, params);

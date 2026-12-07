@@ -1,9 +1,9 @@
 /**
- * RustDesk address book sync helpers.
+ * MindCore-Desk address book sync helpers.
  *
- * The web panel stores device tags and folders separately. RustDesk address
- * books only own explicit peer tags; BetterDesk folders are exposed through the
- * RustDesk device-group API. Folder names must not be used to infer or remove
+ * The web panel stores device tags and folders separately. MindCore-Desk address
+ * books only own explicit peer tags; MindCore-Desk folders are exposed through the
+ * MindCore-Desk device-group API. Folder names must not be used to infer or remove
  * address book tags because users can intentionally use the same label for both.
  */
 

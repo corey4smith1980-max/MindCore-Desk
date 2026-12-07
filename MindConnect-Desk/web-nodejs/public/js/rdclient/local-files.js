@@ -12,7 +12,7 @@
     }
 
     function isDesktopBridge() {
-        return window.__BETTERDESK_RDCLIENT_DESKTOP__ === true
+        return window.__MINDCORE_DESK_RDCLIENT_DESKTOP__ === true
             && window.__TAURI__
             && window.__TAURI__.core
             && typeof window.__TAURI__.core.invoke === 'function';

@@ -1,6 +1,6 @@
 # Client Setup
 
-This guide covers configuring RustDesk desktop and mobile clients to connect to your BetterDesk server.
+This guide covers configuring MindCore-Desk desktop and mobile clients to connect to your MindCore-Desk server.
 
 ---
 
@@ -20,7 +20,7 @@ This guide covers configuring RustDesk desktop and mobile clients to connect to 
 
 ```bash
 # Public key
-cat /opt/betterdesk/id_ed25519.pub
+cat /opt/mindcore-desk/id_ed25519.pub
 
 # Or from the API
 curl http://your-server:21114/api/server-config
@@ -28,11 +28,11 @@ curl http://your-server:21114/api/server-config
 
 ---
 
-## RustDesk Desktop Client
+## MindCore-Desk Desktop Client
 
 ### Manual Configuration
 
-1. Open RustDesk client
+1. Open MindCore-Desk client
 2. Click **Settings** (gear icon) → **Network** → **ID/Relay Server**
 3. Configure:
    - **ID Server**: `your-server.com`
@@ -50,11 +50,11 @@ curl http://your-server:21114/api/server-config
 
 ### Configuration File
 
-Alternatively, edit the RustDesk config file directly:
+Alternatively, edit the MindCore-Desk config file directly:
 
-**Windows:** `%APPDATA%\RustDesk\config\RustDesk.toml`  
-**Linux:** `~/.config/rustdesk/RustDesk.toml`  
-**macOS:** `~/Library/Preferences/RustDesk/RustDesk.toml`
+**Windows:** `%APPDATA%\MindCore-Desk\config\MindCore-Desk.toml`  
+**Linux:** `~/.config/rustdesk/MindCore-Desk.toml`  
+**macOS:** `~/Library/Preferences/MindCore-Desk/MindCore-Desk.toml`
 
 ```toml
 rendezvous_server = "your-server.com"
@@ -69,7 +69,7 @@ key = "OeVuKk5nl..."
 
 ### Android / iOS
 
-1. Open RustDesk mobile app
+1. Open MindCore-Desk mobile app
 2. Tap **Settings** (⚙️) → **ID/Relay Server**
 3. Scan the QR code from the web console, or enter manually:
    - **ID Server**: `your-server.com`
@@ -81,36 +81,36 @@ key = "OeVuKk5nl..."
 
 ## Client Login
 
-RustDesk clients can optionally log in to the server for:
+MindCore-Desk clients can optionally log in to the server for:
 - Address book sync across devices
 - Persistent group assignments
 - Audit trail of connections
 
 ### Login Flow
 
-1. In RustDesk client, click the user icon (top right)
+1. In MindCore-Desk client, click the user icon (top right)
 2. Enter username and password (created in the web console)
 3. If TOTP 2FA is enabled, enter the 6-digit code
 4. After login, address books sync automatically
 
 ### Session lifetime
 
-RustDesk client login tokens are **DB-backed** (v3.3.129+):
+MindCore-Desk client login tokens are **DB-backed** (v3.3.129+):
 - Default **7 days** with sliding renewal on activity
 - Maximum **30 days**
-- Configure under **Settings → Authentication → RustDesk clients** in the web panel
+- Configure under **Settings → Authentication → MindCore-Desk clients** in the web panel
 
-After a server update that changes session handling, users may need to **sign in once** in the RustDesk client.
+After a server update that changes session handling, users may need to **sign in once** in the MindCore-Desk client.
 
-If login shows **Token generation failed**, update to a build that includes the #284 fix, restart `betterdesk-server`, and sign in again. Check Go logs for `issueClientSession failed` if it persists.
+If login shows **Token generation failed**, update to a build that includes the #284 fix, restart `mindcore-desk-server`, and sign in again. Check Go logs for `issueClientSession failed` if it persists.
 
 ### Supported client versions
 
 | Client | Notes |
 |--------|--------|
-| RustDesk **1.4.7+** | Full AB + TOTP challenge shape |
-| RustDesk **1.4.9** | Compatible; audit attribution enhancements are optional server follow-up |
-| RustDesk **≤1.4.6** | TOTP challenge shape may fail; prefer 1.4.7+ or disable client TOTP only via documented Node env (legacy) |
+| MindCore-Desk **1.4.7+** | Full AB + TOTP challenge shape |
+| MindCore-Desk **1.4.9** | Compatible; audit attribution enhancements are optional server follow-up |
+| MindCore-Desk **≤1.4.6** | TOTP challenge shape may fail; prefer 1.4.7+ or disable client TOTP only via documented Node env (legacy) |
 
 ### User Roles on Client
 
@@ -127,10 +127,10 @@ If login shows **Token generation failed**, update to a build that includes the 
 
 ### Configuration via Registry (Windows)
 
-For enterprise deployment, push RustDesk config via Group Policy:
+For enterprise deployment, push MindCore-Desk config via Group Policy:
 
 ```reg
-[HKEY_LOCAL_MACHINE\SOFTWARE\RustDesk]
+[HKEY_LOCAL_MACHINE\SOFTWARE\MindCore-Desk]
 "rendezvous_server"="your-server.com"
 "relay-server"="your-server.com"
 "api-server"="http://your-server.com:21121"
@@ -147,7 +147,7 @@ msiexec /i rustdesk.msi /quiet \
   KEY=OeVuKk5nl...
 ```
 
-### Configuration via betterdesk.sh
+### Configuration via mindcore-desk.sh
 
 The ALL-IN-ONE Linux script can generate pre-configured client packages. Choose option **7** (Build binaries) from the interactive menu.
 
@@ -190,7 +190,7 @@ curl http://your-server.com:21121/api/login-options
 
 ## Custom Client Branding
 
-For incoming-only BetterDesk Support agents, use **BetterDesk Agents** in the web panel (import signed releases) — see [[BetterDesk Agents|Client-Generator]]. Appearance comes from **Client Branding** at runtime.
+For incoming-only MindCore-Desk Support agents, use **MindCore-Desk Agents** in the web panel (import signed releases) — see [[MindCore-Desk Agents|Client-Generator]]. Appearance comes from **Client Branding** at runtime.
 
 ---
 

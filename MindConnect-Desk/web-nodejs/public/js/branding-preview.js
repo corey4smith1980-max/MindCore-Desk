@@ -1,5 +1,5 @@
 /**
- * BetterDesk — Branding live preview engine
+ * MindCore-Desk — Branding live preview engine
  * Mirrors server-side generateThemeCss() for instant panel preview.
  */
 (function(global) {

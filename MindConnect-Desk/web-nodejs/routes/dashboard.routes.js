@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Dashboard Routes
+ * MindCore-Desk Console - Dashboard Routes
  */
 
 const express = require('express');
@@ -65,19 +65,19 @@ router.get('/api/stats', requireAuth, requireAdmin, async (req, res) => {
 
 /**
  * GET /api/server/status - Get server status
- * In betterdesk mode: probes the Go server /api/health (single binary serves all).
+ * In mindcore-desk mode: probes the Go server /api/health (single binary serves all).
  * In rustdesk mode: probes hbbs (health) + hbbr (TCP connect).
  * Returns a unified shape consumed by dashboard.js.
  */
 router.get('/api/server/status', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const isBD = serverBackend.isBetterDesk();
+        const isBD = serverBackend.isMindCore-Desk();
 
         // Primary check: always try the API health endpoint
         const hbbsHealth = await serverBackend.getHealth();
         const apiRunning = hbbsHealth && hbbsHealth.status === 'running';
 
-        // In BetterDesk mode, all services run in a single binary.
+        // In MindCore-Desk mode, all services run in a single binary.
         // If the API health check passes, signal + relay are also running.
         // Raw TCP probes on signal/relay ports would cause spurious
         // NaCl handshake failure log entries in the Go server.
@@ -119,13 +119,13 @@ router.get('/api/server/status', requireAuth, requireAdmin, async (req, res) => 
 
         // Build port map for the UI
         const apiPort = parseInt(new URL(
-            isBD ? config.betterdeskApiUrl : config.hbbsApiUrl
+            isBD ? config.mindcore-deskApiUrl : config.hbbsApiUrl
         ).port, 10) || config.goApiPort || 21114;
 
         res.json({
             success: true,
             data: {
-                backend: isBD ? 'betterdesk' : 'rustdesk',
+                backend: isBD ? 'mindcore-desk' : 'rustdesk',
                 uptime: Math.floor(process.uptime()),
                 // Main status indicators
                 hbbs: apiRunning ? { status: 'running' } : { status: 'stopped' },
@@ -152,12 +152,12 @@ router.get('/api/server/status', requireAuth, requireAdmin, async (req, res) => 
 });
 
 /**
- * GET /api/dashboard/client-config - RustDesk client fields for the dashboard
+ * GET /api/dashboard/client-config - MindCore-Desk client fields for the dashboard
  */
 router.get('/api/dashboard/client-config', requireAuth, requireAdmin, async (req, res) => {
     try {
         const queryHost = typeof req.query.host === 'string' ? req.query.host : '';
-        const endpoints = clientConfigHost.resolveRustDeskEndpoints(req, queryHost);
+        const endpoints = clientConfigHost.resolveMindCore-DeskEndpoints(req, queryHost);
         const clientConfig = await keyService.getClientConfig(endpoints);
         const qr = await keyService.getServerConfigQR(endpoints);
 
@@ -186,8 +186,8 @@ router.get('/api/dashboard/client-config', requireAuth, requireAdmin, async (req
  */
 router.get('/api/server/bandwidth', requireAuth, requireAdmin, async (req, res) => {
     try {
-        const betterdeskApi = require('../services/betterdeskApi');
-        const stats = await betterdeskApi.getServerStats();
+        const mindcore-deskApi = require('../services/mindcore-deskApi');
+        const stats = await mindcore-deskApi.getServerStats();
         if (!stats || !stats.success) {
             return res.json({ success: true, data: { relay_active: 0, total_relayed: 0, bytes_transferred: 0, active_sessions: 0, throttle_hits: 0 } });
         }
@@ -238,8 +238,8 @@ router.get('/api/dashboard/activity', requireAuth, requireAdmin, async (req, res
         
         // Try Go server audit endpoint
         try {
-            const betterdeskApi = require('../services/betterdeskApi');
-            const audit = await betterdeskApi.getAuditEvents(10);
+            const mindcore-deskApi = require('../services/mindcore-deskApi');
+            const audit = await mindcore-deskApi.getAuditEvents(10);
             const entries = audit?.data?.entries || audit?.entries || (Array.isArray(audit?.data) ? audit.data : []);
             for (const entry of entries.slice(0, 10)) {
                 events.push({

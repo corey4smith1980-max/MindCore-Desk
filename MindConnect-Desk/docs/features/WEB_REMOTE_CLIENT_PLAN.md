@@ -1,19 +1,19 @@
-# BetterDesk Web Remote Client - Historical Phased Implementation Plan
+# MindCore-Desk Web Remote Client - Historical Phased Implementation Plan
 
 > Provenance notice: this document predates the clean-room compatibility
 > process. It is retained for product history, not as an implementation
 > specification. New compatibility work must follow
 > [`support-agent-provenance.md`](../important/support-agent-provenance.md)
-> and a BetterDesk-owned, versioned wire specification.
+> and a MindCore-Desk-owned, versioned wire specification.
 
-> Browser-based remote desktop client integrated into the BetterDesk web panel.  
+> Browser-based remote desktop client integrated into the MindCore-Desk web panel.  
 > Users click a device in the device list → connect and control it via the browser.
 
 ---
 
 ## Vision
 
-A user logs into the BetterDesk web console, sees the device list, clicks **"Connect"** on any online device, and a full remote desktop session opens in the browser — with video, keyboard, mouse, clipboard, and audio — without installing any client software on the controller machine.
+A user logs into the MindCore-Desk web console, sees the device list, clicks **"Connect"** on any online device, and a full remote desktop session opens in the browser — with video, keyboard, mouse, clipboard, and audio — without installing any client software on the controller machine.
 
 ---
 
@@ -21,7 +21,7 @@ A user logs into the BetterDesk web console, sees the device list, clicks **"Con
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│              BetterDesk Web Console (Node.js)               │
+│              MindCore-Desk Web Console (Node.js)               │
 │                                                            │
 │  ┌──────────────────────┐   ┌───────────────────────────┐  │
 │  │   Admin Panel (EJS)  │   │   Remote Viewer (Canvas)  │  │
@@ -61,7 +61,7 @@ A user logs into the BetterDesk web console, sees the device list, clicks **"Con
                               │         ┌──────────────┐
                               │         │  Controlled  │
                               │         │   Device     │
-                              └────────>│  (RustDesk)  │
+                              └────────>│  (MindCore-Desk)  │
                                         └──────────────┘
 ```
 
@@ -71,15 +71,15 @@ A user logs into the BetterDesk web console, sees the device list, clicks **"Con
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| Protocol | `protobufjs` | Serialize/deserialize RustDesk protobuf messages |
+| Protocol | `protobufjs` | Serialize/deserialize MindCore-Desk protobuf messages |
 | Transport | Native `WebSocket` API | Connect to hbbs (:21118) and hbbr (:21119) |
-| Encryption | `tweetnacl-js` | NaCl box/secretbox compatible with RustDesk's sodiumoxide |
+| Encryption | `tweetnacl-js` | NaCl box/secretbox compatible with MindCore-Desk's sodiumoxide |
 | Video | `WebCodecs` API | Hardware-accelerated VP9/H264/AV1 decoding |
 | Audio | `opus-decoder` (npm) | Opus decoding in browser |
 | Rendering | `<canvas>` + `OffscreenCanvas` | Low-latency video display + cursor overlay |
 | Input | DOM `KeyboardEvent` + `PointerEvent` | Keyboard/mouse capture with Pointer Lock |
 | Build | `esbuild` or `vite` | Fast bundling of client-side JS modules |
-| Integration | Express.js routes + EJS templates | Embed viewer into BetterDesk panel |
+| Integration | Express.js routes + EJS templates | Embed viewer into MindCore-Desk panel |
 
 ---
 
@@ -91,7 +91,7 @@ Establish WebSocket communication with hbbs, implement protobuf serialization, a
 ### Tasks
 
 #### 1.1 Protobuf Generation
-- [ ] Use the canonical BetterDesk-owned schema and reproducible generation
+- [ ] Use the canonical MindCore-Desk-owned schema and reproducible generation
       pipeline; do not copy external source or generated artifacts.
 - [ ] Set up `protobufjs` build pipeline (pbjs/pbts)
 - [ ] Generate JavaScript message classes + TypeScript definitions
@@ -117,7 +117,7 @@ Establish WebSocket communication with hbbs, implement protobuf serialization, a
 - [ ] Handle `SignedId` verification (peer's signed ID)
 - [ ] Send `PublicKey` message (asymmetric + symmetric keys)
 - [ ] Implement `crypto_box` / `crypto_secretbox` for encrypted frames
-- [ ] Verify encryption is byte-compatible with RustDesk's `sodiumoxide`
+- [ ] Verify encryption is byte-compatible with MindCore-Desk's `sodiumoxide`
 
 #### 1.5 Login Flow
 - [ ] Receive `Hash(salt, challenge)` from controlled device
@@ -126,7 +126,7 @@ Establish WebSocket communication with hbbs, implement protobuf serialization, a
 - [ ] Receive `LoginResponse(PeerInfo)` with display info, codec support
 
 ### Deliverable
-A Node.js/browser module that can connect to a RustDesk device through hbbs/hbbr relay, complete encryption, and receive `PeerInfo` after login.
+A Node.js/browser module that can connect to a MindCore-Desk device through hbbs/hbbr relay, complete encryption, and receive `PeerInfo` after login.
 
 ### Files
 ```
@@ -181,11 +181,11 @@ Decode and render the remote desktop video stream in a `<canvas>` element.
 
 #### 2.4 Password Prompt
 - [ ] Modal dialog for device password entry
-- [ ] Support saving passwords in BetterDesk admin session (optional)
+- [ ] Support saving passwords in MindCore-Desk admin session (optional)
 - [ ] Handle authentication errors gracefully
 
 ### Deliverable
-A view-only remote desktop viewer embedded in the BetterDesk panel. User clicks "Connect" on a device, enters password, sees live remote screen.
+A view-only remote desktop viewer embedded in the MindCore-Desk panel. User clicks "Connect" on a device, enters password, sees live remote screen.
 
 ### Files (additions)
 ```
@@ -220,7 +220,7 @@ Enable keyboard and mouse control of the remote device from the browser.
 
 #### 3.2 Keyboard Input
 - [ ] Capture `KeyboardEvent` (keydown, keyup) on document
-- [ ] Map browser key codes to RustDesk `ControlKey` enum
+- [ ] Map browser key codes to MindCore-Desk `ControlKey` enum
 - [ ] Support `KeyboardMode.Map` (scancode-based) for best compatibility
 - [ ] Handle modifier keys (Ctrl, Alt, Shift, Meta/Win)
 - [ ] Send `KeyEvent` protobuf messages
@@ -280,7 +280,7 @@ Add audio playback and clipboard synchronization.
 - [ ] Handle permission prompts gracefully
 
 ### Deliverable
-Complete remote session with video, audio, input, and clipboard — comparable to the native RustDesk client for basic use cases.
+Complete remote session with video, audio, input, and clipboard — comparable to the native MindCore-Desk client for basic use cases.
 
 ### Files (additions)
 ```
@@ -309,7 +309,7 @@ Polish the experience and add power-user features.
 - [ ] Drag-and-drop upload onto remote viewer
 
 #### 5.2 Session Management
-- [ ] Connection history log (saved to BetterDesk DB)
+- [ ] Connection history log (saved to MindCore-Desk DB)
 - [ ] Recent connections list on dashboard
 - [ ] Multiple simultaneous sessions (tabbed viewer)
 - [ ] Session recording (optional, save VP9 stream to WebM)
@@ -338,7 +338,7 @@ Polish the experience and add power-user features.
 ## Phase 0 (Prerequisite): hbbr WebSocket Support
 
 ### Problem
-The current BetterDesk hbbr relay server uses **plain TCP** on port 21117. Browsers can only communicate via **WebSocket**. A WebSocket layer is needed on port 21119 for the relay.
+The current MindCore-Desk hbbr relay server uses **plain TCP** on port 21117. Browsers can only communicate via **WebSocket**. A WebSocket layer is needed on port 21119 for the relay.
 
 ### Options
 
@@ -478,11 +478,11 @@ web-nodejs/
 | NaCl encryption mismatch | Blocker | Test with `tweetnacl-js` vs `sodiumoxide` early |
 | WebCodecs not available | High | Fallback to `libvpx-wasm` (slower) or MSE |
 | hbbr WS proxy adds latency | Medium | Move to native hbbr WS (Phase 0 Option A) |
-| Protobuf version mismatch | High | Use the versioned BetterDesk compatibility schema and black-box vectors |
+| Protobuf version mismatch | High | Use the versioned MindCore-Desk compatibility schema and black-box vectors |
 | Browser blocks clipboard | Low | Clipboard requires HTTPS — already implemented |
 | H.265 not supported | Low | Negotiate VP9/H264 instead |
 
 ---
 
 *Document version: 1.0 | Created: 2026-02-17*  
-*Project: BetterDesk Console — github.com/UNITRONIX/Rustdesk-FreeConsole*
+*Project: MindCore-Desk Console — github.com/UNITRONIX/Rustdesk-FreeConsole*

@@ -104,7 +104,7 @@ var AllPermissions = []string{
 //	admin        — legacy alias, equivalent to super_admin
 //	operator     — day-to-day device ops + chat
 //	viewer       — read-only dashboards
-//	pro          — API-only RustDesk PRO activation; no device or org device access
+//	pro          — API-only MindCore-Desk PRO activation; no device or org device access
 var DefaultRolePermissions = map[string]map[string]bool{
 	RoleSuperAdmin: buildPermMap(AllPermissions),
 	RoleAdmin:      buildPermMap(AllPermissions), // legacy admin = super_admin
@@ -175,7 +175,7 @@ func buildPermMap(perms []string) map[string]bool {
 	return m
 }
 
-// IsProRole returns true for the API-only RustDesk PRO activation role.
+// IsProRole returns true for the API-only MindCore-Desk PRO activation role.
 func IsProRole(role string) bool {
 	return role == RolePro
 }

@@ -1,10 +1,10 @@
 # =============================================================================
-# BetterDesk Docker Images - Build & Publish to GitHub Container Registry
+# MindCore-Desk Docker Images - Build & Publish to GitHub Container Registry
 # =============================================================================
 # Images:
-#   ghcr.io/<owner>/betterdesk-server
-#   ghcr.io/<owner>/betterdesk-console
-#   ghcr.io/<owner>/betterdesk          (all-in-one)
+#   ghcr.io/<owner>/mindcore-desk-server
+#   ghcr.io/<owner>/mindcore-desk-console
+#   ghcr.io/<owner>/mindcore-desk          (all-in-one)
 #
 # Tags:
 #   - main push: latest, sha-<commit>
@@ -45,7 +45,7 @@ on:
       - 'Dockerfile*'
       - 'docker-compose*.yml'
       - 'docker/**'
-      - 'betterdesk-server/**'
+      - 'mindcore-desk-server/**'
       - 'web-nodejs/**'
       - '.github/workflows/docker-publish.yml'
       - 'VERSION'
@@ -123,7 +123,7 @@ jobs:
             echo "GHCR auth probe attempt $attempt/$max"
             if token=$(curl -fsS -m 20 \
                  -u "${GHCR_USER}:${GHCR_TOKEN}" \
-                 "https://${REGISTRY}/token?scope=repository%3Aunitronix%2Fbetterdesk-server%3Apush&service=${REGISTRY}" \
+                 "https://${REGISTRY}/token?scope=repository%3Aunitronix%2Fmindcore-desk-server%3Apush&service=${REGISTRY}" \
                  | sed -n 's/.*"token"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p'); then
               if [ -n "$token" ]; then
                 echo "GHCR preflight OK — registry issued a push token."
@@ -175,7 +175,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: ${{ env.IMAGE_PREFIX }}/betterdesk-server
+          images: ${{ env.IMAGE_PREFIX }}/mindcore-desk-server
           # Prefer product VERSION over tag name (dispatch with tag=latest must not label as "latest")
           labels: |
             org.opencontainers.image.version=${{ needs.read-version.outputs.version }}
@@ -195,14 +195,14 @@ jobs:
         with:
           context: .
           file: ./Dockerfile.server
-          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/betterdesk-server,push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/mindcore-desk-server,push-by-digest=true,name-canonical=true,push=true
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            BETTERDESK_COMMIT_SHA=${{ github.sha }}
-            BETTERDESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
-            BETTERDESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
-          cache-from: type=gha,scope=betterdesk-server-amd64
-          cache-to: type=gha,mode=max,scope=betterdesk-server-amd64
+            MINDCORE_DESK_COMMIT_SHA=${{ github.sha }}
+            MINDCORE_DESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
+            MINDCORE_DESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
+          cache-from: type=gha,scope=mindcore-desk-server-amd64
+          cache-to: type=gha,mode=max,scope=mindcore-desk-server-amd64
           platforms: linux/amd64
 
       - name: Export image digest
@@ -210,14 +210,14 @@ jobs:
           set -euo pipefail
           digest="${{ steps.build.outputs.digest }}"
           test -n "$digest"
-          mkdir -p /tmp/digests/betterdesk-server
-          touch "/tmp/digests/betterdesk-server/${digest#sha256:}"
+          mkdir -p /tmp/digests/mindcore-desk-server
+          touch "/tmp/digests/mindcore-desk-server/${digest#sha256:}"
 
       - name: Upload image digest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: digests-server-amd64
-          path: /tmp/digests/betterdesk-server
+          path: /tmp/digests/mindcore-desk-server
           if-no-files-found: error
 
   build-console:
@@ -253,7 +253,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: ${{ env.IMAGE_PREFIX }}/betterdesk-console
+          images: ${{ env.IMAGE_PREFIX }}/mindcore-desk-console
           labels: |
             org.opencontainers.image.version=${{ needs.read-version.outputs.version }}
           tags: |
@@ -272,13 +272,13 @@ jobs:
         with:
           context: .
           file: ./Dockerfile.console
-          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/betterdesk-console,push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/mindcore-desk-console,push-by-digest=true,name-canonical=true,push=true
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            BETTERDESK_COMMIT_SHA=${{ github.sha }}
-            BETTERDESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
-          cache-from: type=gha,scope=betterdesk-console-amd64
-          cache-to: type=gha,mode=max,scope=betterdesk-console-amd64
+            MINDCORE_DESK_COMMIT_SHA=${{ github.sha }}
+            MINDCORE_DESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
+          cache-from: type=gha,scope=mindcore-desk-console-amd64
+          cache-to: type=gha,mode=max,scope=mindcore-desk-console-amd64
           platforms: linux/amd64
 
       - name: Export image digest
@@ -286,14 +286,14 @@ jobs:
           set -euo pipefail
           digest="${{ steps.build.outputs.digest }}"
           test -n "$digest"
-          mkdir -p /tmp/digests/betterdesk-console
-          touch "/tmp/digests/betterdesk-console/${digest#sha256:}"
+          mkdir -p /tmp/digests/mindcore-desk-console
+          touch "/tmp/digests/mindcore-desk-console/${digest#sha256:}"
 
       - name: Upload image digest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: digests-console-amd64
-          path: /tmp/digests/betterdesk-console
+          path: /tmp/digests/mindcore-desk-console
           if-no-files-found: error
 
   build-allinone:
@@ -336,7 +336,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: ${{ env.IMAGE_PREFIX }}/betterdesk
+          images: ${{ env.IMAGE_PREFIX }}/mindcore-desk
           labels: |
             org.opencontainers.image.version=${{ needs.read-version.outputs.version }}
           tags: |
@@ -355,17 +355,17 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/betterdesk,push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/mindcore-desk,push-by-digest=true,name-canonical=true,push=true
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            BETTERDESK_COMMIT_SHA=${{ github.sha }}
-            BETTERDESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
-            BETTERDESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
+            MINDCORE_DESK_COMMIT_SHA=${{ github.sha }}
+            MINDCORE_DESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
+            MINDCORE_DESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
           cache-from: |
-            type=gha,scope=betterdesk-aio-amd64
-            type=gha,scope=betterdesk-server-amd64
-            type=gha,scope=betterdesk-console-amd64
-          cache-to: type=gha,mode=max,scope=betterdesk-aio-amd64
+            type=gha,scope=mindcore-desk-aio-amd64
+            type=gha,scope=mindcore-desk-server-amd64
+            type=gha,scope=mindcore-desk-console-amd64
+          cache-to: type=gha,mode=max,scope=mindcore-desk-aio-amd64
           platforms: ${{ steps.plats.outputs.platforms }}
 
       - name: Export image digest
@@ -373,14 +373,14 @@ jobs:
           set -euo pipefail
           digest="${{ steps.build.outputs.digest }}"
           test -n "$digest"
-          mkdir -p /tmp/digests/betterdesk
-          touch "/tmp/digests/betterdesk/${digest#sha256:}"
+          mkdir -p /tmp/digests/mindcore-desk
+          touch "/tmp/digests/mindcore-desk/${digest#sha256:}"
 
       - name: Upload image digest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: digests-aio-amd64
-          path: /tmp/digests/betterdesk
+          path: /tmp/digests/mindcore-desk
           if-no-files-found: error
 
   # Phase 2: ARM64 on native runners (after amd64). Soft-merge still
@@ -403,10 +403,10 @@ jobs:
       matrix:
         include:
           - name: server
-            image: betterdesk-server
+            image: mindcore-desk-server
             file: Dockerfile.server
           - name: console
-            image: betterdesk-console
+            image: mindcore-desk-console
             file: Dockerfile.console
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 330
@@ -434,11 +434,11 @@ jobs:
             org.opencontainers.image.version=${{ needs.read-version.outputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}
           build-args: |
-            BETTERDESK_COMMIT_SHA=${{ github.sha }}
-            BETTERDESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
-            BETTERDESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
-          cache-from: type=gha,scope=betterdesk-${{ matrix.name }}-arm64
-          cache-to: type=gha,mode=max,scope=betterdesk-${{ matrix.name }}-arm64
+            MINDCORE_DESK_COMMIT_SHA=${{ github.sha }}
+            MINDCORE_DESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
+            MINDCORE_DESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
+          cache-from: type=gha,scope=mindcore-desk-${{ matrix.name }}-arm64
+          cache-to: type=gha,mode=max,scope=mindcore-desk-${{ matrix.name }}-arm64
           platforms: linux/arm64
 
       - name: Export image digest
@@ -491,19 +491,19 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/betterdesk,push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=${{ env.IMAGE_PREFIX }}/mindcore-desk,push-by-digest=true,name-canonical=true,push=true
           labels: |
             org.opencontainers.image.version=${{ needs.read-version.outputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}
           build-args: |
-            BETTERDESK_COMMIT_SHA=${{ github.sha }}
-            BETTERDESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
-            BETTERDESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
+            MINDCORE_DESK_COMMIT_SHA=${{ github.sha }}
+            MINDCORE_DESK_IMAGE_VERSION=${{ needs.read-version.outputs.version }}
+            MINDCORE_DESK_PRODUCT_VERSION=${{ needs.read-version.outputs.version }}
           cache-from: |
-            type=gha,scope=betterdesk-aio-arm64
-            type=gha,scope=betterdesk-server-arm64
-            type=gha,scope=betterdesk-console-arm64
-          cache-to: type=gha,mode=max,scope=betterdesk-aio-arm64
+            type=gha,scope=mindcore-desk-aio-arm64
+            type=gha,scope=mindcore-desk-server-arm64
+            type=gha,scope=mindcore-desk-console-arm64
+          cache-to: type=gha,mode=max,scope=mindcore-desk-aio-arm64
           platforms: linux/arm64
 
       - name: Export image digest
@@ -511,14 +511,14 @@ jobs:
           set -euo pipefail
           digest="${{ steps.build.outputs.digest }}"
           test -n "$digest"
-          mkdir -p /tmp/digests/betterdesk
-          touch "/tmp/digests/betterdesk/${digest#sha256:}"
+          mkdir -p /tmp/digests/mindcore-desk
+          touch "/tmp/digests/mindcore-desk/${digest#sha256:}"
 
       - name: Upload image digest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: digests-aio-arm64
-          path: /tmp/digests/betterdesk
+          path: /tmp/digests/mindcore-desk
           if-no-files-found: error
 
   # Soft-merge (#476): require amd64 success; include ARM digests when present.
@@ -536,11 +536,11 @@ jobs:
       matrix:
         include:
           - name: server
-            image: betterdesk-server
+            image: mindcore-desk-server
           - name: console
-            image: betterdesk-console
+            image: mindcore-desk-console
           - name: aio
-            image: betterdesk
+            image: mindcore-desk
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -670,13 +670,13 @@ jobs:
             echo "Requested tag: \`${requested_tag}\`"
             echo "Product version: \`${pin_ver}\`"
             echo ""
-            echo "- \`ghcr.io/${{ github.repository_owner }}/betterdesk-server\`"
-            echo "- \`ghcr.io/${{ github.repository_owner }}/betterdesk-console\`"
-            echo "- \`ghcr.io/${{ github.repository_owner }}/betterdesk\`"
+            echo "- \`ghcr.io/${{ github.repository_owner }}/mindcore-desk-server\`"
+            echo "- \`ghcr.io/${{ github.repository_owner }}/mindcore-desk-console\`"
+            echo "- \`ghcr.io/${{ github.repository_owner }}/mindcore-desk\`"
             echo ""
             echo "### Pin a version (production — recommended)"
             echo "\`\`\`bash"
-            echo "export BETTERDESK_IMAGE_TAG=${pin_ver}"
+            echo "export MINDCORE_DESK_IMAGE_TAG=${pin_ver}"
             echo "curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/docker-compose.quick.single.yml -o docker-compose.yml"
             echo "docker compose pull"
             echo "docker compose up -d"
@@ -685,7 +685,7 @@ jobs:
             echo "### Rolling stable tip (\`latest\` = last successful stable image publish)"
             echo "\`\`\`bash"
             echo "curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/docker-compose.quick.single.yml -o docker-compose.yml"
-            echo "BETTERDESK_IMAGE_TAG=latest docker compose up -d"
+            echo "MINDCORE_DESK_IMAGE_TAG=latest docker compose up -d"
             echo "\`\`\`"
             echo ""
             echo "### Legacy split layout (two images)"

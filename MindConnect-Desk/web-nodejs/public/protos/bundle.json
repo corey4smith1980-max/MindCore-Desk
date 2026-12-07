@@ -2,7 +2,7 @@
   "nested": {
     "hbb": {
       "options": {
-        "go_package": "github.com/unitronix/betterdesk-server/proto"
+        "go_package": "github.com/unitronix/mindcore-desk-server/proto"
       },
       "nested": {
         "RegisterPeer": {

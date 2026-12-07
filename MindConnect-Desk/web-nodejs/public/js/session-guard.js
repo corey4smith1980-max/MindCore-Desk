@@ -4,8 +4,8 @@
 (function () {
     'use strict';
 
-    var CHANNEL = 'betterdesk-panel-session';
-    var STORAGE_KEY = 'betterdesk.session.expired';
+    var CHANNEL = 'mindcore-desk-panel-session';
+    var STORAGE_KEY = 'mindcore-desk.session.expired';
     var warnTimer = null;
     var expireTimer = null;
     var syncTimer = null;
@@ -98,7 +98,7 @@
 
     function scheduleLocalTimers() {
         clearTimers();
-        if (!policy || !window.BetterDesk || !window.BetterDesk.user) return;
+        if (!policy || !window.MindCore-Desk || !window.MindCore-Desk.user) return;
         var idleMs = policy.idleTimeoutMs || (30 * 60 * 1000);
         var warnMs = policy.warnBeforeMs || 60 * 1000;
         var untilWarn = Math.max(0, idleMs - warnMs);
@@ -117,7 +117,7 @@
     }
 
     async function syncFromServer() {
-        if (!window.BetterDesk || !window.BetterDesk.user) return;
+        if (!window.MindCore-Desk || !window.MindCore-Desk.user) return;
         if (typeof Utils === 'undefined' || !Utils.api) return;
         try {
             var data = await Utils.api('/api/auth/verify');
@@ -127,7 +127,7 @@
                     maxAgeMs: data.session.maxAgeMs,
                     warnBeforeMs: data.session.warnBeforeMs
                 };
-                window.BetterDesk.sessionPolicy = policy;
+                window.MindCore-Desk.sessionPolicy = policy;
                 if (data.session.lastActivityAt) {
                     lastActivity = Math.max(lastActivity, data.session.lastActivityAt);
                 }
@@ -144,8 +144,8 @@
     }
 
     function init() {
-        if (!window.BetterDesk || !window.BetterDesk.user) return;
-        policy = window.BetterDesk.sessionPolicy || null;
+        if (!window.MindCore-Desk || !window.MindCore-Desk.user) return;
+        policy = window.MindCore-Desk.sessionPolicy || null;
 
         try {
             channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(CHANNEL) : null;
@@ -165,7 +165,7 @@
         scheduleLocalTimers();
     }
 
-    window.BetterDeskSession = {
+    window.MindCore-DeskSession = {
         broadcastExpired: broadcastExpired,
         markActivity: markActivity,
         syncFromServer: syncFromServer

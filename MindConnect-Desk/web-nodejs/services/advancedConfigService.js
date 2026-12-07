@@ -35,7 +35,7 @@ function resolveAuditLogPath() {
     const fromEnv = process.env.AUDIT_LOG_FILE;
     if (fromEnv && path.isAbsolute(fromEnv)) return fromEnv;
     const candidates = [
-        '/var/log/betterdesk/audit.jsonl',
+        '/var/log/mindcore-desk/audit.jsonl',
         path.join(config.keysPath, 'audit.jsonl'),
         path.join(config.rustdeskDir || config.keysPath, 'audit.jsonl')
     ];
@@ -44,12 +44,12 @@ function resolveAuditLogPath() {
             if (fs.existsSync(p)) return p;
         } catch (_) { /* ignore */ }
     }
-    return '/var/log/betterdesk/audit.jsonl';
+    return '/var/log/mindcore-desk/audit.jsonl';
 }
 
 /**
  * Fixed catalog of MindCore-Desk configuration files (always listed in the UI).
- * Paths match production installers (betterdesk.sh / betterdesk.ps1) and repo layout.
+ * Paths match production installers (mindcore-desk.sh / mindcore-desk.ps1) and repo layout.
  */
 const FILE_CATALOG = [
     {
@@ -88,21 +88,21 @@ const FILE_CATALOG = [
     },
     {
         id: 'systemd-console',
-        path: () => '/etc/systemd/system/betterdesk-console.service',
+        path: () => '/etc/systemd/system/mindcore-desk-console.service',
         category: 'system',
         requiresRestart: 'systemd',
         platform: 'linux'
     },
     {
         id: 'systemd-server',
-        path: () => '/etc/systemd/system/betterdesk-server.service',
+        path: () => '/etc/systemd/system/mindcore-desk-server.service',
         category: 'system',
         requiresRestart: 'systemd',
         platform: 'linux'
     },
     {
         id: 'build-env',
-        path: () => process.env.BETTERDESK_BUILD_ENV_FILE || '/etc/betterdesk/build.env',
+        path: () => process.env.MINDCORE_DESK_BUILD_ENV_FILE || '/etc/mindcore-desk/build.env',
         category: 'system',
         requiresRestart: 'none',
         canCreate: true,

@@ -2,11 +2,11 @@
 * @UNITRONIX
 
 # Security-sensitive paths require explicit maintainer ownership.
-/betterdesk-server/signal/ @UNITRONIX
-/betterdesk-server/relay/ @UNITRONIX
-/betterdesk-server/peer/ @UNITRONIX
-/betterdesk-server/auth/ @UNITRONIX
-/betterdesk-server/db/ @UNITRONIX
+/mindcore-desk-server/signal/ @UNITRONIX
+/mindcore-desk-server/relay/ @UNITRONIX
+/mindcore-desk-server/peer/ @UNITRONIX
+/mindcore-desk-server/auth/ @UNITRONIX
+/mindcore-desk-server/db/ @UNITRONIX
 /web-nodejs/services/wsRelay.js @UNITRONIX
 /web-nodejs/routes/ @UNITRONIX
 /web-nodejs/lang/ @UNITRONIX

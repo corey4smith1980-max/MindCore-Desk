@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
-	cryptopkg "github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/config"
+	cryptopkg "github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/peer"
 )
 
 // startTestServer spins up a Server on the given port with a generated keypair.
@@ -44,7 +44,7 @@ func TestAuditConnEndpoint(t *testing.T) {
 
 	// POST is public (no auth) — client reports a connection event.
 	payload := map[string]any{
-		"host_id":   1340238749, // numeric host_id (RustDesk client behaviour)
+		"host_id":   1340238749, // numeric host_id (MindCore-Desk client behaviour)
 		"peer_id":   "PEER01",
 		"peer_name": "workstation",
 		"action":    "connect",

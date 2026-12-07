@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // mockLDAPProvider implements ldapAuthProvider for unit tests (Issue #218).

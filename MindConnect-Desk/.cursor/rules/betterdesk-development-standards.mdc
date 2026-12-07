@@ -1,27 +1,27 @@
 ---
-description: Core BetterDesk development standards — updates, safety, testing, and issue replies
+description: Core MindCore-Desk development standards — updates, safety, testing, and issue replies
 alwaysApply: true
 ---
 
-# BetterDesk development standards
+# MindCore-Desk development standards
 
 ## 1. Updates must be deployable in production
 
-Every fix must be applicable through the **built-in update module** in the web-nodejs panel (`updateService.js`, Settings → Updates) or via **`betterdesk.sh` / `betterdesk.ps1`**.
+Every fix must be applicable through the **built-in update module** in the web-nodejs panel (`updateService.js`, Settings → Updates) or via **`mindcore-desk.sh` / `mindcore-desk.ps1`**.
 
 Before merging changes that touch deployment:
 
-- Prefer paths under `web-nodejs/`, `betterdesk-server/`, and tracked root scripts — these are auto-applied by the panel updater.
+- Prefer paths under `web-nodejs/`, `mindcore-desk-server/`, and tracked root scripts — these are auto-applied by the panel updater.
 - **`.env` changes:** append missing keys only via `envMerge.js` / `buildEnvSubstitutions()` — never overwrite operator secrets or DB passwords.
 - **DB schema / permissions / new system users:** design migrations so the panel update or install script applies them automatically. If that is impossible, create a release whose notes clearly state that a **manual script step** is required (e.g. new OS user, new file permissions, systemd/NSSM unit changes).
-- Read `docs/important/betterdesk-update-flow.md` when changing update, installer, or service-definition behaviour.
+- Read `docs/important/mindcore-desk-update-flow.md` when changing update, installer, or service-definition behaviour.
 
 ## 2. Security, quality, and performance
 
 Changes must not introduce unsafe behaviour. Before finishing work:
 
 - Run relevant tests: `web-nodejs` → `npm test`; Go packages → `go test ./...` in the affected module.
-- Pay special attention to auth, SSRF, input validation, rate limits, and WebSocket/relay security — matching existing test patterns in `web-nodejs/tests/` and `betterdesk-server/`.
+- Pay special attention to auth, SSRF, input validation, rate limits, and WebSocket/relay security — matching existing test patterns in `web-nodejs/tests/` and `mindcore-desk-server/`.
 - Avoid regressions in update flow, env merge, and service restart logic.
 - Do not add unnecessary complexity, broad error swallowing, or performance-heavy hot paths without justification.
 
@@ -35,7 +35,7 @@ The SSH test instance and its database must **not** be broken by changes.
 
 ### Production SSH (operator private — not for GitHub issue reporters)
 
-The operator’s **production** BetterDesk host is reachable by SSH **only from the maintainer’s environment** (Cursor agent / operator LAN). **Do not** share SSH credentials, hostnames, or deploy commands with GitHub issue reporters — they verify fixes via public API URL and client retest only.
+The operator’s **production** MindCore-Desk host is reachable by SSH **only from the maintainer’s environment** (Cursor agent / operator LAN). **Do not** share SSH credentials, hostnames, or deploy commands with GitHub issue reporters — they verify fixes via public API URL and client retest only.
 
 ## 4. GitHub issue replies
 

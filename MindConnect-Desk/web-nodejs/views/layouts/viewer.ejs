@@ -30,7 +30,7 @@
     <!-- Scripts -->
     <script nonce="<%= cspNonce %>">
         // Global config for viewer
-        window.MindCoreDesk = window.BetterDesk = {
+        window.MindCoreDesk = window.MindCore-Desk = {
             lang: '<%= lang || "en" %>',
             translations: <%- bdJson(translations || {}) %>,
             csrfToken: '<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>',

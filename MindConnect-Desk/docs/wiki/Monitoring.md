@@ -1,6 +1,6 @@
 # Monitoring
 
-How to watch your BetterDesk server: Prometheus metrics, health checks, and audit logs. Data stays on **your** host — see [[Privacy]].
+How to watch your MindCore-Desk server: Prometheus metrics, health checks, and audit logs. Data stays on **your** host — see [[Privacy]].
 
 ---
 

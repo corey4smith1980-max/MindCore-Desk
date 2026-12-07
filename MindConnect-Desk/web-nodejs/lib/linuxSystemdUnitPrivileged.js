@@ -5,8 +5,8 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const ALLOWED_SYSTEMD_UNITS = new Set([
-    '/etc/systemd/system/betterdesk-server.service',
-    '/etc/systemd/system/betterdesk-console.service',
+    '/etc/systemd/system/mindcore-desk-server.service',
+    '/etc/systemd/system/mindcore-desk-console.service',
 ]);
 
 function resolveSystemdUnitScriptPath(consoleRoot) {

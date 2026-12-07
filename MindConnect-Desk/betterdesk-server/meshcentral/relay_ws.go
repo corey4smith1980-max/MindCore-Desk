@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/audit"
 )
 
 type relayPeer struct {

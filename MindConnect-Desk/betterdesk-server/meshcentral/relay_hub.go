@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/audit"
 )
 
 // relayHub multiplexes one mesh agent tunnel to multiple browser viewers (KVM p=2).

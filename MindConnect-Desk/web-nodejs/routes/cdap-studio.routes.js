@@ -1,13 +1,13 @@
 /**
- * BetterDesk Console — CDAP SDK Studio Routes
+ * MindCore-Desk Console — CDAP SDK Studio Routes
  * Visual node editor for building CDAP bridge flows.
- * Phase 14 of the BetterDesk 3.0 Roadmap.
+ * Phase 14 of the MindCore-Desk 3.0 Roadmap.
  */
 
 const express = require('express');
 const router = express.Router();
 const { requireAuth, requireRole, isSuperAdminRole } = require('../middleware/auth');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 const db = require('../services/dbAdapter');
 const crypto = require('crypto');
 

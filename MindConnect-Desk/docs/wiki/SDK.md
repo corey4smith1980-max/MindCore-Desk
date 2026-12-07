@@ -1,8 +1,8 @@
 # SDK
 
-> **Audience:** developers building CDAP agents/bridges. Not required for a normal RustDesk + panel install.
+> **Audience:** developers building CDAP agents/bridges. Not required for a normal MindCore-Desk + panel install.
 
-Python and Node.js helpers for the CDAP gateway (**`:21122`**). Repo detail: [docs/sdk/](https://github.com/UNITRONIX/BetterDesk/tree/dev/docs/sdk).
+Python and Node.js helpers for the CDAP gateway (**`:21122`**). Repo detail: [docs/sdk/](https://github.com/UNITRONIX/MindCore-Desk/tree/dev/docs/sdk).
 
 ---
 
@@ -22,14 +22,14 @@ Your application
 
 ## Python SDK
 
-**Package:** `betterdesk-cdap` · **Requires:** Python 3.8+
+**Package:** `mindcore-desk-cdap` · **Requires:** Python 3.8+
 
 ```bash
-pip install betterdesk-cdap
+pip install mindcore-desk-cdap
 ```
 
 ```python
-from betterdesk_cdap import CDAPBridge, Widget
+from mindcore-desk_cdap import CDAPBridge, Widget
 
 bridge = CDAPBridge(
     server="ws://your-server:21122/cdap",
@@ -50,20 +50,20 @@ bridge.set_value("temperature", 22.5)
 await bridge.connect()
 ```
 
-Source: [sdks/python/](https://github.com/UNITRONIX/BetterDesk/tree/main/sdks/python)
+Source: [sdks/python/](https://github.com/UNITRONIX/MindCore-Desk/tree/main/sdks/python)
 
 ---
 
 ## Node.js SDK
 
-**Package:** `betterdesk-cdap` · **Requires:** Node.js 22+
+**Package:** `mindcore-desk-cdap` · **Requires:** Node.js 22+
 
 ```bash
-npm install betterdesk-cdap
+npm install mindcore-desk-cdap
 ```
 
 ```javascript
-const { CDAPBridge, Widget } = require('betterdesk-cdap');
+const { CDAPBridge, Widget } = require('mindcore-desk-cdap');
 
 const bridge = new CDAPBridge({
   server: 'ws://your-server:21122/cdap',
@@ -78,7 +78,7 @@ bridge.setValue('temperature', 22.5);
 bridge.connect();
 ```
 
-Source: [sdks/nodejs/](https://github.com/UNITRONIX/BetterDesk/tree/main/sdks/nodejs)
+Source: [sdks/nodejs/](https://github.com/UNITRONIX/MindCore-Desk/tree/main/sdks/nodejs)
 
 ---
 
@@ -111,4 +111,4 @@ Pre-built protocol bridges in the repo:
 
 - [[CDAP]] — wire protocol and gateway
 - [[Web Console|Web-Console]] — CDAP Studio and device pages
-- [SDK overview](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/sdk/OVERVIEW.md)
+- [SDK overview](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/sdk/OVERVIEW.md)

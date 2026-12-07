@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console - WAN API Security Middleware
+ * MindCore-Desk Console - WAN API Security Middleware
  * 
- * Hardened security layer for the internet-facing RustDesk Client API (port 21121).
+ * Hardened security layer for the internet-facing MindCore-Desk Client API (port 21121).
  * This middleware stack is applied ONLY to the dedicated API port, not the admin panel.
  * 
  * Security layers:
@@ -29,7 +29,7 @@ const ALLOWED_PATHS = new Set([
     '/api/logout',
     '/api/currentUser',
     '/api/login-options',
-    // OIDC for stock RustDesk desktop client (#304)
+    // OIDC for stock MindCore-Desk desktop client (#304)
     '/api/oidc/auth',
     '/api/oidc/auth-query',
     '/api/oidc/callback',
@@ -73,7 +73,7 @@ const ALLOWED_PATHS = new Set([
     '/api/server/pubkey',
     '/api/server-key',
     '/api/server-key/fingerprint',
-    // RustDesk PRO group endpoints (Flutter client queries after login)
+    // MindCore-Desk PRO group endpoints (Flutter client queries after login)
     '/api/group',
     '/api/group/get',
     '/api/peers/list',
@@ -160,9 +160,9 @@ const PATH_BODY_LIMITS = {
     '/api/device-group': 2048,    // 2KB — group create/update
     '/api/user-groups': 2048,     // 2KB — group create/update
     '/api/strategies': 4096,      // 4KB — strategy with permissions JSON
-    '/api/group': 2048,           // 2KB — RustDesk PRO group endpoint
-    '/api/group/get': 2048,       // 2KB — RustDesk PRO group fetch
-    '/api/peers/list': 2048       // 2KB — RustDesk PRO peer list
+    '/api/group': 2048,           // 2KB — MindCore-Desk PRO group endpoint
+    '/api/group/get': 2048,       // 2KB — MindCore-Desk PRO group fetch
+    '/api/peers/list': 2048       // 2KB — MindCore-Desk PRO peer list
 };
 
 /**
@@ -225,7 +225,7 @@ function securityHeaders(req, res, next) {
     // Strict Content-Security-Policy (no HTML/JS/CSS on this port)
     res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
 
-    // CORS — restrictive (RustDesk desktop client doesn't need CORS)
+    // CORS — restrictive (MindCore-Desk desktop client doesn't need CORS)
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Max-Age', '86400');

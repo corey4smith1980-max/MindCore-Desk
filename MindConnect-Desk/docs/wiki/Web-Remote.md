@@ -162,7 +162,7 @@ If no frames arrive for 5 seconds, the client automatically requests a `refreshV
 ### Known Limitations
 
 - JMuxer (HTTP) is limited to H.264 at ~30 fps
-- FileTransfer is not supported in web remote (use RustDesk desktop client)
+- FileTransfer is not supported in web remote (use MindCore-Desk desktop client)
 - Audio quality depends on network bandwidth
 - Some keyboard shortcuts may be intercepted by the browser (e.g., Ctrl+W)
 

@@ -1,6 +1,6 @@
 # Client Branding
 
-White-label profile for **desktop remote clients** connected to a BetterDesk server.
+White-label profile for **desktop remote clients** connected to a MindCore-Desk server.
 
 ## Source of truth
 
@@ -15,9 +15,9 @@ White-label profile for **desktop remote clients** connected to a BetterDesk ser
 Additive schema (`schema_version: 1`):
 
 - Legacy: `company_name`, `accent_color`, `support_contact`, `colors`, `sync_modes`
-- BetterDesk: `phone`, `email`, `website`, `logo` (`mime` + `data_base64` or `url`), `revision`
-- `profiles.betterdesk.apply` — fields BetterDesk desktop applies
-- `profiles.rustdesk.config_options` — subset safe for stock RustDesk via heartbeat
+- MindCore-Desk: `phone`, `email`, `website`, `logo` (`mime` + `data_base64` or `url`), `revision`
+- `profiles.mindcore-desk.apply` — fields MindCore-Desk desktop applies
+- `profiles.rustdesk.config_options` — subset safe for stock MindCore-Desk via heartbeat
 
 `POST /api/branding` — admin (JWT / `X-API-Key`); validates colors, logo size (≤ 512 KiB), MIME.
 
@@ -25,12 +25,12 @@ Additive schema (`schema_version: 1`):
 
 | Client | Path |
 |--------|------|
-| **BetterDesk desktop** | Polls `GET /api/branding` from the sync loop; writes LocalConfig; clears when `api-server` is removed/changed or `revision` is `0` |
-| **Stock RustDesk** | Does **not** call `/api/branding`. On heartbeat, when `modified_at` (i64 ms) differs, may receive `strategy.config_options` (e.g. `display-name`). Unknown JSON fields are ignored |
+| **MindCore-Desk desktop** | Polls `GET /api/branding` from the sync loop; writes LocalConfig; clears when `api-server` is removed/changed or `revision` is `0` |
+| **Stock MindCore-Desk** | Does **not** call `/api/branding`. On heartbeat, when `modified_at` (i64 ms) differs, may receive `strategy.config_options` (e.g. `display-name`). Unknown JSON fields are ignored |
 
 ## Heartbeat
 
-`POST /api/heartbeat` returns `modified_at` as **Unix milliseconds (int64)** so RustDesk/BetterDesk strategy cursors advance. When the client cursor is stale and Client Branding has a RustDesk projection, the response includes:
+`POST /api/heartbeat` returns `modified_at` as **Unix milliseconds (int64)** so MindCore-Desk/MindCore-Desk strategy cursors advance. When the client cursor is stale and Client Branding has a MindCore-Desk projection, the response includes:
 
 ```json
 {
@@ -41,6 +41,6 @@ Additive schema (`schema_version: 1`):
 
 ## Related files
 
-- Go: `betterdesk-server/api/branding_handlers.go`, `client_api_handlers.go`
+- Go: `mindcore-desk-server/api/branding_handlers.go`, `client_api_handlers.go`
 - Panel: `web-nodejs/routes/client-branding.routes.js`, `views/client-branding.ejs`
-- Desktop client: `BetterDesk-Client/src/hbbs_http/betterdesk.rs`, `sync.rs`
+- Desktop client: `MindCore-Desk-Client/src/hbbs_http/mindcore-desk.rs`, `sync.rs`

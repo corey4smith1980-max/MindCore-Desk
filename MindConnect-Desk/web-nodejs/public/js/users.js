@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Users Page
+ * MindCore-Desk Console - Users Page
  * User management for admins
  */
 

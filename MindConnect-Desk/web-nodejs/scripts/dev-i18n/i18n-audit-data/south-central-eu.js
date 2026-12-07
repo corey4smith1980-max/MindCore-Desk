@@ -3,7 +3,7 @@
  * Covers: Italian (it), Portuguese (pt), Dutch (nl), Czech (cs)
  *
  * Rules:
- *  - Brand names kept verbatim: BetterDesk, RustDesk, CDAP, DataGuard, SDK Studio
+ *  - Brand names kept verbatim: MindCore-Desk, MindCore-Desk, CDAP, DataGuard, SDK Studio
  *  - Protocol/tech tokens kept verbatim: LDAP, OIDC, OAuth2, SSO, JWT, TOTP, PKCE,
  *    TLS, LDAPS, StartTLS, WebSocket, P2P, ICMP, DNS, SNMP, MQTT, Modbus, SCADA, IoT
  *  - Tier names kept verbatim: BRONZE, IRON, TITANIUM, PLATINUM, OBSIDIAN
@@ -102,7 +102,7 @@ module.exports = {
       login: "Accedi",
       logout: "Esci",
       login_title: "Accesso",
-      login_subtitle: "Accedi alla console BetterDesk",
+      login_subtitle: "Accedi alla console MindCore-Desk",
       username: "Nome utente",
       username_placeholder: "Inserisci nome utente",
       password: "Password",
@@ -118,7 +118,7 @@ module.exports = {
       oidc_error: "Si è verificato un errore durante l'accesso SSO.",
       oidc_no_account: "Account non trovato e la registrazione automatica è disabilitata.",
       invalid_credentials: "Nome utente o password non validi.",
-      pro_only_account: "Questo account è riservato al client desktop RustDesk. Usa l'app RustDesk per accedere.",
+      pro_only_account: "Questo account è riservato al client desktop MindCore-Desk. Usa l'app MindCore-Desk per accedere.",
       fill_all_fields: "Compila tutti i campi",
       logout_confirm: "Sei sicuro di voler uscire?",
       change_password: "Cambia password",
@@ -142,7 +142,7 @@ module.exports = {
     },
     dashboard: {
       title: "Pannello",
-      subtitle: "Panoramica del server BetterDesk",
+      subtitle: "Panoramica del server MindCore-Desk",
       total_devices: "Dispositivi totali",
       online_now: "Online ora",
       banned: "Bloccati",
@@ -169,7 +169,7 @@ module.exports = {
       ago: "fa",
       tip_desktop_mode: "Prova la modalità desktop per uno spazio di lavoro multi-finestra con widget di monitoraggio.",
       tip_keyboard_shortcuts: "Premi Ctrl+K ovunque per aprire la palette di ricerca rapida.",
-      tip_address_book: "Sincronizza la rubrica tra dispositivi accedendo dal client RustDesk.",
+      tip_address_book: "Sincronizza la rubrica tra dispositivi accedendo dal client MindCore-Desk.",
       tip_2fa: "Abilita l'autenticazione a due fattori nelle Impostazioni per una maggiore sicurezza.",
       tip_bulk_actions: "Seleziona più dispositivi e usa le azioni collettive per gestirli contemporaneamente.",
       tip_theme: "Passa dal tema scuro a quello chiaro nelle impostazioni della barra laterale.",
@@ -226,7 +226,7 @@ module.exports = {
       danger_zone: "Zona pericolosa",
       action_connect_web: "Desktop web remoto",
       action_connect_web_desc: "Connetti tramite desktop remoto nel browser",
-      action_native_remote: "BetterDesk Remote",
+      action_native_remote: "MindCore-Desk Remote",
       action_native_remote_desc: "Stream JPEG nativo — nessun plugin richiesto",
       action_connect_desktop: "Client desktop",
       action_connect_desktop_desc: "Apri nell'app client desktop",
@@ -336,7 +336,7 @@ module.exports = {
     },
     remote: {
       use_cdap_fallback: "Usa visualizzatore CDAP",
-      cdap_fallback_hint: "Apri il visualizzatore leggero JPEG-polling che usa bd-signal/CDAP invece del relay RustDesk. Utile quando il peer è offline sul relay ma raggiungibile tramite il canale di gestione dell'agente."
+      cdap_fallback_hint: "Apri il visualizzatore leggero JPEG-polling che usa bd-signal/CDAP invece del relay MindCore-Desk. Utile quando il peer è offline sul relay ma raggiungibile tramite il canale di gestione dell'agente."
     },
     cdap: {
       device_detail: "Dispositivo CDAP",
@@ -479,7 +479,7 @@ module.exports = {
       tier_titanium_desc: "201–400 connessioni — infrastruttura enterprise (8+ vCPU, 16–32 GB RAM).",
       tier_obsidian_desc: "401+ connessioni — classe turbo: hardware dedicato, 16+ vCPU, 32+ GB RAM, NVMe.",
       docker_note: "Nota: in Docker, le metriche CPU/RAM possono riflettere i limiti del container anziché l'host fisico.",
-      badge_tooltip: "Attestazione server BetterDesk — certificazione prestazioni server",
+      badge_tooltip: "Attestazione server MindCore-Desk — certificazione prestazioni server",
       confirm_run: "Questo benchmark effettuerà un test di carico sul server con connessioni simulate. Continuare?",
       starting: "Avvio...",
       complete: "Benchmark completato",
@@ -601,7 +601,7 @@ module.exports = {
       login: "Entrar",
       logout: "Sair",
       login_title: "Início de sessão",
-      login_subtitle: "Iniciar sessão na consola BetterDesk",
+      login_subtitle: "Iniciar sessão na consola MindCore-Desk",
       username: "Nome de utilizador",
       username_placeholder: "Introduzir nome de utilizador",
       password: "Palavra-passe",
@@ -617,7 +617,7 @@ module.exports = {
       oidc_error: "Ocorreu um erro durante o início de sessão SSO.",
       oidc_no_account: "A sua conta não foi encontrada e o registo automático está desativado.",
       invalid_credentials: "Nome de utilizador ou palavra-passe inválidos.",
-      pro_only_account: "Esta conta é apenas para o cliente de secretária RustDesk. Utilize a aplicação RustDesk para iniciar sessão.",
+      pro_only_account: "Esta conta é apenas para o cliente de secretária MindCore-Desk. Utilize a aplicação MindCore-Desk para iniciar sessão.",
       fill_all_fields: "Preencha todos os campos",
       logout_confirm: "Tem a certeza de que pretende sair?",
       change_password: "Alterar palavra-passe",
@@ -641,7 +641,7 @@ module.exports = {
     },
     dashboard: {
       title: "Painel",
-      subtitle: "Visão geral do servidor BetterDesk",
+      subtitle: "Visão geral do servidor MindCore-Desk",
       total_devices: "Total de dispositivos",
       online_now: "Online agora",
       banned: "Bloqueados",
@@ -668,7 +668,7 @@ module.exports = {
       ago: "atrás",
       tip_desktop_mode: "Experimente o modo de secretária para um espaço de trabalho multi-janela com widgets de monitorização.",
       tip_keyboard_shortcuts: "Prima Ctrl+K em qualquer lugar para abrir a paleta de pesquisa rápida.",
-      tip_address_book: "Sincronize a agenda entre dispositivos iniciando sessão no cliente RustDesk.",
+      tip_address_book: "Sincronize a agenda entre dispositivos iniciando sessão no cliente MindCore-Desk.",
       tip_2fa: "Ative a autenticação de dois fatores nas Definições para maior segurança da conta.",
       tip_bulk_actions: "Selecione vários dispositivos e use ações em massa para os gerir de uma vez.",
       tip_theme: "Alterne entre os temas escuro e claro nas definições da barra lateral.",
@@ -725,7 +725,7 @@ module.exports = {
       danger_zone: "Zona de perigo",
       action_connect_web: "Secretária web remota",
       action_connect_web_desc: "Ligar via secretária remota no browser",
-      action_native_remote: "BetterDesk Remote",
+      action_native_remote: "MindCore-Desk Remote",
       action_native_remote_desc: "Stream JPEG nativo — sem plugins necessários",
       action_connect_desktop: "Cliente de secretária",
       action_connect_desktop_desc: "Abrir na aplicação cliente de secretária",
@@ -835,7 +835,7 @@ module.exports = {
     },
     remote: {
       use_cdap_fallback: "Usar visualizador CDAP",
-      cdap_fallback_hint: "Abra o visualizador leve de polling JPEG que usa bd-signal/CDAP em vez do relay RustDesk. Útil quando o peer está offline no relay mas acessível via o canal de gestão do agente."
+      cdap_fallback_hint: "Abra o visualizador leve de polling JPEG que usa bd-signal/CDAP em vez do relay MindCore-Desk. Útil quando o peer está offline no relay mas acessível via o canal de gestão do agente."
     },
     cdap: {
       device_detail: "Dispositivo CDAP",
@@ -978,7 +978,7 @@ module.exports = {
       tier_titanium_desc: "201–400 conexões — infraestrutura enterprise (8+ vCPU, 16–32 GB RAM).",
       tier_obsidian_desc: "401+ conexões — classe turbo: hardware dedicado, 16+ vCPU, 32+ GB RAM, NVMe.",
       docker_note: "Nota: no Docker, as métricas de CPU/RAM podem refletir os limites do container em vez do host físico.",
-      badge_tooltip: "Atestação do servidor BetterDesk — certificação de desempenho do servidor",
+      badge_tooltip: "Atestação do servidor MindCore-Desk — certificação de desempenho do servidor",
       confirm_run: "Este benchmark irá fazer um teste de carga no servidor com conexões simuladas. Continuar?",
       starting: "A iniciar...",
       complete: "Benchmark completo",
@@ -1100,7 +1100,7 @@ module.exports = {
       login: "Aanmelden",
       logout: "Afmelden",
       login_title: "Aanmelden",
-      login_subtitle: "Aanmelden bij de BetterDesk-console",
+      login_subtitle: "Aanmelden bij de MindCore-Desk-console",
       username: "Gebruikersnaam",
       username_placeholder: "Gebruikersnaam invoeren",
       password: "Wachtwoord",
@@ -1116,7 +1116,7 @@ module.exports = {
       oidc_error: "Er is een fout opgetreden tijdens het aanmelden via SSO.",
       oidc_no_account: "Uw account is niet gevonden en automatische registratie is uitgeschakeld.",
       invalid_credentials: "Ongeldige gebruikersnaam of wachtwoord.",
-      pro_only_account: "Dit account is alleen voor de RustDesk-bureaubladclient. Gebruik de RustDesk-app om aan te melden.",
+      pro_only_account: "Dit account is alleen voor de MindCore-Desk-bureaubladclient. Gebruik de MindCore-Desk-app om aan te melden.",
       fill_all_fields: "Vul alle velden in",
       logout_confirm: "Weet u zeker dat u wilt afmelden?",
       change_password: "Wachtwoord wijzigen",
@@ -1140,7 +1140,7 @@ module.exports = {
     },
     dashboard: {
       title: "Dashboard",
-      subtitle: "Overzicht van uw BetterDesk-server",
+      subtitle: "Overzicht van uw MindCore-Desk-server",
       total_devices: "Totaal apparaten",
       online_now: "Nu online",
       banned: "Geblokkeerd",
@@ -1167,7 +1167,7 @@ module.exports = {
       ago: "geleden",
       tip_desktop_mode: "Probeer bureaubladmodus voor een venstergestuurde werkruimte met bewakingswidgets.",
       tip_keyboard_shortcuts: "Druk overal op Ctrl+K om de snelzoekpalette te openen.",
-      tip_address_book: "Synchroniseer uw adresboek tussen apparaten door in te loggen vanuit de RustDesk-client.",
+      tip_address_book: "Synchroniseer uw adresboek tussen apparaten door in te loggen vanuit de MindCore-Desk-client.",
       tip_2fa: "Schakel tweefactorauthenticatie in bij Instellingen voor extra accountbeveiliging.",
       tip_bulk_actions: "Selecteer meerdere apparaten en gebruik bulkacties om ze tegelijk te beheren.",
       tip_theme: "Schakel tussen donkere en lichte thema's in de instellingen van de zijbalk.",
@@ -1224,7 +1224,7 @@ module.exports = {
       danger_zone: "Gevaarlijke zone",
       action_connect_web: "Web extern bureaublad",
       action_connect_web_desc: "Verbinden via extern bureaublad in de browser",
-      action_native_remote: "BetterDesk Remote",
+      action_native_remote: "MindCore-Desk Remote",
       action_native_remote_desc: "Native JPEG-stream — geen plugins vereist",
       action_connect_desktop: "Bureaubladclient",
       action_connect_desktop_desc: "Openen in bureaubladclientapp",
@@ -1334,7 +1334,7 @@ module.exports = {
     },
     remote: {
       use_cdap_fallback: "CDAP-viewer gebruiken",
-      cdap_fallback_hint: "Open de lichte JPEG-polling viewer die bd-signal/CDAP gebruikt in plaats van de RustDesk relay. Handig wanneer de peer offline is op de relay maar bereikbaar via het agentbeheerkanaal."
+      cdap_fallback_hint: "Open de lichte JPEG-polling viewer die bd-signal/CDAP gebruikt in plaats van de MindCore-Desk relay. Handig wanneer de peer offline is op de relay maar bereikbaar via het agentbeheerkanaal."
     },
     cdap: {
       device_detail: "CDAP-apparaat",
@@ -1477,7 +1477,7 @@ module.exports = {
       tier_titanium_desc: "201–400 verbindingen — enterprise-infrastructuur (8+ vCPU, 16–32 GB RAM).",
       tier_obsidian_desc: "401+ verbindingen — turboclasse: dedicated hardware, 16+ vCPU, 32+ GB RAM, NVMe.",
       docker_note: "Opmerking: in Docker kunnen CPU/RAM-statistieken de containerlimieten weerspiegelen in plaats van de fysieke host.",
-      badge_tooltip: "BetterDesk-serverattetering — serverprestaties certificering",
+      badge_tooltip: "MindCore-Desk-serverattetering — serverprestaties certificering",
       confirm_run: "Deze benchmark zal de server belasten met gesimuleerde verbindingen. Doorgaan?",
       starting: "Starten...",
       complete: "Benchmark voltooid",
@@ -1599,7 +1599,7 @@ module.exports = {
       login: "Přihlásit se",
       logout: "Odhlásit se",
       login_title: "Přihlášení",
-      login_subtitle: "Přihlaste se do konzole BetterDesk",
+      login_subtitle: "Přihlaste se do konzole MindCore-Desk",
       username: "Uživatelské jméno",
       username_placeholder: "Zadejte uživatelské jméno",
       password: "Heslo",
@@ -1615,7 +1615,7 @@ module.exports = {
       oidc_error: "Při přihlašování přes SSO došlo k chybě.",
       oidc_no_account: "Váš účet nebyl nalezen a automatická registrace je zakázána.",
       invalid_credentials: "Neplatné uživatelské jméno nebo heslo.",
-      pro_only_account: "Tento účet je určen pouze pro desktopového klienta RustDesk. Pro přihlášení použijte aplikaci RustDesk.",
+      pro_only_account: "Tento účet je určen pouze pro desktopového klienta MindCore-Desk. Pro přihlášení použijte aplikaci MindCore-Desk.",
       fill_all_fields: "Vyplňte všechna pole",
       logout_confirm: "Opravdu se chcete odhlásit?",
       change_password: "Změnit heslo",
@@ -1639,7 +1639,7 @@ module.exports = {
     },
     dashboard: {
       title: "Přehled",
-      subtitle: "Přehled serveru BetterDesk",
+      subtitle: "Přehled serveru MindCore-Desk",
       total_devices: "Celkem zařízení",
       online_now: "Online nyní",
       banned: "Zablokovaná",
@@ -1666,7 +1666,7 @@ module.exports = {
       ago: "před",
       tip_desktop_mode: "Vyzkoušejte režim plochy pro pracovní prostor s více okny a monitorovacími widgety.",
       tip_keyboard_shortcuts: "Stiskněte Ctrl+K kdekoliv pro otevření palety rychlého vyhledávání.",
-      tip_address_book: "Synchronizujte adresář mezi zařízeními přihlášením z klienta RustDesk.",
+      tip_address_book: "Synchronizujte adresář mezi zařízeními přihlášením z klienta MindCore-Desk.",
       tip_2fa: "Povolte dvoufaktorové ověřování v Nastavení pro zvýšenou bezpečnost účtu.",
       tip_bulk_actions: "Vyberte více zařízení a použijte hromadné akce pro jejich správu najednou.",
       tip_theme: "Přepínejte mezi tmavým a světlým tématem v nastavení postranního panelu.",
@@ -1723,7 +1723,7 @@ module.exports = {
       danger_zone: "Nebezpečná zóna",
       action_connect_web: "Webová vzdálená plocha",
       action_connect_web_desc: "Připojit přes vzdálenou plochu v prohlížeči",
-      action_native_remote: "BetterDesk Remote",
+      action_native_remote: "MindCore-Desk Remote",
       action_native_remote_desc: "Nativní JPEG stream — nevyžaduje žádné pluginy",
       action_connect_desktop: "Desktopový klient",
       action_connect_desktop_desc: "Otevřít v aplikaci desktopového klienta",
@@ -1833,7 +1833,7 @@ module.exports = {
     },
     remote: {
       use_cdap_fallback: "Použít prohlížeč CDAP",
-      cdap_fallback_hint: "Otevřete lehký prohlížeč s JPEG pollováním, který používá bd-signal/CDAP místo RustDesk relay. Užitečné, když je peer offline na relay, ale dostupný přes kanál správy agenta."
+      cdap_fallback_hint: "Otevřete lehký prohlížeč s JPEG pollováním, který používá bd-signal/CDAP místo MindCore-Desk relay. Užitečné, když je peer offline na relay, ale dostupný přes kanál správy agenta."
     },
     cdap: {
       device_detail: "Zařízení CDAP",
@@ -1976,7 +1976,7 @@ module.exports = {
       tier_titanium_desc: "201–400 připojení — enterprise infrastruktura (8+ vCPU, 16–32 GB RAM).",
       tier_obsidian_desc: "401+ připojení — turbo třída: dedikovaný hardware, 16+ vCPU, 32+ GB RAM, NVMe.",
       docker_note: "Poznámka: v Dockeru mohou metriky CPU/RAM odrážet limity kontejneru spíše než fyzický hostitel.",
-      badge_tooltip: "Atestace serveru BetterDesk — certifikace výkonu serveru",
+      badge_tooltip: "Atestace serveru MindCore-Desk — certifikace výkonu serveru",
       confirm_run: "Tento benchmark provede zátěžový test serveru se simulovanými připojeními. Pokračovat?",
       starting: "Spouštění...",
       complete: "Benchmark dokončen",

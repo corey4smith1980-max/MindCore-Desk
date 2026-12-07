@@ -1,9 +1,9 @@
 /**
- * BetterDesk Web Remote Client - Encryption Layer
+ * MindCore-Desk Web Remote Client - Encryption Layer
  * NaCl-compatible encryption using tweetnacl-js
- * Matches RustDesk's sodiumoxide crypto_box / crypto_secretbox
+ * Matches MindCore-Desk's sodiumoxide crypto_box / crypto_secretbox
  *
- * RustDesk encryption protocol:
+ * MindCore-Desk encryption protocol:
  * - Key exchange uses NaCl box (Curve25519-XSalsa20-Poly1305) to encrypt
  *   a random 32-byte symmetric key
  * - Stream encryption uses NaCl secretbox (XSalsa20-Poly1305) with
@@ -58,7 +58,7 @@ class RDCrypto {
     /**
      * Create the encrypted symmetric key message for key exchange.
      * Uses NaCl box to encrypt our symmetric key with the peer's ephemeral pk.
-     * Matches RustDesk's create_symmetric_key_msg():
+     * Matches MindCore-Desk's create_symmetric_key_msg():
      *   sealed = box::seal(symKey, zero_nonce, their_pk, our_sk)
      *
      * @param {Uint8Array} theirPk - Peer's ephemeral Curve25519 public key (32 bytes)
@@ -127,7 +127,7 @@ class RDCrypto {
     }
 
     /**
-     * Decode a 32-byte Ed25519 public key from RustDesk formats.
+     * Decode a 32-byte Ed25519 public key from MindCore-Desk formats.
      * Prefer base64 (id_ed25519.pub / Key field); also accept hex (API key_hex).
      *
      * @param {string} encoded
@@ -149,7 +149,7 @@ class RDCrypto {
             }
         }
 
-        // Base64 (standard RustDesk Key / id_ed25519.pub)
+        // Base64 (standard MindCore-Desk Key / id_ed25519.pub)
         try {
             let b64 = trimmed.replace(/-/g, '+').replace(/_/g, '/');
             while (b64.length % 4) b64 += '=';
@@ -177,7 +177,7 @@ class RDCrypto {
     /**
      * Verify Ed25519 detached signature over payload with a base64 or hex public key.
      *
-     * RustDesk chain for Web Remote:
+     * MindCore-Desk chain for Web Remote:
      *   1. RelayResponse.pk is IdPk signed by the **server** key (identity of target)
      *   2. Message.SignedId is IdPk signed by the **peer identity** key (ephemeral box pk)
      *
@@ -250,7 +250,7 @@ class RDCrypto {
 
     /**
      * Build a sequential nonce from a counter value.
-     * Matches RustDesk's FramedStream::get_nonce():
+     * Matches MindCore-Desk's FramedStream::get_nonce():
      *   nonce[0..8] = counter.to_le_bytes(), rest = 0
      * @param {number} counter
      * @returns {Uint8Array} 24-byte nonce
@@ -295,8 +295,8 @@ class RDCrypto {
     }
 
     /**
-     * Hash password for RustDesk login.
-     * Algorithm matches RustDesk client (src/client.rs handle_hash + src/server/connection.rs validate_one_password):
+     * Hash password for MindCore-Desk login.
+     * Algorithm matches MindCore-Desk client (src/client.rs handle_hash + src/server/connection.rs validate_one_password):
      *   intermediate = sha256(password_bytes + salt_bytes)   // password FIRST, then salt
      *   final        = sha256(intermediate  + challenge_bytes) // hash FIRST, then challenge
      * @param {string} password - Raw password text

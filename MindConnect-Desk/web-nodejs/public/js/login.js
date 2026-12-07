@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Login Page
+ * MindCore-Desk Console - Login Page
  */
 
 (function() {
@@ -43,7 +43,7 @@
         
         if (!loginForm) return;
         
-        const csrfToken = window.BetterDesk?.csrfToken || '';
+        const csrfToken = window.MindCore-Desk?.csrfToken || '';
         const clientFingerprint = buildClientFingerprint();
 
         // Check OIDC status, show the SSO button, and optionally launch SSO.

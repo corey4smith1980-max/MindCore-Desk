@@ -56,10 +56,10 @@ watch(state, (s) => {
 })
 
 const manualCommands = computed(() => {
-  const exe = exePath.value || 'C:\\...\\PlainApp.exe'
+  const exe = exePath.value || 'C:\\...\\MindCore-Desk.exe'
   return (
     `netsh advfirewall firewall delete rule name=all dir=in program="${exe}"\n` +
-    `netsh advfirewall firewall add rule name="PlainApp" dir=in action=allow program="${exe}" enable=yes profile=any`
+    `netsh advfirewall firewall add rule name="MindCore-Desk" dir=in action=allow program="${exe}" enable=yes profile=any`
   )
 })
 

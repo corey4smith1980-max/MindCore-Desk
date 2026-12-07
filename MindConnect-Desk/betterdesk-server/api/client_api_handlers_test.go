@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/peer"
 )
 
 func TestNormalizeAbDataField(t *testing.T) {
@@ -40,15 +40,15 @@ func TestNormalizeAbDataField(t *testing.T) {
 	}
 }
 
-func TestClassifyBetterDeskSupportSKU(t *testing.T) {
+func TestClassifyMindCore-DeskSupportSKU(t *testing.T) {
 	t.Parallel()
-	if got := classifyBetterDeskDevice("betterdesk-support", "normal"); got != "betterdesk-support" {
+	if got := classifyMindCore-DeskDevice("mindcore-desk-support", "normal"); got != "mindcore-desk-support" {
 		t.Fatalf("support SKU classified as %q", got)
 	}
-	if got := classifyBetterDeskDevice("", "incoming-only"); got != "betterdesk-support" {
+	if got := classifyMindCore-DeskDevice("", "incoming-only"); got != "mindcore-desk-support" {
 		t.Fatalf("incoming-only mode classified as %q", got)
 	}
-	if got := classifyBetterDeskDevice("betterdesk-desktop", "normal"); got != "betterdesk" {
+	if got := classifyMindCore-DeskDevice("mindcore-desk-desktop", "normal"); got != "mindcore-desk" {
 		t.Fatalf("full client classified as %q", got)
 	}
 }

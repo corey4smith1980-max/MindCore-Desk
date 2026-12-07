@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Sync docs/wiki/ to GitHub Wiki (BetterDesk.wiki.git)
+# Sync docs/wiki/ to GitHub Wiki (MindCore-Desk.wiki.git)
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WIKI_SRC="${REPO_ROOT}/docs/wiki"
-WIKI_REPO="${WIKI_REPO:-https://github.com/UNITRONIX/BetterDesk.wiki.git}"
-WIKI_DIR="${WIKI_DIR:-${TMPDIR:-/tmp}/BetterDesk-wiki-sync}"
+WIKI_REPO="${WIKI_REPO:-https://github.com/UNITRONIX/MindCore-Desk.wiki.git}"
+WIKI_DIR="${WIKI_DIR:-${TMPDIR:-/tmp}/MindCore-Desk-wiki-sync}"
 COMMIT_MSG="${1:-Sync wiki from docs/wiki/}"
 
 if [[ ! -d "$WIKI_SRC" ]]; then

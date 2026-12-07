@@ -1,65 +1,65 @@
 #!/bin/sh
 
-# PROVIDE: betterdesk_console
-# REQUIRE: LOGIN NETWORKING betterdesk_server
+# PROVIDE: mindcore-desk_console
+# REQUIRE: LOGIN NETWORKING mindcore-desk_server
 # KEYWORD: shutdown
 #
 # Add the following lines to /etc/rc.conf to enable:
-#   betterdesk_console_enable="YES"
+#   mindcore-desk_console_enable="YES"
 # Optional:
-#   betterdesk_console_dir="/usr/local/BetterDeskConsole"
-#   betterdesk_console_node="/usr/local/bin/node"
-#   betterdesk_console_user="www"
-#   betterdesk_console_env_file="/usr/local/BetterDeskConsole/.env"
+#   mindcore-desk_console_dir="/usr/local/MindCore-DeskConsole"
+#   mindcore-desk_console_node="/usr/local/bin/node"
+#   mindcore-desk_console_user="www"
+#   mindcore-desk_console_env_file="/usr/local/MindCore-DeskConsole/.env"
 #
-# Loads KEY=value lines from betterdesk_console_env_file (no export/shell syntax).
+# Loads KEY=value lines from mindcore-desk_console_env_file (no export/shell syntax).
 # Example community rc.d unit for FreeBSD (Tier 3). See contrib/freebsd/README.md.
-# Refs: https://github.com/UNITRONIX/BetterDesk/issues/310
+# Refs: https://github.com/UNITRONIX/MindCore-Desk/issues/310
 
 . /etc/rc.subr
 
-name="betterdesk_console"
-desc="BetterDesk Web Console (Node.js)"
+name="mindcore-desk_console"
+desc="MindCore-Desk Web Console (Node.js)"
 rcvar="${name}_enable"
 
 load_rc_config $name
 
-: ${betterdesk_console_enable:="NO"}
-: ${betterdesk_console_dir:="/usr/local/BetterDeskConsole"}
-: ${betterdesk_console_node:="/usr/local/bin/node"}
-: ${betterdesk_console_user:="www"}
-: ${betterdesk_console_env_file:="${betterdesk_console_dir}/.env"}
-: ${betterdesk_console_server_dir:="/usr/local/betterdesk"}
+: ${mindcore-desk_console_enable:="NO"}
+: ${mindcore-desk_console_dir:="/usr/local/MindCore-DeskConsole"}
+: ${mindcore-desk_console_node:="/usr/local/bin/node"}
+: ${mindcore-desk_console_user:="www"}
+: ${mindcore-desk_console_env_file:="${mindcore-desk_console_dir}/.env"}
+: ${mindcore-desk_console_server_dir:="/usr/local/mindcore-desk"}
 
 pidfile="/var/run/${name}.pid"
-procname="${betterdesk_console_node}"
+procname="${mindcore-desk_console_node}"
 
-betterdesk_console_prestart()
+mindcore-desk_console_prestart()
 {
-	if [ ! -x "${betterdesk_console_node}" ]; then
-		err 1 "node not found at ${betterdesk_console_node}"
+	if [ ! -x "${mindcore-desk_console_node}" ]; then
+		err 1 "node not found at ${mindcore-desk_console_node}"
 	fi
-	if [ ! -f "${betterdesk_console_dir}/server.js" ]; then
-		err 1 "panel not found at ${betterdesk_console_dir}/server.js"
+	if [ ! -f "${mindcore-desk_console_dir}/server.js" ]; then
+		err 1 "panel not found at ${mindcore-desk_console_dir}/server.js"
 	fi
 }
 
 # Export a minimal production environment; then overlay .env if present.
-betterdesk_console_start_cmd()
+mindcore-desk_console_start_cmd()
 {
 	export NODE_ENV="${NODE_ENV:-production}"
-	export RUSTDESK_DIR="${RUSTDESK_DIR:-${betterdesk_console_server_dir}}"
-	export KEYS_PATH="${KEYS_PATH:-${betterdesk_console_server_dir}}"
-	export DATA_DIR="${DATA_DIR:-${betterdesk_console_dir}/data}"
-	export SERVER_BACKEND="${SERVER_BACKEND:-betterdesk}"
+	export RUSTDESK_DIR="${RUSTDESK_DIR:-${mindcore-desk_console_server_dir}}"
+	export KEYS_PATH="${KEYS_PATH:-${mindcore-desk_console_server_dir}}"
+	export DATA_DIR="${DATA_DIR:-${mindcore-desk_console_dir}/data}"
+	export SERVER_BACKEND="${SERVER_BACKEND:-mindcore-desk}"
 	export API_ENABLED="${API_ENABLED:-true}"
 	export HOST="${HOST:-0.0.0.0}"
 	export PORT="${PORT:-5000}"
 	export GO_API_PORT="${GO_API_PORT:-21114}"
 	export HBBS_API_URL="${HBBS_API_URL:-http://localhost:${GO_API_PORT}/api}"
-	export BETTERDESK_API_URL="${BETTERDESK_API_URL:-http://localhost:${GO_API_PORT}/api}"
+	export MINDCORE_DESK_API_URL="${MINDCORE_DESK_API_URL:-http://localhost:${GO_API_PORT}/api}"
 
-	if [ -f "${betterdesk_console_env_file}" ]; then
+	if [ -f "${mindcore-desk_console_env_file}" ]; then
 		while IFS= read -r line || [ -n "$line" ]; do
 			case "$line" in
 			''|\#*) continue ;;
@@ -72,15 +72,15 @@ betterdesk_console_start_cmd()
 			*[!A-Za-z0-9_]*|'') continue ;;
 			esac
 			export "$key=$val"
-		done < "${betterdesk_console_env_file}"
+		done < "${mindcore-desk_console_env_file}"
 	fi
 
-	/usr/sbin/daemon -f -c "${betterdesk_console_dir}" -p "${pidfile}" \
-		-u "${betterdesk_console_user}" \
-		"${betterdesk_console_node}" server.js
+	/usr/sbin/daemon -f -c "${mindcore-desk_console_dir}" -p "${pidfile}" \
+		-u "${mindcore-desk_console_user}" \
+		"${mindcore-desk_console_node}" server.js
 }
 
-start_precmd="betterdesk_console_prestart"
-start_cmd="betterdesk_console_start_cmd"
+start_precmd="mindcore-desk_console_prestart"
+start_cmd="mindcore-desk_console_start_cmd"
 
 run_rc_command "$1"

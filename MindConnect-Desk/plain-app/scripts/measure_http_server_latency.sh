@@ -4,7 +4,7 @@
 # Guards the 2026-09 regressions: stop took 5s+ (engine teardown self-joined
 # inside the /shutdown route handler) and the first start took 2s+ (cold
 # GraphQL schema / PKCS12 keystore parse on the tap path). The app logs
-# lifecycle phase timings with tag PlainApp; this script drives start/stop via
+# lifecycle phase timings with tag MindCore-Desk; this script drives start/stop via
 # the token-protected ADB broadcasts, extracts the timings from logcat and
 # fails when a threshold is exceeded.
 #
@@ -50,7 +50,7 @@ wait_for_log() { # $1: grep pattern, $2: timeout seconds
     local pattern="$1" timeout="$2" waited=0
     while [ "$waited" -lt "$((timeout * 10))" ]; do
         local line
-        line="$("${ADB[@]}" logcat -d -s PlainApp 2>/dev/null | grep "$pattern" | tail -1)"
+        line="$("${ADB[@]}" logcat -d -s MindCore-Desk 2>/dev/null | grep "$pattern" | tail -1)"
         [ -n "$line" ] && { echo "$line"; return 0; }
         sleep 0.1
         waited=$((waited + 1))

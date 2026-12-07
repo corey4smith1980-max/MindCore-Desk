@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — UI shell preference (UX 3.5 / UX 3.6 beta).
+ * MindCore-Desk Console — UI shell preference (UX 3.5 / UX 3.6 beta).
  *
  * Persists the operator's choice in the existing `bd_ui_shell` cookie so the
  * switch survives restarts without a database migration. Only the two known

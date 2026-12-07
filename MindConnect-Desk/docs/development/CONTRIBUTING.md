@@ -1,6 +1,6 @@
-# Contributing to BetterDesk
+# Contributing to MindCore-Desk
 
-Thank you for your interest in contributing to BetterDesk Console! This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing to MindCore-Desk Console! This document provides guidelines and instructions for contributing.
 
 ## Table of Contents
 
@@ -61,7 +61,7 @@ or an explicitly approved stable hotfix.
 ### Prerequisites
 
 - Git
-- Go version required by `betterdesk-server/go.mod`
+- Go version required by `mindcore-desk-server/go.mod`
 - Node.js version required by `web-nodejs/package.json`
 - Docker when changing images, compose files, or entrypoints
 
@@ -74,7 +74,7 @@ npm ci
 npm test
 
 # Go server
-cd ../betterdesk-server
+cd ../mindcore-desk-server
 go test -race -count=1 ./...
 go vet ./...
 ```
@@ -84,7 +84,7 @@ go vet ./...
 Before enabling the local hooks, install the required local tools:
 
 - Node.js and npm versions accepted by `web-nodejs/package.json`
-- Go accepted by `betterdesk-server/go.mod` and `govulncheck`
+- Go accepted by `mindcore-desk-server/go.mod` and `govulncheck`
 - Docker Desktop with the Compose plugin and the `postgres:16-alpine` image
 - Bash, ShellCheck, PowerShell, ripgrep, gitleaks, Trivy
 - Python 3.9+ and `pip-audit` for the SDK and bridge manifests
@@ -120,12 +120,12 @@ an exceptional, explicitly documented action.
 
 The Docker smoke tests build images from this checkout and use temporary
 containers and volumes. They do not run a native installation, touch
-`/opt`/`C:\BetterDeskConsole`, restart host services, call GitHub Actions, or
-test an external RustDesk client. Those host/client lifecycle checks remain
+`/opt`/`C:\MindCore-DeskConsole`, restart host services, call GitHub Actions, or
+test an external MindCore-Desk client. Those host/client lifecycle checks remain
 manual checks in a disposable VM and are shown as explicit boundaries in the
 local report.
 
-Read [BetterDesk Update Flow](../important/betterdesk-update-flow.md) before
+Read [MindCore-Desk Update Flow](../important/mindcore-desk-update-flow.md) before
 changing update, installer, service, or deployment behavior.
 
 ## Coding Standards
@@ -300,8 +300,8 @@ What actually happens
 
 **Environment**
 - OS: [e.g., Ubuntu 22.04]
-- RustDesk Version: [e.g., 1.1.9]
-- BetterDesk Console Version: [e.g., 1.0.0]
+- MindCore-Desk Version: [e.g., 1.1.9]
+- MindCore-Desk Console Version: [e.g., 1.0.0]
 - Browser: [e.g., Chrome 120]
 
 **Logs**
@@ -345,4 +345,4 @@ read [Contributor licensing and provenance](CONTRIBUTOR-LICENSING.md).
 
 ---
 
-Thank you for contributing to BetterDesk Console! 🎉
+Thank you for contributing to MindCore-Desk Console! 🎉

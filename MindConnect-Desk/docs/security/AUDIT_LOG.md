@@ -1,4 +1,4 @@
-# BetterDesk — Security Audit Log
+# MindCore-Desk — Security Audit Log
 
 > Chronological record of security audits, findings, and resolutions.
 
@@ -17,14 +17,14 @@
 | A1-C2 | Critical | Session fixation — session not regenerated after login | Added `req.session.regenerate()` after successful authentication | ✅ Fixed |
 | A1-C3 | Critical | Timing attack on login — early return for non-existent users | Pre-computed dummy bcrypt hash compared for all attempts | ✅ Fixed |
 | A1-H1 | High | WebSocket connections not authenticated | Added session cookie verification for WS upgrade | ✅ Fixed |
-| A1-H2 | High | RustDesk Client API exposed on panel port | Moved to dedicated WAN-facing port 21121 with 7-layer security | ✅ Fixed |
+| A1-H2 | High | MindCore-Desk Client API exposed on panel port | Moved to dedicated WAN-facing port 21121 with 7-layer security | ✅ Fixed |
 | A1-H3 | High | No 2FA support | Added TOTP 2FA with `otplib` | ✅ Fixed |
 | A1-M1 | Medium | Trust proxy not configurable | Added `TRUST_PROXY` env var | ✅ Fixed |
 | A1-M2 | Medium | Session cookie missing Secure flag on HTTPS | Auto-set Secure flag when HTTPS detected | ✅ Fixed |
 
 ## Audit #2 — Go Server Security Review (2026-02-28)
 
-**Scope:** Go server (`betterdesk-server/`)
+**Scope:** Go server (`mindcore-desk-server/`)
 
 ### Findings
 
@@ -39,7 +39,7 @@
 
 ## Audit #3 — Node.js Console Security Review (2026-02-28)
 
-**Scope:** RustDesk Client API on Node.js (`web-nodejs/`)
+**Scope:** MindCore-Desk Client API on Node.js (`web-nodejs/`)
 
 ### Findings
 
@@ -51,7 +51,7 @@
 
 ## Audit #4 — Installer Scripts Security Review (2026-03-15)
 
-**Scope:** `betterdesk.sh`, `betterdesk.ps1`
+**Scope:** `mindcore-desk.sh`, `mindcore-desk.ps1`
 
 ### Findings
 
@@ -65,8 +65,8 @@
 
 ## Audit #5 — Pre-3.4 Security Hardening (2026-07-12)
 
-**Scope:** Dependencies, Node.js logging, RustDesk client-server connections, CI vulnerability scanning  
-**Target release:** BetterDesk 3.4.0
+**Scope:** Dependencies, Node.js logging, MindCore-Desk client-server connections, CI vulnerability scanning  
+**Target release:** MindCore-Desk 3.4.0
 
 ### Findings
 

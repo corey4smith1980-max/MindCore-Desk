@@ -1,16 +1,16 @@
 # Console backend strangler — moving the Node.js panel into the Go server
 
 **Status:** planned (stage P0 — this document)
-**Related:** [Discussion #496](https://github.com/UNITRONIX/BetterDesk/discussions/496), [issue #493](https://github.com/UNITRONIX/BetterDesk/issues/493), [PR #495](https://github.com/UNITRONIX/BetterDesk/pull/495), [betterdesk-go-centralization.md](./betterdesk-go-centralization.md), [betterdesk-api-port-consolidation.md](./betterdesk-api-port-consolidation.md), [sqlite-auth-consolidation.md](./sqlite-auth-consolidation.md), [betterdesk-update-flow.md](./betterdesk-update-flow.md)
+**Related:** [Discussion #496](https://github.com/UNITRONIX/MindCore-Desk/discussions/496), [issue #493](https://github.com/UNITRONIX/MindCore-Desk/issues/493), [PR #495](https://github.com/UNITRONIX/MindCore-Desk/pull/495), [mindcore-desk-go-centralization.md](./mindcore-desk-go-centralization.md), [mindcore-desk-api-port-consolidation.md](./mindcore-desk-api-port-consolidation.md), [sqlite-auth-consolidation.md](./sqlite-auth-consolidation.md), [mindcore-desk-update-flow.md](./mindcore-desk-update-flow.md)
 
 ## Status
 
 | Stage | State | Where |
 |---|---|---|
 | P0 — inventory | **done** | this document |
-| P1 — trust bridge | **done** | `betterdesk-server/api/panel_trust.go`, `panel_trust_test.go` |
-| P2 — device groups / folders / ACL / grants | **done** | `betterdesk-server/db/panel_groups*.go`, `api/panel_groups_handlers.go`, `web-nodejs/services/panelGrouping.js` |
-| P3 — users, roles, permissions catalog | **partly done** (catalog served by Go, panel loaded from it) | `betterdesk-server/api/panel_catalog.go`, `web-nodejs/lib/panelAccessCatalog.js` |
+| P1 — trust bridge | **done** | `mindcore-desk-server/api/panel_trust.go`, `panel_trust_test.go` |
+| P2 — device groups / folders / ACL / grants | **done** | `mindcore-desk-server/db/panel_groups*.go`, `api/panel_groups_handlers.go`, `web-nodejs/services/panelGrouping.js` |
+| P3 — users, roles, permissions catalog | **partly done** (catalog served by Go, panel loaded from it) | `mindcore-desk-server/api/panel_catalog.go`, `web-nodejs/lib/panelAccessCatalog.js` |
 | P4 — branding | not started | — |
 | P5 — support/operations domains | not started | — |
 | P6 — UI serving model | not started, deliberately | — |
@@ -30,7 +30,7 @@ browser ──HTTP/WS :5000──► Node console (Express, EJS, sessions, CSRF)
 
 Measured in this repository (2026-11):
 
-| | Node console (`web-nodejs/`) | Go server (`betterdesk-server/`) |
+| | Node console (`web-nodejs/`) | Go server (`mindcore-desk-server/`) |
 |---|---|---|
 | Route handlers | 692 in 50 files | 273 endpoints |
 | Services | 63 files | api/, db/, auth/, cdap/, relay/ packages |
@@ -46,8 +46,8 @@ real, and nothing in this plan removes them before an equivalent exists.
 1. **One owner per data domain at any moment.** A domain is either Go-owned or
    Node-owned; never both writing.
 2. **The panel must stay updatable by itself.** Every change here has to survive
-   `POST /api/settings/updates/install` and `betterdesk.sh` / `betterdesk.ps1`
-   (see [betterdesk-update-flow.md](./betterdesk-update-flow.md)).
+   `POST /api/settings/updates/install` and `mindcore-desk.sh` / `mindcore-desk.ps1`
+   (see [mindcore-desk-update-flow.md](./mindcore-desk-update-flow.md)).
 3. **No big-bang.** Each stage ships alone, keeps the previous behaviour behind a
    flag, and can be rolled back without a new image.
 4. **Day-to-day work lands on `dev`.** `main` only for a curated release.
@@ -56,7 +56,7 @@ real, and nothing in this plan removes them before an equivalent exists.
 
 ### Permissions
 
-- Go owns permissions: `betterdesk-server/auth/permissions.go` (36 permissions),
+- Go owns permissions: `mindcore-desk-server/auth/permissions.go` (36 permissions),
   `db.RolePermission`, `role_permissions` table, `/api/roles/{role}/permissions`.
 - Node already asks Go for the effective set (`services/rolePermissionService.js`,
   1 s cache) but keeps its own copies:
@@ -78,7 +78,7 @@ real, and nothing in this plan removes them before an equivalent exists.
 
 - Node writes them (`services/deviceGroupService.js`, `routes/folders.routes.js`,
   `devices.routes.js` group endpoints).
-- Go reads them for the RustDesk client (`db/panel_sync.go` interface,
+- Go reads them for the MindCore-Desk client (`db/panel_sync.go` interface,
   `db/console_auth.go` read-only `auth.db`, `db/postgres_*` implementations,
   `GET /api/device-group/accessible`, `GET /api/peers/list`).
 - So one write path feeds a second process's read path through the database.
@@ -100,7 +100,7 @@ flowchart LR
   Browser["Browser (EJS console)"] -->|":5000 session + CSRF"| Node["Node console"]
   Node -->|"signed panel identity"| Go["Go server :21114"]
   Go --> DB[(One database)]
-  Clients["RustDesk / agents"] --> Go
+  Clients["MindCore-Desk / agents"] --> Go
   Node -->|"updates, backups, root broker"| Host["Host OS"]
 ```
 
@@ -129,7 +129,7 @@ The matrix below is the work list. "Owner now" is measured, not assumed.
 
 ## Stage P1 — the trust bridge (prerequisite)
 
-**Implemented** in `betterdesk-server/api/panel_trust.go`.
+**Implemented** in `mindcore-desk-server/api/panel_trust.go`.
 
 Goal: let Go authorize a request that came through the Node console, without Go
 owning a browser session, so endpoints can move one at a time.
@@ -137,7 +137,7 @@ owning a browser session, so endpoints can move one at a time.
 - Node signs `{user, role, org, exp, nonce}` with HMAC-SHA256 using
   `PANEL_TRUST_SECRET` from `.env` (appended, never overwritten — `lib/envMerge.js` /
   `buildEnvSubstitutions()`), and forwards it on panel-originated calls in the
-  `X-BetterDesk-Panel` header.
+  `X-MindCore-Desk-Panel` header.
 - Go verifies signature, expiry (≤ 120 s, 30 s clock skew), replay (nonce cache)
   and that the statement was signed for this exact method and path.
 - The claimed role is a hint only: when the account exists, the role in the
@@ -146,7 +146,7 @@ owning a browser session, so endpoints can move one at a time.
 - Accepted only from loopback, or from hosts listed in
   `PANEL_TRUST_ALLOWED_HOSTS` (container networks). The browser never sees this
   credential.
-- A request carrying `X-BetterDesk-Panel` is rejected if the bridge is disabled,
+- A request carrying `X-MindCore-Desk-Panel` is rejected if the bridge is disabled,
   malformed, or sent from a disallowed peer; it never falls through to API-key
   authentication, which would otherwise use the bridge principal instead of the
   signed-in operator. Requests without that header retain the legacy auth paths.
@@ -172,7 +172,7 @@ removing a writer.
    `user_peer_grants`) — `db/sqlite.go`. PostgreSQL already had them.
 2. `db.PanelGroupStore` (`db/panel_groups.go`) is implemented by both engines
    (`panel_groups_sqlite.go`, `panel_groups_postgres.go`). Every write is
-   transactional, so the RustDesk sync reader in the same process never sees a
+   transactional, so the MindCore-Desk sync reader in the same process never sees a
    half-applied ACL.
 3. Endpoints (`api/panel_groups_handlers.go`): device groups (list/create-update/
    delete), membership, ACL, folders (list/create/update/delete), device→folder
@@ -257,12 +257,12 @@ of scope now.
 
 ## Verification per stage
 
-- `cd betterdesk-server && go test ./...`
+- `cd mindcore-desk-server && go test ./...`
 - `cd web-nodejs && npm test` (known pre-existing failures as of this branch:
   `tests/users.routes.test.js`, `tests/devices.routes.test.js`,
   `tests/dashboardPairingUi.test.js` — they fail on the baseline too)
 - Panel smoke: login, devices, groups/folders, users, settings, updates preflight
-- RustDesk client: login, address book, `device-group/accessible`, peers list
+- MindCore-Desk client: login, address book, `device-group/accessible`, peers list
 - Confirm the old table stops growing (no second writer)
 
 ## Open questions for the operator

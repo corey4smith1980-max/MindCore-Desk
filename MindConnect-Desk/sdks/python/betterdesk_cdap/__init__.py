@@ -1,7 +1,7 @@
-"""BetterDesk CDAP Python SDK — bridge framework for IoT and automation devices."""
+"""MindCore-Desk CDAP Python SDK — bridge framework for IoT and automation devices."""
 
-from betterdesk_cdap.bridge import CDAPBridge
-from betterdesk_cdap.widgets import (
+from mindcore-desk_cdap.bridge import CDAPBridge
+from mindcore-desk_cdap.widgets import (
     Widget,
     gauge,
     toggle,

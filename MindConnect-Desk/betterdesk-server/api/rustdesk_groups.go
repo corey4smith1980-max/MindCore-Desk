@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 type rustDeskGroup struct {
@@ -17,8 +17,8 @@ type rustDeskGroup struct {
 	peerIDs []string
 }
 
-// buildRustDeskDeviceGroups returns panel device groups + folders for /api/group (not peer tags).
-func (s *Server) buildRustDeskDeviceGroups(r *http.Request) []rustDeskGroup {
+// buildMindCore-DeskDeviceGroups returns panel device groups + folders for /api/group (not peer tags).
+func (s *Server) buildMindCore-DeskDeviceGroups(r *http.Request) []rustDeskGroup {
 	username := getUsernameFromCtx(r)
 	role := getRoleFromCtx(r)
 	if username == "" {
@@ -33,7 +33,7 @@ func (s *Server) buildRustDeskDeviceGroups(r *http.Request) []rustDeskGroup {
 		return nil
 	}
 
-	peerByID, _ := s.loadRustDeskPeerByID(username, role)
+	peerByID, _ := s.loadMindCore-DeskPeerByID(username, role)
 
 	assignments := map[string]int64{}
 	if s.panelStore != nil {
@@ -42,10 +42,10 @@ func (s *Server) buildRustDeskDeviceGroups(r *http.Request) []rustDeskGroup {
 		}
 	}
 
-	return s.buildRustDeskDeviceGroupsFromContext(user, role, peerByID, assignments)
+	return s.buildMindCore-DeskDeviceGroupsFromContext(user, role, peerByID, assignments)
 }
 
-func (s *Server) buildRustDeskDeviceGroupsFromContext(
+func (s *Server) buildMindCore-DeskDeviceGroupsFromContext(
 	user *db.User,
 	role string,
 	peerByID map[string]*db.Peer,
@@ -331,9 +331,9 @@ func isFolderGroupGUID(guid string) bool {
 	return strings.HasPrefix(strings.ToLower(strings.TrimSpace(guid)), "folder_")
 }
 
-// buildRustDeskPeerManualGroupNames maps peer IDs to panel device-group names.
-// RustDesk desktop filters Available Devices by exact device_group_name match.
-func buildRustDeskPeerManualGroupNames(groups []rustDeskGroup) map[string]string {
+// buildMindCore-DeskPeerManualGroupNames maps peer IDs to panel device-group names.
+// MindCore-Desk desktop filters Available Devices by exact device_group_name match.
+func buildMindCore-DeskPeerManualGroupNames(groups []rustDeskGroup) map[string]string {
 	out := make(map[string]string)
 	for _, g := range groups {
 		if isFolderGroupGUID(g.guid) {
@@ -348,7 +348,7 @@ func buildRustDeskPeerManualGroupNames(groups []rustDeskGroup) map[string]string
 	return out
 }
 
-// rustDeskPeerDeviceGroupName is the sidebar group name RustDesk uses to filter peers.
+// rustDeskPeerDeviceGroupName is the sidebar group name MindCore-Desk uses to filter peers.
 // Folder assignment wins over manual/tag device groups when both apply.
 func rustDeskPeerDeviceGroupName(
 	peerID string,
@@ -364,7 +364,7 @@ func rustDeskPeerDeviceGroupName(
 	return manualGroupNames[peerID]
 }
 
-// rustDeskAccessibleDeviceGroupPayload matches RustDesk DeviceGroupPayload (name only).
+// rustDeskAccessibleDeviceGroupPayload matches MindCore-Desk DeviceGroupPayload (name only).
 func rustDeskAccessibleDeviceGroupPayload(g rustDeskGroup, index int) map[string]any {
 	return map[string]any{
 		"name": g.name,

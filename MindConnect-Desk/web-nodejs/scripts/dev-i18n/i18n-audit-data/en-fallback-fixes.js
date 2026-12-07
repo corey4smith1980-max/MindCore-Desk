@@ -4,122 +4,122 @@
 
 const fileLabels = {
   ar: {
-    systemdConsole: 'systemd: betterdesk-console (وحدة الخدمة)',
-    systemdServer: 'systemd: betterdesk-server (وحدة الخدمة)',
+    systemdConsole: 'systemd: mindcore-desk-console (وحدة الخدمة)',
+    systemdServer: 'systemd: mindcore-desk-server (وحدة الخدمة)',
     dockerSupervisord: 'Docker: supervisord.conf (إعداد المشرف)',
     dockerCompose: 'Docker: docker-compose.yml (التنسيق)'
   },
   de: {
-    systemdConsole: 'systemd: betterdesk-console (Dienst-Unit)',
-    systemdServer: 'systemd: betterdesk-server (Dienst-Unit)',
+    systemdConsole: 'systemd: mindcore-desk-console (Dienst-Unit)',
+    systemdServer: 'systemd: mindcore-desk-server (Dienst-Unit)',
     dockerSupervisord: 'Docker: supervisord.conf (Supervisor-Konfiguration)',
     dockerCompose: 'Docker: docker-compose.yml (Orchestrierung)'
   },
   es: {
-    systemdConsole: 'systemd: betterdesk-console (unidad de servicio)',
-    systemdServer: 'systemd: betterdesk-server (unidad de servicio)',
+    systemdConsole: 'systemd: mindcore-desk-console (unidad de servicio)',
+    systemdServer: 'systemd: mindcore-desk-server (unidad de servicio)',
     dockerSupervisord: 'Docker: supervisord.conf (configuración del supervisor)',
     dockerCompose: 'Docker: docker-compose.yml (orquestación)',
     bgSizeAuto: 'Automático (original)'
   },
   fr: {
-    systemdConsole: 'systemd: betterdesk-console (unité de service)',
-    systemdServer: 'systemd: betterdesk-server (unité de service)',
+    systemdConsole: 'systemd: mindcore-desk-console (unité de service)',
+    systemdServer: 'systemd: mindcore-desk-server (unité de service)',
     dockerSupervisord: 'Docker: supervisord.conf (configuration supervisord)',
     dockerCompose: 'Docker: docker-compose.yml (orchestration)',
     bgSizeAuto: 'Automatique (original)'
   },
   hi: {
-    systemdConsole: 'systemd: betterdesk-console (सेवा इकाई)',
-    systemdServer: 'systemd: betterdesk-server (सेवा इकाई)',
+    systemdConsole: 'systemd: mindcore-desk-console (सेवा इकाई)',
+    systemdServer: 'systemd: mindcore-desk-server (सेवा इकाई)',
     dockerSupervisord: 'Docker: supervisord.conf (सुपरवाइज़र कॉन्फ़िग)',
     dockerCompose: 'Docker: docker-compose.yml (ऑर्केस्ट्रेशन)'
   },
   ja: {
-    systemdConsole: 'systemd: betterdesk-console（サービスユニット）',
-    systemdServer: 'systemd: betterdesk-server（サービスユニット）',
+    systemdConsole: 'systemd: mindcore-desk-console（サービスユニット）',
+    systemdServer: 'systemd: mindcore-desk-server（サービスユニット）',
     dockerSupervisord: 'Docker: supervisord.conf（supervisord 設定）',
     dockerCompose: 'Docker: docker-compose.yml（オーケストレーション）'
   },
   ko: {
-    systemdConsole: 'systemd: betterdesk-console (서비스 유닛)',
-    systemdServer: 'systemd: betterdesk-server (서비스 유닛)',
+    systemdConsole: 'systemd: mindcore-desk-console (서비스 유닛)',
+    systemdServer: 'systemd: mindcore-desk-server (서비스 유닛)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisord 구성)',
     dockerCompose: 'Docker: docker-compose.yml (오케스트레이션)'
   },
   tr: {
-    systemdConsole: 'systemd: betterdesk-console (servis birimi)',
-    systemdServer: 'systemd: betterdesk-server (servis birimi)',
+    systemdConsole: 'systemd: mindcore-desk-console (servis birimi)',
+    systemdServer: 'systemd: mindcore-desk-server (servis birimi)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisord yapılandırması)',
     dockerCompose: 'Docker: docker-compose.yml (orkestrasyon)'
   },
   zh: {
-    systemdConsole: 'systemd: betterdesk-console（服务单元）',
-    systemdServer: 'systemd: betterdesk-server（服务单元）',
+    systemdConsole: 'systemd: mindcore-desk-console（服务单元）',
+    systemdServer: 'systemd: mindcore-desk-server（服务单元）',
     dockerSupervisord: 'Docker: supervisord.conf（supervisord 配置）',
     dockerCompose: 'Docker: docker-compose.yml（编排）'
   },
   'zh-TW': {
-    systemdConsole: 'systemd: betterdesk-console（服務單元）',
-    systemdServer: 'systemd: betterdesk-server（服務單元）',
+    systemdConsole: 'systemd: mindcore-desk-console（服務單元）',
+    systemdServer: 'systemd: mindcore-desk-server（服務單元）',
     dockerSupervisord: 'Docker: supervisord.conf（supervisord 設定）',
     dockerCompose: 'Docker: docker-compose.yml（編排）'
   },
   nb: {
-    systemdConsole: 'systemd: betterdesk-console (tjenesteenhet)',
-    systemdServer: 'systemd: betterdesk-server (tjenesteenhet)',
+    systemdConsole: 'systemd: mindcore-desk-console (tjenesteenhet)',
+    systemdServer: 'systemd: mindcore-desk-server (tjenesteenhet)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisor-konfigurasjon)',
     dockerCompose: 'Docker: docker-compose.yml (orkestrering)',
     bgSizeAuto: 'Automatisk (original)'
   },
   sv: {
-    systemdConsole: 'systemd: betterdesk-console (tjänstenhet)',
-    systemdServer: 'systemd: betterdesk-server (tjänstenhet)',
+    systemdConsole: 'systemd: mindcore-desk-console (tjänstenhet)',
+    systemdServer: 'systemd: mindcore-desk-server (tjänstenhet)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisor-konfiguration)',
     dockerCompose: 'Docker: docker-compose.yml (orkestrering)',
     bgSizeAuto: 'Automatiskt (original)'
   },
   da: {
-    systemdConsole: 'systemd: betterdesk-console (tjenesteenhed)',
-    systemdServer: 'systemd: betterdesk-server (tjenesteenhed)',
+    systemdConsole: 'systemd: mindcore-desk-console (tjenesteenhed)',
+    systemdServer: 'systemd: mindcore-desk-server (tjenesteenhed)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisor-konfiguration)',
     dockerCompose: 'Docker: docker-compose.yml (orkestrering)',
     bgSizeAuto: 'Automatisk (original)'
   },
   fi: {
-    systemdConsole: 'systemd: betterdesk-console (palveluyksikkö)',
-    systemdServer: 'systemd: betterdesk-server (palveluyksikkö)',
+    systemdConsole: 'systemd: mindcore-desk-console (palveluyksikkö)',
+    systemdServer: 'systemd: mindcore-desk-server (palveluyksikkö)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisor-asetukset)',
     dockerCompose: 'Docker: docker-compose.yml (orkestrointi)'
   },
   hu: {
-    systemdConsole: 'systemd: betterdesk-console (szolgáltatás-egység)',
-    systemdServer: 'systemd: betterdesk-server (szolgáltatás-egység)',
+    systemdConsole: 'systemd: mindcore-desk-console (szolgáltatás-egység)',
+    systemdServer: 'systemd: mindcore-desk-server (szolgáltatás-egység)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisor konfiguráció)',
     dockerCompose: 'Docker: docker-compose.yml (orchestráció)'
   },
   nl: {
-    systemdConsole: 'systemd: betterdesk-console (service-unit)',
-    systemdServer: 'systemd: betterdesk-server (service-unit)',
+    systemdConsole: 'systemd: mindcore-desk-console (service-unit)',
+    systemdServer: 'systemd: mindcore-desk-server (service-unit)',
     dockerSupervisord: 'Docker: supervisord.conf (supervisor-configuratie)',
     dockerCompose: 'Docker: docker-compose.yml (orkestratie)'
   },
   pt: {
-    systemdConsole: 'systemd: betterdesk-console (unidade de serviço)',
-    systemdServer: 'systemd: betterdesk-server (unidade de serviço)',
+    systemdConsole: 'systemd: mindcore-desk-console (unidade de serviço)',
+    systemdServer: 'systemd: mindcore-desk-server (unidade de serviço)',
     dockerSupervisord: 'Docker: supervisord.conf (configuração do supervisor)',
     dockerCompose: 'Docker: docker-compose.yml (orquestração)',
     bgSizeAuto: 'Automático (original)'
   },
   ro: {
-    systemdConsole: 'systemd: betterdesk-console (unitate de serviciu)',
-    systemdServer: 'systemd: betterdesk-server (unitate de serviciu)',
+    systemdConsole: 'systemd: mindcore-desk-console (unitate de serviciu)',
+    systemdServer: 'systemd: mindcore-desk-server (unitate de serviciu)',
     dockerSupervisord: 'Docker: supervisord.conf (configurare supervisord)',
     dockerCompose: 'Docker: docker-compose.yml (orchestrare)'
   },
   uk: {
-    systemdConsole: 'systemd: betterdesk-console (одиниця служби)',
-    systemdServer: 'systemd: betterdesk-server (одиниця служби)',
+    systemdConsole: 'systemd: mindcore-desk-console (одиниця служби)',
+    systemdServer: 'systemd: mindcore-desk-server (одиниця служби)',
     dockerSupervisord: 'Docker: supervisord.conf (конфігурація supervisord)',
     dockerCompose: 'Docker: docker-compose.yml (оркестрація)'
   }
@@ -164,8 +164,8 @@ module.exports = {
     settings: {
       advanced_files_label: 'File',
       ...settingsFiles({
-        systemdConsole: 'systemd: betterdesk-console (unità di servizio)',
-        systemdServer: 'systemd: betterdesk-server (unità di servizio)',
+        systemdConsole: 'systemd: mindcore-desk-console (unità di servizio)',
+        systemdServer: 'systemd: mindcore-desk-server (unità di servizio)',
         dockerSupervisord: 'Docker: supervisord.conf (configurazione supervisord)',
         dockerCompose: 'Docker: docker-compose.yml (orchestrazione)'
       })
@@ -175,11 +175,11 @@ module.exports = {
   id: {
     settings: {
       'advanced_file_go-blocklist': 'Daftar blokir server Go (blocklist.txt)',
-      'advanced_file_systemd-console': 'systemd: betterdesk-console (unit layanan)',
-      'advanced_file_systemd-server': 'systemd: betterdesk-server (unit layanan)',
+      'advanced_file_systemd-console': 'systemd: mindcore-desk-console (unit layanan)',
+      'advanced_file_systemd-server': 'systemd: mindcore-desk-server (unit layanan)',
       'advanced_file_console-session-secret': 'Rahasia sesi konsol (.session_secret)',
       'advanced_file_go-audit-log': 'Log audit server Go (audit.jsonl)',
-      'advanced_file_build-env': 'Lingkungan build agen (/etc/betterdesk/build.env)',
+      'advanced_file_build-env': 'Lingkungan build agen (/etc/mindcore-desk/build.env)',
       'advanced_file_docker-supervisord': 'Docker: supervisord.conf (konfigurasi supervisor)',
       'advanced_file_docker-compose': 'Docker: docker-compose.yml (orkestrasi)'
     },
@@ -193,11 +193,11 @@ module.exports = {
   th: {
     settings: {
       'advanced_file_go-blocklist': 'บัญชีดำเซิร์ฟเวอร์ Go (blocklist.txt)',
-      'advanced_file_systemd-console': 'systemd: betterdesk-console (หน่วยบริการ)',
-      'advanced_file_systemd-server': 'systemd: betterdesk-server (หน่วยบริการ)',
+      'advanced_file_systemd-console': 'systemd: mindcore-desk-console (หน่วยบริการ)',
+      'advanced_file_systemd-server': 'systemd: mindcore-desk-server (หน่วยบริการ)',
       'advanced_file_console-session-secret': 'รหัสลับเซสชันคอนโซล (.session_secret)',
       'advanced_file_go-audit-log': 'บันทึกการตรวจสอบเซิร์ฟเวอร์ Go (audit.jsonl)',
-      'advanced_file_build-env': 'สภาพแวดล้อมบิลด์ของเอเจนต์ (/etc/betterdesk/build.env)',
+      'advanced_file_build-env': 'สภาพแวดล้อมบิลด์ของเอเจนต์ (/etc/mindcore-desk/build.env)',
       'advanced_file_docker-supervisord': 'Docker: supervisord.conf (การตั้งค่า supervisord)',
       'advanced_file_docker-compose': 'Docker: docker-compose.yml (การ orchestration)'
     },
@@ -215,11 +215,11 @@ module.exports = {
   vi: {
     settings: {
       'advanced_file_go-blocklist': 'Danh sách chặn máy chủ Go (blocklist.txt)',
-      'advanced_file_systemd-console': 'systemd: betterdesk-console (đơn vị dịch vụ)',
-      'advanced_file_systemd-server': 'systemd: betterdesk-server (đơn vị dịch vụ)',
+      'advanced_file_systemd-console': 'systemd: mindcore-desk-console (đơn vị dịch vụ)',
+      'advanced_file_systemd-server': 'systemd: mindcore-desk-server (đơn vị dịch vụ)',
       'advanced_file_console-session-secret': 'Bí mật phiên bảng điều khiển (.session_secret)',
       'advanced_file_go-audit-log': 'Nhật ký kiểm tra máy chủ Go (audit.jsonl)',
-      'advanced_file_build-env': 'Môi trường build của tác nhân (/etc/betterdesk/build.env)',
+      'advanced_file_build-env': 'Môi trường build của tác nhân (/etc/mindcore-desk/build.env)',
       'advanced_file_docker-supervisord': 'Docker: supervisord.conf (cấu hình supervisord)',
       'advanced_file_docker-compose': 'Docker: docker-compose.yml (điều phối)'
     },

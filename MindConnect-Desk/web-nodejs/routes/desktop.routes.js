@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Desktop Widget Layout Routes
+ * MindCore-Desk Console - Desktop Widget Layout Routes
  * Persists per-user widget layouts and wallpaper selection server-side.
  */
 

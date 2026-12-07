@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Server Management Terminal WS proxy (BETA)
+ * MindCore-Desk Console — Server Management Terminal WS proxy (BETA)
  *
  * Provides a WebSocket-backed PTY for the Server Management page. Connects
  * the browser xterm.js client to a real shell on the host running the Node
@@ -16,7 +16,7 @@
  *   • Authentication via session cookie (express-session).
  *   • Authorization: only `super_admin` and `server_admin` may open a session.
  *   • The shell runs as the user that owns the Node.js process — typically
- *     `betterdesk-console` (systemd) which has no sudo by default.
+ *     `mindcore-desk-console` (systemd) which has no sudo by default.
  *     Document this in the install scripts.
  *   • Every session start/end is logged to the audit log.
  */
@@ -109,7 +109,7 @@ function pickTerminalUser() {
 
     const current = os.userInfo();
     const passwd = parsePasswd();
-    const configured = process.env.BETTERDESK_TERMINAL_USER || process.env.SERVER_MANAGEMENT_USER || '';
+    const configured = process.env.MINDCORE_DESK_TERMINAL_USER || process.env.SERVER_MANAGEMENT_USER || '';
     const isRootProcess = typeof process.getuid === 'function' && process.getuid() === 0;
 
     if (configured) {

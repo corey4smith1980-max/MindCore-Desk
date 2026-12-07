@@ -1,6 +1,6 @@
 # OIDC SSO
 
-Configure **OpenID Connect (OIDC) / OAuth2** single sign-on so operators log in with Azure AD, Okta, Google, Keycloak, or any OIDC-compliant IdP. The same configuration also enables SSO in the **official RustDesk desktop client** (stock Pro-style account login).
+Configure **OpenID Connect (OIDC) / OAuth2** single sign-on so operators log in with Azure AD, Okta, Google, Keycloak, or any OIDC-compliant IdP. The same configuration also enables SSO in the **official MindCore-Desk desktop client** (stock Pro-style account login).
 
 ---
 
@@ -69,10 +69,10 @@ You can also set **`PANEL_PUBLIC_URL`** in the console `.env` as a fallback pane
 | Port | Typical use |
 |------|-------------|
 | **21114** | Default Go API (native install / split Docker). OIDC callback may use `http(s)://host:21114/api/auth/oidc/callback`. |
-| **21121** | All-in-one Docker Go API / RustDesk Client API (or Node → Go proxy). OIDC callback may use `http(s)://host:21121/api/auth/oidc/callback`. |
+| **21121** | All-in-one Docker Go API / MindCore-Desk Client API (or Node → Go proxy). OIDC callback may use `http(s)://host:21121/api/auth/oidc/callback`. |
 | **5000** / **5443** | Web console. **Also valid** as Redirect URL host after #304 — panel proxies `/api/auth/oidc/callback` to Go. Set **Panel URL** to this origin. |
 
-When TLS terminates on Caddy/Nginx with a **single hostname**, prefer Redirect URL `https://your-host/api/auth/oidc/callback` on the panel (or route that path to Go). The panel proxy keeps pending RustDesk client OIDC state on the Go process.
+When TLS terminates on Caddy/Nginx with a **single hostname**, prefer Redirect URL `https://your-host/api/auth/oidc/callback` on the panel (or route that path to Go). The panel proxy keeps pending MindCore-Desk client OIDC state on the Go process.
 
 ---
 
@@ -95,7 +95,7 @@ See [REVERSE_PROXY.md](../setup/REVERSE_PROXY.md).
 ## IdP setup checklist
 
 1. Register a new OAuth2/OIDC application in your IdP
-2. Set redirect URI to match BetterDesk (see **Redirect URL** in Settings)
+2. Set redirect URI to match MindCore-Desk (see **Redirect URL** in Settings)
 3. Copy Client ID and Client Secret into the panel
 4. Set **Panel URL** to the console origin operators use
 5. Enable PKCE if your IdP supports it
@@ -106,7 +106,7 @@ See [REVERSE_PROXY.md](../setup/REVERSE_PROXY.md).
 ## User mapping
 
 - First SSO login may create a user (if auto-provisioning enabled)
-- If auto-provisioning is **disabled**, users must exist in BetterDesk first — otherwise login fails with `oidc_no_account`
+- If auto-provisioning is **disabled**, users must exist in MindCore-Desk first — otherwise login fails with `oidc_no_account`
 - New users receive the configured default role (Viewer by default), or the
   role from a matching group map.
 - Administrators can change an OIDC user's role under **Users**. If no OIDC
@@ -116,9 +116,9 @@ See [REVERSE_PROXY.md](../setup/REVERSE_PROXY.md).
 
 ---
 
-## RustDesk desktop client (#304)
+## MindCore-Desk desktop client (#304)
 
-Official RustDesk clients already support OIDC when the API server advertises it. BetterDesk reuses the **same** OIDC settings as the panel (no second IdP app required if the Redirect URL is reachable from the browser).
+Official MindCore-Desk clients already support OIDC when the API server advertises it. MindCore-Desk reuses the **same** OIDC settings as the panel (no second IdP app required if the Redirect URL is reachable from the browser).
 
 ### How it works
 
@@ -131,8 +131,8 @@ Official RustDesk clients already support OIDC when the API server advertises it
 
 1. Configure OIDC under **Settings → Authentication → OIDC** (same as panel)
 2. Set IdP **Redirect URL** to a valid callback path — easiest: `https://<panel-host>/api/auth/oidc/callback` (must match Settings exactly)
-3. Point the RustDesk client **API server** at the BetterDesk Client API (often `:21121` or your reverse-proxy API URL)
-4. Open Login in RustDesk — an SSO button appears next to username/password
+3. Point the MindCore-Desk client **API server** at the MindCore-Desk Client API (often `:21121` or your reverse-proxy API URL)
+4. Open Login in MindCore-Desk — an SSO button appears next to username/password
 5. After IdP sign-in, the browser should show **Sign-in successful** (not a panel 404). Then the client leaves “Waiting…”
 
 If the client stays on **Waiting…** after IdP login, the callback almost certainly never reached Go (wrong Redirect URL / 404). Check the browser page and `curl` the Redirect URL path on the host you registered in the IdP.
@@ -151,7 +151,7 @@ Accounts bound to OIDC still cannot use a local password in the desktop client (
 | `oidc_invalid` | State/nonce mismatch or bad auth code | Retry; check clock sync |
 | `oidc_denied` | User cancelled or IdP denied | IdP policy / consent |
 | `oidc_failed` | Token exchange failed | Verify client secret, redirect URL |
-| `oidc_no_account` | User not in BetterDesk | Create user or enable auto-provisioning |
+| `oidc_no_account` | User not in MindCore-Desk | Create user or enable auto-provisioning |
 
 See [[Troubleshooting]] and [[FAQ]].
 

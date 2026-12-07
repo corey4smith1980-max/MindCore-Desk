@@ -1,14 +1,14 @@
-# BetterDesk SDK Overview
+# MindCore-Desk SDK Overview
 
-The BetterDesk SDK enables developers to build custom CDAP agents and bridges that
-integrate with the BetterDesk management platform.
+The MindCore-Desk SDK enables developers to build custom CDAP agents and bridges that
+integrate with the MindCore-Desk management platform.
 
 ## Available SDKs
 
 | SDK | Language | Package | Directory |
 |-----|----------|---------|-----------|
-| Python | Python 3.8+ | `betterdesk-cdap` | `sdks/python/` |
-| Node.js | Node.js 18+ | `betterdesk-cdap` | `sdks/nodejs/` |
+| Python | Python 3.8+ | `mindcore-desk-cdap` | `sdks/python/` |
+| Node.js | Node.js 18+ | `mindcore-desk-cdap` | `sdks/nodejs/` |
 
 ## Architecture
 
@@ -17,7 +17,7 @@ Your Application Code
         │
         ▼
 ┌─────────────────┐
-│  BetterDesk SDK │    CDAPBridge class handles:
+│  MindCore-Desk SDK │    CDAPBridge class handles:
 │  (Python/Node)  │    - WebSocket connection management
 │                 │    - Authentication
 │  CDAPBridge     │    - Manifest registration
@@ -29,7 +29,7 @@ Your Application Code
          │
          ▼
 ┌─────────────────┐
-│  BetterDesk     │
+│  MindCore-Desk     │
 │  Go Server      │
 │  CDAP Gateway   │
 │  (:21122/cdap)  │
@@ -46,7 +46,7 @@ implement your agent logic.
 
 ### Widget
 
-Widgets define the UI elements that appear in the BetterDesk web console for your device.
+Widgets define the UI elements that appear in the MindCore-Desk web console for your device.
 Each widget has a type (gauge, toggle, button, etc.), an ID, and configuration.
 Use factory methods: `Widget.gauge()`, `Widget.toggle()`, `Widget.button()`, etc.
 

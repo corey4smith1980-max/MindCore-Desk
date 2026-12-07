@@ -1,6 +1,6 @@
 # Configuration
 
-BetterDesk is configured through **CLI flags**, **environment variables**, and **`.env` files**.
+MindCore-Desk is configured through **CLI flags**, **environment variables**, and **`.env` files**.
 
 ---
 
@@ -9,7 +9,7 @@ BetterDesk is configured through **CLI flags**, **environment variables**, and *
 ### CLI Flags
 
 ```bash
-betterdesk-server [flags]
+mindcore-desk-server [flags]
 
   -port int        Signal server port (default 21116)
   -relay-port int  Relay server port (default 21117)
@@ -69,22 +69,22 @@ Prometheus text is served at `GET /metrics` on the admin API port (gated by auth
 
 ## Node.js Console Configuration
 
-The Node.js console is configured through `/opt/BetterDeskConsole/.env`:
+The Node.js console is configured through `/opt/MindCore-DeskConsole/.env`:
 
 ### Managed configuration and capability checks
 
 The installers and the web panel use the same allowlist from
 `web-nodejs/.env.example`. Before changing runtime settings, check whether
 the console can write configuration, deploy updates and restart both
-BetterDesk services:
+MindCore-Desk services:
 
 ```bash
-sudo ./betterdesk.sh --check-permissions
-sudo ./betterdesk.sh --set-config LOG_LEVEL=info --set-config HTTPS_PORT=5443
+sudo ./mindcore-desk.sh --check-permissions
+sudo ./mindcore-desk.sh --set-config LOG_LEVEL=info --set-config HTTPS_PORT=5443
 ```
 
 The Windows manager provides equivalent `-CheckPermissions` and `-SetConfig`
-parameters. Docker uses `betterdesk-docker.sh --check-permissions` and
+parameters. Docker uses `mindcore-desk-docker.sh --check-permissions` and
 `--set-config`. Changes are validated, backed up, written atomically and
 followed by a service/container restart and health check. Unknown keys,
 arbitrary service names and shell commands are not accepted. Secret values
@@ -92,7 +92,7 @@ are never printed in capability or configuration reports.
 
 ```env
 # Server Connection
-BETTERDESK_API_URL=http://localhost:21114/api
+MINDCORE_DESK_API_URL=http://localhost:21114/api
 API_KEY=<your-api-key>
 
 # Web Console
@@ -100,7 +100,7 @@ PORT=5000
 HOST=127.0.0.1           # Panel bind address (LAN-only by default)
 SESSION_SECRET=<random>
 
-# RustDesk Client API
+# MindCore-Desk Client API
 CLIENT_API_PORT=21121
 API_HOST=0.0.0.0          # Client API bind address (WAN-facing)
 
@@ -128,7 +128,7 @@ LOG_LEVEL=info
 #### `HOST` vs `API_HOST`
 
 - `HOST` (default `127.0.0.1`) — Binds the web panel. Default is localhost-only for security. Set to `0.0.0.0` to expose the panel to the network (use with reverse proxy + TLS).
-- `API_HOST` (default `0.0.0.0`) — Binds the RustDesk Client API (port 21121). Must be WAN-accessible for client login, AB sync, and heartbeat.
+- `API_HOST` (default `0.0.0.0`) — Binds the MindCore-Desk Client API (port 21121). Must be WAN-accessible for client login, AB sync, and heartbeat.
 
 #### `TRUST_PROXY`
 
@@ -140,7 +140,7 @@ The Go server requires **`TRUST_PROXY=Y`** (or `-trust-proxy`); the Node.js pane
 
 #### `TRUSTED_PROXIES`
 
-Go server only. Comma-separated CIDR or bare IP of reverse proxies allowed to set `X-Forwarded-For` / `X-Real-IP`. Required with `TRUST_PROXY=Y` — if empty, the Go server **ignores** forwarded headers (security-first, [#276](https://github.com/UNITRONIX/BetterDesk/issues/276)).
+Go server only. Comma-separated CIDR or bare IP of reverse proxies allowed to set `X-Forwarded-For` / `X-Real-IP`. Required with `TRUST_PROXY=Y` — if empty, the Go server **ignores** forwarded headers (security-first, [#276](https://github.com/UNITRONIX/MindCore-Desk/issues/276)).
 
 ```env
 TRUST_PROXY=Y
@@ -166,15 +166,15 @@ uploads, backups, update actions, and other public/API paths keep their own
 limits.
 
 > [!TIP]
-> External reverse proxy (TLS on Caddy/Nginx :443): see [External Reverse Proxy Guide](https://github.com/UNITRONIX/BetterDesk/blob/dev/docs/setup/REVERSE_PROXY.md). Use `HOST=127.0.0.1`, `HTTPS_ENABLED=false`, and run `sudo betterdesk.sh` → **External reverse proxy** to generate Caddy/Nginx snippets.
+> External reverse proxy (TLS on Caddy/Nginx :443): see [External Reverse Proxy Guide](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/docs/setup/REVERSE_PROXY.md). Use `HOST=127.0.0.1`, `HTTPS_ENABLED=false`, and run `sudo mindcore-desk.sh` → **External reverse proxy** to generate Caddy/Nginx snippets.
 
 #### `GO_API_PORT` vs `API_PORT`
 
 When both Go server and Node.js console share `.env`:
 - **`GO_API_PORT=21114`** — Go admin REST API (panel proxy)
-- **`API_PORT` / `CLIENT_API_PORT=21121`** — RustDesk Client API (Go handlers; optional Node compat proxy on the same port)
+- **`API_PORT` / `CLIENT_API_PORT=21121`** — MindCore-Desk Client API (Go handlers; optional Node compat proxy on the same port)
 
-The installer sets `GO_API_PORT=21114` on `betterdesk-server.service` to avoid HTTP/HTTPS toggle conflicts (#219).
+The installer sets `GO_API_PORT=21114` on `mindcore-desk-server.service` to avoid HTTP/HTTPS toggle conflicts (#219).
 
 #### Update channel
 
@@ -194,7 +194,7 @@ Switch in **Settings → Updates → Update channel**. See [[Panel Updates|Panel
 | 21117 | TCP | Relay | Bidirectional stream relay |
 | 21118 | WS | WS Signal | WebSocket signal (21116 + 2) |
 | 21119 | WS | WS Relay | WebSocket relay (21117 + 2) |
-| 21121 | TCP (HTTP) | Client API | RustDesk Client API (Go; optional Node proxy) |
+| 21121 | TCP (HTTP) | Client API | MindCore-Desk Client API (Go; optional Node proxy) |
 | 21122 | WS | CDAP | CDAP WebSocket gateway |
 | 5000 | TCP (HTTP) | Web Console | Admin/operator panel |
 
@@ -202,10 +202,10 @@ Switch in **Settings → Updates → Update channel**. See [[Panel Updates|Panel
 
 When TLS terminates at **Caddy/Nginx on :443**:
 
-- **HTTP-proxied:** panel (`:5000`), console WebSockets, optional RustDesk WSS paths `/ws/id` → `:21118` and `/ws/relay` → `:21119`
+- **HTTP-proxied:** panel (`:5000`), console WebSockets, optional MindCore-Desk WSS paths `/ws/id` → `:21118` and `/ws/relay` → `:21119`
 - **Direct to host (not HTTP reverse proxy):** signal **21116** (TCP+UDP), relay **21117** (TCP), Client API **21121** unless you add a separate API vhost
 
-See [External Reverse Proxy Guide](https://github.com/UNITRONIX/BetterDesk/blob/dev/docs/setup/REVERSE_PROXY.md).
+See [External Reverse Proxy Guide](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/docs/setup/REVERSE_PROXY.md).
 
 ### Firewall Configuration
 
@@ -226,9 +226,9 @@ sudo firewall-cmd --reload
 
 ```powershell
 # Windows
-New-NetFirewallRule -DisplayName "BetterDesk" -Direction Inbound `
+New-NetFirewallRule -DisplayName "MindCore-Desk" -Direction Inbound `
   -Protocol TCP -LocalPort 21114-21119,21121,5000 -Action Allow
-New-NetFirewallRule -DisplayName "BetterDesk UDP" -Direction Inbound `
+New-NetFirewallRule -DisplayName "MindCore-Desk UDP" -Direction Inbound `
   -Protocol UDP -LocalPort 21116 -Action Allow
 ```
 
@@ -236,18 +236,18 @@ New-NetFirewallRule -DisplayName "BetterDesk UDP" -Direction Inbound `
 
 ## Systemd Service Configuration
 
-### Go Server (`/etc/systemd/system/betterdesk-server.service`)
+### Go Server (`/etc/systemd/system/mindcore-desk-server.service`)
 
 ```ini
 [Unit]
-Description=BetterDesk Server
+Description=MindCore-Desk Server
 After=network.target postgresql.service
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/betterdesk
-ExecStart=/opt/betterdesk/betterdesk-server -port 21116 -relay-port 21117 -key id_ed25519
+WorkingDirectory=/opt/mindcore-desk
+ExecStart=/opt/mindcore-desk/mindcore-desk-server -port 21116 -relay-port 21117 -key id_ed25519
 Restart=always
 RestartSec=5
 
@@ -255,19 +255,19 @@ RestartSec=5
 WantedBy=multi-user.target
 ```
 
-### Node.js Console (`/etc/systemd/system/betterdesk-console.service`)
+### Node.js Console (`/etc/systemd/system/mindcore-desk-console.service`)
 
 ```ini
 [Unit]
-Description=BetterDesk Console
-After=network.target betterdesk-server.service
+Description=MindCore-Desk Console
+After=network.target mindcore-desk-server.service
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/BetterDeskConsole
+WorkingDirectory=/opt/MindCore-DeskConsole
 ExecStart=/usr/bin/node server.js
-EnvironmentFile=/opt/BetterDeskConsole/.env
+EnvironmentFile=/opt/MindCore-DeskConsole/.env
 Restart=always
 RestartSec=5
 
@@ -306,10 +306,10 @@ Fine-tune device status detection with these environment variables:
 ```nginx
 server {
     listen 443 ssl;
-    server_name betterdesk.example.com;
+    server_name mindcore-desk.example.com;
 
-    ssl_certificate /etc/letsencrypt/live/betterdesk.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/betterdesk.example.com/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/mindcore-desk.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/mindcore-desk.example.com/privkey.pem;
 
     # Web Console
     location / {

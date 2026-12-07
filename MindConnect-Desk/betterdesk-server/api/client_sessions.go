@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
 )
 
 const (
@@ -139,7 +139,7 @@ func (s *Server) issueClientSession(user *db.User, clientID, clientUUID, clientI
 			return "", fmt.Errorf("create client session: %w", retryErr)
 		}
 	}
-	// Map this RustDesk client device to the BetterDesk account (inventory/audit).
+	// Map this MindCore-Desk client device to the MindCore-Desk account (inventory/audit).
 	// No connection blocking — ownership only. If the peer row does not exist yet,
 	// heartbeat / RegisterPk will apply the binding via ApplyActiveSessionOwner.
 	db.BindPeerOwner(s.db, clientID, clientUUID, user.Username)

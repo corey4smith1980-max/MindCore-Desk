@@ -1,6 +1,6 @@
-# MeshCentral REST automation (BetterDesk)
+# MeshCentral REST automation (MindCore-Desk)
 
-BetterDesk operators and scripts should use the **native REST API** instead of meshctrl against a MeshCentral server.
+MindCore-Desk operators and scripts should use the **native REST API** instead of meshctrl against a MeshCentral server.
 
 ## Device operations
 
@@ -21,13 +21,13 @@ BetterDesk operators and scripts should use the **native REST API** instead of m
 | Mesh status | `GET /api/mesh/status` |
 | Server ID | `GET /api/mesh/server-id` |
 | Mesh groups | `GET/POST /api/mesh/groups` |
-| Download `.msh` | `GET /api/mesh/download.msh?name=BetterDesk%20Mesh` (optional `&mesh_id=` 64/96 hex; default = stable group MeshID) |
+| Download `.msh` | `GET /api/mesh/download.msh?name=MindCore-Desk%20Mesh` (optional `&mesh_id=` 64/96 hex; default = stable group MeshID) |
 | Session recordings | `GET /api/session/recordings` |
 | Download mesh recording | `GET /api/mesh/recordings/{filename}` |
 
 ## Authentication
 
-Use panel session cookies, API keys, or JWT as for other BetterDesk REST endpoints. Mesh `.ashx` WebSockets (`/agent.ashx`, `/meshrelay.ashx`, `/control.ashx`) are proxied from the panel HTTPS listener.
+Use panel session cookies, API keys, or JWT as for other MindCore-Desk REST endpoints. Mesh `.ashx` WebSockets (`/agent.ashx`, `/meshrelay.ashx`, `/control.ashx`) are proxied from the panel HTTPS listener.
 
 ## Wake on LAN
 
@@ -35,7 +35,7 @@ When a `mesh_agent` is offline, `POST /api/mesh/devices/{id}/power` with `{"acti
 
 1. Optional `mac` in the request body
 2. MAC parsed from mesh agent telemetry (`mesh_last_msg_*`)
-3. MAC from the linked RustDesk/CDAP peer (`linked_peer_id`)
+3. MAC from the linked MindCore-Desk/CDAP peer (`linked_peer_id`)
 
 ## Recording
 

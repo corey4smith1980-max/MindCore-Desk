@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Toast Notifications
+ * MindCore-Desk Console - Toast Notifications
  */
 
 const Notifications = (function() {

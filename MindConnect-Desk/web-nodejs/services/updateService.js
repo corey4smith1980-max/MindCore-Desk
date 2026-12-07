@@ -1,12 +1,12 @@
 /**
- * BetterDesk Console - Self-Update Service
+ * MindCore-Desk Console - Self-Update Service
  *
  * Commit-based update system. Compares locally tracked commit SHA with
  * the HEAD of the configured GitHub branch. Downloads changed files,
  * categorises them by component (console / server / agent / scripts),
  * applies updates, and restarts affected services.
  *
- * GitHub repo:  UNITRONIX/BetterDesk
+ * GitHub repo:  UNITRONIX/MindCore-Desk
  * Tracking:     data/.update_sha (deployed commit SHA)
  *
  * Flow:
@@ -60,7 +60,7 @@ const {
 const managementCapabilities = require('../lib/managementCapabilities');
 
 const GITHUB_OWNER  = process.env.UPDATE_GITHUB_OWNER  || 'UNITRONIX';
-const GITHUB_REPO   = process.env.UPDATE_GITHUB_REPO   || 'BetterDesk';
+const GITHUB_REPO   = process.env.UPDATE_GITHUB_REPO   || 'MindCore-Desk';
 const GITHUB_API    = 'https://api.github.com';
 const GITHUB_API_HOST = 'api.github.com';
 const GITHUB_RAW_HOST = 'raw.githubusercontent.com';
@@ -94,7 +94,7 @@ function getUpdateChannelInfo() {
     };
 }
 
-const USER_AGENT    = `BetterDesk-Console/${config.appVersion}`;
+const USER_AGENT    = `MindCore-Desk-Console/${config.appVersion}`;
 const BACKUP_DIR    = path.join(config.dataDir, 'backups');
 const SHA_FILE           = path.join(config.dataDir, '.update_sha');
 const IMAGE_COMMIT_FILE  = path.join(__dirname, '..', '.image-commit'); // baked at image build
@@ -104,8 +104,8 @@ const IS_WINDOWS         = process.platform === 'win32';
 /**
  * Repo checkout: ROOT_DIR = web-nodejs/, project root = parent directory.
  * Flat Linux install: console files live directly under ROOT_DIR (e.g.
- * /opt/BetterDeskConsole) with betterdesk-server/ beside services/.
- * Windows default: C:\BetterDeskConsole — must NOT use drive root C:\ (#272).
+ * /opt/MindCore-DeskConsole) with mindcore-desk-server/ beside services/.
+ * Windows default: C:\MindCore-DeskConsole — must NOT use drive root C:\ (#272).
  */
 function resolveProjectRoot(rootDir = ROOT_DIR, opts) {
     return resolveProjectRootFromConsole(rootDir, opts);
@@ -116,7 +116,7 @@ let PROJECT_ROOT         = resolveProjectRoot();
 /**
  * Re-resolve project root. Long-lived console processes can keep a stale
  * PROJECT_ROOT from before nested server sources existed (e.g. /opt instead of
- * /opt/BetterDeskConsole), which poisons VERSION ldflags and writes.
+ * /opt/MindCore-DeskConsole), which poisons VERSION ldflags and writes.
  */
 function refreshProjectRoot() {
     PROJECT_ROOT = resolveProjectRoot();
@@ -132,7 +132,7 @@ function setUpdateChannel(channelId) {
         const tagHint = channelId === 'development' ? 'dev' : 'latest';
         const err = new Error(
             'Docker image deployments cannot switch update channel from the panel. '
-            + `Set BETTERDESK_IMAGE_TAG=${tagHint} (or a release version) in compose/.env, then run: `
+            + `Set MINDCORE_DESK_IMAGE_TAG=${tagHint} (or a release version) in compose/.env, then run: `
             + 'docker compose pull && docker compose up -d'
         );
         err.code = 'DOCKER_IMAGE_CHANNEL';
@@ -167,27 +167,27 @@ const COMPONENTS = {
         prefix: 'web-nodejs/',
         label: 'Web Console',
         localRoot: ROOT_DIR,
-        service: IS_WINDOWS ? 'BetterDeskConsole' : 'betterdesk-console',
+        service: IS_WINDOWS ? 'MindCore-DeskConsole' : 'mindcore-desk-console',
         autoUpdate: true
     },
     server: {
-        prefix: 'betterdesk-server/',
+        prefix: 'mindcore-desk-server/',
         label: 'Go Server',
-        localRoot: path.join(PROJECT_ROOT, 'betterdesk-server'),
-        service: IS_WINDOWS ? 'BetterDeskServer' : 'betterdesk-server',
+        localRoot: path.join(PROJECT_ROOT, 'mindcore-desk-server'),
+        service: IS_WINDOWS ? 'MindCore-DeskServer' : 'mindcore-desk-server',
         autoUpdate: true
     },
     agent: {
-        prefix: 'betterdesk-agent/',
+        prefix: 'mindcore-desk-agent/',
         label: 'Agent library',
         localRoot: null,
-        service: IS_WINDOWS ? 'BetterDeskAgent' : 'betterdesk-agent',
+        service: IS_WINDOWS ? 'MindCore-DeskAgent' : 'mindcore-desk-agent',
         autoUpdate: false
     },
     scripts: {
         // matched by exact file names, not prefix
         files: [
-            'install.sh', 'betterdesk.sh', 'betterdesk.ps1', 'betterdesk-docker.sh',
+            'install.sh', 'mindcore-desk.sh', 'mindcore-desk.ps1', 'mindcore-desk-docker.sh',
             'docker-compose.yml', 'docker-compose.single.yml', 'docker-compose.quick.yml',
             'docker-compose.quick.single.yml', 'docker-compose.quick.single.macvlan.yml',
             'Dockerfile', 'Dockerfile.server', 'Dockerfile.console',
@@ -218,7 +218,7 @@ function canWriteDirOrParent(dirPath) {
 }
 
 function resolveServerSourceRootForUpdate(preferredRoot = COMPONENTS.server.localRoot, opts = {}) {
-    const fallbackRoot = opts.fallbackRoot || path.join(ROOT_DIR, 'betterdesk-server');
+    const fallbackRoot = opts.fallbackRoot || path.join(ROOT_DIR, 'mindcore-desk-server');
     const canWriteDir = opts.canWriteDir || canWriteDirOrParent;
     const preferred = path.resolve(preferredRoot);
     const fallback = path.resolve(fallbackRoot);
@@ -252,7 +252,7 @@ const EXCLUDE_PATTERNS = [
     /^bridges\//,
     /node_modules\//,
     /\.exe$/,
-    /^betterdesk-server\/betterdesk-server/,      // compiled binaries
+    /^mindcore-desk-server\/mindcore-desk-server/,      // compiled binaries
     // --- Runtime state (never overwrite, even if accidentally committed) ---
     /^web-nodejs\/data\//,                        // entire data dir is local state
     /(^|\/)data\//,                               // any nested data/ dir (server, agent)
@@ -522,14 +522,14 @@ function isDockerDeployment() {
  */
 function isImageBasedDockerDeployment() {
     if (!isDockerDeployment()) return false;
-    const mode = (process.env.BETTERDESK_UPDATE_MODE || '').trim().toLowerCase();
+    const mode = (process.env.MINDCORE_DESK_UPDATE_MODE || '').trim().toLowerCase();
     if (mode === 'source') return false;
     if (mode === 'image') return true;
-    return !fs.existsSync(path.join(PROJECT_ROOT, 'betterdesk-server', 'go.mod'));
+    return !fs.existsSync(path.join(PROJECT_ROOT, 'mindcore-desk-server', 'go.mod'));
 }
 
 function getImageEmbeddedSHA() {
-    const fromEnv = (process.env.BETTERDESK_IMAGE_SHA || '').trim();
+    const fromEnv = (process.env.MINDCORE_DESK_IMAGE_SHA || '').trim();
     if (/^[0-9a-f]{7,40}$/i.test(fromEnv) && fromEnv !== 'unknown') return fromEnv;
     try {
         if (fs.existsSync(IMAGE_COMMIT_FILE)) {
@@ -541,13 +541,13 @@ function getImageEmbeddedSHA() {
 }
 
 function getDockerLayout() {
-    const layout = (process.env.BETTERDESK_DOCKER_LAYOUT || '').trim().toLowerCase();
+    const layout = (process.env.MINDCORE_DESK_DOCKER_LAYOUT || '').trim().toLowerCase();
     if (layout === 'single' || layout === 'split') return layout;
     return 'split';
 }
 
 function getDockerUpdateInstructions() {
-    const tag = (process.env.BETTERDESK_IMAGE_TAG || 'latest').trim() || 'latest';
+    const tag = (process.env.MINDCORE_DESK_IMAGE_TAG || 'latest').trim() || 'latest';
     const owner = (process.env.UPDATE_GITHUB_OWNER || GITHUB_OWNER).toLowerCase();
     const layout = getDockerLayout();
     const channelInfo = getUpdateChannelInfo();
@@ -555,7 +555,7 @@ function getDockerUpdateInstructions() {
     const base = {
         channelNote:
             'Panel “Update channel” does not change GHCR images. '
-            + 'Use BETTERDESK_IMAGE_TAG=latest (stable) or BETTERDESK_IMAGE_TAG=dev (development), then pull/recreate.',
+            + 'Use MINDCORE_DESK_IMAGE_TAG=latest (stable) or MINDCORE_DESK_IMAGE_TAG=dev (development), then pull/recreate.',
         suggestedTags: {
             stable: 'latest',
             development: 'dev',
@@ -573,7 +573,7 @@ function getDockerUpdateInstructions() {
                 'docker compose up -d'
             ],
             images: [
-                `ghcr.io/${owner}/betterdesk:${tag}`
+                `ghcr.io/${owner}/mindcore-desk:${tag}`
             ],
             composeHint: 'docker-compose.quick.single.yml',
             layout: 'single'
@@ -588,8 +588,8 @@ function getDockerUpdateInstructions() {
             'docker compose up -d'
         ],
         images: [
-            `ghcr.io/${owner}/betterdesk-console:${tag}`,
-            `ghcr.io/${owner}/betterdesk-server:${tag}`
+            `ghcr.io/${owner}/mindcore-desk-console:${tag}`,
+            `ghcr.io/${owner}/mindcore-desk-server:${tag}`
         ],
         composeHint: 'docker-compose.quick.yml',
         layout: 'split'
@@ -997,7 +997,7 @@ function runPrivileged(command, options = {}) {
 
 /**
  * Keep the Go REST API on plain HTTP even when signal/relay TLS is enabled.
- * RustDesk clients call the consolidated Go API (21121) over HTTP for heartbeat,
+ * MindCore-Desk clients call the consolidated Go API (21121) over HTTP for heartbeat,
  * sysinfo, login and address-book endpoints; -tls-api breaks that contract.
  */
 /**
@@ -1169,7 +1169,7 @@ function sanitizeGoServerServiceConfig() {
                     });
                     result.changed = true;
                     result.needsRestart = true;
-                    result.changes.push('set MESH_ENABLED=Y on BetterDesk Go Server NSSM environment');
+                    result.changes.push('set MESH_ENABLED=Y on MindCore-Desk Go Server NSSM environment');
                 }
             } catch (_e) { /* server service may not exist */ }
 
@@ -1178,7 +1178,7 @@ function sanitizeGoServerServiceConfig() {
                 if (billingPatch.changed) {
                     result.changed = true;
                     result.needsRestart = true;
-                    result.changes.push('synced billing/NTP env to BetterDesk Go Server NSSM environment');
+                    result.changes.push('synced billing/NTP env to MindCore-Desk Go Server NSSM environment');
                 }
             } catch (_e) { /* server service may not exist */ }
 
@@ -1190,7 +1190,7 @@ function sanitizeGoServerServiceConfig() {
                 }).toString();
                 const cleanEnv = envRaw
                     .replace(/HBBS_API_URL=https:\/\/localhost/g, 'HBBS_API_URL=http://localhost')
-                    .replace(/BETTERDESK_API_URL=https:\/\/localhost/g, 'BETTERDESK_API_URL=http://localhost');
+                    .replace(/MINDCORE_DESK_API_URL=https:\/\/localhost/g, 'MINDCORE_DESK_API_URL=http://localhost');
                 if (cleanEnv !== envRaw) {
                     execFileSync('nssm', ['set', consoleService, 'AppEnvironmentExtra', cleanEnv], {
                         timeout: 5000,
@@ -1215,7 +1215,7 @@ function sanitizeGoServerServiceConfig() {
         const original = readTextFilePrivileged(fragmentPath);
         let clean = stripIncompatibleGoApiTLSArgs(original)
             .replace(/Environment=HBBS_API_URL=https:\/\/localhost/g, 'Environment=HBBS_API_URL=http://localhost')
-            .replace(/Environment=BETTERDESK_API_URL=https:\/\/localhost/g, 'Environment=BETTERDESK_API_URL=http://localhost');
+            .replace(/Environment=MINDCORE_DESK_API_URL=https:\/\/localhost/g, 'Environment=MINDCORE_DESK_API_URL=http://localhost');
 
         if (!/^Environment=MESH_ENABLED=/m.test(clean)) {
             const meshLine = 'Environment=MESH_ENABLED=Y';
@@ -1227,7 +1227,7 @@ function sanitizeGoServerServiceConfig() {
                 clean = `${meshLine}\n${clean}`;
             }
             result.needsRestart = true;
-            result.changes.push('set MESH_ENABLED=Y in betterdesk-server systemd unit');
+            result.changes.push('set MESH_ENABLED=Y in mindcore-desk-server systemd unit');
         }
 
         const consoleEnvPath = path.join(ROOT_DIR, '.env');
@@ -1235,14 +1235,14 @@ function sanitizeGoServerServiceConfig() {
         if (envFilePatch.changed) {
             clean = envFilePatch.text;
             result.needsRestart = true;
-            result.changes.push('set EnvironmentFile for console .env on betterdesk-server systemd unit');
+            result.changes.push('set EnvironmentFile for console .env on mindcore-desk-server systemd unit');
         }
 
         const signalPortPatch = ensureGoServerSignalRelayPorts(clean);
         if (signalPortPatch.changed) {
             clean = signalPortPatch.text;
             result.needsRestart = true;
-            result.changes.push('set SIGNAL_PORT=21116 / RELAY_PORT=21117 / GO_API_PORT=21114 on betterdesk-server systemd unit (#219)');
+            result.changes.push('set SIGNAL_PORT=21116 / RELAY_PORT=21117 / GO_API_PORT=21114 on mindcore-desk-server systemd unit (#219)');
         }
 
         if (clean !== original) {
@@ -1250,7 +1250,7 @@ function sanitizeGoServerServiceConfig() {
             runPrivileged('systemctl daemon-reload', { timeout: 10000, stdio: 'pipe' });
             result.changed = true;
             if (!result.changes.some((c) => c.includes('MESH_ENABLED'))) {
-                result.changes.push('patched betterdesk-server systemd unit');
+                result.changes.push('patched mindcore-desk-server systemd unit');
             }
         }
     } catch (err) {
@@ -1375,7 +1375,7 @@ function checkGoAvailable() {
 
 /**
  * Writable Go module/build cache under the console data directory.
- * The betterdesk system user often has HOME=/var/lib/betterdesk, which may be
+ * The mindcore-desk system user often has HOME=/var/lib/mindcore-desk, which may be
  * root-owned or missing — Go then fails with "could not create module cache".
  */
 function getGoCacheDirs() {
@@ -1405,12 +1405,12 @@ function buildEnvWithGo(goBinPath) {
     }
     // Pin to the vendored/local toolchain — matches installer #371 and avoids
     // silent go.dev toolchain downloads that hang or get OOM-killed (#464).
-    env.GOTOOLCHAIN = process.env.BETTERDESK_GOTOOLCHAIN || 'local';
+    env.GOTOOLCHAIN = process.env.MINDCORE_DESK_GOTOOLCHAIN || 'local';
     try {
         const { modCache, buildCache } = ensureGoCacheDirs();
         env.GOMODCACHE = modCache;
         env.GOCACHE = buildCache;
-        // betterdesk user's HOME is often /var/lib/betterdesk (root-owned).
+        // mindcore-desk user's HOME is often /var/lib/mindcore-desk (root-owned).
         // Go also writes toolchain/sumdb state under $HOME/go — redirect HOME.
         env.HOME = config.dataDir;
     } catch (err) {
@@ -1425,24 +1425,24 @@ function buildEnvWithGo(goBinPath) {
  */
 function detectServerBinaryPath() {
     // 1. Explicit environment variable
-    if (process.env.BETTERDESK_SERVER_BINARY) {
-        const p = process.env.BETTERDESK_SERVER_BINARY;
+    if (process.env.MINDCORE_DESK_SERVER_BINARY) {
+        const p = process.env.MINDCORE_DESK_SERVER_BINARY;
         if (fs.existsSync(p)) return p;
     }
 
     // 2. Read from systemd / NSSM service definition
     try {
         if (IS_WINDOWS) {
-            const out = execSync('nssm get BetterDeskServer Application 2>nul', {
+            const out = execSync('nssm get MindCore-DeskServer Application 2>nul', {
                 timeout: 5000, stdio: 'pipe'
             }).toString().trim();
             if (out && fs.existsSync(out)) return out;
         } else {
             const raw = execSync(
-                'systemctl show betterdesk-server --property=ExecStart --value 2>/dev/null || true',
+                'systemctl show mindcore-desk-server --property=ExecStart --value 2>/dev/null || true',
                 { timeout: 5000, stdio: 'pipe' }
             ).toString().trim();
-            // ExecStart value may look like: /opt/rustdesk/betterdesk-server --flag ...
+            // ExecStart value may look like: /opt/rustdesk/mindcore-desk-server --flag ...
             const binPath = raw.replace(/^\{[^}]*path=/, '').replace(/\s*;.*$/, '').split(/\s+/)[0];
             if (binPath && fs.existsSync(binPath)) return binPath;
         }
@@ -1451,19 +1451,19 @@ function detectServerBinaryPath() {
     // 3. Well-known installation paths
     const candidates = IS_WINDOWS
         ? [
-            path.join(config.rustdeskDir || 'C:\\BetterDesk', 'betterdesk-server.exe'),
-            'C:\\BetterDesk\\betterdesk-server.exe',
-            'C:\\betterdesk\\betterdesk-server.exe',
-            'C:\\Program Files\\BetterDesk\\betterdesk-server.exe',
-            path.join(PROJECT_ROOT, 'betterdesk-server', 'betterdesk-server.exe'),
-            path.join(ROOT_DIR, 'betterdesk-server', 'betterdesk-server.exe'),
+            path.join(config.rustdeskDir || 'C:\\MindCore-Desk', 'mindcore-desk-server.exe'),
+            'C:\\MindCore-Desk\\mindcore-desk-server.exe',
+            'C:\\mindcore-desk\\mindcore-desk-server.exe',
+            'C:\\Program Files\\MindCore-Desk\\mindcore-desk-server.exe',
+            path.join(PROJECT_ROOT, 'mindcore-desk-server', 'mindcore-desk-server.exe'),
+            path.join(ROOT_DIR, 'mindcore-desk-server', 'mindcore-desk-server.exe'),
         ]
         : [
-            '/opt/rustdesk/betterdesk-server',
-            '/opt/betterdesk/betterdesk-server',
-            '/usr/local/bin/betterdesk-server',
-            path.join(PROJECT_ROOT, 'betterdesk-server', 'betterdesk-server'),
-            path.join(ROOT_DIR, 'betterdesk-server', 'betterdesk-server'),
+            '/opt/rustdesk/mindcore-desk-server',
+            '/opt/mindcore-desk/mindcore-desk-server',
+            '/usr/local/bin/mindcore-desk-server',
+            path.join(PROJECT_ROOT, 'mindcore-desk-server', 'mindcore-desk-server'),
+            path.join(ROOT_DIR, 'mindcore-desk-server', 'mindcore-desk-server'),
         ];
 
     for (const p of candidates) {
@@ -1659,7 +1659,7 @@ async function buildGoServer(preferredGoBinPath = null) {
         };
     }
 
-    const binaryName = IS_WINDOWS ? 'betterdesk-server.exe' : 'betterdesk-server';
+    const binaryName = IS_WINDOWS ? 'mindcore-desk-server.exe' : 'mindcore-desk-server';
     const outputPath = path.join(serverDir, binaryName);
     const start = Date.now();
     const goBin = goCheck.binPath || 'go';
@@ -1704,7 +1704,7 @@ async function buildGoServer(preferredGoBinPath = null) {
 
 const GO_TOOLCHAIN_DIR = path.join(config.dataDir, 'go-toolchain');
 // Minimum Go version required to build the server. Keep this aligned with the
-// toolchain pinned in betterdesk-server/go.mod so builds do not trigger a
+// toolchain pinned in mindcore-desk-server/go.mod so builds do not trigger a
 // hidden automatic toolchain download.
 //
 // SECURITY (audit M14, 2026-11-13): go1.26.10 has GO-2026-6859 (net/http
@@ -2041,7 +2041,7 @@ function deployServerBinary(builtBinaryPath, targetPath) {
         return { success: false, error: 'Compiled binary not found' };
     }
     if (!targetPath) {
-        return { success: false, error: 'Target binary path not detected — set BETTERDESK_SERVER_BINARY env var' };
+        return { success: false, error: 'Target binary path not detected — set MINDCORE_DESK_SERVER_BINARY env var' };
     }
 
     if (IS_WINDOWS) {
@@ -2766,7 +2766,7 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
                 method: 'compile'
             };
             results.failed.push({
-                file: 'betterdesk-server',
+                file: 'mindcore-desk-server',
                 error: results.serverBuild.error
             });
         } else {
@@ -2783,7 +2783,7 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
                 serverBinaryPath = buildResult.binaryPath;
                 buildUsed = 'compile';
             } else {
-                results.failed.push({ file: 'betterdesk-server', error: buildResult.error || 'Server build failed' });
+                results.failed.push({ file: 'mindcore-desk-server', error: buildResult.error || 'Server build failed' });
             }
         }
 
@@ -2804,7 +2804,7 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
                 results.serverServiceConfig = serviceConfig;
                 if (serviceConfig.error) {
                     results.failed.push({
-                        file: 'betterdesk-server.service',
+                        file: 'mindcore-desk-server.service',
                         error: `Service config cleanup failed: ${serviceConfig.error}`,
                         nonCritical: true,
                     });
@@ -2815,7 +2815,7 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
                 results.needsServerRestart = true;
                 clearServerBinaryStale();
             } else {
-                results.failed.push({ file: 'betterdesk-server-deploy', error: deployResult.error || 'Server deploy failed' });
+                results.failed.push({ file: 'mindcore-desk-server-deploy', error: deployResult.error || 'Server deploy failed' });
             }
         }
     }
@@ -2866,11 +2866,11 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
     // success.
     const serverSourceChanged = !!changedData.grouped.server?.length;
     const serverBinaryFailed = nonCriticalFailures.some(f =>
-        f.file === 'betterdesk-server' || f.file === 'betterdesk-server-deploy'
+        f.file === 'mindcore-desk-server' || f.file === 'mindcore-desk-server-deploy'
     );
     if (serverSourceChanged && serverBinaryFailed && !results.needsServerRestart) {
         const detail = (results.serverBuild && results.serverBuild.error)
-            || (nonCriticalFailures.find(f => f.file === 'betterdesk-server' || f.file === 'betterdesk-server-deploy') || {}).error
+            || (nonCriticalFailures.find(f => f.file === 'mindcore-desk-server' || f.file === 'mindcore-desk-server-deploy') || {}).error
             || 'Server binary could not be rebuilt';
         markServerBinaryStale({ reason: 'rebuild_failed', detail, sha: remoteSHA });
         results.serverBinaryStale = true;
@@ -2904,13 +2904,13 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
         saveLocalSHA(remoteSHA);
         results.shaSaved = true;
 
-        // BetterDesk-Client is an external runtime module. When embedded
+        // MindCore-Desk-Client is an external runtime module. When embedded
         // generation is enabled, synchronize its pinned source during the
         // same panel update and queue all existing Support configs. The
         // worker promotes a new generation only after every target succeeds,
         // so an interrupted update cannot break an active download link.
         if (String(
-            process.env.BETTERDESK_CLIENT_GENERATOR_MODE || 'download'
+            process.env.MINDCORE_DESK_CLIENT_GENERATOR_MODE || 'download'
         ).trim().toLowerCase() === 'embedded') {
             try {
                 const clientBuilder = require('./clientBuilderService');
@@ -2920,7 +2920,7 @@ async function applyUpdate(remoteSHA, changedData, opts = {}) {
                     queued: false,
                     error: clientErr.message || String(clientErr),
                 };
-                console.warn(`[UPDATE] BetterDesk-Client sync/rebuild deferred: ${clientErr.message}`);
+                console.warn(`[UPDATE] MindCore-Desk-Client sync/rebuild deferred: ${clientErr.message}`);
             }
         }
 
@@ -3001,7 +3001,7 @@ function restartService(serviceName) {
     } catch (err) {
         const message = err.message || String(err);
         // Console service account often lacks rights to OpenService on sibling
-        // NSSM units (BetterDeskServer). Treat as non-critical so SHA save /
+        // NSSM units (MindCore-DeskServer). Treat as non-critical so SHA save /
         // success banner are not blocked — operator can restart via PS1 (#272).
         const nonCritical = IS_WINDOWS && /access is denied|OpenService/i.test(message);
         return {
@@ -3010,7 +3010,7 @@ function restartService(serviceName) {
             error: message,
             nonCritical,
             hint: nonCritical
-                ? 'Restart BetterDeskServer manually (Admin PowerShell: nssm restart BetterDeskServer) or run betterdesk.ps1 → Update'
+                ? 'Restart MindCore-DeskServer manually (Admin PowerShell: nssm restart MindCore-DeskServer) or run mindcore-desk.ps1 → Update'
                 : undefined,
         };
     }
@@ -3377,7 +3377,7 @@ async function rebuildServerBinary(opts = {}) {
 
     // 6. Restart the service so the new binary takes effect.
     if (opts.restart !== false) {
-        result.steps.restart = restartService(IS_WINDOWS ? 'BetterDeskServer' : 'betterdesk-server');
+        result.steps.restart = restartService(IS_WINDOWS ? 'MindCore-DeskServer' : 'mindcore-desk-server');
     }
 
     result.success = true;

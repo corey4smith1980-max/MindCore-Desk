@@ -1,6 +1,6 @@
 # Docker
 
-Run BetterDesk in containers. Quickest path uses pre-built GHCR images.
+Run MindCore-Desk in containers. Quickest path uses pre-built GHCR images.
 
 ---
 
@@ -9,7 +9,7 @@ Run BetterDesk in containers. Quickest path uses pre-built GHCR images.
 Prefer the official **all-in-one** image (no build required):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.yml \
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.yml \
   -o docker-compose.yml
 docker compose pull && docker compose up -d
 ```
@@ -17,7 +17,7 @@ docker compose pull && docker compose up -d
 Legacy **split** GHCR images:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml \
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.yml \
   -o docker-compose.yml
 docker compose pull && docker compose up -d
 ```
@@ -25,7 +25,7 @@ docker compose pull && docker compose up -d
 Default access:
 - **Web Console:** http://localhost:5000
 - **Client API:** `:21121` (single) or `:21114` (split) — never panel `:5000`
-- **Default admin:** `docker compose exec betterdesk betterdesk-show-admin-credentials` (single) or `… exec console …` (split)
+- **Default admin:** `docker compose exec mindcore-desk mindcore-desk-show-admin-credentials` (single) or `… exec console …` (split)
 
 **Image tags:** prefer pinned versions or `:latest` for stable; `:dev` tracks the development channel. All-in-one, server, and console **`:dev` images are multi-arch** (amd64 + arm64). CI builds ARM after amd64; if ARM fails, tags may briefly be amd64-only until the next green ARM publish.
 
@@ -36,7 +36,7 @@ Node console images target **Node.js 22** (avoid Node 24.19.x for the panel).
 | File | Images | Update |
 |------|--------|--------|
 | `docker-compose.quick*.yml` | `ghcr.io/unitronix/…` | `docker compose pull && docker compose up -d` |
-| `docker-compose.yml` / `.single.yml` | `betterdesk-*:local` (`pull_policy: never`) | `git pull` then `docker compose up -d --build` |
+| `docker-compose.yml` / `.single.yml` | `mindcore-desk-*:local` (`pull_policy: never`) | `git pull` then `docker compose up -d --build` |
 
 `docker compose pull` does **not** refresh local source-build tags. See [DOCKER_QUICKSTART](../docker/DOCKER_QUICKSTART.md#source-build-vs-prebuilt-ghcr-do-not-mix-update-commands) and [initiator_token_rejected](../docker/DOCKER_TROUBLESHOOTING.md#problem-logged-in-client-fails-with-initiator_token_rejected).
 
@@ -49,14 +49,14 @@ Node console images target **Node.js 22** (avoid Node 24.19.x for the panel).
 Separate containers for each service:
 
 ```bash
-git clone https://github.com/UNITRONIX/BetterDesk.git
-cd BetterDesk
+git clone https://github.com/UNITRONIX/MindCore-Desk.git
+cd MindCore-Desk
 docker compose up -d --build
 ```
 
 **`docker-compose.yml`** runs:
-- `betterdesk-server` — Go server (signal + relay + API on **21114**)
-- `betterdesk-console` — Node.js web console (**5000**) + optional Client API compat proxy (**21121**)
+- `mindcore-desk-server` — Go server (signal + relay + API on **21114**)
+- `mindcore-desk-console` — Node.js web console (**5000**) + optional Client API compat proxy (**21121**)
 - Shared volume for database and keys
 
 ### Option 2: Single Container
@@ -73,13 +73,13 @@ Uses `supervisord` to run Go server + Node.js console in a single container. Cli
 ### Option 3: Interactive Docker Script
 
 ```bash
-./betterdesk-docker.sh
+./mindcore-desk-docker.sh
 ```
 
 Interactive menu with:
 - New installation
 - Update
-- Migrate from existing RustDesk Docker
+- Migrate from existing MindCore-Desk Docker
 - Database migration (SQLite ↔ PostgreSQL)
 
 ---
@@ -109,13 +109,13 @@ ports:
 
 ```yaml
 volumes:
-  betterdesk-data:
+  mindcore-desk-data:
     driver: local
 ```
 
 Persist these paths:
 - `/data/` — Database files, keys, API key
-- `/opt/BetterDeskConsole/data/` — Console database, auth
+- `/opt/MindCore-DeskConsole/data/` — Console database, auth
 
 ### Important Files in Volume
 
@@ -140,13 +140,13 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: betterdesk
+      POSTGRES_USER: mindcore-desk
       POSTGRES_PASSWORD: your-secure-password
-      POSTGRES_DB: betterdesk
+      POSTGRES_DB: mindcore-desk
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U betterdesk"]
+      test: ["CMD-SHELL", "pg_isready -U mindcore-desk"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -154,7 +154,7 @@ services:
   server:
     # ... existing config ...
     environment:
-      DB_URL: postgres://betterdesk:your-secure-password@postgres:5432/betterdesk?sslmode=disable
+      DB_URL: postgres://mindcore-desk:your-secure-password@postgres:5432/mindcore-desk?sslmode=disable
     depends_on:
       postgres:
         condition: service_healthy
@@ -163,7 +163,7 @@ services:
     # ... existing config ...
     environment:
       DB_TYPE: postgresql
-      DATABASE_URL: postgres://betterdesk:your-secure-password@postgres:5432/betterdesk?sslmode=disable
+      DATABASE_URL: postgres://mindcore-desk:your-secure-password@postgres:5432/mindcore-desk?sslmode=disable
 
 volumes:
   postgres-data:
@@ -189,7 +189,7 @@ volumes:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PORT` | `5000` | Web console port |
-| `BETTERDESK_API_URL` | `http://server:21114/api` | Go API URL |
+| `MINDCORE_DESK_API_URL` | `http://server:21114/api` | Go API URL |
 | `API_KEY` | from file | API key |
 | `DB_TYPE` | `sqlite` | Database type |
 | `DATABASE_URL` | (empty) | PostgreSQL DSN |
@@ -209,13 +209,13 @@ docker compose build
 
 ```bash
 # Go server
-docker build -f Dockerfile.server -t betterdesk-server .
+docker build -f Dockerfile.server -t mindcore-desk-server .
 
 # Node.js console
-docker build -f Dockerfile.console -t betterdesk-console .
+docker build -f Dockerfile.console -t mindcore-desk-console .
 
 # Single container (all-in-one)
-docker build -t betterdesk .
+docker build -t mindcore-desk .
 ```
 
 ---
@@ -251,19 +251,19 @@ docker compose ps
 
 ---
 
-## Migration from RustDesk Docker
+## Migration from MindCore-Desk Docker
 
-If you have an existing RustDesk Docker deployment:
+If you have an existing MindCore-Desk Docker deployment:
 
 ```bash
-./betterdesk-docker.sh
-# Choose option M — Migrate from RustDesk Docker
+./mindcore-desk-docker.sh
+# Choose option M — Migrate from MindCore-Desk Docker
 ```
 
 The migration:
-1. Stops existing RustDesk containers
+1. Stops existing MindCore-Desk containers
 2. Copies `db_v2.sqlite3` and `id_ed25519` keys
-3. Starts BetterDesk containers
+3. Starts MindCore-Desk containers
 4. Verifies data migration
 
 See [[Migration]] for more details.
@@ -320,4 +320,4 @@ If both Go server and Node.js try to bind port 5000, ensure `SIGNAL_PORT=21116` 
 
 - [[Installation]] — bare-metal alternative
 - [[Panel Updates|Panel-Updates]] — GHCR image updates
-- [GHCR package readme](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/docker/GHCR_PACKAGE_README.md)
+- [GHCR package readme](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/docker/GHCR_PACKAGE_README.md)

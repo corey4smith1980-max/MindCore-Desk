@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console — Desktop Client API Routes
+ * MindCore-Desk Console — Desktop Client API Routes
  *
- * REST endpoints consumed by the BetterDesk desktop client (Tauri).
+ * REST endpoints consumed by the MindCore-Desk desktop client (Tauri).
  * These run on the main console server (port 5000) under /api/bd/*.
  *
  * Endpoints:
@@ -15,7 +15,7 @@
  *
  * Authentication:
  *   Desktop clients authenticate via access tokens (Bearer header) obtained
- *   from the RustDesk Client API (/api/login on port 21121).
+ *   from the MindCore-Desk Client API (/api/login on port 21121).
  *   Token is validated with the same authService.
  *
  * @author UNITRONIX
@@ -33,7 +33,7 @@ const bdRelay = require('../services/bdRelay');
 const remoteRelay = require('../services/remoteRelay');
 const brandingService = require('../services/brandingService');
 const authService = require('../services/authService');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 const {
     requireDeviceToken,
     requireTokenDeviceMatch,
@@ -164,7 +164,7 @@ router.get('/server-info', (_req, res) => {
     const branding = brandingService.getBranding();
     res.json({
         ok: true,
-        product: 'betterdesk-panel',
+        product: 'mindcore-desk-panel',
         version: config.appVersion,
         panel_name: branding.appName || config.appName,
         appearance_contract: {
@@ -249,7 +249,7 @@ async function identifyDevice(req, res, next) {
  * soft-deleted devices, and (c) replace the public key bound to somebody
  * else's device id.
  *
- * The fix must NOT break enrollment: stock RustDesk clients and Support Agents
+ * The fix must NOT break enrollment: stock MindCore-Desk clients and Support Agents
  * cannot sign anything, so the product admits them through operator approval
  * (Registrations tab) or an enrollment token. Those two paths are therefore
  * explicit, first-class admission proofs — they do not require an Ed25519
@@ -712,7 +712,7 @@ router.get('/branding', (req, res) => {
         console.error('[BD-API] Branding error:', err.message);
         // Return defaults on error — never block the client
         res.json({
-            company_name: 'BetterDesk',
+            company_name: 'MindCore-Desk',
             accent_color: '#3b82f6',
             support_contact: '',
         });
@@ -734,7 +734,7 @@ router.get('/appearance', (_req, res) => {
             data: {
                 version: '2.0',
                 revision: 'fallback',
-                product: 'betterdesk-appearance',
+                product: 'mindcore-desk-appearance',
                 identity: { appName: 'MindCore-Desk', logoType: 'icon', logoIcon: 'dns' },
                 palette: {
                     mode: 'dark',
@@ -779,7 +779,7 @@ router.post('/help-request', requireDeviceToken, requireTokenDeviceMatch, async 
         // helpChatPush service fans out to browser clients.
         let requestId = null;
         try {
-            const goRes = await betterdeskApi.apiClient.post('/help/requests', {
+            const goRes = await mindcore-deskApi.apiClient.post('/help/requests', {
                 device_id: cleanDeviceId,
                 hostname: cleanHostname,
                 message: cleanMessage,
@@ -831,7 +831,7 @@ router.post('/chat/send', requireDeviceToken, requireTokenDeviceMatch, async (re
         const sanitizedSender = typeof sender === 'string' ? sender.trim().slice(0, 128) : cleanDeviceId;
 
         // conversation_id is the device id; from_id identifies the device sender.
-        const result = await betterdeskApi.sendChatMessage({
+        const result = await mindcore-deskApi.sendChatMessage({
             conversation_id: cleanDeviceId,
             from_id: cleanDeviceId,
             from_name: sanitizedSender,
@@ -861,7 +861,7 @@ router.get('/chat/history', requireDeviceToken, requireTokenDeviceMatch, async (
     if (!deviceId) return res.status(400).json({ error: 'Missing device_id' });
 
     const limit = Math.min(parseInt(req.query.limit, 10) || 100, 200);
-    const result = await betterdeskApi.getChatHistory(deviceId, limit);
+    const result = await mindcore-deskApi.getChatHistory(deviceId, limit);
     if (!result.success) {
         console.warn('[BD-API] Chat history Go proxy failed:', result.error);
         return res.json([]);
@@ -991,7 +991,7 @@ router.get('/help-requests', requireDeviceAuth, requireOperatorRole, async (req,
         if (req.query.status) filter.status = String(req.query.status);
         if (req.query.device_id) filter.device_id = String(req.query.device_id);
 
-        const result = await betterdeskApi.listHelpRequests(filter);
+        const result = await mindcore-deskApi.listHelpRequests(filter);
         if (!result.success) {
             console.warn('[BD-API] List help requests Go proxy failed:', result.error);
             return res.json({ success: true, requests: [] });
@@ -1015,7 +1015,7 @@ router.get('/help-requests', requireDeviceAuth, requireOperatorRole, async (req,
 
 router.post('/help-requests/:id/accept', requireDeviceAuth, requireOperatorRole, async (req, res) => {
     try {
-        const result = await betterdeskApi.acknowledgeHelpRequest(req.params.id);
+        const result = await mindcore-deskApi.acknowledgeHelpRequest(req.params.id);
         if (!result.success) {
             console.warn('[BD-API] Accept help request Go proxy failed:', result.error);
             return res.status(502).json({ error: 'Failed to accept help request' });
@@ -1041,7 +1041,7 @@ router.post('/help-requests/:id/accept', requireDeviceAuth, requireOperatorRole,
 
 router.post('/help-requests/:id/resolve', requireDeviceAuth, requireOperatorRole, async (req, res) => {
     try {
-        const result = await betterdeskApi.resolveHelpRequest(req.params.id);
+        const result = await mindcore-deskApi.resolveHelpRequest(req.params.id);
         if (!result.success) {
             console.warn('[BD-API] Resolve help request Go proxy failed:', result.error);
             return res.status(502).json({ error: 'Failed to resolve help request' });
@@ -1069,7 +1069,7 @@ router.delete('/help-requests/:id', requireDeviceAuth, requireOperatorRole, asyn
     try {
         // The Go server has no hard-delete for help requests; closing it (resolve)
         // removes it from the active list, which is what the panel UI expects.
-        const result = await betterdeskApi.resolveHelpRequest(req.params.id);
+        const result = await mindcore-deskApi.resolveHelpRequest(req.params.id);
         if (!result.success) {
             console.warn('[BD-API] Delete help request Go proxy failed:', result.error);
             return res.status(502).json({ error: 'Failed to delete help request' });
@@ -1122,7 +1122,7 @@ async function getRegistrationNotifications(req, readIds) {
     if (!canViewRegistrationNotifications(req)) {
         return [];
     }
-    const result = await listRegistrationNotifications(db, betterdeskApi);
+    const result = await listRegistrationNotifications(db, mindcore-deskApi);
     return result.items.map((item) => ({
         ...item,
         read: readIds.has(String(item.id)),
@@ -1144,7 +1144,7 @@ router.get('/notifications', requireAuth, async (req, res) => {
         }
 
         const readIds = await db.getReadNotificationIds(userId);
-        const result = await betterdeskApi.listHelpRequests({ limit: 200 });
+        const result = await mindcore-deskApi.listHelpRequests({ limit: 200 });
         const requests = (result.success ? (result.data || []) : [])
             .map(normalizeHelpRequest)
             .filter(Boolean);
@@ -1201,7 +1201,7 @@ router.post('/notifications/read-all', doubleCsrfProtection, requireAuth, async 
             return res.status(401).json({ error: 'Not authenticated' });
         }
 
-        const result = await betterdeskApi.listHelpRequests({ limit: 200 });
+        const result = await mindcore-deskApi.listHelpRequests({ limit: 200 });
         const requests = (result.success ? (result.data || []) : [])
             .map(normalizeHelpRequest)
             .filter(Boolean);

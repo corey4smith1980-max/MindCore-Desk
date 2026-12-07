@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - i18n API Routes
+ * MindCore-Desk Console - i18n API Routes
  */
 
 const express = require('express');
@@ -93,7 +93,7 @@ router.post('/set/:code', (req, res) => {
             });
         }
         
-        res.cookie('betterdesk_lang', code, {
+        res.cookie('mindcore-desk_lang', code, {
             maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
             httpOnly: false, // Intentionally accessible to JS for client-side i18n
             sameSite: 'lax',

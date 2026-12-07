@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/peer"
 )
 
 func TestBrandingGetDefaultsAndSave(t *testing.T) {
@@ -44,11 +44,11 @@ func TestBrandingGetDefaultsAndSave(t *testing.T) {
 	if got.SchemaVersion != brandingSchemaVersion {
 		t.Fatalf("schema_version=%d", got.SchemaVersion)
 	}
-	if got.CompanyName != "BetterDesk" {
+	if got.CompanyName != "MindCore-Desk" {
 		t.Fatalf("company=%q", got.CompanyName)
 	}
-	if len(got.Profiles.BetterDesk.Apply) == 0 {
-		t.Fatal("expected betterdesk apply list")
+	if len(got.Profiles.MindCore-Desk.Apply) == 0 {
+		t.Fatal("expected mindcore-desk apply list")
 	}
 	etag := resp.Header.Get("ETag")
 	if etag == "" {
@@ -123,8 +123,8 @@ func TestBrandingGetDefaultsAndSave(t *testing.T) {
 	if got2.Logo == nil || got2.Logo.DataBase64 == "" {
 		t.Fatal("expected logo payload")
 	}
-	if got2.Profiles.RustDesk.ConfigOptions["display-name"] != "Acme Corp" {
-		t.Fatalf("rustdesk profile: %+v", got2.Profiles.RustDesk)
+	if got2.Profiles.MindCore-Desk.ConfigOptions["display-name"] != "Acme Corp" {
+		t.Fatalf("rustdesk profile: %+v", got2.Profiles.MindCore-Desk)
 	}
 }
 

@@ -1,4 +1,4 @@
-/* BetterDesk Agents — info page + signed release sync for /portal */
+/* MindCore-Desk Agents — info page + signed release sync for /portal */
 (function () {
     'use strict';
 
@@ -31,7 +31,7 @@
         warning: console.warn,
         info: console.info,
     };
-    const csrf = () => (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+    const csrf = () => (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
     async function api(method, url, body) {
         const headers = { Accept: 'application/json' };

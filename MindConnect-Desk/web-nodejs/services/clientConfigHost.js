@@ -1,5 +1,5 @@
 /**
- * Resolve the hostname/IP shown in RustDesk client configuration.
+ * Resolve the hostname/IP shown in MindCore-Desk client configuration.
  * Clients must reach the server on a public or LAN-routable address, which may
  * differ from the Host header when operators open the panel on localhost.
  */
@@ -101,11 +101,11 @@ function detectHostSource(req, queryHost, envOverrides) {
 }
 
 /**
- * Resolve RustDesk client-facing ID, relay, and API endpoints.
+ * Resolve MindCore-Desk client-facing ID, relay, and API endpoints.
  * @param {import('express').Request} [req]
  * @param {string} [queryHost]
  */
-function resolveRustDeskEndpoints(req, queryHost) {
+function resolveMindCore-DeskEndpoints(req, queryHost) {
     const envOverrides = publicEndpoints.readPublicEndpointEnv();
     const host = resolveClientFacingHost(req, queryHost);
     const relay = envOverrides.public_relay_server || host;
@@ -131,7 +131,7 @@ function resolveRustDeskEndpoints(req, queryHost) {
 
 module.exports = {
     resolveClientFacingHost,
-    resolveRustDeskEndpoints,
+    resolveMindCore-DeskEndpoints,
     stripRequestHost,
     readPanelPublicHost,
     isPhoneUnreachableHost,

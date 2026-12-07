@@ -1,4 +1,4 @@
-// PanelSyncStore reads device groups, folders, and ACL for RustDesk client sync.
+// PanelSyncStore reads device groups, folders, and ACL for MindCore-Desk client sync.
 // Data lives in the consolidated PostgreSQL schema (formerly auth.db / console SQLite).
 package db
 

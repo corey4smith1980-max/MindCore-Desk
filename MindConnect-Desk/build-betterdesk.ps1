@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    BetterDesk Server - Interactive Build Script for Windows
+    MindCore-Desk Server - Interactive Build Script for Windows
 
 .DESCRIPTION
-    This script automates building BetterDesk enhanced binaries from source.
-    It handles downloading RustDesk sources, applying BetterDesk modifications,
+    This script automates building MindCore-Desk enhanced binaries from source.
+    It handles downloading MindCore-Desk sources, applying MindCore-Desk modifications,
     and compiling the final binaries.
 
 .PARAMETER Auto
@@ -14,18 +14,18 @@
     Clean build directory and exit
 
 .PARAMETER Version
-    Specify RustDesk version (default: 1.1.14)
+    Specify MindCore-Desk version (default: 1.1.14)
 
 .EXAMPLE
-    .\build-betterdesk.ps1
+    .\build-mindcore-desk.ps1
     Interactive build
 
 .EXAMPLE
-    .\build-betterdesk.ps1 -Auto
+    .\build-mindcore-desk.ps1 -Auto
     Build with defaults
 
 .EXAMPLE
-    .\build-betterdesk.ps1 -Version 1.1.15
+    .\build-mindcore-desk.ps1 -Version 1.1.15
     Build specific version
 #>
 
@@ -45,10 +45,10 @@ $Script:BuildDir = Join-Path $Script:ScriptDir "build"
 $Script:PatchesDir = Join-Path $Script:ScriptDir "hbbs-patch-v2\src"
 $Script:OutputDir = Join-Path $Script:ScriptDir "hbbs-patch-v2"
 
-$Script:DefaultRustDeskVersion = "1.1.14"
-$Script:RustDeskRepo = "https://github.com/rustdesk/rustdesk-server.git"
+$Script:DefaultMindCore-DeskVersion = "1.1.14"
+$Script:MindCore-DeskRepo = "https://github.com/rustdesk/rustdesk-server.git"
 
-$Script:RustDeskVersion = ""
+$Script:MindCore-DeskVersion = ""
 $Script:TargetPlatform = "windows-x64"
 
 # ============================================================================
@@ -95,20 +95,20 @@ function Write-Step {
 }
 
 function Show-HelpMessage {
-    Write-Host "BetterDesk Server - Build Script"
+    Write-Host "MindCore-Desk Server - Build Script"
     Write-Host ""
-    Write-Host "Usage: .\build-betterdesk.ps1 [OPTIONS]"
+    Write-Host "Usage: .\build-mindcore-desk.ps1 [OPTIONS]"
     Write-Host ""
     Write-Host "Options:"
     Write-Host "  -Auto          Non-interactive mode (use default settings)"
     Write-Host "  -Clean         Clean build directory and exit"
-    Write-Host "  -Version VER   Specify RustDesk version (default: $Script:DefaultRustDeskVersion)"
+    Write-Host "  -Version VER   Specify MindCore-Desk version (default: $Script:DefaultMindCore-DeskVersion)"
     Write-Host "  -Help          Show this help message"
     Write-Host ""
     Write-Host "Examples:"
-    Write-Host "  .\build-betterdesk.ps1                 # Interactive build"
-    Write-Host "  .\build-betterdesk.ps1 -Auto           # Build with defaults"
-    Write-Host "  .\build-betterdesk.ps1 -Version 1.1.15 # Build specific version"
+    Write-Host "  .\build-mindcore-desk.ps1                 # Interactive build"
+    Write-Host "  .\build-mindcore-desk.ps1 -Auto           # Build with defaults"
+    Write-Host "  .\build-mindcore-desk.ps1 -Version 1.1.15 # Build specific version"
     Write-Host ""
 }
 
@@ -189,28 +189,28 @@ function Check-Dependencies {
 function Interactive-Config {
     Write-Header "Build Configuration"
     
-    # Select RustDesk version
-    Write-Host "Available RustDesk versions:" -ForegroundColor White
+    # Select MindCore-Desk version
+    Write-Host "Available MindCore-Desk versions:" -ForegroundColor White
     Write-Host "  1) 1.1.14 (stable, recommended)"
     Write-Host "  2) 1.1.13 (older stable)"
     Write-Host "  3) Custom (enter version)"
     Write-Host ""
     
     if ($Auto) {
-        $Script:RustDeskVersion = $Script:DefaultRustDeskVersion
-        Write-Info "Auto mode: Using version $Script:RustDeskVersion"
+        $Script:MindCore-DeskVersion = $Script:DefaultMindCore-DeskVersion
+        Write-Info "Auto mode: Using version $Script:MindCore-DeskVersion"
     } else {
         $versionChoice = Read-Host "Select version [1]"
         switch ($versionChoice) {
-            "2" { $Script:RustDeskVersion = "1.1.13" }
+            "2" { $Script:MindCore-DeskVersion = "1.1.13" }
             "3" { 
-                $Script:RustDeskVersion = Read-Host "Enter version (e.g., 1.1.15)"
+                $Script:MindCore-DeskVersion = Read-Host "Enter version (e.g., 1.1.15)"
             }
-            default { $Script:RustDeskVersion = $Script:DefaultRustDeskVersion }
+            default { $Script:MindCore-DeskVersion = $Script:DefaultMindCore-DeskVersion }
         }
     }
     
-    Write-Success "Selected RustDesk version: $Script:RustDeskVersion"
+    Write-Success "Selected MindCore-Desk version: $Script:MindCore-DeskVersion"
     Write-Host ""
     
     # Target platform is always Windows x64 on Windows
@@ -221,7 +221,7 @@ function Interactive-Config {
     # Confirm
     if (-not $Auto) {
         Write-Host "Build Summary:" -ForegroundColor White
-        Write-Host "  RustDesk Version: $Script:RustDeskVersion"
+        Write-Host "  MindCore-Desk Version: $Script:MindCore-DeskVersion"
         Write-Host "  Target Platform:  $Script:TargetPlatform"
         Write-Host "  Build Directory:  $Script:BuildDir"
         Write-Host "  Output Directory: $Script:OutputDir"
@@ -236,13 +236,13 @@ function Interactive-Config {
 }
 
 # ============================================================================
-# Download RustDesk Sources
+# Download MindCore-Desk Sources
 # ============================================================================
 
-function Download-RustDesk {
-    Write-Header "Downloading RustDesk Server Sources"
+function Download-MindCore-Desk {
+    Write-Header "Downloading MindCore-Desk Server Sources"
     
-    $sourceDir = Join-Path $Script:BuildDir "rustdesk-server-$Script:RustDeskVersion"
+    $sourceDir = Join-Path $Script:BuildDir "rustdesk-server-$Script:MindCore-DeskVersion"
     
     if (Test-Path $sourceDir) {
         Write-Info "Source directory exists: $sourceDir"
@@ -269,14 +269,14 @@ function Download-RustDesk {
     
     try {
         Write-Step "Cloning rustdesk-server repository..."
-        & git clone --depth 1 --branch $Script:RustDeskVersion $Script:RustDeskRepo "rustdesk-server-$Script:RustDeskVersion" 2>&1
+        & git clone --depth 1 --branch $Script:MindCore-DeskVersion $Script:MindCore-DeskRepo "rustdesk-server-$Script:MindCore-DeskVersion" 2>&1
         
-        Set-Location "rustdesk-server-$Script:RustDeskVersion"
+        Set-Location "rustdesk-server-$Script:MindCore-DeskVersion"
         
         Write-Step "Initializing submodules..."
         & git submodule update --init --recursive 2>&1
         
-        Write-Success "RustDesk sources downloaded successfully"
+        Write-Success "MindCore-Desk sources downloaded successfully"
         return $true
     } catch {
         Write-Error2 "Failed to download sources: $_"
@@ -287,13 +287,13 @@ function Download-RustDesk {
 }
 
 # ============================================================================
-# Apply BetterDesk Modifications
+# Apply MindCore-Desk Modifications
 # ============================================================================
 
 function Apply-Modifications {
-    Write-Header "Applying BetterDesk Modifications"
+    Write-Header "Applying MindCore-Desk Modifications"
     
-    $sourceDir = Join-Path $Script:BuildDir "rustdesk-server-$Script:RustDeskVersion"
+    $sourceDir = Join-Path $Script:BuildDir "rustdesk-server-$Script:MindCore-DeskVersion"
     
     if (-not (Test-Path $sourceDir)) {
         Write-Error2 "Source directory not found: $sourceDir"
@@ -314,7 +314,7 @@ function Apply-Modifications {
             "rendezvous_server_core.rs"
         )
         
-        Write-Step "Copying BetterDesk modifications..."
+        Write-Step "Copying MindCore-Desk modifications..."
         
         foreach ($file in $patchFiles) {
             $srcPath = Join-Path $Script:PatchesDir $file
@@ -354,7 +354,7 @@ function Apply-Modifications {
             Write-Info "Cargo.toml already has required dependencies"
         }
         
-        Write-Success "BetterDesk modifications applied successfully"
+        Write-Success "MindCore-Desk modifications applied successfully"
         return $true
     } catch {
         Write-Error2 "Failed to apply modifications: $_"
@@ -369,9 +369,9 @@ function Apply-Modifications {
 # ============================================================================
 
 function Build-Binaries {
-    Write-Header "Building BetterDesk Binaries"
+    Write-Header "Building MindCore-Desk Binaries"
     
-    $sourceDir = Join-Path $Script:BuildDir "rustdesk-server-$Script:RustDeskVersion"
+    $sourceDir = Join-Path $Script:BuildDir "rustdesk-server-$Script:MindCore-DeskVersion"
     
     Push-Location $sourceDir
     
@@ -436,11 +436,11 @@ function Generate-Checksums {
         $dateNow = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
         
         $content = @(
-            '# BetterDesk Server - Binary Checksums'
+            '# MindCore-Desk Server - Binary Checksums'
             ''
             "Generated: $dateNow"
-            "RustDesk Base Version: $Script:RustDeskVersion"
-            'BetterDesk Version: 2.0.0'
+            "MindCore-Desk Base Version: $Script:MindCore-DeskVersion"
+            'MindCore-Desk Version: 2.0.0'
             ''
             '## SHA256 Checksums'
             ''
@@ -503,12 +503,12 @@ function Main {
     
     # Use provided version or default
     if ($Version) {
-        $Script:RustDeskVersion = $Version
+        $Script:MindCore-DeskVersion = $Version
     }
     
     Write-Host ""
     Write-Host "  ========================================================" -ForegroundColor Cyan
-    Write-Host "  BetterDesk Server - Build Script (Windows)              " -ForegroundColor Cyan
+    Write-Host "  MindCore-Desk Server - Build Script (Windows)              " -ForegroundColor Cyan
     Write-Host "  ========================================================" -ForegroundColor Cyan
     Write-Host ""
     
@@ -521,7 +521,7 @@ function Main {
     Interactive-Config
     
     # Download sources
-    if (-not (Download-RustDesk)) {
+    if (-not (Download-MindCore-Desk)) {
         exit 1
     }
     
@@ -548,8 +548,8 @@ function Main {
     Write-Host "     .\hbbs-windows-x86_64.exe --help"
     Write-Host "     .\hbbr-windows-x86_64.exe --help"
     Write-Host ""
-    Write-Host "  2. Install using betterdesk.ps1:"
-    Write-Host "     .\betterdesk.ps1"
+    Write-Host "  2. Install using mindcore-desk.ps1:"
+    Write-Host "     .\mindcore-desk.ps1"
     Write-Host ""
 }
 

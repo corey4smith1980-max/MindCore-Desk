@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Keys Routes
+ * MindCore-Desk Console - Keys Routes
  */
 
 const express = require('express');
@@ -10,7 +10,7 @@ const { requireAuth } = require('../middleware/auth');
 
 function resolveClientEndpoints(req) {
     const queryHost = typeof req.query.host === 'string' ? req.query.host : '';
-    return clientConfigHost.resolveRustDeskEndpoints(req, queryHost);
+    return clientConfigHost.resolveMindCore-DeskEndpoints(req, queryHost);
 }
 
 function buildServerInfoPayload(req) {
@@ -78,7 +78,7 @@ router.get('/api/keys/public', requireAuth, async (req, res) => {
 /**
  * GET /api/keys/public/qr - Get server config as QR code
  * Generates a QR code in rustdesk://config/<reversed-deploy-string> format
- * that the RustDesk mobile app can scan to auto-configure (#368).
+ * that the MindCore-Desk mobile app can scan to auto-configure (#368).
  */
 router.get('/api/keys/public/qr', requireAuth, async (req, res) => {
     try {

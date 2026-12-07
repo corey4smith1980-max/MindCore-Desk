@@ -1,5 +1,5 @@
 /**
- * RustDesk-style centered file transfer modal for Web Remote.
+ * MindCore-Desk-style centered file transfer modal for Web Remote.
  */
 (function () {
     'use strict';

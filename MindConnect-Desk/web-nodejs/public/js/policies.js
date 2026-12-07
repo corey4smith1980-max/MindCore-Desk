@@ -190,7 +190,7 @@
     }
 
     try {
-      const csrfToken = window.BetterDesk?.csrfToken || '';
+      const csrfToken = window.MindCore-Desk?.csrfToken || '';
       const resp = await fetch(`/api/panel/policies/${encodeURIComponent(currentOrgId)}/${section}`, {
         method: 'PUT',
         headers: {

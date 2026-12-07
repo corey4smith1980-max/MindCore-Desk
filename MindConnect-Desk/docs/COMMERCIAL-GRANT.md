@@ -1,4 +1,4 @@
-# BetterDesk Sponsor Commercial Grant
+# MindCore-Desk Sponsor Commercial Grant
 
 Optional benefit for selected supporters. Default license: [AGPL-3.0](../LICENSE).
 
@@ -34,13 +34,13 @@ above** on [GitHub Sponsors](https://github.com/sponsors/UNITRONIX), plus
 
 While eligible sponsorship is active, the organization may:
 
-- Run **modified** BetterDesk (private patches, branding) for internal or
+- Run **modified** MindCore-Desk (private patches, branding) for internal or
   client use,
 - **Without** publishing those private modifications under AGPL,
 
 provided they:
 
-- Do **not** resell BetterDesk as a standalone product (OEM),
+- Do **not** resell MindCore-Desk as a standalone product (OEM),
 - Keep **upstream** features merged into the public repo open for everyone
   ([SPONSORS.md](../SPONSORS.md)).
 
@@ -60,7 +60,7 @@ or Honorary Supporter status. **Ends** when sponsorship ends. No certificates.
 ## Upstream vs your deployment
 
 ```text
-Public BetterDesk repo  →  always AGPL, always open
+Public MindCore-Desk repo  →  always AGPL, always open
 Your private deployment →  grant = private patches OK (while eligible)
 ```
 

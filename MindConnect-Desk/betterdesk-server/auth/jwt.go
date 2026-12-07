@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	jwtIssuer   = "betterdesk-server"
-	jwtAudience = "betterdesk-api"
+	jwtIssuer   = "mindcore-desk-server"
+	jwtAudience = "mindcore-desk-api"
 	// Allow small clock skew between issuer and verifier.
 	jwtNbfSkewSeconds = 60
 )

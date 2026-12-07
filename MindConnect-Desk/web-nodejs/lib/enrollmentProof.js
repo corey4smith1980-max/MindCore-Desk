@@ -4,7 +4,7 @@
  * Ed25519 proof-of-possession for device registration.
  *
  * Mirrors the Go server's `bd-enrollment-v1` challenge (see
- * `betterdesk-server/api/enrollment_proof.go`) so a device that already proves
+ * `mindcore-desk-server/api/enrollment_proof.go`) so a device that already proves
  * possession to `/api/devices/register` can use the same routine here.
  *
  * Payload layout (newline separated, no trailing newline):

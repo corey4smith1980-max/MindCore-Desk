@@ -1,7 +1,7 @@
 {
-  "name": "betterdesk-console",
+  "name": "mindcore-desk-console",
   "version": "3.5.272",
-  "description": "BetterDesk Console - Professional Web Management Panel for BetterDesk Server",
+  "description": "MindCore-Desk Console - Professional Web Management Panel for MindCore-Desk Server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -26,7 +26,7 @@
   },
   "keywords": [
     "rustdesk",
-    "betterdesk",
+    "mindcore-desk",
     "remote-desktop",
     "management-console"
   ],

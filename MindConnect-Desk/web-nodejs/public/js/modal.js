@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Modal Dialog System
+ * MindCore-Desk Console - Modal Dialog System
  */
 
 const Modal = (function() {

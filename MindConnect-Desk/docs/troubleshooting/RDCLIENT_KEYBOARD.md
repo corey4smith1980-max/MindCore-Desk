@@ -10,7 +10,7 @@ Symptoms such as wrong characters after some time, broken Shift/Caps Lock, or Hy
 
 ## Shift + symbol / dead keys (e.g. `^` via Shift+6)
 
-- **US layout:** Shift+digit uses Map scancodes (same as native RustDesk). If you get a bare digit (`6` instead of `^`), Shift was likely missing on the wire — rdclient re-asserts Shift when the browser reports `shiftKey` but no Shift keydown was tracked, or use **Reset Keyboard State**.
+- **US layout:** Shift+digit uses Map scancodes (same as native MindCore-Desk). If you get a bare digit (`6` instead of `^`), Shift was likely missing on the wire — rdclient re-asserts Shift when the browser reports `shiftKey` but no Shift keydown was tracked, or use **Reset Keyboard State**.
 - **PL / dead-key layouts:** Shift+6 may report `key: Dead`. Rdclient suppresses the Digit Map event and waits for `compositionend`, then sends the composed character (e.g. `^`) as Legacy `chr`.
 - **Windows login / passwords:** **Paste from Clipboard** does not work on Winlogon (secure desktop). Use the toolbar **Type Text** control — it injects `KeyEvent.seq` keystrokes (or CDAP `input_type: text`).
 
@@ -21,9 +21,9 @@ Symptoms such as wrong characters after some time, broken Shift/Caps Lock, or Hy
 3. Return to the remote tab and type — if characters are wrong, the issue matches missing keyup sync (fixed via blur/tab release).
 4. Click **Reset Keyboard State** — typing should return to normal.
 
-## Compare with native RustDesk client
+## Compare with native MindCore-Desk client
 
-| Step | Native RustDesk | rdclient web |
+| Step | Native MindCore-Desk | rdclient web |
 |------|-----------------|--------------|
 | Same host, same task (e.g. Hyper-V Manager) | Baseline | Should match after parity encoder |
 | Shift + letter | Uppercase | Map scancodes for Shift + letter (Auto/Windows) |
@@ -31,7 +31,7 @@ Symptoms such as wrong characters after some time, broken Shift/Caps Lock, or Hy
 | After tab switch with modifier held | May also stick | Auto-releases tracked keys on blur |
 | Hyper-V VM Connect nested in session | Known fragile | Prefer **Auto**; connect to guest when possible |
 
-**Interpretation:** If native RustDesk works but rdclient web fails on the same host, try **Reset Keyboard State**, then **Legacy** mode for accented typing (ą, ü). If both fail inside VM Connect, prefer **Enhanced Session**, direct RDP to the guest, or RustDesk on the VM.
+**Interpretation:** If native MindCore-Desk works but rdclient web fails on the same host, try **Reset Keyboard State**, then **Legacy** mode for accented typing (ą, ü). If both fail inside VM Connect, prefer **Enhanced Session**, direct RDP to the guest, or MindCore-Desk on the VM.
 
 ## Keyboard modes (Display settings)
 
@@ -39,9 +39,9 @@ Symptoms such as wrong characters after some time, broken Shift/Caps Lock, or Hy
 |------|-------------|
 | **Auto** (default) | **Windows peers:** Map scancodes for letters, modifiers, and nav keys; Legacy `chr` for unshifted digits/symbols. Best for desktop + Hyper-V. |
 | **Legacy** | Layout-specific characters (ą, ü, …), AltGr, or when Map misbehaves on a specific app |
-| **Map** | Full physical scancode path for every key (matches RustDesk Map mode) |
+| **Map** | Full physical scancode path for every key (matches MindCore-Desk Map mode) |
 
-### Wire contract (matches RustDesk native)
+### Wire contract (matches MindCore-Desk native)
 
 - **Map / Auto (Windows, physical keys):** `KeyEvent.mode = Map`, scancode in `chr` — including **Shift, Ctrl, Alt, F-keys, arrows**. Do **not** mix Legacy `controlKey` with Map `chr` in the same sequence; the host uses one injection path per mode.
 - **Auto (Windows, unshifted digits/symbols):** `KeyEvent.mode = Legacy`, character in `chr`.
@@ -53,15 +53,15 @@ Symptoms such as wrong characters after some time, broken Shift/Caps Lock, or Hy
 
 ## Hyper-V / nested remote
 
-Chain: **Browser → rdclient → RustDesk on host → Hyper-V / VM Connect → guest**.
+Chain: **Browser → rdclient → MindCore-Desk on host → Hyper-V / VM Connect → guest**.
 
 - Avoid configuring VMs through double/triple nested remote when possible.
-- Connect rdclient **directly to the guest** if it runs RustDesk.
+- Connect rdclient **directly to the guest** if it runs MindCore-Desk.
 - **Auto** is the recommended default for host Hyper-V Manager and VM Connect.
 
 ## Related code
 
-- [`web-nodejs/public/js/rdclient/keyboard-encoder.js`](../../web-nodejs/public/js/rdclient/keyboard-encoder.js) — RustDesk-compatible KeyEvent encoder
+- [`web-nodejs/public/js/rdclient/keyboard-encoder.js`](../../web-nodejs/public/js/rdclient/keyboard-encoder.js) — MindCore-Desk-compatible KeyEvent encoder
 - [`web-nodejs/public/js/rdclient/input.js`](../../web-nodejs/public/js/rdclient/input.js) — DOM capture, blur/stop release
 - [`web-nodejs/public/js/rdclient/keyboard-scancode.js`](../../web-nodejs/public/js/rdclient/keyboard-scancode.js) — DOM `code` → scancode tables
 - [`web-nodejs/tests/rdclient.input.test.js`](../../web-nodejs/tests/rdclient.input.test.js) — parity regression tests

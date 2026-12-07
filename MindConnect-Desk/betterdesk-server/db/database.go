@@ -1,4 +1,4 @@
-// Package db defines the database interface and models for the BetterDesk server.
+// Package db defines the database interface and models for the MindCore-Desk server.
 // Implementations: sqlite.go (default), postgres.go (PostgreSQL via pgx/v5).
 package db
 
@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// Peer represents a registered RustDesk device.
+// Peer represents a registered MindCore-Desk device.
 type Peer struct {
 	ID           string     `json:"id"`
 	UUID         string     `json:"uuid"`
@@ -102,7 +102,7 @@ type RolePermission struct {
 	Granted    bool   `json:"granted"`    // true = allowed, false = denied
 }
 
-// ClientSession represents a RustDesk desktop client login session (opaque bearer token).
+// ClientSession represents a MindCore-Desk desktop client login session (opaque bearer token).
 type ClientSession struct {
 	ID         int64  `json:"id"`
 	TokenHash  string `json:"-"`
@@ -413,7 +413,7 @@ func ValidOrgRole(r string) bool {
 	return r == OrgRoleOwner || r == OrgRoleAdmin || r == OrgRoleOperator || r == OrgRoleUser
 }
 
-// AuditConnection records a remote-control session event reported by a RustDesk client.
+// AuditConnection records a remote-control session event reported by a MindCore-Desk client.
 // Mirrors the Node.js console's audit_connections table for API-port consolidation.
 type AuditConnection struct {
 	ID        int64  `json:"id"`
@@ -428,7 +428,7 @@ type AuditConnection struct {
 	CreatedAt string `json:"created_at"`
 }
 
-// AuditFile records a file-transfer event reported by a RustDesk client.
+// AuditFile records a file-transfer event reported by a MindCore-Desk client.
 type AuditFile struct {
 	ID        int64  `json:"id"`
 	HostID    string `json:"host_id"`
@@ -444,7 +444,7 @@ type AuditFile struct {
 	CreatedAt string `json:"created_at"`
 }
 
-// AuditAlarm records a security alarm event reported by a RustDesk client.
+// AuditAlarm records a security alarm event reported by a MindCore-Desk client.
 type AuditAlarm struct {
 	ID        int64  `json:"id"`
 	AlarmType int    `json:"alarm_type"`
@@ -649,7 +649,7 @@ type Database interface {
 	GetLatestPeerMetric(peerID string) (*PeerMetric, error)
 	CleanupOldMetrics(maxAge time.Duration) (int64, error) // Delete metrics older than maxAge
 
-	// BetterDesk device telemetry and heartbeat-delivered commands.
+	// MindCore-Desk device telemetry and heartbeat-delivered commands.
 	SaveTelemetrySnapshot(snapshot *TelemetrySnapshot) error
 	GetTelemetrySnapshot(deviceID, kind string) (*TelemetrySnapshot, error)
 	QueueTelemetryCommand(command *TelemetryCommand) (int64, error)
@@ -756,7 +756,7 @@ type Database interface {
 	ListPeersForOrg(orgID string, includeDeleted bool) ([]*Peer, error)
 	ListPeersForOrgPaginated(orgID string, includeDeleted bool, limit, offset int) ([]*Peer, int, error)
 
-	// Audit logs (RustDesk client reporting — API-port consolidation Phase A)
+	// Audit logs (MindCore-Desk client reporting — API-port consolidation Phase A)
 	InsertAuditConnection(a *AuditConnection) error
 	ListAuditConnections(f AuditFilter) ([]*AuditConnection, error)
 	CountAuditConnections(f AuditFilter) (int, error)
@@ -834,7 +834,7 @@ type Database interface {
 	GetBillingWorkReportBySession(sessionID string) (*BillingWorkReport, error)
 	ListBillingWorkReports(orgID string, limit int) ([]*BillingWorkReport, error)
 
-	// RustDesk client sessions (Issue #242 — DB-backed opaque tokens with sliding expiry)
+	// MindCore-Desk client sessions (Issue #242 — DB-backed opaque tokens with sliding expiry)
 	EnsureClientSessionsSchema() error
 	CreateClientSession(sess *ClientSession) error
 	GetClientSessionByTokenHash(tokenHash string) (*ClientSession, error)

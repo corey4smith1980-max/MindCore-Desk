@@ -2,7 +2,7 @@
 
 Path: web-nodejs/public/js/rdclient/
 
-## Root cause (black screen, 0 FPS on HTTPS / native RustDesk)
+## Root cause (black screen, 0 FPS on HTTPS / native MindCore-Desk)
 - On HTTPS (port 5443) browser is secure context -> WebCodecs VideoDecoder path (NOT JMuxer).
 - VideoDecoder requires the FIRST chunk after configure() to be a keyframe. A leading
   delta/P-frame throws "A key frame is required after configure()" -> no output.
@@ -22,5 +22,5 @@ Path: web-nodejs/public/js/rdclient/
 
 ## Proto facts
 - message.proto: `bool refresh_video = 10;` -> buildMisc('refreshVideo', true) is correct.
-- Mouse mask must be TYPE | (BUTTON << 3) (RustDesk: button=mask>>3, type=mask&7).
+- Mouse mask must be TYPE | (BUTTON << 3) (MindCore-Desk: button=mask>>3, type=mask&7).
 - cacheVersion = appVersion + Date.now() (server.js) -> service restart busts browser cache.

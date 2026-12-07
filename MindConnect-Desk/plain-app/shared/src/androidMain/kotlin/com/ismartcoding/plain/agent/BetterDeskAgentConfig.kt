@@ -2,9 +2,9 @@ package com.ismartcoding.plain.agent
 
 /**
  * ID and Relay server configuration for connecting MEscrowDesk Android Agent
- * directly to BetterDesk ID/Relay servers over WAN / network infrastructure.
+ * directly to MindCore-Desk ID/Relay servers over WAN / network infrastructure.
  */
-object BetterDeskAgentConfig {
+object MindCore-DeskAgentConfig {
     @Volatile
     var idServer: String = "104.207.90.103"
         private set
@@ -38,22 +38,22 @@ object BetterDeskAgentConfig {
         private set
 
     fun configure(
-        idServer: String = BetterDeskAgentConfig.idServer,
-        idPort: Int = BetterDeskAgentConfig.idPort,
-        relayServer: String = BetterDeskAgentConfig.relayServer,
-        relayPort: Int = BetterDeskAgentConfig.relayPort,
-        apiUrl: String = BetterDeskAgentConfig.apiUrl,
-        cdapWsUrl: String = BetterDeskAgentConfig.cdapWsUrl,
-        serverPublicKey: String = BetterDeskAgentConfig.serverPublicKey,
-        appVersion: String = BetterDeskAgentConfig.appVersion,
+        idServer: String = MindCore-DeskAgentConfig.idServer,
+        idPort: Int = MindCore-DeskAgentConfig.idPort,
+        relayServer: String = MindCore-DeskAgentConfig.relayServer,
+        relayPort: Int = MindCore-DeskAgentConfig.relayPort,
+        apiUrl: String = MindCore-DeskAgentConfig.apiUrl,
+        cdapWsUrl: String = MindCore-DeskAgentConfig.cdapWsUrl,
+        serverPublicKey: String = MindCore-DeskAgentConfig.serverPublicKey,
+        appVersion: String = MindCore-DeskAgentConfig.appVersion,
     ) {
-        if (idServer.isNotBlank()) BetterDeskAgentConfig.idServer = idServer.trim()
-        if (idPort > 0) BetterDeskAgentConfig.idPort = idPort
-        if (relayServer.isNotBlank()) BetterDeskAgentConfig.relayServer = relayServer.trim()
-        if (relayPort > 0) BetterDeskAgentConfig.relayPort = relayPort
-        if (apiUrl.isNotBlank()) BetterDeskAgentConfig.apiUrl = apiUrl.trim().trimEnd('/')
-        if (cdapWsUrl.isNotBlank()) BetterDeskAgentConfig.cdapWsUrl = cdapWsUrl.trim()
-        if (serverPublicKey.isNotBlank()) BetterDeskAgentConfig.serverPublicKey = serverPublicKey.trim()
-        if (appVersion.isNotBlank()) BetterDeskAgentConfig.appVersion = appVersion.trim()
+        if (idServer.isNotBlank()) MindCore-DeskAgentConfig.idServer = idServer.trim()
+        if (idPort > 0) MindCore-DeskAgentConfig.idPort = idPort
+        if (relayServer.isNotBlank()) MindCore-DeskAgentConfig.relayServer = relayServer.trim()
+        if (relayPort > 0) MindCore-DeskAgentConfig.relayPort = relayPort
+        if (apiUrl.isNotBlank()) MindCore-DeskAgentConfig.apiUrl = apiUrl.trim().trimEnd('/')
+        if (cdapWsUrl.isNotBlank()) MindCore-DeskAgentConfig.cdapWsUrl = cdapWsUrl.trim()
+        if (serverPublicKey.isNotBlank()) MindCore-DeskAgentConfig.serverPublicKey = serverPublicKey.trim()
+        if (appVersion.isNotBlank()) MindCore-DeskAgentConfig.appVersion = appVersion.trim()
     }
 }

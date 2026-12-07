@@ -4,18 +4,18 @@ const fs = require('fs');
 const path = require('path');
 
 const NON_CRITICAL_UPDATE_FAILURES = new Set([
-    'betterdesk-server',
-    'betterdesk-server-deploy',
-    'betterdesk-server.service',
+    'mindcore-desk-server',
+    'mindcore-desk-server-deploy',
+    'mindcore-desk-server.service',
     'server-source',
     'npm install',
     'support-agent-source-sync',
     'support-agent-rebuild-defer',
     // Installer / Docker root files — optional beside the console; EACCES/EPERM
     // on these must not block SHA save (Windows drive-root bug #272, Linux root-owned /opt).
-    'betterdesk.sh',
-    'betterdesk.ps1',
-    'betterdesk-docker.sh',
+    'mindcore-desk.sh',
+    'mindcore-desk.ps1',
+    'mindcore-desk-docker.sh',
     'docker-compose.yml',
     'docker-compose.single.yml',
     'docker-compose.quick.yml',

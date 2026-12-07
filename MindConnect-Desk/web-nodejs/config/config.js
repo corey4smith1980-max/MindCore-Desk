@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Configuration
+ * MindCore-Desk Console - Configuration
  * Loads settings from environment variables with sensible defaults
  */
 
@@ -50,16 +50,16 @@ function resolveKeysPath() {
     if (fromEnv) return fromEnv;
     if (isDocker) return '/opt/rustdesk';
     if (isWindows) {
-        // Prefer C:\BetterDesk, fall back to C:\RustDesk for legacy installs
-        if (fs.existsSync('C:\\BetterDesk\\id_ed25519')) return 'C:\\BetterDesk';
-        if (fs.existsSync('C:\\RustDesk\\id_ed25519')) return 'C:\\RustDesk';
-        return 'C:\\BetterDesk';
+        // Prefer C:\MindCore-Desk, fall back to C:\MindCore-Desk for legacy installs
+        if (fs.existsSync('C:\\MindCore-Desk\\id_ed25519')) return 'C:\\MindCore-Desk';
+        if (fs.existsSync('C:\\MindCore-Desk\\id_ed25519')) return 'C:\\MindCore-Desk';
+        return 'C:\\MindCore-Desk';
     }
-    // Linux: check both paths, prefer /opt/betterdesk (new), fall back to /opt/rustdesk (legacy)
-    if (fs.existsSync('/opt/betterdesk/id_ed25519')) return '/opt/betterdesk';
+    // Linux: check both paths, prefer /opt/mindcore-desk (new), fall back to /opt/rustdesk (legacy)
+    if (fs.existsSync('/opt/mindcore-desk/id_ed25519')) return '/opt/mindcore-desk';
     if (fs.existsSync('/opt/rustdesk/id_ed25519')) return '/opt/rustdesk';
     // Neither exists yet — use new default
-    return '/opt/betterdesk';
+    return '/opt/mindcore-desk';
 }
 const KEYS_PATH = resolveKeysPath();
 const RUSTDESK_DIR = KEYS_PATH;
@@ -86,7 +86,7 @@ const PUB_KEY_PATH = process.env.PUB_KEY_PATH || path.join(KEYS_PATH, 'id_ed2551
 const API_KEY_PATH = process.env.API_KEY_PATH || path.join(KEYS_PATH, '.api_key');
 
 // Read API key from file if exists
-let apiKey = process.env.BETTERDESK_API_KEY || process.env.HBBS_API_KEY || '';
+let apiKey = process.env.MINDCORE_DESK_API_KEY || process.env.HBBS_API_KEY || '';
 if (!apiKey && fs.existsSync(API_KEY_PATH)) {
     try {
         apiKey = fs.readFileSync(API_KEY_PATH, 'utf8').trim();
@@ -126,10 +126,10 @@ function parseApiUrlPort(urlString, fallback) {
     }
 }
 
-const _betterdeskApiUrlRaw = process.env.BETTERDESK_API_URL || process.env.HBBS_API_URL
+const _mindcore-deskApiUrlRaw = process.env.MINDCORE_DESK_API_URL || process.env.HBBS_API_URL
     || `http://127.0.0.1:${GO_API_PORT_DEFAULT}/api`;
 const goApiPort = parseInt(process.env.GO_API_PORT, 10)
-    || parseApiUrlPort(_betterdeskApiUrlRaw, GO_API_PORT_DEFAULT);
+    || parseApiUrlPort(_mindcore-deskApiUrlRaw, GO_API_PORT_DEFAULT);
 
 module.exports = {
     // Environment
@@ -141,11 +141,11 @@ module.exports = {
     port: parseInt(process.env.PORT, 10) || 5000,
     host: process.env.HOST || '127.0.0.1',
 
-    // Go server HTTP API (REST + RustDesk handlers) — default :21114
+    // Go server HTTP API (REST + MindCore-Desk handlers) — default :21114
     goApiPort,
 
     // Compatibility listener :21121 — reverse-proxy to Go (no business logic in Node).
-    // Keeps existing RustDesk client configs on http://host:21121 unchanged.
+    // Keeps existing MindCore-Desk client configs on http://host:21121 unchanged.
     apiPort: parseInt(process.env.API_PORT, 10) || CLIENT_API_PORT_DEFAULT,
     apiHost: process.env.API_HOST || '0.0.0.0',
     apiEnabled: (process.env.API_ENABLED ?? 'true').toLowerCase() === 'true',
@@ -153,7 +153,7 @@ module.exports = {
     rustdeskApiTls: (process.env.RUSTDESK_API_TLS || 'auto').toLowerCase(),
 
     // Issue #104 mitigation:
-    // Stock RustDesk OSS clients (e.g. v1.4.6) do not implement the
+    // Stock MindCore-Desk OSS clients (e.g. v1.4.6) do not implement the
     // `tfa_check` 2FA challenge response shape returned by this API when a
     // user has TOTP enabled — they reject it as "bad response from server".
     // Setting RUSTDESK_API_DISABLE_TOTP=true makes /api/login on the
@@ -163,7 +163,7 @@ module.exports = {
     // Trade-off: any caller of /api/login with a valid username+password
     // will obtain a token without 2FA. Mitigations:
     //   - keep :21121 firewalled to LAN/VPN where possible,
-    //   - use a dedicated low-privilege RustDesk service account,
+    //   - use a dedicated low-privilege MindCore-Desk service account,
     //   - rely on device bans / API key for admin endpoints.
     rustdeskApiDisableTotp: (process.env.RUSTDESK_API_DISABLE_TOTP || 'false').toLowerCase() === 'true',
 
@@ -192,7 +192,7 @@ module.exports = {
     httpRedirect: (process.env.HTTP_REDIRECT_HTTPS || 'true').toLowerCase() === 'true',
     // Optional SHA-256 certificate pin embedded in signed Support Agent
     // bundles. This is public verifier material, never a private key.
-    agentServerCertPin: String(process.env.BETTERDESK_AGENT_SERVER_CERT_PIN || '').trim(),
+    agentServerCertPin: String(process.env.MINDCORE_DESK_AGENT_SERVER_CERT_PIN || '').trim(),
 
     // Paths
     dataDir: DATA_DIR,
@@ -203,18 +203,18 @@ module.exports = {
     pubKeyPath: PUB_KEY_PATH,
     apiKeyPath: API_KEY_PATH,
 
-    // Server backend (BetterDesk Go server)
-    serverBackend: 'betterdesk',
+    // Server backend (MindCore-Desk Go server)
+    serverBackend: 'mindcore-desk',
 
-    // BetterDesk Go Server API
-    hbbsApiUrl: _betterdeskApiUrlRaw,
+    // MindCore-Desk Go Server API
+    hbbsApiUrl: _mindcore-deskApiUrlRaw,
     hbbsApiKey: apiKey,
-    hbbsApiTimeout: parseInt(process.env.BETTERDESK_API_TIMEOUT || process.env.HBBS_API_TIMEOUT, 10) || 3000,
+    hbbsApiTimeout: parseInt(process.env.MINDCORE_DESK_API_TIMEOUT || process.env.HBBS_API_TIMEOUT, 10) || 3000,
 
-    // BetterDesk Go Server API (preferred names)
-    betterdeskApiUrl: _betterdeskApiUrlRaw,
-    betterdeskApiKey: process.env.BETTERDESK_API_KEY || apiKey,
-    betterdeskApiTimeout: parseInt(process.env.BETTERDESK_API_TIMEOUT, 10) || 5000,
+    // MindCore-Desk Go Server API (preferred names)
+    mindcore-deskApiUrl: _mindcore-deskApiUrlRaw,
+    mindcore-deskApiKey: process.env.MINDCORE_DESK_API_KEY || apiKey,
+    mindcore-deskApiTimeout: parseInt(process.env.MINDCORE_DESK_API_TIMEOUT, 10) || 5000,
 
     // TLS certificate verification (BD-2026-002)
     // Default is false (reject self-signed certs) for production safety.
@@ -275,14 +275,14 @@ module.exports = {
 // H-2: warn when console→Go API traffic leaves localhost in production.
 if (isProduction) {
     try {
-        const raw = module.exports.betterdeskApiUrl || '';
+        const raw = module.exports.mindcore-deskApiUrl || '';
         const apiUrl = new URL(raw.endsWith('/') ? raw : `${raw}/`);
         const host = apiUrl.hostname.toLowerCase();
         const localHosts = new Set(['127.0.0.1', 'localhost', '::1']);
-        const isDockerBridge = host === 'betterdesk-server' || host.endsWith('.betterdesk-net');
+        const isDockerBridge = host === 'mindcore-desk-server' || host.endsWith('.mindcore-desk-net');
         if (!localHosts.has(host) && !isDockerBridge) {
             console.warn(
-                `[SECURITY] BETTERDESK_API_URL host is "${host}" — console→Go traffic should stay on localhost or the Docker internal network.`
+                `[SECURITY] MINDCORE_DESK_API_URL host is "${host}" — console→Go traffic should stay on localhost or the Docker internal network.`
             );
         }
     } catch (_) { /* invalid URL — other startup checks will surface it */ }

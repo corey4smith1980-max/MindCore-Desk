@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Coordinates settings changes that need a BetterDesk service restart.
+ * Coordinates settings changes that need a MindCore-Desk service restart.
  *
  * A transaction is deliberately persisted outside the database. The console
  * process may be unavailable while the transaction is being completed, so the
@@ -187,7 +187,7 @@ async function rollbackChange(change) {
         return;
     }
     case 'go-config': {
-        const api = require('./betterdeskApi');
+        const api = require('./mindcore-deskApi');
         const result = await api.setConfig(descriptor.key, descriptor.value);
         if (!result.success) throw new Error(result.error || 'go_config_rollback_failed');
         return;
@@ -324,7 +324,7 @@ async function getPublicStatus(id, token) {
         return { phase: 'unknown', status: 'unknown', ready: false };
     }
     if (state.phase === 'restarting' && state.bootId !== BOOT_ID) {
-        const api = require('./betterdeskApi');
+        const api = require('./mindcore-deskApi');
         const health = await api.getHealth();
         if (health.status === 'running') {
             state.phase = 'ready';

@@ -1,5 +1,5 @@
 /**
- * RustDesk-compatible KeyEvent encoder (mirrors upstream keyboard.rs client path).
+ * MindCore-Desk-compatible KeyEvent encoder (mirrors upstream keyboard.rs client path).
  *
  * Map/Auto: scancode in chr for physical keys (including Shift/Ctrl/Alt); lock_modes only.
  * Auto/Windows hybrid: letters + modifiers/nav → Map; unshifted digits/symbols → Legacy chr.
@@ -19,7 +19,7 @@ const RDKeyboardEncoder = {
     /** Upstream legacy_keyboard_mode: no wire event for lock keys. */
     SILENT_LOCK_CODES: ['CapsLock', 'NumLock', 'ScrollLock'],
 
-    /** DOM code → RustDesk ControlKey name (Legacy fallback). */
+    /** DOM code → MindCore-Desk ControlKey name (Legacy fallback). */
     KEY_MAP: {
         Escape: 'Escape',
         Backspace: 'Backspace',
@@ -172,7 +172,7 @@ const RDKeyboardEncoder = {
     },
 
     /**
-     * Apply Shift XOR CapsLock case for Legacy ASCII letters (matches RustDesk client).
+     * Apply Shift XOR CapsLock case for Legacy ASCII letters (matches MindCore-Desk client).
      * @param {KeyboardEvent|null} e
      * @returns {string}
      */
@@ -258,7 +258,7 @@ const RDKeyboardEncoder = {
         if (!ch || typeof ch !== 'string') return null;
         const cp = ch.codePointAt(0);
         if (cp == null) return null;
-        // BMP Latin-1 and ASCII → Legacy chr (RustDesk host path).
+        // BMP Latin-1 and ASCII → Legacy chr (MindCore-Desk host path).
         if (cp <= 0xff) {
             return {
                 chr: cp,
@@ -322,7 +322,7 @@ const RDKeyboardEncoder = {
     },
 
     /**
-     * Build zero or one RustDesk keyEvent payload.
+     * Build zero or one MindCore-Desk keyEvent payload.
      * @param {object} opts
      * @param {string} opts.code
      * @param {string} opts.key

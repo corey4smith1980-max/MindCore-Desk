@@ -14,7 +14,7 @@ Common issues and their solutions.
 
 | Cause | Solution |
 |-------|----------|
-| Go server not running | `sudo systemctl restart betterdesk-server` |
+| Go server not running | `sudo systemctl restart mindcore-desk-server` |
 | Client pointing to wrong server | Verify ID Server address in client settings |
 | Public key mismatch | Check `id_ed25519.pub` matches client config |
 | Firewall blocking ports | Open 21116 TCP+UDP, 21117 TCP |
@@ -63,9 +63,9 @@ This has been fixed. Signal handlers now check `IsPeerSoftDeleted()` — deleted
 **Solution:** Remove `--tls-api` flag, or for self-signed certs:
 ```bash
 # Edit service file
-sudo systemctl edit --full betterdesk-server
+sudo systemctl edit --full mindcore-desk-server
 # Remove -tls-api from ExecStart
-sudo systemctl restart betterdesk-server
+sudo systemctl restart mindcore-desk-server
 ```
 
 ---
@@ -79,20 +79,20 @@ sudo systemctl restart betterdesk-server
 **Solution:**
 ```bash
 # Check API key on Go server
-cat /opt/betterdesk/.api_key
+cat /opt/mindcore-desk/.api_key
 
 # Check API key in Node.js console
-grep API_KEY /opt/BetterDeskConsole/.env
+grep API_KEY /opt/MindCore-DeskConsole/.env
 
 # They must match. If not, copy from Go server:
-cp /opt/betterdesk/.api_key /opt/BetterDeskConsole/.api_key
+cp /opt/mindcore-desk/.api_key /opt/MindCore-DeskConsole/.api_key
 # Update .env
-sudo systemctl restart betterdesk-console
+sudo systemctl restart mindcore-desk-console
 ```
 
 ### Users Page Returns 401
 
-**Cause:** Route conflict — RustDesk client API route `/api/users` (Bearer token) intercepting panel requests (session cookie).
+**Cause:** Route conflict — MindCore-Desk client API route `/api/users` (Bearer token) intercepting panel requests (session cookie).
 
 **Solution:** Update to the current panel (3.5.x).
 
@@ -117,7 +117,7 @@ sudo systemctl restart betterdesk-console
 
 **Cause:** Diagnostics function called undefined function in older script versions.
 
-**Solution:** Update `betterdesk.sh` to latest version. The `get_public_ip()` function is now defined in all scripts.
+**Solution:** Update `mindcore-desk.sh` to latest version. The `get_public_ip()` function is now defined in all scripts.
 
 ### PostgreSQL Config Lost After Update
 
@@ -129,7 +129,7 @@ sudo systemctl restart betterdesk-console
 
 **Cause:** The PostgreSQL role and database were created successfully, but the server does not have a matching localhost password rule in `pg_hba.conf`. This is common with fresh Rocky Linux or RHEL-compatible PostgreSQL installations.
 
-**Solution:** Update to the current installer and retry. Native local PostgreSQL setup now adds database- and role-specific rules for `127.0.0.1/32` and `::1/128`, reloads PostgreSQL, and tests the TCP connection. For a remote PostgreSQL host, configure its `pg_hba.conf` on the database server instead; BetterDesk intentionally does not edit remote authentication policy.
+**Solution:** Update to the current installer and retry. Native local PostgreSQL setup now adds database- and role-specific rules for `127.0.0.1/32` and `::1/128`, reloads PostgreSQL, and tests the TCP connection. For a remote PostgreSQL host, configure its `pg_hba.conf` on the database server instead; MindCore-Desk intentionally does not edit remote authentication policy.
 
 To inspect the active configuration file:
 
@@ -151,7 +151,7 @@ Only use loopback-scoped `scram-sha-256` rules for this local setup. Do not open
 
 **Solution:** `$` is now escaped to `$$` in service files. Re-run the installer to regenerate service files:
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option 3 — Repair
 ```
 
@@ -159,7 +159,7 @@ sudo ./betterdesk.sh
 
 **Cause:** `.NET 6+ static method unavailable in Windows PowerShell 5.1.
 
-**Solution:** Update `betterdesk.ps1` to latest version. Fixed to use `RNGCryptoServiceProvider.GetBytes()`.
+**Solution:** Update `mindcore-desk.ps1` to latest version. Fixed to use `RNGCryptoServiceProvider.GetBytes()`.
 
 ---
 
@@ -181,7 +181,7 @@ environment:
 ```bash
 # Option 1: Named volumes (recommended)
 volumes:
-  betterdesk-data:
+  mindcore-desk-data:
 
 # Option 2: :z flag
 volumes:
@@ -207,7 +207,7 @@ docker compose build --no-cache
 ### Run Full Diagnostics
 
 ```bash
-sudo ./betterdesk.sh
+sudo ./mindcore-desk.sh
 # Choose option 8 — Diagnostics
 ```
 
@@ -225,11 +225,11 @@ This checks:
 
 ```bash
 # Service status
-sudo systemctl status betterdesk-server betterdesk-console
+sudo systemctl status mindcore-desk-server mindcore-desk-console
 
 # Logs
-journalctl -u betterdesk-server --since "1 hour ago" --no-pager
-journalctl -u betterdesk-console --since "1 hour ago" --no-pager
+journalctl -u mindcore-desk-server --since "1 hour ago" --no-pager
+journalctl -u mindcore-desk-console --since "1 hour ago" --no-pager
 
 # Port check
 ss -tlnp | grep -E '21114|21116|21117|5000'
@@ -254,11 +254,11 @@ Detailed offline status diagnostics including network, DNS, and process analysis
 
 ---
 
-## RustDesk Client Session Timeout (#242)
+## MindCore-Desk Client Session Timeout (#242)
 
-**Symptoms:** Desktop/mobile RustDesk clients lose server login after ~24 hours.
+**Symptoms:** Desktop/mobile MindCore-Desk clients lose server login after ~24 hours.
 
-**Solution:** Update to v3.3.129+. Sessions are now DB-backed (7-day sliding, 30-day max). After updating, sign in once in each RustDesk client. Adjust TTL under **Settings → Authentication → RustDesk clients**.
+**Solution:** Update to v3.3.129+. Sessions are now DB-backed (7-day sliding, 30-day max). After updating, sign in once in each MindCore-Desk client. Adjust TTL under **Settings → Authentication → MindCore-Desk clients**.
 
 ---
 
@@ -268,13 +268,13 @@ Detailed offline status diagnostics including network, DNS, and process analysis
 
 **Cause:** Shared `.env` uses `API_PORT=21121` for the Node Client API proxy; the Go server needs `GO_API_PORT=21114`.
 
-**Solution:** Update to latest build. Verify `betterdesk-server.service` includes `Environment=GO_API_PORT=21114`. Restart both services after toggle.
+**Solution:** Update to latest build. Verify `mindcore-desk-server.service` includes `Environment=GO_API_PORT=21114`. Restart both services after toggle.
 
 ---
 
 ## Getting Help
 
-1. Check the [GitHub Issues](https://github.com/UNITRONIX/BetterDesk/issues) for known problems
+1. Check the [GitHub Issues](https://github.com/UNITRONIX/MindCore-Desk/issues) for known problems
 2. Run diagnostics and include the output in your bug report
 3. Include Go server and Node.js console versions
 4. Include relevant log output (redact sensitive data)

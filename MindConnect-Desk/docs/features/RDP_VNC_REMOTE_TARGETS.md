@@ -1,8 +1,8 @@
 # RDP/VNC remote targets
 
-BetterDesk stores manually configured RDP and VNC endpoints as `remote_targets`
+MindCore-Desk stores manually configured RDP and VNC endpoints as `remote_targets`
 and exposes them in the Devices view with `RDP` or `VNC` labels. They are not
-RustDesk peers and do not receive an agent identity.
+MindCore-Desk peers and do not receive an agent identity.
 
 The browser connects to the panel WebSocket only. The panel authenticates the
 operator and proxies the session to the Go API; the Go API resolves the target,

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Users Routes
+ * MindCore-Desk Console - Users Routes
  * User management for admins (CRUD operations)
  */
 
@@ -7,7 +7,7 @@ const express = require('express');
 const router = express.Router();
 const authService = require('../services/authService');
 const db = require('../services/database');
-const { apiClient } = require('../services/betterdeskApi');
+const { apiClient } = require('../services/mindcore-deskApi');
 const { assertSafeApiId } = require('../lib/goApiPath');
 const userSync = require('../services/userSync');
 const subscriptionService = require('../services/subscriptionService');
@@ -181,7 +181,7 @@ async function applyUserScopeFromBody(userId, username, body) {
     }
     if (Object.prototype.hasOwnProperty.call(body || {}, 'strategyGuid')) {
         const strategyGuid = await db.setUserStrategyAssignment(userId, body.strategyGuid || '');
-        if (await serverBackend.isBetterDesk()) {
+        if (await serverBackend.isMindCore-Desk()) {
             try {
                 const userKey = typeof db.resolveUserAssignmentKey === 'function'
                     ? await db.resolveUserAssignmentKey(username)
@@ -282,7 +282,7 @@ const VALID_USER_ROLES = new Set([    'super_admin',
 ]);
 
 /**
- * Mirrors betterdesk-server/auth.CanAssignRole. The role hierarchy is
+ * Mirrors mindcore-desk-server/auth.CanAssignRole. The role hierarchy is
  * branched: global_admin is not permitted to create or promote server-level
  * roles, even though it can manage users.
  */

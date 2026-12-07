@@ -1,6 +1,6 @@
 # Panel Updates
 
-BetterDesk can update itself through **Settings → Updates** in the web panel, or via **`betterdesk.sh` / `betterdesk.ps1`**.
+MindCore-Desk can update itself through **Settings → Updates** in the web panel, or via **`mindcore-desk.sh` / `mindcore-desk.ps1`**.
 
 ---
 
@@ -34,10 +34,10 @@ Switch under **Settings → Updates → Update channel**, or via installer scrip
 
 ```bash
 # Linux
-sudo ./betterdesk.sh   # option 2 — Update
+sudo ./mindcore-desk.sh   # option 2 — Update
 
 # Windows
-.\betterdesk.ps1       # option 2 — Update
+.\mindcore-desk.ps1       # option 2 — Update
 ```
 
 Script updates also clear stale panel warning banners from failed in-panel attempts.
@@ -74,4 +74,4 @@ Each console image embeds its build commit; startup syncs `data/.update_sha`.
 
 - [[Installation]] — fresh install paths
 - [[Troubleshooting]] — post-update issues
-- [Update flow doc](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/important/betterdesk-update-flow.md)
+- [Update flow doc](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/important/mindcore-desk-update-flow.md)

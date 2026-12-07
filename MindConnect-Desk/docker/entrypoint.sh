@@ -1,15 +1,15 @@
 #!/bin/sh
-# BetterDesk — All-in-One Container Entrypoint
+# MindCore-Desk — All-in-One Container Entrypoint
 # Runs Go server + Node.js console via supervisord
 set -e
 
 # shellcheck source=/dev/null
 . /ensure-app-user.sh
-ensure_betterdesk_user
+ensure_mindcore-desk_user
 
 echo "========================================"
-echo "  BetterDesk All-in-One Container"
-echo "  Version: ${BETTERDESK_IMAGE_VERSION:-3.5.272}"
+echo "  MindCore-Desk All-in-One Container"
+echo "  Version: ${MINDCORE_DESK_IMAGE_VERSION:-3.5.272}"
 echo "========================================"
 echo ""
 echo "Components:"
@@ -25,8 +25,8 @@ echo "  DATA_DIR:      ${DATA_DIR:-/app/data}"
 echo ""
 
 # Ensure data directories exist and have correct permissions
-mkdir -p /opt/rustdesk /app/data /var/log/betterdesk 2>/dev/null || true
-chown -R betterdesk:betterdesk /opt/rustdesk /app/data /var/log/betterdesk 2>/dev/null || true
+mkdir -p /opt/rustdesk /app/data /var/log/mindcore-desk 2>/dev/null || true
+chown -R mindcore-desk:mindcore-desk /opt/rustdesk /app/data /var/log/mindcore-desk 2>/dev/null || true
 
 # Shared bootstrap password for Go + Node before supervisord (issue #385).
 # shellcheck source=/docker/bootstrap-admin-credentials.sh
@@ -35,45 +35,45 @@ chown -R betterdesk:betterdesk /opt/rustdesk /app/data /var/log/betterdesk 2>/de
 . /docker/guard-sqlite-auth-split.sh
 guard_sqlite_auth_split
 
-# Write a file as betterdesk. Fresh named volumes inherit image ownership
+# Write a file as mindcore-desk. Fresh named volumes inherit image ownership
 # (UID 10001 by default, or PUID after remap); with compose cap_drop:ALL root
 # has no CAP_DAC_OVERRIDE and cannot create files there (Permission denied on
 # .api_key, issue #299).
-write_as_betterdesk() {
-    # usage: write_as_betterdesk <path> <content>
+write_as_mindcore-desk() {
+    # usage: write_as_mindcore-desk <path> <content>
     _wad_path="$1"
     _wad_content="$2"
     if command -v su-exec >/dev/null 2>&1; then
-        printf '%s\n' "$_wad_content" | su-exec betterdesk sh -c "umask 077; cat > \"$_wad_path\""
+        printf '%s\n' "$_wad_content" | su-exec mindcore-desk sh -c "umask 077; cat > \"$_wad_path\""
     else
-        printf '%s\n' "$_wad_content" | su -s /bin/sh betterdesk -c "umask 077; cat > \"$_wad_path\""
+        printf '%s\n' "$_wad_content" | su -s /bin/sh mindcore-desk -c "umask 077; cat > \"$_wad_path\""
     fi
 }
-touch_as_betterdesk() {
+touch_as_mindcore-desk() {
     if command -v su-exec >/dev/null 2>&1; then
-        su-exec betterdesk touch "$1"
+        su-exec mindcore-desk touch "$1"
     else
-        su -s /bin/sh betterdesk -c "touch \"$1\""
+        su -s /bin/sh mindcore-desk -c "touch \"$1\""
     fi
 }
 
 # Bootstrap API key (shared between Go server and Node.js console)
 API_KEY_FILE="/opt/rustdesk/.api_key"
-if [ -z "${API_KEY:-}" ] && ! file_exists_as_betterdesk "$API_KEY_FILE"; then
+if [ -z "${API_KEY:-}" ] && ! file_exists_as_mindcore-desk "$API_KEY_FILE"; then
     if command -v openssl >/dev/null 2>&1; then
         API_KEY=$(openssl rand -hex 32)
     else
         API_KEY=$(cat /dev/urandom | head -c 32 | od -An -tx1 | tr -d ' \n')
     fi
-    write_as_betterdesk "$API_KEY_FILE" "$API_KEY"
+    write_as_mindcore-desk "$API_KEY_FILE" "$API_KEY"
     echo "Auto-generated API key → $API_KEY_FILE"
-elif [ -n "${API_KEY:-}" ] && ! file_exists_as_betterdesk "$API_KEY_FILE"; then
-    write_as_betterdesk "$API_KEY_FILE" "$API_KEY"
+elif [ -n "${API_KEY:-}" ] && ! file_exists_as_mindcore-desk "$API_KEY_FILE"; then
+    write_as_mindcore-desk "$API_KEY_FILE" "$API_KEY"
     echo "API key from env → $API_KEY_FILE"
 fi
 
 # Default enrollment policy.
-# Fresh volumes default to "managed": stock RustDesk clients are queued for
+# Fresh volumes default to "managed": stock MindCore-Desk clients are queued for
 # operator approval instead of connecting silently. Pre-existing installs keep
 # their current behavior (Go default "open", or whatever was set via the panel
 # and persisted in the database). A volume that already contains a server key
@@ -83,15 +83,15 @@ if [ -n "${ENROLLMENT_MODE:-}" ]; then
 else
     export ENROLLMENT_MODE_ENV_OVERRIDE="N"
     ENROLLMENT_SENTINEL="/opt/rustdesk/.enrollment_initialized"
-    if ! file_exists_as_betterdesk "$ENROLLMENT_SENTINEL"; then
-        if file_exists_as_betterdesk /opt/rustdesk/db_v2.sqlite3 \
-            || file_exists_as_betterdesk /opt/rustdesk/id_ed25519; then
+    if ! file_exists_as_mindcore-desk "$ENROLLMENT_SENTINEL"; then
+        if file_exists_as_mindcore-desk /opt/rustdesk/db_v2.sqlite3 \
+            || file_exists_as_mindcore-desk /opt/rustdesk/id_ed25519; then
             echo "Enrollment:   preserving existing policy (pre-existing volume)"
         else
             export ENROLLMENT_MODE="managed"
             echo "Enrollment:   managed (fresh install — new devices need approval)"
         fi
-        touch_as_betterdesk "$ENROLLMENT_SENTINEL" 2>/dev/null || true
+        touch_as_mindcore-desk "$ENROLLMENT_SENTINEL" 2>/dev/null || true
     fi
 fi
 # Always export so supervisord's %(ENV_ENROLLMENT_MODE)s interpolation resolves.
@@ -101,9 +101,9 @@ export ENROLLMENT_MODE="${ENROLLMENT_MODE:-}"
 # Verify write access — SQLite WAL mode requires writable directory (Issue #78)
 _app_uid="${PUID:-10001}"
 _app_gid="${PGID:-10001}"
-if ! touch_as_betterdesk /opt/rustdesk/.write_test 2>/dev/null; then
+if ! touch_as_mindcore-desk /opt/rustdesk/.write_test 2>/dev/null; then
     echo ""
-    echo "ERROR: /opt/rustdesk is NOT writable by the betterdesk user (UID ${_app_uid})."
+    echo "ERROR: /opt/rustdesk is NOT writable by the mindcore-desk user (UID ${_app_uid})."
     echo "  SQLite WAL mode requires write access to the database directory."
     echo "  If using bind mounts, either set PUID/PGID to the host owner, or run:"
     echo "    chown -R ${_app_uid}:${_app_gid} /path/to/your/data"
@@ -112,9 +112,9 @@ if ! touch_as_betterdesk /opt/rustdesk/.write_test 2>/dev/null; then
 fi
 rm -f /opt/rustdesk/.write_test 2>/dev/null || true
 # Fix private key permissions (volume mounts may preserve wrong UID/mode)
-if file_exists_as_betterdesk /opt/rustdesk/id_ed25519; then
+if file_exists_as_mindcore-desk /opt/rustdesk/id_ed25519; then
     chmod 600 /opt/rustdesk/id_ed25519 2>/dev/null || true
-    chown betterdesk:betterdesk /opt/rustdesk/id_ed25519 2>/dev/null || true
+    chown mindcore-desk:mindcore-desk /opt/rustdesk/id_ed25519 2>/dev/null || true
 fi
 
 # BD-2026-007: Warn about weak default secrets
@@ -146,17 +146,17 @@ fi
 # service starts. It produces candidate/backup snapshots and aborts the
 # container start on conflict instead of ever creating or overwriting auth.db.
 if [ "${MIGRATE_SQLITE_AUTH_DB:-N}" = "Y" ] && [ "${DB_TYPE}" != "postgres" ] && [ "${DB_TYPE}" != "postgresql" ]; then
-    if ! file_exists_as_betterdesk "${AUTH_DB_PATH}"; then
+    if ! file_exists_as_mindcore-desk "${AUTH_DB_PATH}"; then
         echo "ERROR: MIGRATE_SQLITE_AUTH_DB=Y but legacy auth.db is missing: ${AUTH_DB_PATH}"
         exit 1
     fi
     if [ "${MIGRATE_SQLITE_AUTH_DRY_RUN:-N}" = "Y" ]; then
         echo "Validating legacy SQLite auth migration..."
-        /usr/local/bin/betterdesk-server -migrate-sqlite-auth -migrate-sqlite-auth-dry-run \
+        /usr/local/bin/mindcore-desk-server -migrate-sqlite-auth -migrate-sqlite-auth-dry-run \
             -db "${DB_URL}" -migrate-sqlite-auth-backup-dir /app/data/backups
     else
         echo "Consolidating legacy auth.db into ${DB_URL}..."
-        /usr/local/bin/betterdesk-server -migrate-sqlite-auth \
+        /usr/local/bin/mindcore-desk-server -migrate-sqlite-auth \
             -db "${DB_URL}" -migrate-sqlite-auth-backup-dir /app/data/backups
     fi
     if [ "${MIGRATE_SQLITE_AUTH_DRY_RUN:-N}" != "Y" ]; then
@@ -249,4 +249,4 @@ echo "========================================"
 echo ""
 
 # Start supervisord (manages both processes)
-exec /usr/bin/supervisord -c /etc/supervisor/conf.d/betterdesk.conf
+exec /usr/bin/supervisord -c /etc/supervisor/conf.d/mindcore-desk.conf

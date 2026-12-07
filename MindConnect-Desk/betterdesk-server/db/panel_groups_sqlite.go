@@ -9,7 +9,7 @@ import (
 //
 // Every statement touches only the panel-owned tables, and every write is
 // scoped to one group / folder inside a transaction, so a half-applied ACL can
-// never be observed by the RustDesk sync reader in this process.
+// never be observed by the MindCore-Desk sync reader in this process.
 
 func (s *SQLiteDB) deviceGroupID(guid string) (int64, error) {
 	var id int64

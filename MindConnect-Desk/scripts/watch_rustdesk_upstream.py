@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Watch upstream RustDesk client + OSS server releases and open review Issues.
+"""Watch upstream MindCore-Desk client + OSS server releases and open review Issues.
 
 Does not vendor AGPL sources. Updates config/rustdesk-upstream-watch.json
 last_seen_* fields and creates GitHub Issues labeled Next Updates when
@@ -34,7 +34,7 @@ class WatchError(RuntimeError):
 
 
 def request_json(url: str) -> Any:
-    headers = {"User-Agent": "BetterDesk-rustdesk-upstream-watch/1", "Accept": "application/vnd.github+json"}
+    headers = {"User-Agent": "MindCore-Desk-rustdesk-upstream-watch/1", "Accept": "application/vnd.github+json"}
     token = os.environ.get("GITHUB_TOKEN", "").strip() or os.environ.get("GH_TOKEN", "").strip()
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -152,7 +152,7 @@ def ensure_labels(labels: list[str]) -> None:
                 "--color",
                 color,
                 "--description",
-                "RustDesk / BetterDesk compatibility tracking",
+                "MindCore-Desk / MindCore-Desk compatibility tracking",
             ],
             check=False,
         )
@@ -210,9 +210,9 @@ def build_issue_body(
     audit_doc: str,
 ) -> str:
     title_component = "client" if component_id == "client" else "OSS server"
-    return f"""## RustDesk upstream watch
+    return f"""## MindCore-Desk upstream watch
 
-New **{title_component}** release needs a BetterDesk compatibility review.
+New **{title_component}** release needs a MindCore-Desk compatibility review.
 
 - Repository: `{repository}`
 - Tag: `{tag}`
@@ -222,7 +222,7 @@ New **{title_component}** release needs a BetterDesk compatibility review.
 
 ### Checklist
 
-Follow [`{checklist_doc}`](https://github.com/UNITRONIX/BetterDesk/blob/dev/{checklist_doc}) end-to-end (manual lab + code review). Record findings in [`{audit_doc}`](https://github.com/UNITRONIX/BetterDesk/blob/dev/{audit_doc}).
+Follow [`{checklist_doc}`](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/{checklist_doc}) end-to-end (manual lab + code review). Record findings in [`{audit_doc}`](https://github.com/UNITRONIX/MindCore-Desk/blob/dev/{audit_doc}).
 
 - [ ] Bootstrap / deploy string / deep-link / no public fallback
 - [ ] RegisterPk / enrollment modes
@@ -230,15 +230,15 @@ Follow [`{checklist_doc}`](https://github.com/UNITRONIX/BetterDesk/blob/dev/{che
 - [ ] Relay host:port + TLS/WSS
 - [ ] Client API: login, AB, heartbeat, strategy/options (locked keys)
 - [ ] Session smoke: remote, clipboard, files, terminal
-- [ ] Proto drift vs BetterDesk canonical schemas (diff only, no AGPL import)
+- [ ] Proto drift vs MindCore-Desk canonical schemas (diff only, no AGPL import)
 - [ ] Update `config/rustdesk-upstream-watch.json` → `last_reviewed_tag` for `{component_id}`
 - [ ] Add / update audit section for `{tag}`
 
 ### Notes
 
-- BetterDesk ships clean-room `betterdesk-server` (not AGPL `rustdesk-server`).
+- MindCore-Desk ships clean-room `mindcore-desk-server` (not AGPL `rustdesk-server`).
 - Do **not** auto-close this issue; leave closing to the operator.
-- Stock RustDesk GUI binaries stay out of CI — lab verification is manual.
+- Stock MindCore-Desk GUI binaries stay out of CI — lab verification is manual.
 """
 
 
@@ -254,7 +254,7 @@ def create_review_issue(
     dry_run: bool,
 ) -> None:
     title_component = "client" if component_id == "client" else "OSS server"
-    title = f"compat: review RustDesk {title_component} {tag} vs BetterDesk"
+    title = f"compat: review MindCore-Desk {title_component} {tag} vs MindCore-Desk"
     body = build_issue_body(
         component_id=component_id,
         repository=repository,

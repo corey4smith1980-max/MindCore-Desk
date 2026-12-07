@@ -1,5 +1,5 @@
 /**
- * BetterDesk Help panel — supporters & project links
+ * MindCore-Desk Help panel — supporters & project links
  * Shared by UX 3.5 (docked) and classic / Desktop Mode (slide-over).
  */
 (function () {

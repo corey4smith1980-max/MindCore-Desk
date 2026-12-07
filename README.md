@@ -1,20 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MindCore-Desk
 
-# Run and deploy your AI Studio app
+Self-hosted remote desktop console and agent platform for **MindCore**.
 
-This contains everything you need to run your app locally.
+This repository is the live project snapshot used by the MindCore-Desk deployment.
 
-View your app in AI Studio: https://ai.studio/apps/04c79d36-e7d8-4219-9137-8eea40ba7d91
+- Product name: **MindCore-Desk**
+- Organization domain: **mindcore.network**
+- Console / agents: Windows, Linux, macOS, Android (APK builds under server `downloads/`)
 
-## Run Locally
+## Run (server)
 
-**Prerequisites:**  Node.js
+```bash
+npm start
+# or
+node run-mindconnect-desk.mjs
+```
 
+## Branding
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+User-facing product strings use **MindCore-Desk**. Installer and APK build pipelines should set application name, icon, and package labeling to MindCore-Desk.
+
+Legacy protocol compatibility with upstream remote-desktop clients is preserved in the transport layer where required for interoperability.

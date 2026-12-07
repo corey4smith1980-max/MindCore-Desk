@@ -1,25 +1,25 @@
 /**
  * MindCore-Desk Control Hub workspace.
- * Renders Android device tools in the console (no /plainapp-web iframe).
+ * Renders Android device tools in the console (no /mindcore-desk-web iframe).
  */
 (function () {
     'use strict';
 
     const FEATURES = [
-        { href: '/plainapp/files', icon: 'folder_open', label: 'Files Explorer', hint: 'Browse and transfer files' },
-        { href: '/plainapp/images', icon: 'photo_library', label: 'Photos & Images', hint: 'Camera roll and gallery' },
-        { href: '/plainapp/videos', icon: 'movie', label: 'Videos', hint: 'Video library' },
-        { href: '/plainapp/audios', icon: 'library_music', label: 'Audio & Music', hint: 'Music and recordings' },
-        { href: '/plainapp/docs', icon: 'description', label: 'Documents', hint: 'PDFs and documents' },
-        { href: '/plainapp/messages', icon: 'sms', label: 'Messages (SMS)', hint: 'SMS conversations' },
-        { href: '/plainapp/calls', icon: 'call', label: 'Calls & Dialer', hint: 'Call history' },
-        { href: '/plainapp/contacts', icon: 'contacts', label: 'Contacts', hint: 'Address book' },
-        { href: '/plainapp/apps', icon: 'apps', label: 'Apps & Packages', hint: 'Installed applications' },
-        { href: '/plainapp/screen-mirror', icon: 'screen_share', label: 'Screen Mirror', hint: 'Live screen + input' },
-        { href: '/plainapp/notifications', icon: 'notifications_active', label: 'Notifications', hint: 'Notification stream' },
-        { href: '/plainapp/clipboard', icon: 'content_paste', label: 'Clipboard Sync', hint: 'Copy between console and phone' },
-        { href: '/plainapp/device-info', icon: 'info', label: 'Device Info', hint: 'Hardware and agent status' },
-        { href: '/plainapp/chat', icon: 'forum', label: 'Device Chat', hint: 'Chat with the device' },
+        { href: '/mindcore-desk/files', icon: 'folder_open', label: 'Files Explorer', hint: 'Browse and transfer files' },
+        { href: '/mindcore-desk/images', icon: 'photo_library', label: 'Photos & Images', hint: 'Camera roll and gallery' },
+        { href: '/mindcore-desk/videos', icon: 'movie', label: 'Videos', hint: 'Video library' },
+        { href: '/mindcore-desk/audios', icon: 'library_music', label: 'Audio & Music', hint: 'Music and recordings' },
+        { href: '/mindcore-desk/docs', icon: 'description', label: 'Documents', hint: 'PDFs and documents' },
+        { href: '/mindcore-desk/messages', icon: 'sms', label: 'Messages (SMS)', hint: 'SMS conversations' },
+        { href: '/mindcore-desk/calls', icon: 'call', label: 'Calls & Dialer', hint: 'Call history' },
+        { href: '/mindcore-desk/contacts', icon: 'contacts', label: 'Contacts', hint: 'Address book' },
+        { href: '/mindcore-desk/apps', icon: 'apps', label: 'Apps & Packages', hint: 'Installed applications' },
+        { href: '/mindcore-desk/screen-mirror', icon: 'screen_share', label: 'Screen Mirror', hint: 'Live screen + input' },
+        { href: '/mindcore-desk/notifications', icon: 'notifications_active', label: 'Notifications', hint: 'Notification stream' },
+        { href: '/mindcore-desk/clipboard', icon: 'content_paste', label: 'Clipboard Sync', hint: 'Copy between console and phone' },
+        { href: '/mindcore-desk/device-info', icon: 'info', label: 'Device Info', hint: 'Hardware and agent status' },
+        { href: '/mindcore-desk/chat', icon: 'forum', label: 'Device Chat', hint: 'Chat with the device' },
     ];
 
     const QUERIES = {
@@ -49,7 +49,7 @@
             || '';
     }
     function deviceId() {
-        const sel = el('plainapp-device-select');
+        const sel = el('mindcore-desk-device-select');
         return (sel && sel.value) || new URLSearchParams(location.search).get('device') || '';
     }
     function withDevice(href) {
@@ -64,10 +64,10 @@
         const m = String(msg || 'Request failed');
         const low = m.toLowerCase();
         if (low.indexOf('permission') !== -1 || low.indexOf('denied') !== -1 || low.indexOf('unauthorized') !== -1 || low.indexOf('securityexception') !== -1) {
-            return m + '\n\nThe console is not blocking this as an admin permission. The Android agent refused the request because the MindCore Plain App is missing an OS permission for this tool (storage / all-files, SMS, calls, contacts, notifications, camera, mic, or accessibility). Grant those on the phone. The next APK asks for them one-by-one before the dashboard and reminds you every 10 minutes for any you skip.';
+            return m + '\n\nThe console is not blocking this as an admin permission. The Android agent refused the request because the MindCore MindCore-Desk is missing an OS permission for this tool (storage / all-files, SMS, calls, contacts, notifications, camera, mic, or accessibility). Grant those on the phone. The next APK asks for them one-by-one before the dashboard and reminds you every 10 minutes for any you skip.';
         }
         if (low.indexOf('not connected') !== -1 || low.indexOf('offline') !== -1 || low.indexOf('no such device') !== -1 || low.indexOf('timeout') !== -1 || low.indexOf('cdap') !== -1) {
-            return m + '\n\nControl Hub tools (files, SMS, calls, apps, media) require the device to show [CDAP Live] in the dropdown. Open the MindCore Plain App and keep it in the foreground until the status says CDAP Connected, then retry.';
+            return m + '\n\nControl Hub tools (files, SMS, calls, apps, media) require the device to show [CDAP Live] in the dropdown. Open the MindCore MindCore-Desk and keep it in the foreground until the status says CDAP Connected, then retry.';
         }
         return m;
     }
@@ -76,12 +76,12 @@
         const id = deviceId();
         if (!id) throw new Error('Select an enrolled Android device first.');
         try {
-            const resp = await fetch('/api/plainapp/devices');
+            const resp = await fetch('/api/mindcore-desk/devices');
             const data = await resp.json();
             const list = Array.isArray(data.devices) ? data.devices : [];
             const dev = list.find((d) => (d.id || d.device_id) === id);
             if (dev && !dev.cdapOnline) {
-                throw new Error('This device is not CDAP Live. Open the MindCore Plain App on the phone and wait until the Control Hub dropdown shows [CDAP Live], then retry.');
+                throw new Error('This device is not CDAP Live. Open the MindCore MindCore-Desk on the phone and wait until the Control Hub dropdown shows [CDAP Live], then retry.');
             }
         } catch (e) {
             if (String(e.message || '').indexOf('CDAP Live') !== -1) throw e;
@@ -104,7 +104,7 @@
 
     async function graphql(query, variables) {
         const id = await ensureCdapLive();
-        const data = await post('/api/plainapp/graphql', { deviceId: id, query, variables: variables || {} });
+        const data = await post('/api/mindcore-desk/graphql', { deviceId: id, query, variables: variables || {} });
         const result = data.result || {};
         if (result.errors && result.errors.length) {
             throw new Error(explainError(result.errors.map((e) => e.message || String(e)).join('; ')));
@@ -114,7 +114,7 @@
 
     async function rpc(method, params) {
         const id = await ensureCdapLive();
-        const data = await post('/api/plainapp/rpc', { deviceId: id, method, params: params || {} });
+        const data = await post('/api/mindcore-desk/rpc', { deviceId: id, method, params: params || {} });
         return data.result || data;
     }
 
@@ -189,29 +189,29 @@
     }
 
     function pageKey() {
-        const root = el('plainapp-workspace');
-        return (root && root.getAttribute('data-page')) || 'plainapp-home';
+        const root = el('mindcore-desk-workspace');
+        return (root && root.getAttribute('data-page')) || 'mindcore-desk-home';
     }
     function pageTitle() {
-        const root = el('plainapp-workspace');
+        const root = el('mindcore-desk-workspace');
         return (root && root.getAttribute('data-title')) || 'Control Hub';
     }
 
     function mapPage(key) {
-        if (key === 'plainapp-home' || key === 'plainapp-search') return 'home';
-        if (key.indexOf('files') !== -1 || key === 'plainapp-trash' || key === 'plainapp-downloads' || key === 'plainapp-shares' || key === 'plainapp-favorites') return 'files';
-        if (key === 'plainapp-images') return 'images';
-        if (key === 'plainapp-videos') return 'videos';
-        if (key === 'plainapp-audios') return 'audios';
-        if (key === 'plainapp-docs') return 'docs';
-        if (key === 'plainapp-messages') return 'messages';
-        if (key === 'plainapp-calls') return 'calls';
-        if (key === 'plainapp-contacts') return 'contacts';
-        if (key === 'plainapp-apps') return 'apps';
-        if (key === 'plainapp-notifications') return 'notifications';
-        if (key === 'plainapp-device-info' || key === 'plainapp-logs' || key === 'plainapp-prefs' || key === 'plainapp-sessions') return 'device';
-        if (key === 'plainapp-screen-mirror') return 'mirror';
-        if (key === 'plainapp-clipboard') return 'clipboard';
+        if (key === 'mindcore-desk-home' || key === 'mindcore-desk-search') return 'home';
+        if (key.indexOf('files') !== -1 || key === 'mindcore-desk-trash' || key === 'mindcore-desk-downloads' || key === 'mindcore-desk-shares' || key === 'mindcore-desk-favorites') return 'files';
+        if (key === 'mindcore-desk-images') return 'images';
+        if (key === 'mindcore-desk-videos') return 'videos';
+        if (key === 'mindcore-desk-audios') return 'audios';
+        if (key === 'mindcore-desk-docs') return 'docs';
+        if (key === 'mindcore-desk-messages') return 'messages';
+        if (key === 'mindcore-desk-calls') return 'calls';
+        if (key === 'mindcore-desk-contacts') return 'contacts';
+        if (key === 'mindcore-desk-apps') return 'apps';
+        if (key === 'mindcore-desk-notifications') return 'notifications';
+        if (key === 'mindcore-desk-device-info' || key === 'mindcore-desk-logs' || key === 'mindcore-desk-prefs' || key === 'mindcore-desk-sessions') return 'device';
+        if (key === 'mindcore-desk-screen-mirror') return 'mirror';
+        if (key === 'mindcore-desk-clipboard') return 'clipboard';
         return 'home';
     }
 
@@ -354,11 +354,11 @@
     }
 
     function init() {
-        const root = el('plainapp-workspace');
+        const root = el('mindcore-desk-workspace');
         if (!root) return;
         css();
         const kind = mapPage(pageKey());
-        if (kind === 'home' && pageKey() === 'plainapp-home') {
+        if (kind === 'home' && pageKey() === 'mindcore-desk-home') {
             root.innerHTML = homeHtml();
             bindHome();
             return;

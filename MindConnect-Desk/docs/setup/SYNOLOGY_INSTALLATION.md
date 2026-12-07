@@ -1,6 +1,6 @@
-# BetterDesk Installation on Synology DSM
+# MindCore-Desk Installation on Synology DSM
 
-This guide covers installing BetterDesk on Synology NAS devices using Docker (Container Manager).
+This guide covers installing MindCore-Desk on Synology NAS devices using Docker (Container Manager).
 
 ## Prerequisites
 
@@ -23,21 +23,21 @@ If you have Portainer installed on your Synology:
    - Volume: `/docker/portainer:/data`
 5. Start the container and access Portainer at `http://[NAS-IP]:9000`
 
-### Step 2: Deploy BetterDesk Stack
+### Step 2: Deploy MindCore-Desk Stack
 
 1. In Portainer, go to **Stacks** → **Add stack**
-2. Name: `betterdesk`
+2. Name: `mindcore-desk`
 3. Paste the following docker-compose configuration:
 
 ```yaml
 version: '3.8'
 
 services:
-  betterdesk:
+  mindcore-desk:
     build:
       context: https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
       dockerfile: Dockerfile
-    container_name: betterdesk
+    container_name: mindcore-desk
     restart: unless-stopped
     ports:
       - "21114:21114"   # HTTP API
@@ -49,7 +49,7 @@ services:
       - "21119:21119"   # WebSocket relay
       - "5000:5000"     # Web Console
     volumes:
-      - /volume1/docker/betterdesk/data:/opt/betterdesk/data
+      - /volume1/docker/mindcore-desk/data:/opt/mindcore-desk/data
     environment:
       - ADMIN_PASSWORD=YourSecurePassword123!
       - DB_TYPE=sqlite
@@ -79,8 +79,8 @@ services:
 ssh admin@[NAS-IP]
 
 # Create directory
-sudo mkdir -p /volume1/docker/betterdesk
-cd /volume1/docker/betterdesk
+sudo mkdir -p /volume1/docker/mindcore-desk
+cd /volume1/docker/mindcore-desk
 
 # Clone repository
 git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git .
@@ -90,15 +90,15 @@ git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git .
 
 ```bash
 # Build the single container image
-cd /volume1/docker/betterdesk
-sudo docker build -t betterdesk:latest -f Dockerfile .
+cd /volume1/docker/mindcore-desk
+sudo docker build -t mindcore-desk:latest -f Dockerfile .
 ```
 
 ### Step 4: Create Container in Container Manager
 
 1. Go to **Container Manager** → **Container** → **Create**
-2. Image: `betterdesk:latest`
-3. Container name: `betterdesk`
+2. Image: `mindcore-desk:latest`
+3. Container name: `mindcore-desk`
 4. Enable auto-restart: **Yes**
 5. Port Settings:
    | Local Port | Container Port | Type |
@@ -115,7 +115,7 @@ sudo docker build -t betterdesk:latest -f Dockerfile .
 6. Volume Settings:
    | Folder | Mount Path |
    |--------|------------|
-   | /volume1/docker/betterdesk/data | /opt/betterdesk/data |
+   | /volume1/docker/mindcore-desk/data | /opt/mindcore-desk/data |
 
 7. Environment Variables:
    | Variable | Value |
@@ -136,8 +136,8 @@ sudo docker build -t betterdesk:latest -f Dockerfile .
 ssh admin@[NAS-IP]
 
 # Create directories
-sudo mkdir -p /volume1/docker/betterdesk/data
-cd /volume1/docker/betterdesk
+sudo mkdir -p /volume1/docker/mindcore-desk/data
+cd /volume1/docker/mindcore-desk
 
 # Clone repository
 git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git .
@@ -150,15 +150,15 @@ cat > docker-compose.synology.yml << 'EOF'
 version: '3.8'
 
 services:
-  betterdesk:
+  mindcore-desk:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: betterdesk
+    container_name: mindcore-desk
     restart: unless-stopped
     network_mode: host
     volumes:
-      - ./data:/opt/betterdesk/data
+      - ./data:/opt/mindcore-desk/data
     environment:
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:?Set ADMIN_PASSWORD before starting}
       - DB_TYPE=sqlite
@@ -176,7 +176,7 @@ export ADMIN_PASSWORD='YourSecurePassword123!'
 sudo docker-compose -f docker-compose.synology.yml up -d --build
 
 # Check logs
-sudo docker logs -f betterdesk
+sudo docker logs -f mindcore-desk
 ```
 
 ---
@@ -201,11 +201,11 @@ If your Synology has a firewall enabled, allow these ports:
 
 ---
 
-## RustDesk Client Configuration
+## MindCore-Desk Client Configuration
 
-Configure your RustDesk clients to connect:
+Configure your MindCore-Desk clients to connect:
 
-1. Open RustDesk client
+1. Open MindCore-Desk client
 2. Go to **Settings** → **Network**
 3. Set **ID Server**: `[NAS-IP]:21116`
 4. Set **Relay Server**: `[NAS-IP]:21117`
@@ -214,17 +214,17 @@ Configure your RustDesk clients to connect:
 
 ---
 
-## Updating BetterDesk
+## Updating MindCore-Desk
 
 ### Via SSH:
 ```bash
-cd /volume1/docker/betterdesk
+cd /volume1/docker/mindcore-desk
 git pull
 sudo docker-compose -f docker-compose.synology.yml up -d --build
 ```
 
 ### Via Portainer:
-1. Go to **Stacks** → `betterdesk`
+1. Go to **Stacks** → `mindcore-desk`
 2. Click **Pull and redeploy**
 
 ---
@@ -234,7 +234,7 @@ sudo docker-compose -f docker-compose.synology.yml up -d --build
 ### Container won't start
 ```bash
 # Check logs
-sudo docker logs betterdesk
+sudo docker logs mindcore-desk
 
 # Verify ports are free
 sudo netstat -tlnp | grep -E '21114|21115|21116|21117|21118|21119|5000'
@@ -242,7 +242,7 @@ sudo netstat -tlnp | grep -E '21114|21115|21116|21117|21118|21119|5000'
 
 ### Permission issues
 
-Containers run as `betterdesk` with **UID/GID 10001** by default. On Synology bind mounts, set `PUID`/`PGID` to the DSM folder owner instead of forcing `chown` to 10001:
+Containers run as `mindcore-desk` with **UID/GID 10001** by default. On Synology bind mounts, set `PUID`/`PGID` to the DSM folder owner instead of forcing `chown` to 10001:
 
 ```yaml
 environment:
@@ -254,15 +254,15 @@ Or align the host directory with the container identity:
 
 ```bash
 # Default image identity
-sudo chown -R 10001:10001 /volume1/docker/betterdesk/data
+sudo chown -R 10001:10001 /volume1/docker/mindcore-desk/data
 
 # Or match whatever PUID/PGID you set in compose
-sudo chown -R "${PUID:-10001}:${PGID:-10001}" /volume1/docker/betterdesk/data
+sudo chown -R "${PUID:-10001}:${PGID:-10001}" /volume1/docker/mindcore-desk/data
 ```
 
 Do **not** use Compose `user:` — it breaks the entrypoint `su-exec` / volume-fix flow.
 
-### Can't connect from RustDesk client
+### Can't connect from MindCore-Desk client
 1. Verify firewall rules allow the ports
 2. Check if your router forwards the ports (for external access)
 3. Ensure the public key is correctly imported in the client

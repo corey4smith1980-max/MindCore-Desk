@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BetterDesk Console — Server Attestation (performance benchmark)
+ * MindCore-Desk Console — Server Attestation (performance benchmark)
  *
  * Runs a load test against the Go signal/relay WebSocket endpoints and
  * measures host CPU/RAM/disk until the 80% threshold is reached.
@@ -15,7 +15,7 @@ const protobuf = require('protobufjs');
 const config = require('../config/config');
 const db = require('./database');
 const { getResourceSnapshot } = require('./serverManagement');
-const betterdeskApi = require('./betterdeskApi');
+const mindcore-deskApi = require('./mindcore-deskApi');
 
 const SETTINGS_KEY = 'server_attestation_result';
 const BADGE_CONFIG_KEY = 'server_attestation_badge_config';
@@ -110,7 +110,7 @@ function getMaxDiskPercent(disks) {
 
 function parseApiHost() {
     try {
-        const raw = config.betterdeskApiUrl || config.hbbsApiUrl || '';
+        const raw = config.mindcore-deskApiUrl || config.hbbsApiUrl || '';
         const u = new URL(raw);
         return u.hostname || null;
     } catch (_) {
@@ -362,7 +362,7 @@ async function collectMetrics() {
     const snap = getResourceSnapshot();
     let goStats = null;
     try {
-        const res = await betterdeskApi.getServerStats();
+        const res = await mindcore-deskApi.getServerStats();
         if (res && res.success) goStats = res.data;
     } catch (_) { /* optional */ }
 

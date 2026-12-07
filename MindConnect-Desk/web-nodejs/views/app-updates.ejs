@@ -22,7 +22,7 @@
         </div>
         <script>
         (function () {
-            const csrf = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+            const csrf = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
             const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
             if (csrf) headers['X-CSRF-Token'] = csrf;
             const statusEl = document.getElementById('apk-status');

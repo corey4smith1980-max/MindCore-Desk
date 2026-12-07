@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console — Remote Desktop WebSocket Relay
+ * MindCore-Desk Console — Remote Desktop WebSocket Relay
  *
- * Bridges the BetterDesk desktop agent (JPEG screen stream) and the operator
+ * Bridges the MindCore-Desk desktop agent (JPEG screen stream) and the operator
  * browser viewer (Canvas element).
  *
  * Endpoints:

@@ -1,4 +1,4 @@
-// Package api implements the BetterDesk HTTP REST API server.
+// Package api implements the MindCore-Desk HTTP REST API server.
 // Provides endpoints for peer management, server health, statistics,
 // detailed device status, blocklist management, and bandwidth stats.
 package api
@@ -18,28 +18,28 @@ import (
 	"sync"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/billing"
-	"github.com/unitronix/betterdesk-server/cdap"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/crypto/peervault"
-	"github.com/unitronix/betterdesk-server/db"
-	eventsModule "github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/meshcentral"
-	"github.com/unitronix/betterdesk-server/metrics"
-	"github.com/unitronix/betterdesk-server/peer"
-	"github.com/unitronix/betterdesk-server/ratelimit"
-	"github.com/unitronix/betterdesk-server/relay"
-	"github.com/unitronix/betterdesk-server/security"
-	"github.com/unitronix/betterdesk-server/timesync"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/billing"
+	"github.com/unitronix/mindcore-desk-server/cdap"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/crypto/peervault"
+	"github.com/unitronix/mindcore-desk-server/db"
+	eventsModule "github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/meshcentral"
+	"github.com/unitronix/mindcore-desk-server/metrics"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/security"
+	"github.com/unitronix/mindcore-desk-server/timesync"
 
 	"github.com/coder/websocket"
 	"golang.org/x/crypto/bcrypt"
 )
 
-// peerIDRegexp validates RustDesk peer ID format: 6-16 alphanumeric chars, hyphens, underscores.
+// peerIDRegexp validates MindCore-Desk peer ID format: 6-16 alphanumeric chars, hyphens, underscores.
 // Mirrors the validation in signal/handler.go — must be kept in sync.
 var peerIDRegexp = regexp.MustCompile(`^[A-Za-z0-9_-]{6,16}$`)
 
@@ -106,7 +106,7 @@ type Server struct {
 	version                 string
 }
 
-// SetPanelStore attaches the panel data source for RustDesk group/folder sync.
+// SetPanelStore attaches the panel data source for MindCore-Desk group/folder sync.
 func (s *Server) SetPanelStore(p db.PanelSyncStore) {
 	s.panelStore = p
 }
@@ -314,7 +314,7 @@ func (s *Server) Start(ctx context.Context) error {
 	//
 	// SECURITY (audit M8, 2026-11-13): these handlers used to run with
 	// authentication but no permission wrapper, so any valid credential —
-	// including a RustDesk client session token — could map the fleet (online
+	// including a MindCore-Desk client session token — could map the fleet (online
 	// peers, status, metrics, linked devices) without `device.view`.
 	mux.HandleFunc("GET /api/peers/status/summary", s.requirePermission(auth.PermDeviceView, s.handleStatusSummary))
 	mux.HandleFunc("GET /api/peers/online", s.requirePermission(auth.PermDeviceView, s.handleOnlinePeers))
@@ -422,7 +422,7 @@ func (s *Server) Start(ctx context.Context) error {
 	mux.HandleFunc("POST /api/auth/login/2fa", s.handleLogin2FA)
 	mux.HandleFunc("GET /api/auth/me", s.handleAuthMe)
 
-	// RustDesk Client API (same consolidated HTTP port as REST — default :21121).
+	// MindCore-Desk Client API (same consolidated HTTP port as REST — default :21121).
 	// Clients with an explicit API Server URL use that; otherwise some builds
 	// fall back to signal_port - 2 (21114).
 	mux.HandleFunc("POST /api/login", s.handleClientLogin)
@@ -439,7 +439,7 @@ func (s *Server) Start(ctx context.Context) error {
 	mux.HandleFunc("POST /api/ab/personal", s.handleClientAddressBookPersonal)
 	mux.HandleFunc("GET /api/ab/tags", s.handleClientAddressBookTags)
 
-	// RustDesk PRO group endpoint stubs — Flutter clients query these and expect
+	// MindCore-Desk PRO group endpoint stubs — Flutter clients query these and expect
 	// the {total,data,msg} envelope; without them the device list never finishes
 	// loading.  We expose empty-but-valid responses so the UI gracefully falls
 	// back to address-book mode.  Idea credit: progloto (PR #81).
@@ -457,7 +457,7 @@ func (s *Server) Start(ctx context.Context) error {
 	mux.HandleFunc("POST /api/sysinfo_ver", s.handleClientSysinfoVer)
 	mux.HandleFunc("GET /api/telemetry/key", s.rateLimitPublic(s.brandingLimiter, s.handleTelemetryKey))
 
-	// RustDesk client compat (Phase A — handlers in client_*.go, mirrored from Node :21121)
+	// MindCore-Desk client compat (Phase A — handlers in client_*.go, mirrored from Node :21121)
 	mux.HandleFunc("GET /api/server-key", s.handleServerKey)
 	mux.HandleFunc("GET /api/server-key/fingerprint", s.handleServerKeyFingerprint)
 	mux.HandleFunc("GET /api/software", s.handleClientSoftware)
@@ -483,7 +483,7 @@ func (s *Server) Start(ctx context.Context) error {
 	mux.HandleFunc("GET /api/peer-key/{id}", s.handlePeerKey)
 
 	// User management (permission-based)
-	// Issue #138: RustDesk client calls GET /api/users?accessible&pageSize=100
+	// Issue #138: MindCore-Desk client calls GET /api/users?accessible&pageSize=100
 	// with operator tokens. The _getUsers() result gates the entire group pull —
 	// if it fails (403), _getPeers() is never called and the Available Devices
 	// tab stays empty. Use a wrapper that detects client requests and returns
@@ -539,7 +539,7 @@ func (s *Server) Start(ctx context.Context) error {
 	mux.HandleFunc("POST /api/help/requests/{id}/resolve", s.requirePermission(auth.PermChatAccess, s.handleResolveHelpRequest))
 
 	// Panel grouping — device groups, their members and ACL, folders, grants.
-	// Go owns these writes (strangler stage P2); the RustDesk client reads the
+	// Go owns these writes (strangler stage P2); the MindCore-Desk client reads the
 	// same tables through /api/device-group/accessible and /api/peers/list.
 	s.registerPanelGroupRoutes(mux)
 
@@ -680,7 +680,7 @@ func (s *Server) Start(ctx context.Context) error {
 		s.meshGw.RegisterRoutes(mux)
 	}
 
-	// BetterDesk desktop client management WebSocket (no API key — device auth)
+	// MindCore-Desk desktop client management WebSocket (no API key — device auth)
 	mux.HandleFunc("GET /ws/bd-mgmt/{device_id}", s.handleBdMgmt)
 	// Management REST endpoints (admin/operator only)
 	mux.HandleFunc("GET /api/bd/mgmt/{device_id}/status", s.handleBdMgmtStatus)
@@ -693,7 +693,7 @@ func (s *Server) Start(ctx context.Context) error {
 	mux.HandleFunc("GET /metrics", s.metricsGuard(s.handleMetrics))
 
 	// Catch-all: return JSON 404 for unmatched routes.
-	// Go's default ServeMux returns HTML which breaks RustDesk (Dart) client parsing.
+	// Go's default ServeMux returns HTML which breaks MindCore-Desk (Dart) client parsing.
 	// Logs every miss so missing client compatibility endpoints are easy to spot.
 	// Diagnostics suggestion credit: progloto (PR #81).
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -948,7 +948,7 @@ func (s *Server) handleHealthDetail(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePubKey returns the server's Ed25519 public key in base64 format.
-// This is the "key" value that RustDesk clients use for E2E encryption verification.
+// This is the "key" value that MindCore-Desk clients use for E2E encryption verification.
 // Public endpoint — no authentication required.
 func (s *Server) handlePubKey(w http.ResponseWriter, r *http.Request) {	if s.keyPair == nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{
@@ -1022,7 +1022,7 @@ func (s *Server) handleServerStats(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleListPeers(w http.ResponseWriter, r *http.Request) {
-	// Detect RustDesk client group model request: the Flutter client sends
+	// Detect MindCore-Desk client group model request: the Flutter client sends
 	// ?accessible=&status=1&pageSize=100 and expects {total,data} envelope
 	// with PeerPayload format (status as int, info as nested map).
 	// Issue #138: without this detection, the client gets status:"ONLINE"
@@ -1107,7 +1107,7 @@ func (s *Server) handleListPeers(w http.ResponseWriter, r *http.Request) {
 
 	// Enrich with live online status and status tier from memory map.
 	// Issue #138 hardening: override db.Peer.Status (string) with an int
-	// so any RustDesk client that reaches this handler without the
+	// so any MindCore-Desk client that reaches this handler without the
 	// ?accessible / ?pageSize detection still receives a valid int.
 	type peerResponse struct {
 		*db.Peer
@@ -1179,7 +1179,7 @@ func parsePeerListPagination(r *http.Request) (limit, offset int, paginated bool
 }
 
 // handleClientPeersList returns peers in the {total,data} envelope format
-// expected by the RustDesk Flutter client's group model.  The PeerPayload
+// expected by the MindCore-Desk Flutter client's group model.  The PeerPayload
 // format requires:
 //   - status: int (1=active, 0=disabled) — NOT the string "ONLINE"/"OFFLINE"
 //   - info: map with device_name, os, username — NOT flat hostname/os fields
@@ -1189,7 +1189,7 @@ func parsePeerListPagination(r *http.Request) (limit, offset int, paginated bool
 // This fixes Issue #138: "type 'String' is not a subtype of type 'int?'"
 // which occurred because the admin API returned status as a string.
 func (s *Server) handleClientPeersList(w http.ResponseWriter, r *http.Request) {
-	data, total := s.buildRustDeskPeerList(r)
+	data, total := s.buildMindCore-DeskPeerList(r)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"total": total,
 		"data":  data,

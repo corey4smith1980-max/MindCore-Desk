@@ -1,5 +1,5 @@
 /**
- * BetterDesk — shared device capability detection (mobile, tablet, fold, touch).
+ * MindCore-Desk — shared device capability detection (mobile, tablet, fold, touch).
  * Used by mobile shell, rdclient viewer, and desktop-mode fold hooks.
  */
 (function(global) {
@@ -94,7 +94,7 @@
             global.navigator.devicePosture.addEventListener('change', function() {
                 state.devicePosture = global.navigator.devicePosture.type;
                 applyBodyClasses();
-                global.dispatchEvent(new CustomEvent('betterdesk:posture-change', {
+                global.dispatchEvent(new CustomEvent('mindcore-desk:posture-change', {
                     detail: { posture: state.devicePosture }
                 }));
             });
@@ -138,7 +138,7 @@
         if (global.visualViewport) {
             global.visualViewport.addEventListener('resize', function() {
                 applyBodyClasses();
-                global.dispatchEvent(new CustomEvent('betterdesk:visual-viewport-change'));
+                global.dispatchEvent(new CustomEvent('mindcore-desk:visual-viewport-change'));
             }, { passive: true });
         }
 

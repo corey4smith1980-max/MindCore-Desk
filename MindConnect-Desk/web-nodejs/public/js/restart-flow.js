@@ -185,7 +185,7 @@
             pending = null;
             Modal.close();
             if (window.Notifications) Notifications.success(t('restart_canceled', 'Changes were canceled and the previous values were restored.'));
-            window.dispatchEvent(new CustomEvent('betterdesk:restart-canceled', { detail: previous }));
+            window.dispatchEvent(new CustomEvent('mindcore-desk:restart-canceled', { detail: previous }));
         } catch (err) {
             if (window.Notifications) Notifications.error(err.message || t('restart_rollback_failed', 'Could not restore the previous values.'));
         }
@@ -202,8 +202,8 @@
                 showFailure(pending, result.error);
                 return;
             }
-            window.BetterDesk = window.BetterDesk || {};
-            window.BetterDesk.consoleRestarting = true;
+            window.MindCore-Desk = window.MindCore-Desk || {};
+            window.MindCore-Desk.consoleRestarting = true;
             showProgress(pending);
             startPolling(pending.id, result.token);
         } catch (err) {
@@ -227,14 +227,14 @@
                 if (status.ready === true || status.phase === 'ready') {
                     clearInterval(pollTimer);
                     pollTimer = null;
-                    window.BetterDesk.consoleRestarting = false;
+                    window.MindCore-Desk.consoleRestarting = false;
                     showReady(pending);
                     return;
                 }
                 if (status.phase === 'failed') {
                     clearInterval(pollTimer);
                     pollTimer = null;
-                    window.BetterDesk.consoleRestarting = false;
+                    window.MindCore-Desk.consoleRestarting = false;
                     showFailure(pending, status.error);
                     return;
                 }
@@ -242,7 +242,7 @@
             if (attempts >= 90) {
                 clearInterval(pollTimer);
                 pollTimer = null;
-                window.BetterDesk.consoleRestarting = false;
+                window.MindCore-Desk.consoleRestarting = false;
                 showFailure(pending, t('restart_timeout', 'The restart did not become ready within the expected time.'));
             }
         }, 2000);
@@ -267,7 +267,7 @@
         } catch (_) {}
     }
 
-    window.BetterDeskRestart = {
+    window.MindCore-DeskRestart = {
         handle: function (item) {
             if (item?.id) showPrompt(item);
         },

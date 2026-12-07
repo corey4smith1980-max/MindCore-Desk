@@ -2,7 +2,7 @@
 
 Usage example:
 
-    from betterdesk_cdap import CDAPBridge, gauge, toggle
+    from mindcore-desk_cdap import CDAPBridge, gauge, toggle
 
     bridge = CDAPBridge(
         server="ws://203.0.113.10:21122/cdap",
@@ -35,14 +35,14 @@ from typing import Any, Callable, Coroutine
 import websockets
 import websockets.exceptions
 
-from betterdesk_cdap.protocol import Message, auth_payload_api_key, auth_payload_device_token, auth_payload_user_password
-from betterdesk_cdap.widgets import Widget
+from mindcore-desk_cdap.protocol import Message, auth_payload_api_key, auth_payload_device_token, auth_payload_user_password
+from mindcore-desk_cdap.widgets import Widget
 
-logger = logging.getLogger("betterdesk_cdap")
+logger = logging.getLogger("mindcore-desk_cdap")
 
 
 class CDAPBridge:
-    """Python bridge that connects to a BetterDesk CDAP gateway."""
+    """Python bridge that connects to a MindCore-Desk CDAP gateway."""
 
     def __init__(
         self,

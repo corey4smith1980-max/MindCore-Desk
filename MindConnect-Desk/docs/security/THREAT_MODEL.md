@@ -1,8 +1,8 @@
-# BetterDesk — Threat Model
+# MindCore-Desk — Threat Model
 
 > **Methodology:** STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)
 > **Last Updated:** 2026-04-01
-> **Scope:** BetterDesk Go Server, Node.js Console, Desktop Client, CDAP Agent
+> **Scope:** MindCore-Desk Go Server, Node.js Console, Desktop Client, CDAP Agent
 
 ---
 
@@ -13,7 +13,7 @@
                          |
         +----------------+----------------+
         |                |                |
-   RustDesk Client   Web Browser    CDAP Agent
+   MindCore-Desk Client   Web Browser    CDAP Agent
         |                |                |
    [Signal TCP/UDP]  [HTTPS :5000]  [WSS :21122]
    [Relay TCP/WS]    [API :21121]       |

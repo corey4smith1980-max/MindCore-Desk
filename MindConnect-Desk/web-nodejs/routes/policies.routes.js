@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Organization Policy Management Routes (v3.0.0)
+ * MindCore-Desk Console — Organization Policy Management Routes (v3.0.0)
  *
  * Provides policy CRUD for organizations + device-facing policy fetch
  * + device attestation management.
@@ -32,7 +32,7 @@
 
 const express = require('express');
 const router = express.Router();
-const { apiClient } = require('../services/betterdeskApi');
+const { apiClient } = require('../services/mindcore-deskApi');
 const { assertSafeApiId } = require('../lib/goApiPath');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 const { requireDeviceToken, requireTokenDeviceMatch } = require('../middleware/deviceAuth');

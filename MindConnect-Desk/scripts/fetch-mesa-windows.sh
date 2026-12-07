@@ -9,7 +9,7 @@
 #   ./scripts/fetch-mesa-windows.sh [output_dir]
 #
 # Default output: web-nodejs/vendor/mesa-win64/
-# Production cache: /opt/BetterDeskConsole/data/mesa-win64/
+# Production cache: /opt/MindCore-DeskConsole/data/mesa-win64/
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

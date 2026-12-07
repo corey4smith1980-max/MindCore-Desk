@@ -25,8 +25,8 @@ func TestNormalizeStrategyOptionValue(t *testing.T) {
 	}
 }
 
-func TestMergeRustDeskStrategyOptionsPreservesBrandingLocks(t *testing.T) {
-	got := mergeRustDeskStrategyOptions(
+func TestMergeMindCore-DeskStrategyOptionsPreservesBrandingLocks(t *testing.T) {
+	got := mergeMindCore-DeskStrategyOptions(
 		map[string]string{"display-name": "Acme", "enable-file-transfer": "N"},
 		map[string]string{"display-name": "Override", "enable-file-transfer": "Y", "enable-audio": "N"},
 	)
@@ -41,9 +41,9 @@ func TestMergeRustDeskStrategyOptionsPreservesBrandingLocks(t *testing.T) {
 	}
 }
 
-// RustDesk 1.5.3+ ignores these keys in heartbeat strategy updates (#16696).
-// BetterDesk must not treat them as deployable via rustDeskStrategyOptionKeys.
-func TestRustDeskStrategyOptionKeysExcludeLockedEndpointKeys(t *testing.T) {
+// MindCore-Desk 1.5.3+ ignores these keys in heartbeat strategy updates (#16696).
+// MindCore-Desk must not treat them as deployable via rustDeskStrategyOptionKeys.
+func TestMindCore-DeskStrategyOptionKeysExcludeLockedEndpointKeys(t *testing.T) {
 	locked := []string{
 		"api-server",
 		"custom-rendezvous-server",
@@ -62,8 +62,8 @@ func TestRustDeskStrategyOptionKeysExcludeLockedEndpointKeys(t *testing.T) {
 	}
 }
 
-func TestNormalizeRustDeskStrategyPermissionsDropsLockedKeys(t *testing.T) {
-	got, err := normalizeRustDeskStrategyPermissions(json.RawMessage(`{
+func TestNormalizeMindCore-DeskStrategyPermissionsDropsLockedKeys(t *testing.T) {
+	got, err := normalizeMindCore-DeskStrategyPermissions(json.RawMessage(`{
 		"enable-audio": true,
 		"relay-server": "relay.example.com:21117",
 		"api-server": "https://api.example.com",

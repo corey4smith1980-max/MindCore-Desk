@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Auth Middleware
+ * MindCore-Desk Console - Auth Middleware
  * Protects routes that require authentication
  */
 
@@ -181,12 +181,12 @@ function normalizeRdClientReturnUrl(u) {
 
     let parsed;
     try {
-        parsed = new URL(u, 'https://betterdesk.local');
+        parsed = new URL(u, 'https://mindcore-desk.local');
     } catch (_) {
         return null;
     }
 
-    if (parsed.origin !== 'https://betterdesk.local') return null;
+    if (parsed.origin !== 'https://mindcore-desk.local') return null;
     if (parsed.pathname !== '/remote' && !parsed.pathname.startsWith('/remote/')) return null;
     if (parsed.pathname === '/remote/login' || parsed.pathname.startsWith('/remote/login/')) return null;
     return `${parsed.pathname}${parsed.search}${parsed.hash}`;
@@ -222,7 +222,7 @@ function requireRdClientAuth(permission) {
             if (req.path.startsWith('/api/')) {
                 return res.status(403).json({
                     success: false,
-                    error: 'Pro accounts can only access the RustDesk desktop client API'
+                    error: 'Pro accounts can only access the MindCore-Desk desktop client API'
                 });
             }
             return res.redirect(rdClientLoginRedirect(req));
@@ -284,7 +284,7 @@ function requireAuth(req, res, next) {
         if (req.path.startsWith('/api/')) {
             return res.status(403).json({
                 success: false,
-                error: 'Pro accounts can only access the RustDesk desktop client API'
+                error: 'Pro accounts can only access the MindCore-Desk desktop client API'
             });
         }
         return res.redirect('/login');

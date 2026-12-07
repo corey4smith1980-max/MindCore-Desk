@@ -8,7 +8,7 @@ import (
 )
 
 // injectOrgPeerCredentialsIntoAB decrypts org vault passwords and injects the
-// RustDesk shared-AB "password" field into the in-memory GET /api/ab response only.
+// MindCore-Desk shared-AB "password" field into the in-memory GET /api/ab response only.
 // Secrets are never written back to org_address_books JSON (#367).
 func (s *Server) injectOrgPeerCredentialsIntoAB(r *http.Request, data string) string {
 	if s.peerVault == nil || s.db == nil {

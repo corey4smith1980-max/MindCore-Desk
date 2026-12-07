@@ -16,7 +16,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DOC = path.join(ROOT, 'docs', 'CONNECTION_PORTS.md');
-const GO_CONSTANTS = path.join(ROOT, 'betterdesk-server', 'config', 'constants.go');
+const GO_CONSTANTS = path.join(ROOT, 'mindcore-desk-server', 'config', 'constants.go');
 const NODE_CONFIG = path.join(ROOT, 'web-nodejs', 'config', 'config.js');
 
 const failures = [];
@@ -85,7 +85,7 @@ if (doc) {
 }
 
 // --- 21120 must never be presented as a live port ---------------------------------------
-const SCAN = ['docs', 'web-nodejs', 'betterdesk-server', 'scripts'];
+const SCAN = ['docs', 'web-nodejs', 'mindcore-desk-server', 'scripts'];
 const STALE_PORT = /21120/;
 
 function walk(dir) {

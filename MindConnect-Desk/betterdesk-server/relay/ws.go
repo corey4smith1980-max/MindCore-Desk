@@ -14,17 +14,17 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 )
 
 // MaxWSRelayMessage is the max WebSocket binary message size for relay data.
-// Matches RustDesk / support-agent MaxPeerFrameSize (16 MiB).
+// Matches MindCore-Desk / support-agent MaxPeerFrameSize (16 MiB).
 const MaxWSRelayMessage = 16 * 1024 * 1024
 
 // serveWS starts the WebSocket relay listener (e.g., port 21119).
-// RustDesk WebSocket Mode clients use this for relay traffic over WSS.
+// MindCore-Desk WebSocket Mode clients use this for relay traffic over WSS.
 // Phase 3: Supports WSS when TLS is enabled for relay server.
 func (s *Server) serveWS() {
 	defer s.wg.Done()
@@ -339,6 +339,6 @@ func copyWSMessages(ctx context.Context, dst, src *websocket.Conn, pace io.Write
 	}
 }
 
-// NOTE: confirmRelay was removed — the RustDesk client does not expect
+// NOTE: confirmRelay was removed — the MindCore-Desk client does not expect
 // a RelayResponse from the relay server. Sending one breaks the E2E
 // encryption handshake (see startRelay comment in server.go).

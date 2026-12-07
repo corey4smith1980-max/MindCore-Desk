@@ -3,11 +3,11 @@
 /**
  * Canonical product and queue values shared by generator persistence, routes,
  * and build workers. Legacy rows used "agent" / "support-agent" for the old
- * Go Support Agent; they normalize to betterdesk-support (template + custom.txt).
+ * Go Support Agent; they normalize to mindcore-desk-support (template + custom.txt).
  */
 
 const PRODUCT_TYPES = Object.freeze({
-    BETTERDESK_SUPPORT: 'betterdesk-support',
+    MINDCORE_DESK_SUPPORT: 'mindcore-desk-support',
 });
 
 const QUEUED_BUILD_STATUSES = new Set(['queued', 'pending']);
@@ -15,8 +15,8 @@ const QUEUED_BUILD_STATUSES = new Set(['queued', 'pending']);
 function canonicalProductType(raw) {
     const value = String(raw ?? '').trim().toLowerCase();
     if (
-        value === PRODUCT_TYPES.BETTERDESK_SUPPORT
-        || value === 'betterdesk_support'
+        value === PRODUCT_TYPES.MINDCORE_DESK_SUPPORT
+        || value === 'mindcore-desk_support'
         || value === 'support-agent'
         || value === 'support_agent'
         || value === 'agent'
@@ -24,15 +24,15 @@ function canonicalProductType(raw) {
         || value === 'agent_client'
         || value === 'rdclient'
     ) {
-        return PRODUCT_TYPES.BETTERDESK_SUPPORT;
+        return PRODUCT_TYPES.MINDCORE_DESK_SUPPORT;
     }
     return null;
 }
 
-function normalizeProductType(raw, fallback = PRODUCT_TYPES.BETTERDESK_SUPPORT) {
+function normalizeProductType(raw, fallback = PRODUCT_TYPES.MINDCORE_DESK_SUPPORT) {
     return canonicalProductType(raw)
         || canonicalProductType(fallback)
-        || PRODUCT_TYPES.BETTERDESK_SUPPORT;
+        || PRODUCT_TYPES.MINDCORE_DESK_SUPPORT;
 }
 
 function isProductType(raw, expected) {
@@ -51,10 +51,10 @@ function parseBundleBranding(raw) {
 }
 
 /** True for template-generator (v2) rows; false for leftover pre-migration pages. */
-function isBetterDeskSupportBundle(row) {
+function isMindCore-DeskSupportBundle(row) {
     const branding = parseBundleBranding(row?.branding);
-    return branding.sku === 'betterdesk-support'
-        || branding.generator_kind === 'betterdesk-support'
+    return branding.sku === 'mindcore-desk-support'
+        || branding.generator_kind === 'mindcore-desk-support'
         || Number(branding.generator_version) >= 2;
 }
 
@@ -73,7 +73,7 @@ module.exports = {
     QUEUED_BUILD_STATUSES,
     normalizeProductType,
     isProductType,
-    isBetterDeskSupportBundle,
+    isMindCore-DeskSupportBundle,
     isQueuedBuildStatus,
     normalizeBuildStatus,
 };

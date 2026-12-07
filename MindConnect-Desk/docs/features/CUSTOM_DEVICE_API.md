@@ -1,7 +1,7 @@
-# BetterDesk Custom Device API Protocol (CDAP)
+# MindCore-Desk Custom Device API Protocol (CDAP)
 
 > **Status:** RFC / Design Document  
-> **Author:** BetterDesk Team  
+> **Author:** MindCore-Desk Team  
 > **Created:** 2026-03-19  
 > **Version:** 0.2.0 (Draft)  
 > **Last Updated:** 2026-03-19
@@ -25,13 +25,13 @@
     - [Authentication Methods](#authentication-methods)
     - [2FA Integration with Existing System](#2fa-integration-with-existing-system)
     - [Token Lifecycle for Long-Running Agents](#token-lifecycle-for-long-running-agents)
-    - [RustDesk Client Synchronization](#rustdesk-client-synchronization)
+    - [MindCore-Desk Client Synchronization](#rustdesk-client-synchronization)
     - [RBAC for Widgets](#rbac-for-widgets)
 12. [Device Revocation Protocol](#device-revocation-protocol)
     - [Problem: Current Gaps](#problem-current-gaps)
     - [Revocation Architecture](#revocation-architecture)
     - [CDAP Revocation Messages](#cdap-revocation-messages)
-    - [RustDesk Device Revocation](#rustdesk-device-revocation)
+    - [MindCore-Desk Device Revocation](#rustdesk-device-revocation)
     - [Panel Revocation UI](#panel-revocation-ui)
     - [Cascade Delete with Linked Devices](#cascade-delete-with-linked-devices)
 13. [Panel Integration](#panel-integration)
@@ -44,12 +44,12 @@
 
 ## Executive Summary
 
-The **Custom Device API Protocol (CDAP)** extends BetterDesk into a universal device management platform with **two orthogonal capabilities**:
+The **Custom Device API Protocol (CDAP)** extends MindCore-Desk into a universal device management platform with **two orthogonal capabilities**:
 
 1. **Control Plane** — Any networked device (industrial controllers, IoT, OS agents) registers, exposes interactive widgets, and receives commands through the web panel via JSON/WebSocket.
-2. **Media Plane** — Full remote desktop experience (screen streaming, input forwarding, clipboard, file transfer, audio) via a binary channel — completely independent of the RustDesk protocol.
+2. **Media Plane** — Full remote desktop experience (screen streaming, input forwarding, clipboard, file transfer, audio) via a binary channel — completely independent of the MindCore-Desk protocol.
 
-Together, these planes enable a **native BetterDesk client** that offers everything RustDesk does and more, while also supporting non-desktop devices (SCADA, IoT) through the same unified protocol.
+Together, these planes enable a **native MindCore-Desk client** that offers everything MindCore-Desk does and more, while also supporting non-desktop devices (SCADA, IoT) through the same unified protocol.
 
 **Key innovations**:
 - Lightweight **API Bridges** translate between existing device protocols (Modbus, OPC-UA, SNMP, REST) and CDAP in real-time (~50-200 LOC).
@@ -58,7 +58,7 @@ Together, these planes enable a **native BetterDesk client** that offers everyth
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│                    BetterDesk Server (Go)                        │
+│                    MindCore-Desk Server (Go)                        │
 │                                                                  │
 │  ┌──────────┐  ┌──────────┐  ┌───────────┐  ┌───────────────┐  │
 │  │ Signal   │  │ Relay    │  │ HTTP API  │  │ CDAP Gateway  │  │
@@ -73,13 +73,13 @@ Together, these planes enable a **native BetterDesk client** that offers everyth
 │                    └────────────┘    └──────────────┘           │
 └──────────────────────────────────────────────────────────────────┘
         │                │                    │
-   RustDesk Clients   Web Panel          CDAP Devices
+   MindCore-Desk Clients   Web Panel          CDAP Devices
    (desktop/mobile)   (Node.js)          (via bridges + native clients)
                                               │
               ┌───────────────┬───────────────┼───────────────────┐
               │               │               │                   │
         ┌─────┴─────┐  ┌─────┴─────┐  ┌─────┴───────┐   ┌──────┴──────┐
-        │ BetterDesk│  │  Modbus   │  │  OS Agent   │   │   REST      │
+        │ MindCore-Desk│  │  Modbus   │  │  OS Agent   │   │   REST      │
         │ Native    │  │  Bridge   │  │  (daemon)   │   │   Bridge    │
         │ Client    │  └─────┬─────┘  └──────┬──────┘   └──────┬──────┘
         │(desktop+  │        │               │                  │
@@ -95,14 +95,14 @@ Together, these planes enable a **native BetterDesk client** that offers everyth
 
 ### Current Limitations
 
-BetterDesk today manages **RustDesk-compatible desktop clients** — Windows, macOS, Linux machines running the RustDesk remote desktop application. This covers one dimension of IT infrastructure: interactive desktop support.
+MindCore-Desk today manages **MindCore-Desk-compatible desktop clients** — Windows, macOS, Linux machines running the MindCore-Desk remote desktop application. This covers one dimension of IT infrastructure: interactive desktop support.
 
 Modern infrastructure management requires visibility into:
 
-| Domain | Examples | Current BetterDesk Support |
+| Domain | Examples | Current MindCore-Desk Support |
 |--------|----------|---------------------------|
-| Remote Desktops | Windows, macOS, Linux workstations | ✅ Full (via RustDesk protocol) |
-| Native Remote Desktop | BetterDesk's own client with extended features | ❌ Depends on RustDesk client |
+| Remote Desktops | Windows, macOS, Linux workstations | ✅ Full (via MindCore-Desk protocol) |
+| Native Remote Desktop | MindCore-Desk's own client with extended features | ❌ Depends on MindCore-Desk client |
 | Industrial Control | PLCs, SCADA HMIs, RTUs | ❌ None |
 | IoT/Edge | Sensors, gateways, Raspberry Pi, ESP32 | ❌ None |
 | Network Infrastructure | Switches, routers, firewalls | ❌ None |
@@ -118,7 +118,7 @@ Instead, CDAP is designed so that **lightweight bridge programs** translate betw
 
 ```
 ┌─────────────┐     Native Protocol     ┌─────────────┐     CDAP/WebSocket     ┌─────────────┐
-│   Device     │ ──────────────────────► │   Bridge     │ ────────────────────► │  BetterDesk  │
+│   Device     │ ──────────────────────► │   Bridge     │ ────────────────────► │  MindCore-Desk  │
 │ (PLC/SCADA)  │ ◄────────────────────── │  (50-200 LOC)│ ◄──────────────────── │   Server     │
 └─────────────┘     Modbus/OPC-UA/...   └─────────────┘     JSON over WS       └─────────────┘
 ```
@@ -127,7 +127,7 @@ A bridge is:
 - **Tiny**: 50-200 lines in Python, Node.js, Go, Rust, C — anything with WebSocket + native protocol library
 - **Stateless**: Server maintains all state; bridge just translates messages
 - **Deployable anywhere**: On the device itself, on a gateway, or on a separate machine
-- **Writable by anyone**: No BetterDesk SDK required — just JSON over WebSocket
+- **Writable by anyone**: No MindCore-Desk SDK required — just JSON over WebSocket
 
 ---
 
@@ -137,7 +137,7 @@ A bridge is:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                   BetterDesk Server (Go)                │
+│                   MindCore-Desk Server (Go)                │
 │                                                         │
 │  ┌─────────────────────────────────────────────────┐   │
 │  │              CDAP Gateway (:21122)               │   │
@@ -167,7 +167,7 @@ A bridge is:
                            │
               ┌────────────┼────────────┐
               │            │            │
-         Web Panel    CDAP Bridges   RustDesk Clients
+         Web Panel    CDAP Bridges   MindCore-Desk Clients
          (Node.js)   (any language)  (desktop)
 ```
 
@@ -654,14 +654,14 @@ Per-Frame Encryption:
 
 The server **cannot** decrypt media traffic — it only relays binary frames between viewer and device. True end-to-end encryption.
 
-### Native BetterDesk Client vs RustDesk
+### Native MindCore-Desk Client vs MindCore-Desk
 
-CDAP with media channel enables building a **fully native BetterDesk client** that replaces RustDesk:
+CDAP with media channel enables building a **fully native MindCore-Desk client** that replaces MindCore-Desk:
 
-| Feature | RustDesk Client | BetterDesk Native Client (CDAP) |
+| Feature | MindCore-Desk Client | MindCore-Desk Native Client (CDAP) |
 |---------|----------------|-------------------------------|
-| Protocol | RustDesk proprietary protobuf | CDAP (open, documented) |
-| Server dependency | Requires hbbs/hbbr compatible server | BetterDesk server only |
+| Protocol | MindCore-Desk proprietary protobuf | CDAP (open, documented) |
+| Server dependency | Requires hbbs/hbbr compatible server | MindCore-Desk server only |
 | Video codecs | VP9, H.264, H.265, VP8, AV1 | Same + extensible via manifest |
 | Audio | Opus | Opus + extensible |
 | E2E encryption | NaCl secretbox | XSalsa20-Poly1305 (compatible) |
@@ -677,25 +677,25 @@ CDAP with media channel enables building a **fully native BetterDesk client** th
 | Update mechanism | Manual | Server-pushed config updates |
 | Plugin system | None | Bridge/manifest-based extensibility |
 
-**Key advantage**: A BetterDesk native client is both a remote desktop tool AND a management agent. A single install gives operators remote screen access, system monitoring widgets, remote shell, file transfer, and custom integrations — all through the same protocol and panel.
+**Key advantage**: A MindCore-Desk native client is both a remote desktop tool AND a management agent. A single install gives operators remote screen access, system monitoring widgets, remote shell, file transfer, and custom integrations — all through the same protocol and panel.
 
-### Backward Compatibility with RustDesk Ecosystem
+### Backward Compatibility with MindCore-Desk Ecosystem
 
-CDAP does **not** replace RustDesk protocol support in BetterDesk server. Both protocols coexist:
+CDAP does **not** replace MindCore-Desk protocol support in MindCore-Desk server. Both protocols coexist:
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                  BetterDesk Server                     │
+│                  MindCore-Desk Server                     │
 │                                                        │
 │  ┌──────────────────┐    ┌───────────────────────┐   │
-│  │ RustDesk Protocol │    │   CDAP Protocol       │   │
+│  │ MindCore-Desk Protocol │    │   CDAP Protocol       │   │
 │  │                    │    │                       │   │
 │  │ • Signal :21116   │    │ • Gateway :21122      │   │
 │  │ • Relay  :21117   │    │ • Media relay (same)  │   │
 │  │ • API    :21114   │    │ • REST /api/cdap/*    │   │
 │  │                    │    │                       │   │
 │  │ For: existing      │    │ For: new native       │   │
-│  │ RustDesk clients   │    │ clients, IoT, SCADA   │   │
+│  │ MindCore-Desk clients   │    │ clients, IoT, SCADA   │   │
 │  └────────┬───────────┘    └──────────┬────────────┘   │
 │           │                           │                │
 │           └───────────┬───────────────┘                │
@@ -708,10 +708,10 @@ CDAP does **not** replace RustDesk protocol support in BetterDesk server. Both p
 ```
 
 Migration path:
-1. **Phase 1**: Existing RustDesk clients continue working unchanged
-2. **Phase 2**: BetterDesk native client available as alternative with extra features
-3. **Phase 3**: Users can gradually migrate devices from RustDesk protocol to CDAP
-4. **Long term**: CDAP becomes the primary protocol; RustDesk support maintained for backward compatibility
+1. **Phase 1**: Existing MindCore-Desk clients continue working unchanged
+2. **Phase 2**: MindCore-Desk native client available as alternative with extra features
+3. **Phase 3**: Users can gradually migrate devices from MindCore-Desk protocol to CDAP
+4. **Long term**: CDAP becomes the primary protocol; MindCore-Desk support maintained for backward compatibility
 
 ---
 
@@ -737,7 +737,7 @@ The manifest is the core descriptor — it tells the server everything about the
     "description": "Main boiler room PLC controlling 3 gas boilers and circulation pumps"
   },
   "bridge": {
-    "name": "modbus-betterdesk-bridge",
+    "name": "modbus-mindcore-desk-bridge",
     "version": "1.2.0",
     "protocol": "modbus-tcp",
     "target_host": "192.168.10.50",
@@ -776,25 +776,25 @@ The manifest is the core descriptor — it tells the server everything about the
 
 | Type Identifier | Display Name | Icon | Description |
 |----------------|--------------|------|-------------|
-| `rustdesk` | Remote Desktop | `monitor` | Standard RustDesk client (existing) |
+| `rustdesk` | Remote Desktop | `monitor` | Standard MindCore-Desk client (existing) |
 | `scada` | SCADA/PLC | `factory` | Industrial controller, PLC, HMI |
 | `iot` | IoT Device | `cpu` | Sensor, gateway, embedded system |
 | `os_agent` | OS Agent | `terminal` | OS-level management daemon |
 | `network` | Network Device | `globe` | Switch, router, firewall, AP |
 | `camera` | Camera/NVR | `video` | IP camera, NVR, DVR |
-| `desktop` | BetterDesk Desktop | `monitor-smartphone` | Native BetterDesk client (remote desktop + agent) |
+| `desktop` | MindCore-Desk Desktop | `monitor-smartphone` | Native MindCore-Desk client (remote desktop + agent) |
 | `custom` | Custom Device | `puzzle` | User-defined type |
 
 ### ID Format
 
-- RustDesk devices: numeric IDs (e.g., `1340238749`) — unchanged
+- MindCore-Desk devices: numeric IDs (e.g., `1340238749`) — unchanged
 - CDAP devices: `CDAP-` prefix + 8-char hex (e.g., `CDAP-A7F3B210`)
 - ID persisted across reconnects (server matches by `bridge.serial` or `device.serial`)
 - Manual ID override: bridge can request specific ID in manifest (`requested_id` field)
 
 ### Unified Device List
 
-CDAP devices are stored in the same `peers` table as RustDesk devices, with additional fields:
+CDAP devices are stored in the same `peers` table as MindCore-Desk devices, with additional fields:
 
 ```sql
 ALTER TABLE peers ADD COLUMN device_type TEXT DEFAULT 'rustdesk';
@@ -1164,7 +1164,7 @@ Bridges send widget values in heartbeats (periodic) or via `state_update` messag
 
 An API Bridge is a small, standalone program that:
 
-1. **Connects upstream** to BetterDesk server via CDAP WebSocket (`:21122`)
+1. **Connects upstream** to MindCore-Desk server via CDAP WebSocket (`:21122`)
 2. **Connects downstream** to the target device via its native protocol
 3. **Translates** between the two in real-time
 
@@ -1172,7 +1172,7 @@ An API Bridge is a small, standalone program that:
                     ┌─────────────────────────────────────┐
                     │            API Bridge                │
                     │                                      │
-  BetterDesk        │  ┌──────────┐     ┌──────────────┐  │        Device
+  MindCore-Desk        │  ┌──────────┐     ┌──────────────┐  │        Device
   Server ◄──────────┤  │  CDAP    │◄───►│   Native     │  ├───────► (PLC,
   (:21122)  WS/JSON │  │  Client  │     │   Protocol   │  │ Modbus  sensor,
             ────────►│  │          │     │   Client     │  │◄─────── camera)
@@ -1200,17 +1200,17 @@ An API Bridge is a small, standalone program that:
 While bridges can be written from scratch (just JSON over WebSocket), optional SDKs reduce boilerplate:
 
 ```
-betterdesk-bridge-sdk/
-├── python/          # pip install betterdesk-bridge
-│   └── betterdesk_bridge/
+mindcore-desk-bridge-sdk/
+├── python/          # pip install mindcore-desk-bridge
+│   └── mindcore-desk_bridge/
 │       ├── __init__.py
 │       ├── client.py       # WebSocket client + reconnect
 │       ├── manifest.py     # Manifest builder
 │       ├── widgets.py      # Widget type helpers
 │       └── bridge.py       # Base bridge class
-├── nodejs/          # npm install betterdesk-bridge
-├── go/              # go get github.com/betterdesk/bridge-sdk-go
-├── rust/            # betterdesk-bridge = "0.1"
+├── nodejs/          # npm install mindcore-desk-bridge
+├── go/              # go get github.com/mindcore-desk/bridge-sdk-go
+├── rust/            # mindcore-desk-bridge = "0.1"
 └── c/               # Header-only library for embedded
 ```
 
@@ -1219,7 +1219,7 @@ betterdesk-bridge-sdk/
 ```
 Model A: Bridge on Dedicated Machine          Model B: Bridge on Device Itself
 ┌───────────┐    LAN    ┌──────────┐          ┌─────────────────────┐
-│ BetterDesk│◄─────────►│ Bridge   │          │       Device        │
+│ MindCore-Desk│◄─────────►│ Bridge   │          │       Device        │
 │  Server   │   WS/TLS  │ Machine  │          │  ┌───────────────┐  │
 └───────────┘           └──────┬───┘          │  │  Bridge       │  │
                                │              │  │  (embedded)   │  │
@@ -1229,14 +1229,14 @@ Model A: Bridge on Dedicated Machine          Model B: Bridge on Device Itself
                           └────────┘          └─────────────────────┘
                                                         │
                                               ┌─────────┴─────────┐
-                                              │  BetterDesk Server │
+                                              │  MindCore-Desk Server │
                                               └────────────────────┘
 
 Model C: Bridge as Docker Sidecar             Model D: Cloud-to-Cloud Bridge
 ┌──────────────────────────┐                  ┌───────────┐    API    ┌──────────┐
-│    Docker Host           │                  │ BetterDesk│◄────────►│  Bridge  │
+│    Docker Host           │                  │ MindCore-Desk│◄────────►│  Bridge  │
 │  ┌─────────┐ ┌────────┐ │                  │  Server   │          │ (cloud)  │
-│  │BetterDesk│ │ Bridge │ │                  └───────────┘          └────┬─────┘
+│  │MindCore-Desk│ │ Bridge │ │                  └───────────┘          └────┬─────┘
 │  │ Server  │◄┤ Sidecar│ │                                              │
 │  └─────────┘ └───┬────┘ │                                         ┌────┴─────┐
 │                   │      │                                         │ Vendor   │
@@ -1253,7 +1253,7 @@ Model C: Bridge as Docker Sidecar             Model D: Cloud-to-Cloud Bridge
    start    │  INIT   │
    ────────►│         │
             └────┬────┘
-                 │ connect to BetterDesk
+                 │ connect to MindCore-Desk
                  ▼
             ┌─────────┐
             │  AUTH    │──── fail ──► retry with backoff
@@ -1288,7 +1288,7 @@ Model C: Bridge as Docker Sidecar             Model D: Cloud-to-Cloud Bridge
 
 ```python
 #!/usr/bin/env python3
-"""BetterDesk Bridge: Modbus TCP PLC → CDAP"""
+"""MindCore-Desk Bridge: Modbus TCP PLC → CDAP"""
 
 import asyncio
 import json
@@ -1296,7 +1296,7 @@ import websockets
 from pymodbus.client import AsyncModbusTcpClient
 
 # Configuration
-BETTERDESK_URL = "ws://betterdesk-server:21122"
+MINDCORE_DESK_URL = "ws://mindcore-desk-server:21122"
 API_KEY = "your-api-key-here"
 PLC_HOST = "192.168.10.50"
 PLC_PORT = 502
@@ -1337,7 +1337,7 @@ async def main():
     modbus = AsyncModbusTcpClient(PLC_HOST, port=PLC_PORT)
     await modbus.connect()
 
-    async with websockets.connect(BETTERDESK_URL) as ws:
+    async with websockets.connect(MINDCORE_DESK_URL) as ws:
         # Authenticate
         await ws.send(json.dumps({"type": "auth", "payload": {"api_key": API_KEY}}))
         auth_resp = json.loads(await ws.recv())
@@ -1388,7 +1388,7 @@ if __name__ == "__main__":
 ### Example 2: Linux OS Agent (Go, ~120 LOC concept)
 
 ```go
-// betterdesk-os-agent: kernel-level system management bridge
+// mindcore-desk-os-agent: kernel-level system management bridge
 package main
 
 // Manifest excerpt for OS Agent
@@ -1430,7 +1430,7 @@ var manifest = Manifest{
 ### Example 3: REST API Bridge (Node.js, ~60 LOC concept)
 
 ```javascript
-// Bridge: IP Camera REST API → BetterDesk CDAP
+// Bridge: IP Camera REST API → MindCore-Desk CDAP
 const WebSocket = require('ws');
 const axios = require('axios');
 
@@ -1487,15 +1487,15 @@ const char* manifest = R"({
 // ~4KB RAM footprint for CDAP client
 ```
 
-### Example 5: BetterDesk Native Desktop Client (Rust/Go OS Agent, ~500 LOC)
+### Example 5: MindCore-Desk Native Desktop Client (Rust/Go OS Agent, ~500 LOC)
 
-The BetterDesk native client is a **desktop bridge** — an OS agent that exposes the local machine as a CDAP device with full remote desktop capability PLUS system management widgets:
+The MindCore-Desk native client is a **desktop bridge** — an OS agent that exposes the local machine as a CDAP device with full remote desktop capability PLUS system management widgets:
 
 ```rust
-// Conceptual Rust-based BetterDesk desktop agent
+// Conceptual Rust-based MindCore-Desk desktop agent
 // Dual-purpose: remote desktop + system management
 
-struct BetterDeskAgent {
+struct MindCore-DeskAgent {
     cdap: CdapClient,             // CDAP WebSocket connection
     screen_capture: DxgiCapture,  // Platform screen capture
     encoder: H264Encoder,         // Hardware-accelerated encoder
@@ -1509,7 +1509,7 @@ async fn connect() {
         "device": {
             "name": hostname(),
             "type": "desktop",
-            "vendor": "BetterDesk",
+            "vendor": "MindCore-Desk",
             "model": os_info(),
             "firmware": env!("CARGO_PKG_VERSION")
         },
@@ -1578,7 +1578,7 @@ async fn on_media_session(session: MediaSession) {
 }
 ```
 
-**This is the key differentiator**: A BetterDesk native client is NOT just a remote desktop tool — it is a full management agent. From the panel, an operator can remote-control the screen, browse files, open a terminal, view CPU/RAM metrics, and manage system services — all from one device detail page, through one protocol, one port, one auth.
+**This is the key differentiator**: A MindCore-Desk native client is NOT just a remote desktop tool — it is a full management agent. From the panel, an operator can remote-control the screen, browse files, open a terminal, view CPU/RAM metrics, and manage system services — all from one device detail page, through one protocol, one port, one auth.
 
 ---
 
@@ -1603,7 +1603,7 @@ async fn on_media_session(session: MediaSession) {
 │                                                   │
 │  Layer 3: Two-Factor Authentication (TOTP)        │
 │  ├── Mandatory for user/password auth if enabled  │
-│  ├── Same TOTP secret as panel + RustDesk login   │
+│  ├── Same TOTP secret as panel + MindCore-Desk login   │
 │  ├── 5-minute partial token during 2FA flow       │
 │  ├── Recovery code support (8 one-time codes)     │
 │  └── 2FA setup via panel only (not via CDAP)      │
@@ -1648,7 +1648,7 @@ CDAP supports three authentication methods, all validated inside the WebSocket c
 
 #### Method 1: User/Password + 2FA (Interactive Clients)
 
-For desktop agents and operator-attended bridges. Uses the **same credentials as Node.js panel login and RustDesk client login** — one account across all protocols.
+For desktop agents and operator-attended bridges. Uses the **same credentials as Node.js panel login and MindCore-Desk client login** — one account across all protocols.
 
 ```json
 // Step 1: Client sends credentials
@@ -1744,7 +1744,7 @@ After enrollment, the server issues a persistent API key for the device, stored 
 
 ### 2FA Integration with Existing System
 
-CDAP 2FA uses the **exact same TOTP infrastructure** as the Node.js panel and RustDesk client:
+CDAP 2FA uses the **exact same TOTP infrastructure** as the Node.js panel and MindCore-Desk client:
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -1758,7 +1758,7 @@ CDAP 2FA uses the **exact same TOTP infrastructure** as the Node.js panel and Ru
 │  Verify: All three protocols share verification:     │
 │                                                       │
 │  ┌─────────┐  ┌─────────────┐  ┌──────────────┐    │
-│  │  Panel   │  │ RustDesk    │  │ CDAP Client  │    │
+│  │  Panel   │  │ MindCore-Desk    │  │ CDAP Client  │    │
 │  │ (Node.js)│  │ /api/login  │  │ WS auth_2fa  │    │
 │  └────┬─────┘  └──────┬──────┘  └──────┬───────┘    │
 │       │               │                │             │
@@ -1774,7 +1774,7 @@ CDAP 2FA uses the **exact same TOTP infrastructure** as the Node.js panel and Ru
 └──────────────────────────────────────────────────────┘
 ```
 
-**Key principle**: A user enables 2FA once in the panel → it immediately applies to panel login, RustDesk client login, AND CDAP client login. No separate 2FA setup per protocol.
+**Key principle**: A user enables 2FA once in the panel → it immediately applies to panel login, MindCore-Desk client login, AND CDAP client login. No separate 2FA setup per protocol.
 
 ### Token Lifecycle for Long-Running Agents
 
@@ -1801,16 +1801,16 @@ Desktop agents and IoT bridges run 24/7. JWT tokens expire after 24h. Token refr
 - Admin can revoke sessions from panel → forces re-login on next refresh attempt
 - API key auth bypasses token refresh entirely (keys have optional expiry date)
 
-### RustDesk Client Synchronization
+### MindCore-Desk Client Synchronization
 
-CDAP and RustDesk clients sharing the same server must appear unified in the panel:
+CDAP and MindCore-Desk clients sharing the same server must appear unified in the panel:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
 │           Unified Device & Identity Model                 │
 │                                                           │
 │  ┌─────────────────┐     ┌─────────────────────────┐    │
-│  │ RustDesk Client  │     │ BetterDesk Native Client│    │
+│  │ MindCore-Desk Client  │     │ MindCore-Desk Native Client│    │
 │  │ ID: 892734561    │     │ ID: CDAP-D2E9F4         │    │
 │  │ Protocol: Signal │     │ Protocol: CDAP          │    │
 │  │ Port: 21116      │     │ Port: 21122             │    │
@@ -1842,13 +1842,13 @@ CDAP and RustDesk clients sharing the same server must appear unified in the pan
 └──────────────────────────────────────────────────────────┘
 ```
 
-**Auto-linking**: When both RustDesk and CDAP clients on the same machine are logged in with the same user, and hostnames match, the server automatically links them in `linked_peer_id`. Admin can also manually link/unlink from the panel.
+**Auto-linking**: When both MindCore-Desk and CDAP clients on the same machine are logged in with the same user, and hostnames match, the server automatically links them in `linked_peer_id`. Admin can also manually link/unlink from the panel.
 
-**Address books**: Both client types use the same `/api/ab` endpoint with the same JWT token. Adding a device in RustDesk address book is visible to CDAP client and vice versa.
+**Address books**: Both client types use the same `/api/ab` endpoint with the same JWT token. Adding a device in MindCore-Desk address book is visible to CDAP client and vice versa.
 
 ### Critical Safety Principle
 
-> **CDAP is a control plane, NOT a safety system.** Physical safety interlocks (emergency stops, pressure relief valves, overcurrent protection) must ALWAYS be implemented in hardware or local PLC logic, NEVER rely on network commands from BetterDesk. CDAP commands are "requests" — the device/bridge has the authority to reject any command that violates safety constraints.
+> **CDAP is a control plane, NOT a safety system.** Physical safety interlocks (emergency stops, pressure relief valves, overcurrent protection) must ALWAYS be implemented in hardware or local PLC logic, NEVER rely on network commands from MindCore-Desk. CDAP commands are "requests" — the device/bridge has the authority to reject any command that violates safety constraints.
 
 ### RBAC for Widgets
 
@@ -1882,7 +1882,7 @@ The existing soft-delete mechanism blocks re-registration at the signal handler 
 | TCP/WS connections not closed | Existing connections persist after deletion at OS socket level |
 | No config wipe command | Deleted device still has server address configured, retries indefinitely |
 | No revocation propagation | Relay sessions initiated before deletion can continue |
-| No linked device cascade | Deleting RustDesk peer doesn't revoke linked CDAP device |
+| No linked device cascade | Deleting MindCore-Desk peer doesn't revoke linked CDAP device |
 
 ### Revocation Architecture
 
@@ -1919,7 +1919,7 @@ The existing soft-delete mechanism blocks re-registration at the signal handler 
 │           │         │  }                        │                        │
 │           │         └──────────────────────────┘                        │
 │           │                                                             │
-│           ├─── 5b. RustDesk device? Close signal connection +           │
+│           ├─── 5b. MindCore-Desk device? Close signal connection +           │
 │           │        send RegisterPkResponse{NOT_SUPPORT} on retry        │
 │           │                                                             │
 │           ├─── 6. Cascade: revoke linked_peer_id device too             │
@@ -1928,10 +1928,10 @@ The existing soft-delete mechanism blocks re-registration at the signal handler 
 │                                                                         │
 │  Device receives revocation:                                           │
 │  ├── CDAP client: clear server config → show "Revoked" UI → exit       │
-│  ├── RustDesk client: connection rejected → stays configured (*)       │
+│  ├── MindCore-Desk client: connection rejected → stays configured (*)       │
 │  └── IoT bridge: disconnect → optional auto-wipe → log event           │
 │                                                                         │
-│  (*) RustDesk client cannot be remotely wiped — protocol limitation.    │
+│  (*) MindCore-Desk client cannot be remotely wiped — protocol limitation.    │
 │      But re-registration is permanently blocked by blocklist + soft     │
 │      delete check. Device shows as "offline" forever and never returns. │
 └─────────────────────────────────────────────────────────────────────────┘
@@ -1964,7 +1964,7 @@ Sent by the server to a connected CDAP device when it is deleted:
 
 **Client behavior after receiving `revoke`:**
 
-1. **Desktop agent (BetterDesk native)**:
+1. **Desktop agent (MindCore-Desk native)**:
    - Display notification: "This device has been removed from the server."
    - Clear stored: server address, API key, device token, JWT, cached keypair
    - Close WebSocket connection gracefully
@@ -1979,7 +1979,7 @@ Sent by the server to a connected CDAP device when it is deleted:
 
 3. **OS agent (daemon)**:
    - Close WebSocket connection
-   - If `wipe_config: true`: clear `/etc/betterdesk/config.json` or equivalent
+   - If `wipe_config: true`: clear `/etc/mindcore-desk/config.json` or equivalent
    - Stop service gracefully (no auto-restart)
    - Can be re-enrolled with new device token if needed
 
@@ -2028,19 +2028,19 @@ Optional confirmation that revocation was processed:
 
 The server does NOT wait for this ACK — the device is already blocked. This is best-effort for audit trail purposes.
 
-### RustDesk Device Revocation
+### MindCore-Desk Device Revocation
 
-RustDesk's signal protocol does not have a revocation message. When a RustDesk device is deleted:
+MindCore-Desk's signal protocol does not have a revocation message. When a MindCore-Desk device is deleted:
 
 1. **Immediate**: `peer.Map.Remove(id)` clears routing → device becomes unreachable for incoming connections
 2. **Connection close**: If `peer.Entry.TCPConn` is present, call `TCPConn.Close()` to force TCP RST
 3. **Re-registration block**: `IsPeerSoftDeleted()` and `IsPeerBanned()` checks both reject `RegisterPeer` and `RegisterPk` — device never re-appears in peer list
 4. **ID blocklist**: Add device ID to `security.Blocklist` for belt-and-suspenders protection
-5. **Client-side**: RustDesk client sees connection failure, retries with exponential backoff, eventually shows "offline". Server address remains configured but the device ID is permanently blocked.
+5. **Client-side**: MindCore-Desk client sees connection failure, retries with exponential backoff, eventually shows "offline". Server address remains configured but the device ID is permanently blocked.
 
-**Limitation**: RustDesk client **cannot** be remotely config-wiped. This is a protocol limitation of the existing RustDesk signal protocol. The device will retry forever (with backoff) but never successfully register. To fully remove, the end-user must manually reconfigure the client or uninstall it.
+**Limitation**: MindCore-Desk client **cannot** be remotely config-wiped. This is a protocol limitation of the existing MindCore-Desk signal protocol. The device will retry forever (with backoff) but never successfully register. To fully remove, the end-user must manually reconfigure the client or uninstall it.
 
-> **BetterDesk native client advantage**: Unlike RustDesk, CDAP's `revoke` message with `wipe_config: true` enables full remote wipe — the device clears its configuration and stops all reconnect attempts. This is a key security improvement for enterprise environments.
+> **MindCore-Desk native client advantage**: Unlike MindCore-Desk, CDAP's `revoke` message with `wipe_config: true` enables full remote wipe — the device clears its configuration and stops all reconnect attempts. This is a key security improvement for enterprise environments.
 
 ### Panel Revocation UI
 
@@ -2062,7 +2062,7 @@ RustDesk's signal protocol does not have a revocation message. When a RustDesk d
 │  │   reinstalled with the same device ID.                   │    │
 │  │                                                          │    │
 │  │ ☑ Cascade to linked devices                              │    │
-│  │   Also revoke linked RustDesk peer: 892734561            │    │
+│  │   Also revoke linked MindCore-Desk peer: 892734561            │    │
 │  │   (PC-Warehouse, linked via hostname match)              │    │
 │  │                                                          │    │
 │  │ ☐ Hard delete (permanent, cannot be undone)              │    │
@@ -2088,9 +2088,9 @@ When a device has a `linked_peer_id`, revocation can cascade:
 Admin deletes CDAP-D2E9F4 (desktop, linked to 892734561)
   │
   ├── 1. Revoke CDAP-D2E9F4 → send "revoke" WS message
-  │       └── BetterDesk client clears config, disconnects
+  │       └── MindCore-Desk client clears config, disconnects
   │
-  ├── 2. Cascade: revoke 892734561 (RustDesk)
+  ├── 2. Cascade: revoke 892734561 (MindCore-Desk)
   │       ├── Remove from peer map
   │       ├── Close TCP connection
   │       ├── Soft-delete in DB
@@ -2102,7 +2102,7 @@ Admin deletes CDAP-D2E9F4 (desktop, linked to 892734561)
 
 **Cascade is opt-in** (checkbox in delete dialog). By default, only the selected device is revoked. Admin explicitly confirms cascade to avoid accidental removal of linked devices.
 
-**Reverse scenario**: Deleting RustDesk peer 892734561 can also cascade to CDAP-D2E9F4 if the cascade option is selected.
+**Reverse scenario**: Deleting MindCore-Desk peer 892734561 can also cascade to CDAP-D2E9F4 if the cascade option is selected.
 
 ### Revocation vs. Ban vs. Soft Delete — Comparison
 
@@ -2115,7 +2115,7 @@ Admin deletes CDAP-D2E9F4 (desktop, linked to 892734561)
 | Relay sessions terminated | ❌ | ❌ | ✅ (connection closed) |
 | ID added to blocklist | ❌ | ❌ | ✅ (optional) |
 | Linked device cascade | ❌ | ❌ | ✅ (opt-in) |
-| Works for RustDesk clients | ✅ (passive) | ✅ (passive) | ⚠️ (no config wipe) |
+| Works for MindCore-Desk clients | ✅ (passive) | ✅ (passive) | ⚠️ (no config wipe) |
 | Works for CDAP clients | ✅ (passive) | ✅ (passive) | ✅ (full) |
 | Audit trail | Basic | Basic | Full (revoke_ack) |
 
@@ -2143,7 +2143,7 @@ Admin deletes CDAP-D2E9F4 (desktop, linked to 892734561)
 
 ### Device Detail — Widget Panel (CDAP Device)
 
-When clicking a CDAP device, the detail panel shows dynamically-rendered widgets instead of the standard RustDesk device detail:
+When clicking a CDAP device, the detail panel shows dynamically-rendered widgets instead of the standard MindCore-Desk device detail:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -2197,7 +2197,7 @@ The main dashboard includes CDAP device counts:
 
 ```
 ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐
-│  RustDesk     │ │  Native      │ │  SCADA/PLC   │ │  IoT Devices │ │  OS Agents   │
+│  MindCore-Desk     │ │  Native      │ │  SCADA/PLC   │ │  IoT Devices │ │  OS Agents   │
 │  Desktops     │ │  Desktops    │ │              │ │              │ │              │
 │     47        │ │     12       │ │     12       │ │     89       │ │     15       │
 │  🟢 32 online │ │  🟢 11 online│ │  🟢 12 online│ │  🟢 71 online│ │  🟢 14 online│
@@ -2301,9 +2301,9 @@ The main dashboard includes CDAP device counts:
 | Bridge auto-discovery (mDNS/SSDP) | 1-2 days | P3 |
 | Binary protocol option (MessagePack) | 1-2 days | P3 |
 
-### Phase 5: Media Channel (Native BetterDesk Client)
+### Phase 5: Media Channel (Native MindCore-Desk Client)
 
-**Goal**: Full remote desktop capability over CDAP — enabling a native BetterDesk client.
+**Goal**: Full remote desktop capability over CDAP — enabling a native MindCore-Desk client.
 
 | Task | Effort | Priority |
 |------|--------|----------|
@@ -2326,13 +2326,13 @@ The main dashboard includes CDAP device counts:
 | Session recording (server-side, optional) | 2-3 days | P2 |
 | P2P media (UDP hole-punch via signal server) | 3-5 days | P2 |
 
-**Deliverables**: Native BetterDesk desktop agent + panel viewer that fully replaces RustDesk client for managed devices, with remote desktop + system management in one tool.
+**Deliverables**: Native MindCore-Desk desktop agent + panel viewer that fully replaces MindCore-Desk client for managed devices, with remote desktop + system management in one tool.
 
 ---
 
 ## Comparison with Alternatives
 
-| Feature | BetterDesk CDAP | Node-RED | Grafana + IoT | Home Assistant | Custom SCADA |
+| Feature | MindCore-Desk CDAP | Node-RED | Grafana + IoT | Home Assistant | Custom SCADA |
 |---------|----------------|----------|---------------|---------------|--------------|
 | Remote Desktop | ✅ Native | ❌ | ❌ | ❌ | ❌ |
 | Device Widgets | ✅ Declarative | ✅ Flow-based | ✅ Dashboard | ✅ Lovelace | ✅ Custom HMI |
@@ -2345,13 +2345,13 @@ The main dashboard includes CDAP device counts:
 | Self-Hosted | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Open Source | ✅ | ✅ | ✅ (core) | ✅ | ❌ Usually |
 
-**BetterDesk CDAP unique value**: Only platform that manages remote desktops AND industrial/IoT devices in a single panel with unified identity, permissions, and audit trail. With the media channel, CDAP enables a **native BetterDesk client** that combines remote desktop, system monitoring, file management, and custom integrations in a single agent — something no other platform offers.
+**MindCore-Desk CDAP unique value**: Only platform that manages remote desktops AND industrial/IoT devices in a single panel with unified identity, permissions, and audit trail. With the media channel, CDAP enables a **native MindCore-Desk client** that combines remote desktop, system monitoring, file management, and custom integrations in a single agent — something no other platform offers.
 
 ---
 
 ## FAQ
 
-### Q: Do I need to modify BetterDesk server to add a new device type?
+### Q: Do I need to modify MindCore-Desk server to add a new device type?
 
 **No.** Device types are defined by the bridge manifest. The server renders widgets dynamically based on the manifest JSON. Adding a new device type (e.g., "weather_station") requires only writing a bridge — zero server changes.
 
@@ -2361,9 +2361,9 @@ The main dashboard includes CDAP device counts:
 
 ### Q: What happens if the bridge disconnects?
 
-The device shows as "Offline" in the panel (same as RustDesk clients). Widget values freeze at last known state with a "stale" indicator. When the bridge reconnects, it re-authenticates and re-registers — the server matches by serial number and preserves the same device ID.
+The device shows as "Offline" in the panel (same as MindCore-Desk clients). Widget values freeze at last known state with a "stale" indicator. When the bridge reconnects, it re-authenticates and re-registers — the server matches by serial number and preserves the same device ID.
 
-### Q: Can CDAP devices appear in the same lists/filters as RustDesk desktops?
+### Q: Can CDAP devices appear in the same lists/filters as MindCore-Desk desktops?
 
 **Yes.** Both are stored in the `peers` table with a `device_type` column. Existing search, tags, notes, group assignment, ban/delete — all work for CDAP devices. Dashboard counters separate by type.
 
@@ -2379,17 +2379,17 @@ A bridge is a single-process program with minimal resource requirements. An ESP3
 
 **Yes.** The bridge can send an updated manifest at any time via a `register` message. The server diffs the widget list and updates the panel accordingly. This enables dynamic widget creation (e.g., a PLC that discovers connected modules at runtime).
 
-### Q: Does CDAP replace the RustDesk protocol entirely?
+### Q: Does CDAP replace the MindCore-Desk protocol entirely?
 
-**No — both coexist.** Existing RustDesk clients continue to work unchanged on ports 21115-21119. CDAP runs on port 21122 as a separate gateway. Both device types appear in the same panel, same device list, same permissions system. Migration from RustDesk to native BetterDesk client is gradual and optional.
+**No — both coexist.** Existing MindCore-Desk clients continue to work unchanged on ports 21115-21119. CDAP runs on port 21122 as a separate gateway. Both device types appear in the same panel, same device list, same permissions system. Migration from MindCore-Desk to native MindCore-Desk client is gradual and optional.
 
 ### Q: Can CDAP handle remote desktop at 60fps with encryption?
 
-**Yes.** The media channel uses binary WebSocket frames with XSalsa20-Poly1305 encryption (same algorithm as RustDesk). The server only relays opaque encrypted bytes — zero decode overhead. Video encoding/decoding happens at endpoints (hardware-accelerated H.264/VP9). Tested architecture supports 1080p60 at ~3-8 Mbps with <50ms latency through relay.
+**Yes.** The media channel uses binary WebSocket frames with XSalsa20-Poly1305 encryption (same algorithm as MindCore-Desk). The server only relays opaque encrypted bytes — zero decode overhead. Video encoding/decoding happens at endpoints (hardware-accelerated H.264/VP9). Tested architecture supports 1080p60 at ~3-8 Mbps with <50ms latency through relay.
 
-### Q: What makes the native BetterDesk client better than RustDesk client?
+### Q: What makes the native MindCore-Desk client better than MindCore-Desk client?
 
-A BetterDesk native client is simultaneously a remote desktop tool AND a management agent. Single install provides: remote screen control, file browser, remote terminal, system metrics, service management, custom widgets — all through one protocol, one port, one auth. RustDesk is pure remote desktop; BetterDesk native client is remote desktop + device management.
+A MindCore-Desk native client is simultaneously a remote desktop tool AND a management agent. Single install provides: remote screen control, file browser, remote terminal, system metrics, service management, custom widgets — all through one protocol, one port, one auth. MindCore-Desk is pure remote desktop; MindCore-Desk native client is remote desktop + device management.
 
 ### Q: Can I stream a camera feed without allowing input control?
 
@@ -2412,7 +2412,7 @@ A BetterDesk native client is simultaneously a remote desktop tool AND a managem
 | 21118 | WebSocket Signal | ✅ In use |
 | 21119 | WebSocket Relay | ✅ In use |
 | 21120 | HTTP API (alternative) | ✅ In use |
-| 21121 | RustDesk Client API (Node.js) | ✅ In use |
+| 21121 | MindCore-Desk Client API (Node.js) | ✅ In use |
 | **21122** | **CDAP Gateway (WebSocket + Binary Media)** | **📋 Reserved for CDAP** |
 | 21123-21130 | Reserved for future CDAP extensions (P2P, clustering) | 📋 Reserved |
 

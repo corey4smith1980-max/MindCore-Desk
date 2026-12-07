@@ -55,7 +55,7 @@ function runDeploy(payload) {
         serverSourceRoot,
         keysPath: config.keysPath,
         rustdeskDir: config.rustdeskDir,
-        extraTarget: process.env.BETTERDESK_SERVER_BINARY || null,
+        extraTarget: process.env.MINDCORE_DESK_SERVER_BINARY || null,
     });
 
     const result = deployServerBinaryAtomic(validated.sourceReal, validated.targetPath, {

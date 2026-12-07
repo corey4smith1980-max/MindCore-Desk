@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/cdap"
+	"github.com/unitronix/mindcore-desk-server/cdap"
 )
 
 // commandCounter generates unique command IDs for CDAP commands.

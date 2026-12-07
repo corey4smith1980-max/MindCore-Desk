@@ -1,6 +1,6 @@
 # Security Policy
 
-> This document describes how to report security vulnerabilities in BetterDesk
+> This document describes how to report security vulnerabilities in MindCore-Desk
 > and what to expect from the maintainers in return.
 
 ## Supported Versions
@@ -23,7 +23,7 @@ Preferred channels (in order):
 
 1. **GitHub Security Advisory (private):**
    <https://github.com/UNITRONIX/Rustdesk-FreeConsole/security/advisories/new>
-2. **Encrypted email:** `security@betterdesk.invalid` *(replace with your real
+2. **Encrypted email:** `security@mindcore-desk.invalid` *(replace with your real
    address before publishing; PGP key TBD)*
 
 Please include, where possible:
@@ -50,15 +50,15 @@ acknowledgement"). Do not disclose any details.
 
 In scope:
 
-- The Go server (`betterdesk-server/`) including signal, relay, HTTP/WS API,
+- The Go server (`mindcore-desk-server/`) including signal, relay, HTTP/WS API,
   CDAP gateway, BD-MGMT WebSocket, and the database adapters.
-- The Node.js web console (`web-nodejs/`) including the RustDesk-compatible
+- The Node.js web console (`web-nodejs/`) including the MindCore-Desk-compatible
   client API on port `21121`, the panel routes, and the WS push services.
-- The Tauri MGMT and Agent clients (`betterdesk-mgmt/`, `betterdesk-agent-client/`).
-- The native Go agent (`betterdesk-agent/`).
+- The Tauri MGMT and Agent clients (`mindcore-desk-mgmt/`, `mindcore-desk-agent-client/`).
+- The native Go agent (`mindcore-desk-agent/`).
 - The CDAP SDKs and reference bridges (`sdks/`, `bridges/`).
-- The ALL-IN-ONE install scripts (`betterdesk.sh`, `betterdesk.ps1`,
-  `betterdesk-docker.sh`) and the Docker compose files.
+- The ALL-IN-ONE install scripts (`mindcore-desk.sh`, `mindcore-desk.ps1`,
+  `mindcore-desk-docker.sh`) and the Docker compose files.
 
 Out of scope:
 
@@ -72,7 +72,7 @@ Out of scope:
 
 ## Hardening Defaults
 
-BetterDesk ships with the following defaults that reduce the blast radius of
+MindCore-Desk ships with the following defaults that reduce the blast radius of
 typical issues. Operators should keep them enabled unless they have a specific
 reason to relax them:
 
@@ -81,10 +81,10 @@ reason to relax them:
 - `trust proxy` disabled by default; must be opted in explicitly when behind a
   reverse proxy.
 - Local-only bind for the panel HTTP port (`HOST=127.0.0.1`); only the
-  RustDesk client API (`21121`) is intended for WAN exposure.
+  MindCore-Desk client API (`21121`) is intended for WAN exposure.
 - Docker containers run with `no-new-privileges:true` and `cap_drop: [ALL]`.
 - Admin password and PostgreSQL password generated with `openssl rand -hex 16`.
-- TOTP bypass on the RustDesk client API requires both
+- TOTP bypass on the MindCore-Desk client API requires both
   `RUSTDESK_API_DISABLE_TOTP=true` **and**
   `RUSTDESK_API_DISABLE_TOTP_ACKNOWLEDGED=true`, with a startup banner warning.
 

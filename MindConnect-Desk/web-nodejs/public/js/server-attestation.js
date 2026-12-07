@@ -22,7 +22,7 @@
 
     function csrfHeaders(extra) {
         const h = Object.assign({}, extra || {});
-        const token = (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+        const token = (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
         if (token) h['x-csrf-token'] = token;
         return h;
     }
@@ -286,7 +286,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'betterdesk-server-attestation-' + (lastResult.testedAt || Date.now()) + '.json';
+        a.download = 'mindcore-desk-server-attestation-' + (lastResult.testedAt || Date.now()) + '.json';
         a.click();
         URL.revokeObjectURL(url);
     }

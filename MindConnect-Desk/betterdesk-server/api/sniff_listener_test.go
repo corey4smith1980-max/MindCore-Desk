@@ -135,7 +135,7 @@ func TestSniffListenerRoutesRelayFramingToRelay(t *testing.T) {
 	}
 	t.Cleanup(func() { client.Close() })
 
-	// RustDesk BytesCodec frame: a length header, never an ASCII letter.
+	// MindCore-Desk BytesCodec frame: a length header, never an ASCII letter.
 	if _, err := client.Write([]byte{0x08, 0x01, 0x10, 0x02}); err != nil {
 		t.Fatalf("write: %v", err)
 	}

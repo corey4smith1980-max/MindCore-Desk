@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Server Management Service (BETA)
+ * MindCore-Desk Console — Server Management Service (BETA)
  *
  * Provides backend helpers for the Server Management panel:
  *   • Resource snapshots (CPU / memory / disk / load / uptime)
@@ -187,15 +187,15 @@ function getResourceSnapshot() {
 
 function getAllowedFileRoots() {
     const roots = new Set([
-        path.resolve(process.env.BETTERDESK_PATH || '/opt/rustdesk'),
-        path.resolve(process.env.BETTERDESK_CONSOLE_PATH || process.cwd()),
+        path.resolve(process.env.MINDCORE_DESK_PATH || '/opt/rustdesk'),
+        path.resolve(process.env.MINDCORE_DESK_CONSOLE_PATH || process.cwd()),
         path.resolve(os.homedir()),
         '/var/log',
         os.tmpdir(),
         '/tmp',
         '/var/tmp',
     ]);
-    const extra = process.env.BETTERDESK_FILE_ALLOWED_ROOTS;
+    const extra = process.env.MINDCORE_DESK_FILE_ALLOWED_ROOTS;
     if (extra) {
         for (const entry of extra.split(',')) {
             const trimmed = entry.trim();
@@ -247,10 +247,10 @@ function listRoots() {
 
 function getMutableFileRoots() {
     const roots = new Set([
-        path.resolve(process.env.BETTERDESK_PATH || '/opt/rustdesk'),
-        path.resolve(process.env.BETTERDESK_CONSOLE_PATH || process.cwd()),
+        path.resolve(process.env.MINDCORE_DESK_PATH || '/opt/rustdesk'),
+        path.resolve(process.env.MINDCORE_DESK_CONSOLE_PATH || process.cwd()),
     ]);
-    const extra = process.env.BETTERDESK_MUTABLE_ROOTS;
+    const extra = process.env.MINDCORE_DESK_MUTABLE_ROOTS;
     if (extra) {
         for (const entry of extra.split(',')) {
             const trimmed = entry.trim();
@@ -406,16 +406,16 @@ async function renamePath(oldPath, newPath) {
 
 const ALLOWED_SERVICE_ACTIONS_LINUX = new Set(['start', 'stop', 'restart', 'reload', 'enable', 'disable', 'status']);
 const ALLOWED_SERVICE_ACTIONS_WINDOWS = new Set(['start', 'stop', 'restart', 'status']);
-const ALLOWED_BETTERDESK_SERVICES = new Set([
-    'betterdesk-server',
-    'betterdesk-server.service',
-    'betterdesk-console',
-    'betterdesk-console.service',
-    'betterdesk',
-    'betterdesk-api',
-    'betterdesk-api.service',
-    'betterdesk-go',
-    'betterdesk-go.service',
+const ALLOWED_MINDCORE_DESK_SERVICES = new Set([
+    'mindcore-desk-server',
+    'mindcore-desk-server.service',
+    'mindcore-desk-console',
+    'mindcore-desk-console.service',
+    'mindcore-desk',
+    'mindcore-desk-api',
+    'mindcore-desk-api.service',
+    'mindcore-desk-go',
+    'mindcore-desk-go.service',
     'rustdesksignal',
     'rustdesksignal.service',
     'rustdeskrelay',
@@ -424,10 +424,10 @@ const ALLOWED_BETTERDESK_SERVICES = new Set([
     'hbbs.service',
     'hbbr',
     'hbbr.service',
-    'BetterDeskServer',
-    'BetterDeskConsole',
-    'BetterDeskSignal',
-    'BetterDeskRelay',
+    'MindCore-DeskServer',
+    'MindCore-DeskConsole',
+    'MindCore-DeskSignal',
+    'MindCore-DeskRelay',
     // MindCore-Desk / MindConnect-Desk production unit (console + Go engine supervisor)
     'mindconnect-desk',
     'mindconnect-desk.service',
@@ -435,11 +435,11 @@ const ALLOWED_BETTERDESK_SERVICES = new Set([
 // Optional extra product units for this host (comma-separated), e.g. a split Go engine unit.
 for (const extra of String(process.env.SERVER_MGMT_EXTRA_SERVICES || '').split(',')) {
     const n = extra.trim();
-    if (n && SERVICE_NAME_RE.test(n)) ALLOWED_BETTERDESK_SERVICES.add(n);
+    if (n && SERVICE_NAME_RE.test(n)) ALLOWED_MINDCORE_DESK_SERVICES.add(n);
 }
 
-function isAllowedBetterDeskService(name) {
-    return typeof name === 'string' && ALLOWED_BETTERDESK_SERVICES.has(name);
+function isAllowedMindCore-DeskService(name) {
+    return typeof name === 'string' && ALLOWED_MINDCORE_DESK_SERVICES.has(name);
 }
 
 function listServicesLinux() {
@@ -483,13 +483,13 @@ function listServices() {
         // Dedupe 'x' vs 'x.service' and keep only allowlisted product units.
         const seen = new Set();
         return svcs.filter((service) => {
-            if (!isAllowedBetterDeskService(service.name) && !isAllowedBetterDeskService(service.name.replace(/\.service$/, ''))) return false;
+            if (!isAllowedMindCore-DeskService(service.name) && !isAllowedMindCore-DeskService(service.name.replace(/\.service$/, ''))) return false;
             if (seen.has(service.name)) return false;
             seen.add(service.name);
             return true;
         });
     }
-    if (isWindows) return listServicesWindows().filter((service) => isAllowedBetterDeskService(service.name));
+    if (isWindows) return listServicesWindows().filter((service) => isAllowedMindCore-DeskService(service.name));
     return [];
 }
 
@@ -505,11 +505,11 @@ function isOwnUnit(name) {
 
 function controlServiceLinux(name, action) {
     if (!SERVICE_NAME_RE.test(name)) throw new Error('Invalid service name');
-    if (!isAllowedBetterDeskService(name)) throw new Error('Service is not allowlisted');
+    if (!isAllowedMindCore-DeskService(name)) throw new Error('Service is not allowlisted');
     if (!ALLOWED_SERVICE_ACTIONS_LINUX.has(action)) throw new Error('Action not allowed');
     const brokerService = name.replace(/\.service$/, '');
     if (action === 'restart'
-        && ['betterdesk-server', 'betterdesk-console'].includes(brokerService)
+        && ['mindcore-desk-server', 'mindcore-desk-console'].includes(brokerService)
         && canUsePrivilegedUpdate()) {
         return Promise.resolve({
             name,
@@ -545,7 +545,7 @@ function controlServiceLinux(name, action) {
 
 function controlServiceWindows(name, action) {
     if (!SERVICE_NAME_RE.test(name)) throw new Error('Invalid service name');
-    if (!isAllowedBetterDeskService(name)) throw new Error('Service is not allowlisted');
+    if (!isAllowedMindCore-DeskService(name)) throw new Error('Service is not allowlisted');
     if (!ALLOWED_SERVICE_ACTIONS_WINDOWS.has(action)) throw new Error('Action not allowed');
     let psAction = action === 'restart' ? 'Restart-Service' : action === 'start' ? 'Start-Service' : action === 'stop' ? 'Stop-Service' : 'Get-Service';
     return new Promise((resolve) => {
@@ -579,8 +579,8 @@ function controlService(name, action) {
 
 module.exports = {
     SERVICE_NAME_RE,
-    ALLOWED_BETTERDESK_SERVICES,
-    isAllowedBetterDeskService,
+    ALLOWED_MINDCORE_DESK_SERVICES,
+    isAllowedMindCore-DeskService,
     FILE_MAX_BYTES,
     getResourceSnapshot,
     getMutableFileRoots,

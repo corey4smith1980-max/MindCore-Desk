@@ -1,4 +1,4 @@
-# BetterDesk local diagnostic gate
+# MindCore-Desk local diagnostic gate
 
 The local gate is the authoritative pre-commit and pre-push check for a
 developer checkout. It is intentionally separate from GitHub Actions: the
@@ -78,7 +78,7 @@ The gate fails closed when any required stage is missing or incomplete.
   login, protocol/port checks, restart persistence, and hardened bind mounts.
 
 The test runner builds from the checkout and does not pull the official
-BetterDesk image from GHCR. Dependency and vulnerability databases may still
+MindCore-Desk image from GHCR. Dependency and vulnerability databases may still
 be contacted by npm, Go, pip, Docker base-image, or security-scanner tools;
 the test execution and runtime stack remain local.
 
@@ -90,7 +90,7 @@ the test execution and runtime stack remain local.
 - `BLOCKED`: a required tool, service, integration, or test was unavailable,
   or a test silently skipped.
 - `OUT_OF_SCOPE`: an explicit boundary that cannot be proved by this checkout,
-  such as a real RustDesk client, physical device, native host service
+  such as a real MindCore-Desk client, physical device, native host service
   lifecycle, or desktop source tree that is not present.
 
 `OUT_OF_SCOPE` is never presented as a pass. `FAIL` and `BLOCKED` always
@@ -100,7 +100,7 @@ produce a non-zero gate result.
 
 The Docker checks use unique temporary containers and volumes and clean them
 up in `finally` paths. The local gate never runs the native installer against
-`/opt`, `C:\BetterDeskConsole`, NSSM, systemd, or production data. Native
+`/opt`, `C:\MindCore-DeskConsole`, NSSM, systemd, or production data. Native
 install/update/rollback/uninstall lifecycle tests belong in a disposable VM.
 
 Git's `--no-verify` option can bypass a local hook. Such a bypass is

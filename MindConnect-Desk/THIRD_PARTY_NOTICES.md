@@ -1,16 +1,16 @@
-# BetterDesk third-party notices
+# MindCore-Desk third-party notices
 
 This file is the release index for third-party material distributed with
-BetterDesk. It complements, but does not replace, the license text and notices
+MindCore-Desk. It complements, but does not replace, the license text and notices
 required by each dependency.
 
 ## Source manifests
 
 The authoritative dependency manifests for a release are:
 
-- `betterdesk-server/go.mod` and `betterdesk-server/go.sum`
-- `betterdesk-agent/go.mod` and `betterdesk-agent/go.sum`
-- `betterdesk-support-agent/go.mod` and `betterdesk-support-agent/go.sum`
+- `mindcore-desk-server/go.mod` and `mindcore-desk-server/go.sum`
+- `mindcore-desk-agent/go.mod` and `mindcore-desk-agent/go.sum`
+- `mindcore-desk-support-agent/go.mod` and `mindcore-desk-support-agent/go.sum`
 - `web-nodejs/package.json` and `web-nodejs/package-lock.json`
 - `rdclient-desktop/package.json`, Cargo manifests, and
   `rdclient-desktop/vendor/wry/LICENSE.spdx`
@@ -26,7 +26,7 @@ by Fyne and all resolved Go modules when they are distributed in a form that
 requires them.
 
 External system tools such as FFmpeg, GStreamer, PipeWire, xdg-desktop-portal,
-xdotool, and ydotool are not silently relicensed by BetterDesk. A package may
+xdotool, and ydotool are not silently relicensed by MindCore-Desk. A package may
 only bundle one of them after its license, redistributability, provenance, and
 security-update path are recorded in the release SBOM.
 

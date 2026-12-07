@@ -561,7 +561,7 @@ router.post('/api/agent-updates/push', adminOnly, async (req, res) => {
 
     let pushed = 0; const failed = []; let online = null;
     try {
-        const bridge = require('./plainapp-bridge-service.cjs');
+        const bridge = require('./mindcore-desk-bridge-service.cjs');
         const list = await bridge.getEnrolledDevices();
         const targets = [...new Set((list || [])
             .filter((d) => d.cdapOnline || String(d.platform || '').toLowerCase() === 'android' || String(d.id || '').startsWith('MESCROW'))

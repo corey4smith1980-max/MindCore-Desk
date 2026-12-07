@@ -3,7 +3,7 @@ package billing
 import (
 	"fmt"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // ContractResolver resolves the effective billing contract for a device.

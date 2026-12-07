@@ -1,6 +1,6 @@
 # Go build artifacts
-betterdesk-server
-betterdesk-server-*
+mindcore-desk-server
+mindcore-desk-server-*
 *.exe
 *.test
 

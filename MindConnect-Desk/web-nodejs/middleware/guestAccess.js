@@ -6,7 +6,7 @@
 const crypto = require('crypto');
 const config = require('../config/config');
 
-const GUEST_COOKIE = config.httpsEnabled ? 'betterdesk.guest' : 'bd.guest';
+const GUEST_COOKIE = config.httpsEnabled ? 'mindcore-desk.guest' : 'bd.guest';
 const MAX_COOKIE_AGE_MS = 24 * 60 * 60 * 1000;
 
 function hashToken(token) {
@@ -55,13 +55,13 @@ function clearGuestCookie(res) {
  * Attach req.guestGrant when token is valid (optional peer check via req.params.deviceId).
  * Does not reject — caller decides.
  */
-async function attachGuestGrant(req, betterdeskApi, peerId) {
+async function attachGuestGrant(req, mindcore-deskApi, peerId) {
     const token = getGuestToken(req);
     if (!token) return null;
     try {
         const params = { token };
         if (peerId) params.peer_id = peerId;
-        const result = await betterdeskApi.apiClient.get('/guest/access-links/validate', { params });
+        const result = await mindcore-deskApi.apiClient.get('/guest/access-links/validate', { params });
         const data = result.data || {};
         if (!data.valid) return null;
         req.guestGrant = data;

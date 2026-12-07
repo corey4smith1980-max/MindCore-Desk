@@ -9,7 +9,7 @@ import UserNotifications
 import Network
 
 @main
-struct PlainApp: SwiftUI.App {
+struct MindCore-Desk: SwiftUI.App {
     @UIApplicationDelegateAdaptor(ShortcutAppDelegate.self) private var appDelegate
     private let networkInfo = NetworkInfoProvider()
     private let permissionChecker = PermissionChecker()

@@ -1,9 +1,9 @@
-# BetterDesk — Simplified Docker Compose (Single Container, source build)
+# MindCore-Desk — Simplified Docker Compose (Single Container, source build)
 # ===========================================================
 #
 # All-in-one: Go server + Node.js console in a single container.
-# THIS FILE builds betterdesk:local (pull_policy: never).
-# `docker compose pull` does NOT refresh BetterDesk — rebuild after git pull:
+# THIS FILE builds mindcore-desk:local (pull_policy: never).
+# `docker compose pull` does NOT refresh MindCore-Desk — rebuild after git pull:
 #   git pull && docker compose -f docker-compose.single.yml up -d --build
 #
 # PREBUILT GHCR (no local build) — prefer:
@@ -15,12 +15,12 @@
 #
 # With PostgreSQL:
 #   PG_PASSWORD=YourStrongPasswordHere \
-#   DB_TYPE=postgres DATABASE_URL=postgres://betterdesk:YourStrongPasswordHere@postgres:5432/betterdesk \
+#   DB_TYPE=postgres DATABASE_URL=postgres://mindcore-desk:YourStrongPasswordHere@postgres:5432/mindcore-desk \
 #     docker compose -f docker-compose.single.yml --profile postgres up -d --build
 #
 #   Or create a .env file:
 #     DB_TYPE=postgres
-#     DATABASE_URL=postgres://betterdesk:YourStrongPasswordHere@postgres:5432/betterdesk
+#     DATABASE_URL=postgres://mindcore-desk:YourStrongPasswordHere@postgres:5432/mindcore-desk
 #     PG_PASSWORD=YourStrongPasswordHere
 #   Then: docker compose -f docker-compose.single.yml --profile postgres up -d --build
 #
@@ -30,15 +30,15 @@
 #   Admin password: auto-generated unless ADMIN_PASSWORD is set before first start
 
 services:
-  # BetterDesk All-in-One (Go server + Node.js console)
-  betterdesk:
+  # MindCore-Desk All-in-One (Go server + Node.js console)
+  mindcore-desk:
     build:
       context: .
       dockerfile: Dockerfile
-    image: betterdesk:local
+    image: mindcore-desk:local
     pull_policy: never
-    container_name: betterdesk
-    hostname: betterdesk
+    container_name: mindcore-desk
+    hostname: mindcore-desk
     ports:
       - "5000:5000"             # Web Console (LAN)
       - "21115:21115"           # NAT type test
@@ -47,9 +47,9 @@ services:
       - "21117:21117"           # Relay TCP
       - "21118:21118"           # WebSocket Signal
       - "21119:21119"           # WebSocket Relay
-      - "21121:21121"           # HTTP API (RustDesk client + REST, WAN-facing)
+      - "21121:21121"           # HTTP API (MindCore-Desk client + REST, WAN-facing)
     volumes:
-      - betterdesk-data:/opt/rustdesk
+      - mindcore-desk-data:/opt/rustdesk
       - console-data:/app/data
     environment:
       - NODE_ENV=production
@@ -60,15 +60,15 @@ services:
       - API_HOST=0.0.0.0
       - API_ENABLED=false
       - ENCRYPTED_ONLY=1
-      - SERVER_BACKEND=betterdesk
+      - SERVER_BACKEND=mindcore-desk
       - HBBS_API_URL=http://127.0.0.1:21121/api
-      - BETTERDESK_API_URL=http://127.0.0.1:21121/api
+      - MINDCORE_DESK_API_URL=http://127.0.0.1:21121/api
       - RUSTDESK_PATH=/opt/rustdesk
       - DATA_DIR=/app/data
-      - BETTERDESK_CLIENT_REPO=${BETTERDESK_CLIENT_REPO:-UNITRONIX/BetterDesk-Client}
-      - BETTERDESK_CLIENT_RELEASE_TAG=${BETTERDESK_CLIENT_RELEASE_TAG:-}
-      - BETTERDESK_GITHUB_TOKEN=${BETTERDESK_GITHUB_TOKEN:-}
-      - BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=${BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED:-}
+      - MINDCORE_DESK_CLIENT_REPO=${MINDCORE_DESK_CLIENT_REPO:-UNITRONIX/MindCore-Desk-Client}
+      - MINDCORE_DESK_CLIENT_RELEASE_TAG=${MINDCORE_DESK_CLIENT_RELEASE_TAG:-}
+      - MINDCORE_DESK_GITHUB_TOKEN=${MINDCORE_DESK_GITHUB_TOKEN:-}
+      - MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED=${MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED:-}
       - AGENT_ARTIFACT_DIR=/app/data/agent-builds
       - AGENT_BUILD_WORKER=${AGENT_BUILD_WORKER:-on}
       - AGENT_BUILD_POLL_MS=${AGENT_BUILD_POLL_MS:-5000}
@@ -83,7 +83,7 @@ services:
       - SESSION_IDLE_WARN_MS=${SESSION_IDLE_WARN_MS:-}
       - SESSION_MAX_PER_USER=${SESSION_MAX_PER_USER:-}
       - DOCKER=true
-      # Optional: map betterdesk to host bind-mount owner (Synology etc.). Default 10001.
+      # Optional: map mindcore-desk to host bind-mount owner (Synology etc.). Default 10001.
       - PUID=${PUID:-10001}
       - PGID=${PGID:-10001}
       # Database — defaults to SQLite; set via .env or command line for PostgreSQL
@@ -106,7 +106,7 @@ services:
       - BILLING_MAX_CLOCK_SKEW_MS=${BILLING_MAX_CLOCK_SKEW_MS:-2000}
       - BILLING_REQUIRE_SYNCED_CLOCK=${BILLING_REQUIRE_SYNCED_CLOCK:-1}
       - BILLING_TRUST_OS_NTP=${BILLING_TRUST_OS_NTP:-Y}
-      # Panel folders/groups for RustDesk client (SQLite — same container as console).
+      # Panel folders/groups for MindCore-Desk client (SQLite — same container as console).
       - AUTH_DB_PATH=/app/data/auth.db
       # Admin credentials (first run only; existing users are not overwritten).
       # Do NOT comment these out — ADMIN_PASSWORD on the host shell only reaches
@@ -139,14 +139,14 @@ services:
   # PostgreSQL (optional — use with --profile postgres)
   postgres:
     image: postgres:16-alpine
-    container_name: betterdesk-postgres
+    container_name: mindcore-desk-postgres
     environment:
-      - POSTGRES_USER=betterdesk
+      - POSTGRES_USER=mindcore-desk
       # Compose interpolates profile variables even when the profile is disabled.
       # Keep SQLite/default validation usable without a secret; the postgres
       # profile still requires PG_PASSWORD to be set before it is started.
       - POSTGRES_PASSWORD=${PG_PASSWORD:-}
-      - POSTGRES_DB=betterdesk
+      - POSTGRES_DB=mindcore-desk
     volumes:
       - postgres-data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -161,7 +161,7 @@ services:
       - CHOWN
       - FOWNER
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U betterdesk"]
+      test: ["CMD-SHELL", "pg_isready -U mindcore-desk"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -171,7 +171,7 @@ services:
   # Nginx Reverse Proxy (optional — use with --profile nginx)
   nginx:
     image: nginx:alpine
-    container_name: betterdesk-nginx
+    container_name: mindcore-desk-nginx
     ports:
       - "80:80"
       - "443:443"
@@ -180,15 +180,15 @@ services:
       - ./ssl:/etc/nginx/ssl:ro
     restart: unless-stopped
     depends_on:
-      - betterdesk
+      - mindcore-desk
     profiles:
       - nginx
 
 volumes:
-  betterdesk-data:
+  mindcore-desk-data:
   console-data:
   postgres-data:
 
 networks:
   default:
-    name: betterdesk-net
+    name: mindcore-desk-net

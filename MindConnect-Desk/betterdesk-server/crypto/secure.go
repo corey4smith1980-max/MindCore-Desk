@@ -1,6 +1,6 @@
-// Package crypto — secure TCP handshake for the BetterDesk signal server.
+// Package crypto — secure TCP handshake for the MindCore-Desk signal server.
 //
-// Implements the RustDesk "secure TCP" protocol used by newer clients (≥1.2.x):
+// Implements the MindCore-Desk "secure TCP" protocol used by newer clients (≥1.2.x):
 //
 // Protocol flow:
 //  1. Server accepts TCP connection
@@ -32,8 +32,8 @@ import (
 	"golang.org/x/crypto/nacl/box"
 	"golang.org/x/crypto/nacl/secretbox"
 
-	"github.com/unitronix/betterdesk-server/codec"
-	pb "github.com/unitronix/betterdesk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -87,7 +87,7 @@ type SecureTCPConn struct {
 }
 
 // makeNonce builds a 24-byte NaCl nonce from a sequential counter.
-// Format: [u64 LE counter][16 zero bytes] — matches RustDesk convention.
+// Format: [u64 LE counter][16 zero bytes] — matches MindCore-Desk convention.
 func makeNonce(counter uint64) [24]byte {
 	var nonce [24]byte
 	binary.LittleEndian.PutUint64(nonce[:8], counter)
@@ -96,7 +96,7 @@ func makeNonce(counter uint64) [24]byte {
 
 // Read reads and decrypts data from the underlying connection.
 // This implements the io.Reader interface at the raw level, but for
-// the RustDesk protocol we use ReadMessage instead.
+// the MindCore-Desk protocol we use ReadMessage instead.
 func (sc *SecureTCPConn) Read(p []byte) (int, error) {
 	return sc.conn.Read(p)
 }
@@ -151,7 +151,7 @@ func (sc *SecureTCPConn) ReadMessage(timeout time.Duration) (*pb.RendezvousMessa
 		return nil, err
 	}
 
-	// Decrypt — RustDesk uses pre-increment: first message uses nonce=1
+	// Decrypt — MindCore-Desk uses pre-increment: first message uses nonce=1
 	sc.recvMu.Lock()
 	sc.recvNonce++
 	nonce := makeNonce(sc.recvNonce)
@@ -177,7 +177,7 @@ func (sc *SecureTCPConn) WriteMessage(msg *pb.RendezvousMessage) error {
 		return fmt.Errorf("secure: marshal: %w", err)
 	}
 
-	// RustDesk uses pre-increment: first message uses nonce=1
+	// MindCore-Desk uses pre-increment: first message uses nonce=1
 	sc.sendMu.Lock()
 	sc.sendNonce++
 	nonce := makeNonce(sc.sendNonce)
@@ -259,7 +259,7 @@ func NegotiateSecureTCP(conn net.Conn, edPriv ed25519.PrivateKey) (*HandshakeRes
 	}
 
 	// Step 1: Send Ed25519-signed Curve25519 public key as KeyExchange.
-	// RustDesk clients expect libsodium crypto_sign combined format:
+	// MindCore-Desk clients expect libsodium crypto_sign combined format:
 	// [64-byte Ed25519 signature][32-byte Curve25519 pubkey] = 96 bytes.
 	signature := ed25519.Sign(edPriv, curvePub[:]) // 64 bytes (detached)
 	signedPubKey := make([]byte, 0, 96)

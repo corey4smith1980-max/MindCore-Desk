@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	servercrypto "github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/sessiongrant"
+	servercrypto "github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/sessiongrant"
 )
 
 func TestPassiveDesktopGrantBindsCDAPOperatorAndTarget(t *testing.T) {

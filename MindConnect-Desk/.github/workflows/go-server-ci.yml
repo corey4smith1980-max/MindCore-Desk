@@ -1,15 +1,15 @@
-# BetterDesk Go server — vet + tests on push/PR
+# MindCore-Desk Go server — vet + tests on push/PR
 name: Go Server CI
 
 on:
   push:
     branches: [main, dev]
     paths:
-      - 'betterdesk-server/**'
+      - 'mindcore-desk-server/**'
       - '.github/workflows/go-server-ci.yml'
   pull_request:
     paths:
-      - 'betterdesk-server/**'
+      - 'mindcore-desk-server/**'
       - '.github/workflows/go-server-ci.yml'
 
 permissions:
@@ -21,7 +21,7 @@ concurrency:
 
 defaults:
   run:
-    working-directory: betterdesk-server
+    working-directory: mindcore-desk-server
 
 jobs:
   test:
@@ -33,8 +33,8 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version-file: betterdesk-server/go.mod
-          cache-dependency-path: betterdesk-server/go.sum
+          go-version-file: mindcore-desk-server/go.mod
+          cache-dependency-path: mindcore-desk-server/go.sum
 
       - name: go vet
         run: go vet ./...
@@ -57,14 +57,14 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version-file: betterdesk-server/go.mod
-          cache-dependency-path: betterdesk-server/go.sum
+          go-version-file: mindcore-desk-server/go.mod
+          cache-dependency-path: mindcore-desk-server/go.sum
 
       - name: Mesh interop (simulated handshake)
-        working-directory: betterdesk-server
+        working-directory: mindcore-desk-server
         run: go test ./meshcentral/... -count=1 -timeout 5m
 
       - name: Mesh interop (live MeshAgent binary)
-        working-directory: betterdesk-server
+        working-directory: mindcore-desk-server
         continue-on-error: true
         run: go test -tags=meshagent_live ./meshcentral/... -run TestMeshAgentLiveConnect -count=1 -timeout 10m

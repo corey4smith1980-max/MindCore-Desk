@@ -6,7 +6,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = "PlainApp"
+rootProject.name = "MindCore-Desk"
 include(":app")
 include(":shared")
 include(":plain-common")

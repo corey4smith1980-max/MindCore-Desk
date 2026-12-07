@@ -1,9 +1,9 @@
-# BetterDesk Agent Client — Roadmap 2026-05-27
+# MindCore-Desk Agent Client — Roadmap 2026-05-27
 
-> Owner: BetterDesk core team. Status: planning + phase 1 in progress.
+> Owner: MindCore-Desk core team. Status: planning + phase 1 in progress.
 > Driving requirement: deliver a finished agent client that exposes capabilities
-> RustDesk's standard agent does not offer, while remaining compatible with
-> RustDesk desktop client connections where the protocol allows it.
+> MindCore-Desk's standard agent does not offer, while remaining compatible with
+> MindCore-Desk desktop client connections where the protocol allows it.
 
 This document is the single source of truth for the agent client roadmap. It
 supersedes the high-level outline in
@@ -24,7 +24,7 @@ them.
   unregister the device, change capability gates, edit profile data, or
   approve OTA updates. Those actions require either the local OS
   administrator credential (root / local Administrator group / sudo) or
-  the server-wide master password configured by the BetterDesk
+  the server-wide master password configured by the MindCore-Desk
   administrator.
 - **Encrypted at rest**: tokens, master-password verifier hash, profile
   contacts, chat history cache, branding configuration, and any cached
@@ -33,7 +33,7 @@ them.
   forbidden for these fields.
 - **One-way remote**: this agent never initiates outbound remote-desktop
   sessions to other agents. It only accepts inbound sessions from
-  operators or BetterDesk MGMT clients.
+  operators or MindCore-Desk MGMT clients.
 - **i18n**: every new user-facing string is added to EN and PL locale
   files in the same change. Hardcoded English in components is a build
   failure.
@@ -52,7 +52,7 @@ them.
 | 5 | On-device branding configurator | not started | pending |
 | 6 | "Client Generator" tab in Node.js web console | not started | pending |
 | 7 | OTA updates (server-gated) | not started | pending |
-| 8 | RustDesk parity (H.264, audio, multi-monitor) | not started | pending |
+| 8 | MindCore-Desk parity (H.264, audio, multi-monitor) | not started | pending |
 
 Phases ship in order. Phases 5 and 6 are coupled — branding configurator on
 the device consumes deployment bundles produced by the web generator.
@@ -83,7 +83,7 @@ the device consumes deployment bundles produced by the web generator.
 
 ### Implementation notes
 
-- `betterdesk-agent-client/src-tauri/src/config.rs` gains
+- `mindcore-desk-agent-client/src-tauri/src/config.rs` gains
   `access_mode: AccessMode { Supervised, Unattended, Disabled }` and
   serializes the legacy `require_consent` field automatically based on
   the enum value.
@@ -145,7 +145,7 @@ privileged surface. The user can unlock them in either of two ways:
      group.
    - macOS (future): `Authorization Services` framework.
 2. **Server master password**: a single password configured by the
-   BetterDesk admin in the web console. The agent sends the candidate
+   MindCore-Desk admin in the web console. The agent sends the candidate
    to a new server endpoint (`POST /api/agent/master-auth`) protected
    by the agent's CDAP credentials. The server verifies against a
    bcrypt hash and returns a short-lived (5 min) settings-unlock
@@ -157,7 +157,7 @@ in-memory unlock token and rejects requests when it has expired.
 
 ### Implementation notes
 
-- New module `betterdesk-agent-client/src-tauri/src/settings_lock.rs`
+- New module `mindcore-desk-agent-client/src-tauri/src/settings_lock.rs`
   with `SettingsLock::request_unlock`, `validate_token`, `revoke`.
 - Token is a random 32-byte value stored only in process memory; never
   persisted to disk.
@@ -209,7 +209,7 @@ and is visible in the device detail panel of the web console.
 ### Implementation notes
 
 - Profile fields are stored encrypted in the OS keyring under
-  `betterdesk-agent.profile.<device_id>`. Photo is base64 in the same
+  `mindcore-desk-agent.profile.<device_id>`. Photo is base64 in the same
   blob.
 - Server table `peer_profiles (peer_id, full_name, position,
   department, phone, email, photo_bytea, about, updated_at)`.
@@ -282,7 +282,7 @@ and is visible in the device detail panel of the web console.
 ## Phase 5 — On-device branding configurator
 
 The agent ships as a single neutral binary. After installation, an
-administrator can run `betterdesk-agent --configure` (or use the
+administrator can run `mindcore-desk-agent --configure` (or use the
 Settings → Branding page after unlock) to:
 
 - Set custom application name, tray icon, primary colour, logo.
@@ -321,7 +321,7 @@ Self-update is gated by either OS admin credentials or the server
 master password; an unattended-only flag in the channel definition
 allows zero-touch installs in managed environments.
 
-## Phase 8 — RustDesk parity
+## Phase 8 — MindCore-Desk parity
 
 The final phase. Pulled directly from
 [`AGENT_CLIENT_FINALIZATION_PLAN_2026-05-06.md` Phase C/D](AGENT_CLIENT_FINALIZATION_PLAN_2026-05-06.md):

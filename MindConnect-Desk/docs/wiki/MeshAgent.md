@@ -1,6 +1,6 @@
 # MeshAgent
 
-BetterDesk includes an optional **MeshCentral compatibility layer** for managing **MeshAgent** endpoints alongside RustDesk peers.
+MindCore-Desk includes an optional **MeshCentral compatibility layer** for managing **MeshAgent** endpoints alongside MindCore-Desk peers.
 
 ---
 
@@ -12,7 +12,7 @@ BetterDesk includes an optional **MeshCentral compatibility layer** for managing
 | **BetterCore** | Agent-side JS pushed after handshake (consent, WebRTC, terminals) |
 | **BetterViewer** | Panel web remote viewer for MNG_KVM sessions (`transport=mesh`) |
 
-Mesh is **enabled by default** on full installs (`MESH_ENABLED=Y`). Disable with `MESH_ENABLED=N` on `betterdesk-server.service` if not needed.
+Mesh is **enabled by default** on full installs (`MESH_ENABLED=Y`). Disable with `MESH_ENABLED=N` on `mindcore-desk-server.service` if not needed.
 
 ---
 
@@ -44,17 +44,17 @@ Mesh KVM sessions use the same [[Web Remote Desktop|Web-Remote]] UI with `transp
 
 ```bash
 # Check service environment
-systemctl cat betterdesk-server | grep MESH
+systemctl cat mindcore-desk-server | grep MESH
 
 # Disable
-sudo systemctl edit betterdesk-server
+sudo systemctl edit mindcore-desk-server
 # Add: Environment=MESH_ENABLED=N
-sudo systemctl restart betterdesk-server
+sudo systemctl restart mindcore-desk-server
 ```
 
 Panel HTTPS (`:5443` or reverse proxy) should proxy MeshCentral-style paths to the **panel** (`:5000`), which forwards `.ashx` WebSockets to Go API port **21114**.
 
-Behind an external TLS-terminating proxy, set `MESH_WEB_CERT_FILE` to the public certificate MeshAgent sees (e.g. Let's Encrypt fullchain), or leave both `MESH_WEB_CERT_FILE` and `TLS_CERT` unset to skip web-hash validation. See [MeshAgent onboarding](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/features/MESHAGENT_ONBOARDING.md).
+Behind an external TLS-terminating proxy, set `MESH_WEB_CERT_FILE` to the public certificate MeshAgent sees (e.g. Let's Encrypt fullchain), or leave both `MESH_WEB_CERT_FILE` and `TLS_CERT` unset to skip web-hash validation. See [MeshAgent onboarding](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/features/MESHAGENT_ONBOARDING.md).
 
 ---
 
@@ -62,4 +62,4 @@ Behind an external TLS-terminating proxy, set `MESH_WEB_CERT_FILE` to the public
 
 - [[Web Remote Desktop|Web-Remote]] — browser viewer
 - [[Security]] — consent prompts and audit
-- [MeshAgent onboarding doc](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/features/MESHAGENT_ONBOARDING.md)
+- [MeshAgent onboarding doc](https://github.com/UNITRONIX/MindCore-Desk/blob/main/docs/features/MESHAGENT_ONBOARDING.md)

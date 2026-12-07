@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — UX 3.6 (beta) shell controller.
+ * MindCore-Desk Console — UX 3.6 (beta) shell controller.
  *
  * Layered on top of ux35-shell.js, which already owns the drawer, the sidebar
  * resize handle, the theme toggle, the section collapse toggle, the menu
@@ -141,7 +141,7 @@
     }
 
     function init() {
-        if (window.BetterDesk && window.BetterDesk.embed) return;
+        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
         initSections();
         initMoreRows();
         initFilterSync();

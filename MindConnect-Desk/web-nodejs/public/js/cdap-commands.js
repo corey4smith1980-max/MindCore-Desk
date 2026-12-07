@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - CDAP Command Sender
+ * MindCore-Desk Console - CDAP Command Sender
  * Handles sending commands to CDAP devices with confirmation dialogs,
  * cooldown management, and command log tracking.
  */
@@ -24,7 +24,7 @@
         }
         lastCommandTime[key] = now;
 
-        const csrfToken = window.BetterDesk?.csrfToken || '';
+        const csrfToken = window.MindCore-Desk?.csrfToken || '';
 
         try {
             const res = await fetch(`/api/cdap/devices/${encodeURIComponent(deviceId)}/command`, {
@@ -73,10 +73,10 @@
     }
 
     function sendWithConfirm(deviceId, widgetId, action, value, confirmMsg) {
-        const __ = window.BetterDesk?.translations || {};
+        const __ = window.MindCore-Desk?.translations || {};
         const title = __?.cdap?.confirm_command || 'Confirm Command';
 
-        if (!window.BetterDeskModal) {
+        if (!window.MindCore-DeskModal) {
             if (confirm(confirmMsg || title)) {
                 return send(deviceId, widgetId, action, value);
             }
@@ -84,7 +84,7 @@
         }
 
         return new Promise((resolve) => {
-            window.BetterDeskModal.confirm({
+            window.MindCore-DeskModal.confirm({
                 title: title,
                 message: confirmMsg || `${action} → ${widgetId}?`,
                 confirmText: __?.common?.confirm || 'Confirm',
@@ -164,8 +164,8 @@
     }
 
     function showToast(message, type) {
-        if (window.BetterDeskNotifications?.show) {
-            window.BetterDeskNotifications.show(message, type);
+        if (window.MindCore-DeskNotifications?.show) {
+            window.MindCore-DeskNotifications.show(message, type);
         }
     }
 

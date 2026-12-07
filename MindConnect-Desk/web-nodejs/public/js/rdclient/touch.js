@@ -1,5 +1,5 @@
 /**
- * BetterDesk Web Remote Client — touch and touchpad input for tablet / fold devices.
+ * MindCore-Desk Web Remote Client — touch and touchpad input for tablet / fold devices.
  */
 
 /* global RDInput */

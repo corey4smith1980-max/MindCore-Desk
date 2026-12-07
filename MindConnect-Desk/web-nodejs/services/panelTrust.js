@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BetterDesk Console — panel trust bridge (signing side).
+ * MindCore-Desk Console — panel trust bridge (signing side).
  *
  * Stage P1 of docs/important/console-backend-strangler.md. The Go server can
  * authorize a request on behalf of a signed-in operator without owning a
@@ -13,7 +13,7 @@
  * session could write a device group. With it, the role in the statement (and
  * the role the server reads back from the database) is the operator's own.
  *
- * Format — must stay byte-identical to betterdesk-server/api/panel_trust.go:
+ * Format — must stay byte-identical to mindcore-desk-server/api/panel_trust.go:
  *
  *   statement = v1 \n METHOD \n path \n subject \n role \n org \n issued \n expires \n nonce
  *   header    = base64url(statement) "." hex(hmac_sha256(secret, statement))
@@ -24,7 +24,7 @@
 
 const crypto = require('crypto');
 
-const HEADER = 'X-BetterDesk-Panel';
+const HEADER = 'X-MindCore-Desk-Panel';
 const VERSION = 'v1';
 const TTL_SECONDS = 60;
 

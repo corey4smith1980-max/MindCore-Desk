@@ -3,7 +3,7 @@ description: Branch targeting (dev default) plus dev→main release workflow —
 alwaysApply: true
 ---
 
-# BetterDesk branch targeting and release workflow
+# MindCore-Desk branch targeting and release workflow
 
 Source of truth for product branching: [docs/important/branching-and-versioning.md](../docs/important/branching-and-versioning.md).
 

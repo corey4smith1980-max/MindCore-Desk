@@ -1,8 +1,8 @@
-# RustDesk → BetterDesk server migration — client presence
+# MindCore-Desk → MindCore-Desk server migration — client presence
 
 ## Symptom
 
-After replacing a RustDesk Community server (hbbs/hbbr) with BetterDesk while keeping the same IP, keys, and client URLs:
+After replacing a MindCore-Desk Community server (hbbs/hbbr) with MindCore-Desk while keeping the same IP, keys, and client URLs:
 
 - Remote sessions may work via the relay server.
 - The console shows **Last seen** as recent (e.g. “6 minutes ago”).
@@ -10,7 +10,7 @@ After replacing a RustDesk Community server (hbbs/hbbr) with BetterDesk while ke
 
 ## Why this happens
 
-BetterDesk tracks presence in two separate channels:
+MindCore-Desk tracks presence in two separate channels:
 
 | Channel | Client config | Server port | Updates | Console column |
 |---------|---------------|-------------|---------|----------------|
@@ -19,17 +19,17 @@ BetterDesk tracks presence in two separate channels:
 
 The devices table uses **`live_online`** (signal-server memory map), not the DB `status` field alone.
 
-After migration or a BetterDesk server restart:
+After migration or a MindCore-Desk server restart:
 
 1. The in-memory peer table starts **empty** (`SetAllOffline()` on boot).
-2. RustDesk clients often resume **HTTP** heartbeats immediately (same `api_server` URL).
+2. MindCore-Desk clients often resume **HTTP** heartbeats immediately (same `api_server` URL).
 3. **UDP** registration to port 21116 may stay stale until the client process or service is restarted — even when the hostname/IP did not change.
 
 So “recent last seen + offline” is expected until clients re-register on UDP 21116.
 
 ## What to do
 
-1. **Restart** the RustDesk client or its background service on affected machines (or reboot).
+1. **Restart** the MindCore-Desk client or its background service on affected machines (or reboot).
 2. No need to regenerate keys if connections already work.
 3. For large fleets, plan a rolling client/service restart after the server backend swap.
 
@@ -37,7 +37,7 @@ So “recent last seen + offline” is expected until clients re-register on UDP
 
 ```bash
 # Signal registration after a client restart
-journalctl -u betterdesk-server -f | grep "New peer registered"
+journalctl -u mindcore-desk-server -f | grep "New peer registered"
 
 # Compare DB last seen vs live online for one peer
 curl -s -H "X-API-Key: YOUR_KEY" http://127.0.0.1:21114/api/peers/DEVICE_ID | jq '{live_online, last_online, status}'
@@ -59,7 +59,7 @@ Checklist:
 
 ## Manual / out-of-order migration (native install + rust2go)
 
-Some operators install BetterDesk on a **new path** (for example `/opt/betterdesk` via `install.sh --native`), then copy keys and run `rust2go` from the old RustDesk tree (`/opt/rustdesk`). That works, but the order differs from the built-in installer path that auto-detects an existing RustDesk server directory.
+Some operators install MindCore-Desk on a **new path** (for example `/opt/mindcore-desk` via `install.sh --native`), then copy keys and run `rust2go` from the old MindCore-Desk tree (`/opt/rustdesk`). That works, but the order differs from the built-in installer path that auto-detects an existing MindCore-Desk server directory.
 
 ### Symptom
 
@@ -75,8 +75,8 @@ Some operators install BetterDesk on a **new path** (for example `/opt/betterdes
 **Before any change**, back up the server data directory:
 
 ```bash
-sudo cp -a /opt/betterdesk "/opt/betterdesk-backup-$(date +%F)"
-# If the old RustDesk tree still exists:
+sudo cp -a /opt/mindcore-desk "/opt/mindcore-desk-backup-$(date +%F)"
+# If the old MindCore-Desk tree still exists:
 sudo cp -a /opt/rustdesk "/opt/rustdesk-backup-$(date +%F)" 2>/dev/null || true
 ```
 
@@ -87,30 +87,30 @@ Do **not** regenerate or delete `id_ed25519` / `db_v2.sqlite3` unless you intend
 Clients must use the **same** public key as the running server:
 
 ```bash
-cat /opt/betterdesk/id_ed25519.pub
+cat /opt/mindcore-desk/id_ed25519.pub
 ```
 
 Compare with:
 
-- **Dashboard → RustDesk Client Configuration → Key**
-- **RustDesk → Settings → Network → ID/Relay Server → Key** on one affected client
+- **Dashboard → MindCore-Desk Client Configuration → Key**
+- **MindCore-Desk → Settings → Network → ID/Relay Server → Key** on one affected client
 
-If they differ, the fresh install may have generated new keys before you copied the old ones. Restore the original `id_ed25519` and `id_ed25519.pub` from your backup, fix permissions (`600` / `644`), and restart `betterdesk-server`. See [KEY_TROUBLESHOOTING.md](KEY_TROUBLESHOOTING.md).
+If they differ, the fresh install may have generated new keys before you copied the old ones. Restore the original `id_ed25519` and `id_ed25519.pub` from your backup, fix permissions (`600` / `644`), and restart `mindcore-desk-server`. See [KEY_TROUBLESHOOTING.md](KEY_TROUBLESHOOTING.md).
 
 #### 2. Verify the migrated device database
 
 Confirm `rust2go` imported peers into the Go database:
 
 ```bash
-sqlite3 /opt/betterdesk/db_v2.sqlite3 "SELECT COUNT(*) FROM peers;"
-sqlite3 /opt/betterdesk/db_v2.sqlite3 "SELECT id, hostname FROM peers LIMIT 5;"
+sqlite3 /opt/mindcore-desk/db_v2.sqlite3 "SELECT COUNT(*) FROM peers;"
+sqlite3 /opt/mindcore-desk/db_v2.sqlite3 "SELECT id, hostname FROM peers LIMIT 5;"
 ```
 
 If the count is `0` or expected devices are missing, re-run migration against the correct source DB:
 
 ```bash
-./migrate -mode rust2go -src /opt/rustdesk/db_v2.sqlite3 -dst /opt/betterdesk/db_v2.sqlite3
-sudo systemctl restart betterdesk-server
+./migrate -mode rust2go -src /opt/rustdesk/db_v2.sqlite3 -dst /opt/mindcore-desk/db_v2.sqlite3
+sudo systemctl restart mindcore-desk-server
 ```
 
 #### 3. Check enrollment mode
@@ -155,23 +155,23 @@ See [RUSTDESK_CLIENT_DEPLOYMENT.md](../setup/RUSTDESK_CLIENT_DEPLOYMENT.md) for 
 #### 6. Watch registration logs
 
 ```bash
-journalctl -u betterdesk-server -f | grep -E 'RegisterPeer|RegisterPk|New peer|Enrollment|Rejected'
+journalctl -u mindcore-desk-server -f | grep -E 'RegisterPeer|RegisterPk|New peer|Enrollment|Rejected'
 ```
 
 After refreshing config on one client, you should see `RegisterPeer` / `New peer registered` within ~30 seconds.
 
 ### Recommended migration order (for future cutovers)
 
-1. **Backup** old RustDesk keys + `db_v2.sqlite3`.
-2. Install BetterDesk (prefer auto-detection of `/opt/rustdesk`, or use `betterdesk.sh` → **Database migration** → `rust2go`).
+1. **Backup** old MindCore-Desk keys + `db_v2.sqlite3`.
+2. Install MindCore-Desk (prefer auto-detection of `/opt/rustdesk`, or use `mindcore-desk.sh` → **Database migration** → `rust2go`).
 3. **Verify on a temporary IP/hostname** — one client registers, console shows it online.
-4. Stop the old RustDesk server; move the production IP/DNS to BetterDesk.
+4. Stop the old MindCore-Desk server; move the production IP/DNS to MindCore-Desk.
 5. **Refresh client server config** (deploy string or GPO/RMM) — reboot alone is often insufficient after a key or API URL mismatch.
 
 ### Related
 
 - [KEY_TROUBLESHOOTING.md](KEY_TROUBLESHOOTING.md) — key mismatch diagnosis and recovery
 - [RUSTDESK_CLIENT_DEPLOYMENT.md](../setup/RUSTDESK_CLIENT_DEPLOYMENT.md) — mass client config
-- Go signal handler: `betterdesk-server/signal/handler.go` (UDP `RegisterPeer`)
-- HTTP heartbeat (DB only): `betterdesk-server/api/client_api_handlers.go`
-- Panel mapping: `web-nodejs/services/betterdeskApi.js` (`online: !!peer.live_online`)
+- Go signal handler: `mindcore-desk-server/signal/handler.go` (UDP `RegisterPeer`)
+- HTTP heartbeat (DB only): `mindcore-desk-server/api/client_api_handlers.go`
+- Panel mapping: `web-nodejs/services/mindcore-deskApi.js` (`online: !!peer.live_online`)

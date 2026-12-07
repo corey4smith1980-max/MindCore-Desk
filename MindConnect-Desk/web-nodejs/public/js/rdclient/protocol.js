@@ -1,6 +1,6 @@
 /**
- * BetterDesk Web Remote Client - Protocol Handler
- * Implements RustDesk rendezvous and peer-to-peer protocol using protobuf
+ * MindCore-Desk Web Remote Client - Protocol Handler
+ * Implements MindCore-Desk rendezvous and peer-to-peer protocol using protobuf
  */
 
 /* global protobuf, RDConnection, RDCrypto */
@@ -17,16 +17,16 @@ class RDProtocol {
     }
 
     /**
-     * Bind CSP-safe static protobuf (BetterDeskProtos) — no runtime .proto parse / eval.
+     * Bind CSP-safe static protobuf (MindCore-DeskProtos) — no runtime .proto parse / eval.
      */
     async load() {
         if (this.loaded) return;
 
-        const root = (typeof BetterDeskProtos !== 'undefined' && BetterDeskProtos)
-            || (typeof window !== 'undefined' && window.BetterDeskProtos)
+        const root = (typeof MindCore-DeskProtos !== 'undefined' && MindCore-DeskProtos)
+            || (typeof window !== 'undefined' && window.MindCore-DeskProtos)
             || null;
         if (!root || !root.hbb) {
-            throw new Error('BetterDeskProtos missing — run npm run protocols:rdclient');
+            throw new Error('MindCore-DeskProtos missing — run npm run protocols:rdclient');
         }
         this.protoRoot = root;
         const hbb = root.hbb;
@@ -118,7 +118,7 @@ class RDProtocol {
     // ---- Encoding helpers ----
 
     /**
-     * Encode a RendezvousMessage with RustDesk variable-length frame header
+     * Encode a RendezvousMessage with MindCore-Desk variable-length frame header
      * (used for direct rendezvous communication, no encryption)
      */
     encodeRendezvous(msgObj) {
@@ -127,7 +127,7 @@ class RDProtocol {
 
     /**
      * Serialize a RendezvousMessage without a TCP BytesCodec header.
-     * Native RustDesk WebSocket relay endpoints use one protobuf payload per
+     * Native MindCore-Desk WebSocket relay endpoints use one protobuf payload per
      * binary WebSocket message.
      */
     serializeRendezvous(msgObj) {
@@ -153,7 +153,7 @@ class RDProtocol {
     }
 
     /**
-     * Encode a Message (peer-to-peer) with RustDesk variable-length frame header
+     * Encode a Message (peer-to-peer) with MindCore-Desk variable-length frame header
      * (used when no encryption is active)
      */
     encodeMessage(msgObj) {
@@ -185,8 +185,8 @@ class RDProtocol {
         return this.types.Message.decode(protoBytes);
     }
 
-    // Client version advertised to RustDesk peers (keep in sync with product baseline)
-    static CLIENT_VERSION = 'BetterDesk-Web/1.4.9';
+    // Client version advertised to MindCore-Desk peers (keep in sync with product baseline)
+    static CLIENT_VERSION = 'MindCore-Desk-Web/1.4.9';
 
     /**
      * Build PunchHoleRequest for connecting to a device
@@ -243,7 +243,7 @@ class RDProtocol {
     }
 
     /**
-     * Build Auth2FA message for peer TOTP verification (RustDesk unattended 2FA).
+     * Build Auth2FA message for peer TOTP verification (MindCore-Desk unattended 2FA).
      * @param {string} code - 6-digit TOTP code
      * @param {Uint8Array} [hwid] - Optional hardware id for trusted-device bypass
      */
@@ -259,7 +259,7 @@ class RDProtocol {
      * @param {Object} opts
      */
     /**
-     * Build LoginRequest for a dedicated FILE_TRANSFER session (RustDesk file manager).
+     * Build LoginRequest for a dedicated FILE_TRANSFER session (MindCore-Desk file manager).
      * @param {Uint8Array} passwordHash
      * @param {Object} opts
      */
@@ -269,7 +269,7 @@ class RDProtocol {
                 username: opts.username || '',
                 password: passwordHash,
                 myId: opts.myId || 'web-client-ft',
-                myName: opts.myName || 'BetterDesk Web',
+                myName: opts.myName || 'MindCore-Desk Web',
                 myPlatform: 'Web',
                 version: RDProtocol.CLIENT_VERSION,
                 sessionId: Date.now(),
@@ -294,7 +294,7 @@ class RDProtocol {
                 username: opts.username || '',
                 password: passwordHash,
                 myId: opts.myId || 'web-client',
-                myName: opts.myName || 'BetterDesk Web',
+                myName: opts.myName || 'MindCore-Desk Web',
                 myPlatform: 'Web',
                 version: RDProtocol.CLIENT_VERSION,
                 sessionId: Date.now(),
@@ -353,7 +353,7 @@ class RDProtocol {
     }
 
     /**
-     * Build SupportedEncoding for Misc.supported_encoding (RustDesk 1.4.x negotiation).
+     * Build SupportedEncoding for Misc.supported_encoding (MindCore-Desk 1.4.x negotiation).
      * @param {Object} [abilities] - probed { h264, h265, vp8, av1 } booleans
      * @returns {Object}
      */
@@ -996,7 +996,7 @@ class RDProtocol {
         }));
     }
 
-    // ---- RustDesk Variable-Length Frame Codec ----
+    // ---- MindCore-Desk Variable-Length Frame Codec ----
     // hbb_common/src/bytes_codec.rs uses a variable-length header:
     //   bottom 2 bits of byte 0 = (header_length - 1)
     //   remaining bits (shifted right 2) = payload length
@@ -1007,7 +1007,7 @@ class RDProtocol {
     //   4 bytes: payload ≤ 1073741823 bytes
 
     /**
-     * Encode protobuf bytes into a RustDesk frame (variable-length header + payload)
+     * Encode protobuf bytes into a MindCore-Desk frame (variable-length header + payload)
      * @param {Uint8Array} buf - Raw protobuf bytes
      * @returns {Uint8Array}
      */

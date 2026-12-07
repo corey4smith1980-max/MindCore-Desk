@@ -1,10 +1,10 @@
-# BetterDesk - Building from Source
+# MindCore-Desk - Building from Source
 
-This guide explains how to build BetterDesk enhanced binaries from source code.
+This guide explains how to build MindCore-Desk enhanced binaries from source code.
 
 ## Overview
 
-BetterDesk is built on top of the official RustDesk Server with additional modifications:
+MindCore-Desk is built on top of the official MindCore-Desk Server with additional modifications:
 - HTTP API for device management
 - Real-time online status tracking
 - Device banning capabilities
@@ -15,19 +15,19 @@ BetterDesk is built on top of the official RustDesk Server with additional modif
 ### Linux
 ```bash
 # Interactive build
-./build-betterdesk.sh
+./build-mindcore-desk.sh
 
 # Automatic build with defaults
-./build-betterdesk.sh --auto
+./build-mindcore-desk.sh --auto
 ```
 
 ### Windows
 ```powershell
 # Interactive build
-.\build-betterdesk.ps1
+.\build-mindcore-desk.ps1
 
 # Automatic build with defaults
-.\build-betterdesk.ps1 -Auto
+.\build-mindcore-desk.ps1 -Auto
 ```
 
 ---
@@ -52,7 +52,7 @@ source ~/.cargo/env
 2. Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with C++ support
 3. Install [Git](https://git-scm.com/)
 
-### Step 1: Clone RustDesk Server
+### Step 1: Clone MindCore-Desk Server
 
 ```bash
 # Clone specific version
@@ -63,9 +63,9 @@ cd rustdesk-server
 git submodule update --init --recursive
 ```
 
-### Step 2: Apply BetterDesk Modifications
+### Step 2: Apply MindCore-Desk Modifications
 
-Copy the modification files from `hbbs-patch-v2/src/` to the RustDesk source:
+Copy the modification files from `hbbs-patch-v2/src/` to the MindCore-Desk source:
 
 ```bash
 # From the Rustdesk-FreeConsole directory
@@ -136,14 +136,14 @@ cross build --release --target x86_64-pc-windows-gnu -p hbbr
 |------|---------|
 | `main.rs` | Entry point with `--api-port` argument, HTTP API startup |
 | `http_api.rs` | Full HTTP API implementation (list, online status, ban) |
-| `database.rs` | Database operations with BetterDesk extensions |
+| `database.rs` | Database operations with MindCore-Desk extensions |
 | `peer.rs` | Peer management with additional fields |
 
 ### Key Modifications in main.rs
 
 ```rust
 // Added command-line argument
-#[arg(long, value_name = "PORT", help = "HTTP API port for BetterDesk Console")]
+#[arg(long, value_name = "PORT", help = "HTTP API port for MindCore-Desk Console")]
 api_port: Option<u16>,
 
 // API startup in main()
@@ -176,9 +176,9 @@ The project includes automated builds via GitHub Actions.
 
 ### Manual Trigger
 1. Go to Actions tab in GitHub
-2. Select "Build BetterDesk Binaries"
+2. Select "Build MindCore-Desk Binaries"
 3. Click "Run workflow"
-4. Optionally select RustDesk version and release options
+4. Optionally select MindCore-Desk version and release options
 
 ### Artifacts
 The `Build & Release Go Server` workflow publishes one artifact per supported
@@ -197,23 +197,23 @@ as a substitute for an exact commit.
 
 ## Build Script Options
 
-### Linux (build-betterdesk.sh)
+### Linux (build-mindcore-desk.sh)
 
 | Option | Description |
 |--------|-------------|
 | `--auto` | Non-interactive mode with defaults |
 | `--clean` | Clean build directory |
-| `--version VERSION` | Specify RustDesk version |
+| `--version VERSION` | Specify MindCore-Desk version |
 | `--platform PLATFORM` | Target: linux-x64, linux-arm64, windows-x64 |
 | `--help` | Show help |
 
-### Windows (build-betterdesk.ps1)
+### Windows (build-mindcore-desk.ps1)
 
 | Option | Description |
 |--------|-------------|
 | `-Auto` | Non-interactive mode |
 | `-Clean` | Clean build directory |
-| `-Version VERSION` | Specify RustDesk version |
+| `-Version VERSION` | Specify MindCore-Desk version |
 | `-Platform PLATFORM` | Target platform |
 | `-Help` | Show help |
 
@@ -243,7 +243,7 @@ sudo apt-get install libssl-dev pkg-config
 
 ### Axum Version Mismatch
 
-BetterDesk uses axum 0.5.x. If upgrading RustDesk base version, check Cargo.toml for axum version changes.
+MindCore-Desk uses axum 0.5.x. If upgrading MindCore-Desk base version, check Cargo.toml for axum version changes.
 
 ### Cross-Compilation Fails
 
@@ -271,7 +271,7 @@ export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
 
 Should show:
 ```
---api-port <PORT>    HTTP API port for BetterDesk Console
+--api-port <PORT>    HTTP API port for MindCore-Desk Console
 ```
 
 ### Test API Functionality
@@ -301,11 +301,11 @@ See [CONTRIBUTING.md](../development/CONTRIBUTING.md) for full guidelines.
 
 | Component | Version |
 |-----------|---------|
-| RustDesk Server Base | 1.1.14 |
-| BetterDesk HTTP API | 2.0.0 |
+| MindCore-Desk Server Base | 1.1.14 |
+| MindCore-Desk HTTP API | 2.0.0 |
 | Install Scripts | 1.5.x |
 
-When updating RustDesk base version:
+When updating MindCore-Desk base version:
 1. Test API compatibility
 2. Update build scripts
 3. Rebuild all platform binaries

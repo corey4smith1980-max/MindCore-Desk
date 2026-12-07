@@ -36,12 +36,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/auth"
 )
 
 const (
 	// PanelTrustHeader carries the signed panel identity.
-	PanelTrustHeader = "X-BetterDesk-Panel"
+	PanelTrustHeader = "X-MindCore-Desk-Panel"
 	// PanelTrustSecretEnv names the shared secret in the environment.
 	PanelTrustSecretEnv = "PANEL_TRUST_SECRET"
 	// panelTrustVersion prefixes every statement so a future format can be

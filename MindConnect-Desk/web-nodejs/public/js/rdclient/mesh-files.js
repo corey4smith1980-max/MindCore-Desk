@@ -1,5 +1,5 @@
 /**
- * MeshCentral remote files protocol (relay p=5) for BetterDesk mesh transport.
+ * MeshCentral remote files protocol (relay p=5) for MindCore-Desk mesh transport.
  */
 (function () {
     'use strict';

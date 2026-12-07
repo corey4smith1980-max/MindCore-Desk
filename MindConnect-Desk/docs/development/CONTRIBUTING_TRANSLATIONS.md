@@ -1,10 +1,10 @@
-# Contributing Translations to BetterDesk Console
+# Contributing Translations to MindCore-Desk Console
 
-This guide explains how to add new language translations to the BetterDesk Console web interface.
+This guide explains how to add new language translations to the MindCore-Desk Console web interface.
 
 ## Overview
 
-BetterDesk uses a JSON-based internationalization (i18n) system that allows community members to easily add support for new languages without modifying any code.
+MindCore-Desk uses a JSON-based internationalization (i18n) system that allows community members to easily add support for new languages without modifying any code.
 
 ## Quick Start
 
@@ -34,7 +34,7 @@ Each language file is a JSON object with nested categories:
     "language": "English",
     "code": "en",
     "direction": "ltr",
-    "author": "BetterDesk Team",
+    "author": "MindCore-Desk Team",
     "version": "1.0.0"
   },
   "common": {
@@ -143,7 +143,7 @@ You can validate at: https://jsonlint.com/
 
 ### 6. Test Locally (Optional)
 
-1. Start the BetterDesk console
+1. Start the MindCore-Desk console
 2. Open browser at `http://localhost:5000`
 3. Your language should appear in the language selector
 
@@ -173,8 +173,8 @@ npm run i18n:check
 The audit compares every active locale against the combined `en.json` + `pl.json` key baseline for each product surface:
 
 - `web-nodejs/lang/` for the web console
-- `betterdesk-agent-client/src/locales/` for the endpoint agent UI
-- `betterdesk-mgmt/src/locales/` for the operator desktop app
+- `mindcore-desk-agent-client/src/locales/` for the endpoint agent UI
+- `mindcore-desk-mgmt/src/locales/` for the operator desktop app
 
 Every active locale must have the same key set as the EN/PL baseline, no empty values, and no visible English fallback text. The old `i18n:fix` workflow is intentionally disabled because copying English values into another locale creates a false-complete translation.
 
@@ -267,4 +267,4 @@ The i18n system provides these API endpoints:
 - Check existing translations for reference
 - Join community discussions
 
-Thank you for helping make BetterDesk accessible to more users! 🌍
+Thank you for helping make MindCore-Desk accessible to more users! 🌍

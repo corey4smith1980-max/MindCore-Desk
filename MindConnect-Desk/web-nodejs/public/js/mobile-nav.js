@@ -1,5 +1,5 @@
 /**
- * BetterDesk Mobile Navigation — bottom bar + More drawer
+ * MindCore-Desk Mobile Navigation — bottom bar + More drawer
  */
 (function() {
     'use strict';
@@ -136,7 +136,7 @@
     }
 
     function init() {
-        if (window.BetterDesk && window.BetterDesk.embed) return;
+        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
 
         buildDrawerFromSidebar();
         var moreBtn = document.getElementById('mobile-more-btn');

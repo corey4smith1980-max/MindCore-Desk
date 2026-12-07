@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - System Routes
+ * MindCore-Desk Console - System Routes
  * Provides API endpoints for dashboard widgets:
  *   GET  /api/system/info          — process list + disk usage
  *   GET  /api/logs/recent          — recent log lines
@@ -120,12 +120,12 @@ router.get('/api/logs/recent', apiLimiter, requireAuth, requirePermission('metri
         if (source === 'go') {
             // Try to read Go server journal logs
             if (process.platform === 'linux') {
-                const raw = safeExec(`journalctl -u betterdesk-server --no-pager -n ${limit} --output=short-iso 2>/dev/null || journalctl -u betterdesk-go --no-pager -n ${limit} --output=short-iso 2>/dev/null`);
+                const raw = safeExec(`journalctl -u mindcore-desk-server --no-pager -n ${limit} --output=short-iso 2>/dev/null || journalctl -u mindcore-desk-go --no-pager -n ${limit} --output=short-iso 2>/dev/null`);
                 if (raw) lines = raw.split('\n');
             }
             if (!lines.length) {
                 // Fallback: try log file
-                const logPaths = ['/opt/rustdesk/betterdesk-server.log', '/opt/betterdesk/server.log', '/var/log/betterdesk-server.log'];
+                const logPaths = ['/opt/rustdesk/mindcore-desk-server.log', '/opt/mindcore-desk/server.log', '/var/log/mindcore-desk-server.log'];
                 for (const lp of logPaths) {
                     if (fs.existsSync(lp)) {
                         const content = fs.readFileSync(lp, 'utf8');
@@ -137,12 +137,12 @@ router.get('/api/logs/recent', apiLimiter, requireAuth, requirePermission('metri
         } else {
             // Console logs from journal
             if (process.platform === 'linux') {
-                const raw = safeExec(`journalctl -u betterdesk-console --no-pager -n ${limit} --output=short-iso 2>/dev/null`);
+                const raw = safeExec(`journalctl -u mindcore-desk-console --no-pager -n ${limit} --output=short-iso 2>/dev/null`);
                 if (raw) lines = raw.split('\n');
             }
             if (!lines.length) {
                 // Fallback: try PM2-style log file or stdout capture
-                const logPaths = ['/opt/rustdesk/console.log', '/var/log/betterdesk-console.log'];
+                const logPaths = ['/opt/rustdesk/console.log', '/var/log/mindcore-desk-console.log'];
                 for (const lp of logPaths) {
                     if (fs.existsSync(lp)) {
                         const content = fs.readFileSync(lp, 'utf8');
@@ -256,8 +256,8 @@ router.get('/api/docker/containers', requireAuth, requirePermission('metrics.vie
 // Admin-only command execution with strict whitelist
 const ALLOWED_COMMANDS = new Set([
     'uptime', 'date', 'hostname', 'whoami', 'df -h', 'free -m',
-    'uname -a', 'cat /etc/os-release', 'systemctl status betterdesk-server',
-    'systemctl status betterdesk-console', 'docker ps', 'docker stats --no-stream',
+    'uname -a', 'cat /etc/os-release', 'systemctl status mindcore-desk-server',
+    'systemctl status mindcore-desk-console', 'docker ps', 'docker stats --no-stream',
     'ip addr', 'ss -tlnp', 'netstat -tlnp', 'top -bn1 | head -20'
 ]);
 

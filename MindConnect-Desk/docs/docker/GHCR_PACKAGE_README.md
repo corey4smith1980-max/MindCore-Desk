@@ -1,20 +1,20 @@
-# BetterDesk — Official All-in-One Container Image
+# MindCore-Desk — Official All-in-One Container Image
 
-**Image:** `ghcr.io/unitronix/betterdesk`
+**Image:** `ghcr.io/unitronix/mindcore-desk`
 
-This is the **recommended** BetterDesk Docker deployment. It bundles the Go server (signal, relay, HTTP API) and the Node.js web console in a single container, managed by supervisord.
+This is the **recommended** MindCore-Desk Docker deployment. It bundles the Go server (signal, relay, HTTP API) and the Node.js web console in a single container, managed by supervisord.
 
 ## Quick start
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/docker-compose.quick.single.yml -o docker-compose.yml
 docker compose pull && docker compose up -d
 ```
 
 Or use the one-line installer (defaults to this image):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/MindCore-Desk/main/install.sh | sudo bash
 ```
 
 ## Update
@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/install.s
 docker compose pull && docker compose up -d
 ```
 
-Pin a release tag with `BETTERDESK_IMAGE_TAG` (see [DOCKER_QUICKSTART.md](DOCKER_QUICKSTART.md)).
+Pin a release tag with `MINDCORE_DESK_IMAGE_TAG` (see [DOCKER_QUICKSTART.md](DOCKER_QUICKSTART.md)).
 
 ## Ports
 
@@ -34,8 +34,8 @@ Pin a release tag with `BETTERDESK_IMAGE_TAG` (see [DOCKER_QUICKSTART.md](DOCKER
 | 21116 | Signal (TCP/UDP) |
 | 21117 | Relay |
 | 21118–21119 | WebSocket signal/relay |
-| 21121 | HTTP API (RustDesk client + REST) |
+| 21121 | HTTP API (MindCore-Desk client + REST) |
 
 ## Legacy split images
 
-For two-container deployments, use `betterdesk-server` and `betterdesk-console` with `docker-compose.quick.yml` or `install.sh --split`.
+For two-container deployments, use `mindcore-desk-server` and `mindcore-desk-console` with `docker-compose.quick.yml` or `install.sh --split`.

@@ -1,8 +1,8 @@
 /**
- * BetterDesk-Client source synchronisation and embedded-build provider.
+ * MindCore-Desk-Client source synchronisation and embedded-build provider.
  *
  * This service deliberately keeps the Client repository outside the
- * BetterDesk checkout. It only stores a pinned source snapshot and invokes an
+ * MindCore-Desk checkout. It only stores a pinned source snapshot and invokes an
  * built-in local build provider (or an explicitly configured replacement)
  * with a request file. The provider is responsible for producing platform
  * artifacts with the signed Support payload compiled into the binary.
@@ -23,7 +23,7 @@ const nacl = require('tweetnacl');
 const config = require('../config/config');
 
 function loadBuildEnvironment() {
-    const envFile = process.env.BETTERDESK_BUILD_ENV_FILE || '/etc/betterdesk/build.env';
+    const envFile = process.env.MINDCORE_DESK_BUILD_ENV_FILE || '/etc/mindcore-desk/build.env';
     try {
         if (!fs.existsSync(envFile)) return;
         const text = fs.readFileSync(envFile, 'utf8');
@@ -42,11 +42,11 @@ loadBuildEnvironment();
 
 const localClientBuilder = require('./localClientBuilder');
 
-const DEFAULT_REPO = 'UNITRONIX/BetterDesk-Client';
+const DEFAULT_REPO = 'UNITRONIX/MindCore-Desk-Client';
 const DEFAULT_REF = 'master';
 const MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
-const PROVIDER_TARGETS_ENV = 'BETTERDESK_CLIENT_PROVIDER_TARGETS_JSON';
-const PROVIDER_TARGETS_FILE_ENV = 'BETTERDESK_CLIENT_PROVIDER_TARGETS_FILE';
+const PROVIDER_TARGETS_ENV = 'MINDCORE_DESK_CLIENT_PROVIDER_TARGETS_JSON';
+const PROVIDER_TARGETS_FILE_ENV = 'MINDCORE_DESK_CLIENT_PROVIDER_TARGETS_FILE';
 const PROVIDER_TARGETS = new Set([
     'windows/x64/portable',
     'windows/arm64/portable',
@@ -63,14 +63,14 @@ const PROVIDER_TARGETS = new Set([
 ]);
 const BUILD_TIMEOUT_MS = Math.max(
     60_000,
-    Number.parseInt(process.env.BETTERDESK_CLIENT_BUILD_TIMEOUT_MS || '3600000', 10)
+    Number.parseInt(process.env.MINDCORE_DESK_CLIENT_BUILD_TIMEOUT_MS || '3600000', 10)
 );
 
 function dataRoot() {
     return path.join(
         config.dataDir || path.join(__dirname, '..', 'data'),
         'modules',
-        'betterdesk-client-builder'
+        'mindcore-desk-client-builder'
     );
 }
 
@@ -99,23 +99,23 @@ function outputRoot() {
 }
 
 function normalizeRepo(value) {
-    const repo = String(value || process.env.BETTERDESK_CLIENT_REPO || DEFAULT_REPO).trim();
+    const repo = String(value || process.env.MINDCORE_DESK_CLIENT_REPO || DEFAULT_REPO).trim();
     if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
-        throw new Error('betterdesk_client_repo_invalid');
+        throw new Error('mindcore-desk_client_repo_invalid');
     }
     const allowed = String(
-        process.env.BETTERDESK_CLIENT_ALLOWED_REPOS || DEFAULT_REPO
+        process.env.MINDCORE_DESK_CLIENT_ALLOWED_REPOS || DEFAULT_REPO
     ).split(',').map((entry) => entry.trim()).filter(Boolean);
     if (!allowed.includes(repo)) {
-        throw new Error('betterdesk_client_repo_not_allowed');
+        throw new Error('mindcore-desk_client_repo_not_allowed');
     }
     return repo;
 }
 
 function clientRef(value) {
-    const ref = String(value || process.env.BETTERDESK_CLIENT_REF || DEFAULT_REF).trim();
+    const ref = String(value || process.env.MINDCORE_DESK_CLIENT_REF || DEFAULT_REF).trim();
     if (!ref || ref.length > 200 || /[\0\r\n]/.test(ref)) {
-        throw new Error('betterdesk_client_ref_invalid');
+        throw new Error('mindcore-desk_client_ref_invalid');
     }
     return ref;
 }
@@ -154,7 +154,7 @@ function writeSigningFile(filePath, value, mode) {
  * default path never downloads or reuses a public test seed.
  */
 function ensureSigningKeySync() {
-    const configured = decodeSigningSeed(process.env.BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED);
+    const configured = decodeSigningSeed(process.env.MINDCORE_DESK_CUSTOM_CLIENT_SIGNING_SEED);
     const existing = readStoredSigningSeed();
     const seed = configured || existing || Buffer.from(nacl.randomBytes(32));
     const generated = !configured && !existing;
@@ -177,12 +177,12 @@ function ensureSigningKeySync() {
 
 function prepareClientSigningPublicKey() {
     const key = ensureSigningKeySync();
-    const target = path.join(sourceRoot(), 'res', 'betterdesk', 'custom-client-signing.pub');
+    const target = path.join(sourceRoot(), 'res', 'mindcore-desk', 'custom-client-signing.pub');
     if (!fs.existsSync(sourceRoot()) || !fs.existsSync(path.dirname(target))) {
-        throw new Error('betterdesk_client_source_missing_for_signing_key');
+        throw new Error('mindcore-desk_client_source_missing_for_signing_key');
     }
     const stat = fs.lstatSync(target);
-    if (stat.isSymbolicLink()) throw new Error('betterdesk_client_signing_key_symlink');
+    if (stat.isSymbolicLink()) throw new Error('mindcore-desk_client_signing_key_symlink');
     const current = fs.readFileSync(target, 'utf8').trim();
     if (current !== key.publicKey) {
         const temporary = `${target}.tmp-${process.pid}-${Date.now()}`;
@@ -195,12 +195,12 @@ function prepareClientSigningPublicKey() {
 
 function githubHeaders(accept = 'application/vnd.github+json', requestUrl = 'https://api.github.com') {
     const headers = {
-        'User-Agent': 'BetterDesk-Console-Client-Builder',
+        'User-Agent': 'MindCore-Desk-Console-Client-Builder',
         Accept: accept,
         'X-GitHub-Api-Version': '2022-11-28',
     };
     const token = String(
-        process.env.BETTERDESK_GITHUB_TOKEN || process.env.GITHUB_TOKEN || ''
+        process.env.MINDCORE_DESK_GITHUB_TOKEN || process.env.GITHUB_TOKEN || ''
     ).trim();
     let host = '';
     try { host = new URL(requestUrl).hostname.toLowerCase(); } catch (_) { /* use no token */ }
@@ -410,7 +410,7 @@ async function safeExtractTarGz(archivePath, destination) {
             || /^[A-Za-z]:/.test(entry)
             || entry.split('/').includes('..')
         ) {
-            throw new Error('betterdesk_client_archive_path_traversal');
+            throw new Error('mindcore-desk_client_archive_path_traversal');
         }
     }
     await fsp.mkdir(destination, { recursive: true });
@@ -451,7 +451,7 @@ async function getRemoteRevision({ repo, ref } = {}) {
         `https://api.github.com/repos/${targetRepo}/commits/${encodeURIComponent(targetRef)}`
     );
     const sha = String(commit?.sha || '').trim();
-    if (!/^[a-f0-9]{40}$/i.test(sha)) throw new Error('betterdesk_client_commit_invalid');
+    if (!/^[a-f0-9]{40}$/i.test(sha)) throw new Error('mindcore-desk_client_commit_invalid');
     return { repo: targetRepo, ref: targetRef, sha };
 }
 
@@ -489,7 +489,7 @@ async function syncSource({ repo, ref, force = false } = {}) {
             stagedSource,
         ]);
         if (clone.code !== 0) {
-            throw new Error(`betterdesk_client_git_clone_failed:${clone.stderr}`);
+            throw new Error(`mindcore-desk_client_git_clone_failed:${clone.stderr}`);
         }
         await writeState({ phase: 'syncing_submodules' });
         let checkout = await runCommand('git', [
@@ -506,19 +506,19 @@ async function syncSource({ repo, ref, force = false } = {}) {
             }
         }
         if (checkout.code !== 0) {
-            throw new Error(`betterdesk_client_git_checkout_failed:${checkout.stderr}`);
+            throw new Error(`mindcore-desk_client_git_checkout_failed:${checkout.stderr}`);
         }
         const submodules = await runCommand('git', [
             '-C', stagedSource, 'submodule', 'update', '--init', '--recursive',
         ]);
         if (submodules.code !== 0) {
-            throw new Error(`betterdesk_client_submodule_failed:${submodules.stderr}`);
+            throw new Error(`mindcore-desk_client_submodule_failed:${submodules.stderr}`);
         }
         if (
             !fs.existsSync(path.join(stagedSource, 'Cargo.toml'))
             || !fs.existsSync(path.join(stagedSource, 'libs', 'hbb_common', 'Cargo.toml'))
         ) {
-            throw new Error('betterdesk_client_source_invalid');
+            throw new Error('mindcore-desk_client_source_invalid');
         }
 
         const previous = path.join(dataRoot(), '.source.previous');
@@ -571,12 +571,12 @@ async function syncAndQueueRebuilds({ force = false } = {}) {
 }
 
 function providerCommand() {
-    return String(process.env.BETTERDESK_CLIENT_BUILD_COMMAND || '').trim()
+    return String(process.env.MINDCORE_DESK_CLIENT_BUILD_COMMAND || '').trim()
         || path.join(__dirname, 'localClientBuilder.js');
 }
 
 function externalProviderCommand() {
-    return String(process.env.BETTERDESK_CLIENT_BUILD_COMMAND || '').trim();
+    return String(process.env.MINDCORE_DESK_CLIENT_BUILD_COMMAND || '').trim();
 }
 
 function normalizeProviderTarget(raw) {
@@ -621,12 +621,12 @@ function configuredProviderTargets() {
 }
 
 function githubActionsEnabled() {
-    return String(process.env.BETTERDESK_CLIENT_GITHUB_ACTIONS || 'off').trim().toLowerCase() !== 'off';
+    return String(process.env.MINDCORE_DESK_CLIENT_GITHUB_ACTIONS || 'off').trim().toLowerCase() !== 'off';
 }
 
 function githubTokenPresent() {
     return !!String(
-        process.env.BETTERDESK_GITHUB_TOKEN || process.env.GITHUB_TOKEN || ''
+        process.env.MINDCORE_DESK_GITHUB_TOKEN || process.env.GITHUB_TOKEN || ''
     ).trim();
 }
 
@@ -674,7 +674,7 @@ function getBuildReadiness() {
     return {
         sourceReady,
         buildReady,
-        reason: sourceReady ? capabilities.reason : 'betterdesk_client_builder_not_ready',
+        reason: sourceReady ? capabilities.reason : 'mindcore-desk_client_builder_not_ready',
         capabilities,
     };
 }
@@ -706,15 +706,15 @@ async function acceptTerms() {
 
 async function runBuild(request, { onProgress } = {}) {
     const readiness = getBuildReadiness();
-    if (!readiness.sourceReady) throw new Error('betterdesk_client_builder_not_ready');
+    if (!readiness.sourceReady) throw new Error('mindcore-desk_client_builder_not_ready');
     if (!readiness.buildReady) {
-        throw new Error(readiness.reason || 'betterdesk_client_builder_no_supported_targets');
+        throw new Error(readiness.reason || 'mindcore-desk_client_builder_no_supported_targets');
     }
     const signingKey = prepareClientSigningPublicKey();
     request = { ...request, signing_public_key: signingKey.publicKey };
     const requestId = String(request?.generationId || '').trim();
     if (!/^[a-f0-9-]{8,128}$/i.test(requestId)) {
-        throw new Error('betterdesk_client_generation_id_invalid');
+        throw new Error('mindcore-desk_client_generation_id_invalid');
     }
     await fsp.mkdir(requestRoot(), { recursive: true });
     await fsp.mkdir(outputRoot(), { recursive: true });
@@ -742,9 +742,9 @@ async function runBuild(request, { onProgress } = {}) {
         cwd: sourceRoot(),
         env: {
             ...process.env,
-            BETTERDESK_CLIENT_SOURCE_DIR: sourceRoot(),
-            BETTERDESK_CLIENT_OUTPUT_DIR: outputDir,
-            BETTERDESK_CLIENT_BUILD_REQUEST: requestPath,
+            MINDCORE_DESK_CLIENT_SOURCE_DIR: sourceRoot(),
+            MINDCORE_DESK_CLIENT_OUTPUT_DIR: outputDir,
+            MINDCORE_DESK_CLIENT_BUILD_REQUEST: requestPath,
         },
         stdio: ['ignore', 'pipe', 'pipe'],
         windowsHide: true,
@@ -755,7 +755,7 @@ async function runBuild(request, { onProgress } = {}) {
         const text = chunk.toString();
         stdout += text;
         for (const line of text.split(/\r?\n/)) {
-            const match = line.match(/^BETTERDESK_BUILD_PROGRESS\|(\d{1,3})\|(.+)$/);
+            const match = line.match(/^MINDCORE_DESK_BUILD_PROGRESS\|(\d{1,3})\|(.+)$/);
             if (!match) continue;
             onProgress?.({
                 percent: Math.max(0, Math.min(100, Number(match[1]))),
@@ -767,7 +767,7 @@ async function runBuild(request, { onProgress } = {}) {
     const result = await new Promise((resolve, reject) => {
         const timer = setTimeout(() => {
             child.kill();
-            reject(new Error('betterdesk_client_build_timeout'));
+            reject(new Error('mindcore-desk_client_build_timeout'));
         }, BUILD_TIMEOUT_MS);
         child.on('error', reject);
         child.on('close', (code) => {
@@ -777,7 +777,7 @@ async function runBuild(request, { onProgress } = {}) {
     });
     if (result.code !== 0) {
         throw new Error(
-            `betterdesk_client_build_failed:${result.code}:${result.stderr.slice(-4000)}`
+            `mindcore-desk_client_build_failed:${result.code}:${result.stderr.slice(-4000)}`
         );
     }
     return { outputDir, stdout: result.stdout.slice(-4000), stderr: result.stderr.slice(-4000) };
@@ -787,10 +787,10 @@ async function runGithubActionsBuild(request, requestPath, outputDir) {
     const state = readState();
     const repo = normalizeRepo(state.repo);
     const workflow = String(
-        process.env.BETTERDESK_CLIENT_BUILD_WORKFLOW || 'support-build.yml'
+        process.env.MINDCORE_DESK_CLIENT_BUILD_WORKFLOW || 'support-build.yml'
     ).trim();
     if (!/^[A-Za-z0-9_.-]+$/.test(workflow)) {
-        throw new Error('betterdesk_client_workflow_invalid');
+        throw new Error('mindcore-desk_client_workflow_invalid');
     }
     const startedAt = Date.now();
     await githubRequest(
@@ -821,7 +821,7 @@ async function runGithubActionsBuild(request, requestPath, outputDir) {
         if (run) break;
         await new Promise((resolve) => setTimeout(resolve, 5000));
     }
-    if (!run) throw new Error('betterdesk_client_workflow_run_not_found');
+    if (!run) throw new Error('mindcore-desk_client_workflow_run_not_found');
 
     let runState = run;
     while (Date.now() < deadline) {
@@ -833,7 +833,7 @@ async function runGithubActionsBuild(request, requestPath, outputDir) {
     }
     if (runState.status !== 'completed' || runState.conclusion !== 'success') {
         throw new Error(
-            `betterdesk_client_workflow_failed:${runState.status || 'unknown'}:${runState.conclusion || 'unknown'}`
+            `mindcore-desk_client_workflow_failed:${runState.status || 'unknown'}:${runState.conclusion || 'unknown'}`
         );
     }
 
@@ -841,10 +841,10 @@ async function runGithubActionsBuild(request, requestPath, outputDir) {
         `https://api.github.com/repos/${repo}/actions/runs/${run.id}/artifacts?per_page=100`
     );
     const artifact = (artifacts?.artifacts || []).find((candidate) => (
-        candidate.name === `betterdesk-support-${request.generationId}` && !candidate.expired
+        candidate.name === `mindcore-desk-support-${request.generationId}` && !candidate.expired
     ));
     if (!artifact?.archive_download_url) {
-        throw new Error('betterdesk_client_workflow_artifact_missing');
+        throw new Error('mindcore-desk_client_workflow_artifact_missing');
     }
     const archivePath = path.join(requestRoot(), `${request.generationId}.actions.zip`);
     await downloadToFile(artifact.archive_download_url, archivePath);
@@ -857,7 +857,7 @@ async function runGithubActionsBuild(request, requestPath, outputDir) {
             || name.split('/').includes('..')
             || name.toLowerCase().endsWith('/custom.txt')
         ) {
-            throw new Error('betterdesk_client_workflow_artifact_invalid');
+            throw new Error('mindcore-desk_client_workflow_artifact_invalid');
         }
     }
     zip.extractAllTo(outputDir, true);

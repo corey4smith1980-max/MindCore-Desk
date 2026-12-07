@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BetterDesk Console — panel grouping owner switch.
+ * MindCore-Desk Console — panel grouping owner switch.
  *
  * Stage P2 of docs/important/console-backend-strangler.md moves the writes for
  * device groups, their members/ACL, folders and per-user device grants into the
@@ -11,12 +11,12 @@
  * `BACKEND_PANEL_GROUPING=go` (default) sends writes to Go. Setting it to
  * `node` puts the old writer back without redeploying, which is the rollback
  * described in the strangler document. Reads always come from Go first, because
- * Go already owned the reader the RustDesk client uses — a split would let the
+ * Go already owned the reader the MindCore-Desk client uses — a split would let the
  * panel and the client disagree.
  */
 
 const config = require('../config/config');
-const betterdeskApi = require('./betterdeskApi');
+const mindcore-deskApi = require('./mindcore-deskApi');
 const panelTrust = require('./panelTrust');
 
 const OWNER_GO = 'go';
@@ -51,7 +51,7 @@ function isUnavailable(result) {
 /**
  * Request config for one panel call: the trust statement that carries the
  * operator's own identity, so Go enforces their role instead of the API key's.
- * `path` is the API path without the /api prefix, matching what betterdeskApi
+ * `path` is the API path without the /api prefix, matching what mindcore-deskApi
  * appends to its base URL.
  */
 function panelConfig(method, path, req) {
@@ -68,7 +68,7 @@ function panelConfig(method, path, req) {
  * back to its own writer instead of throwing.
  */
 async function callGo(name, ...args) {
-    const fn = betterdeskApi[name];
+    const fn = mindcore-deskApi[name];
     if (typeof fn !== 'function') return null;
     try {
         return await fn(...args);

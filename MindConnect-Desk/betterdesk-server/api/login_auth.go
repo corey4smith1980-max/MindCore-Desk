@@ -3,9 +3,9 @@ package api
 import (
 	"log"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // passwordLoginStatus classifies the outcome of username+password authentication.
@@ -19,7 +19,7 @@ const (
 )
 
 // passwordLoginResult holds the resolved user after provider-bound authentication
-// (Issue #148). Used by panel /api/auth/login and RustDesk client /api/login.
+// (Issue #148). Used by panel /api/auth/login and MindCore-Desk client /api/login.
 type passwordLoginResult struct {
 	User       *db.User
 	Status     passwordLoginStatus

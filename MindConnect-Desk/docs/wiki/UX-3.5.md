@@ -32,13 +32,13 @@ choice for that browser and survives later navigation.
 **Ctrl+K** (or **/** when no field has focus) opens one dialog that searches
 pages, devices and people.
 
-- Pages come from `window.BetterDesk.searchPages`, built per request in
+- Pages come from `window.MindCore-Desk.searchPages`, built per request in
   `lib/consoleNav.js` and filtered by panel access and RBAC. The index lists
   only pages the signed-in role may open, so it cannot be used to learn about
   a page it cannot reach. Entries carry extra search words, so old page names
   ("Keys", "DataGuard", "Fleet") still find the page after the regrouping.
 - Devices and people are loaded on first use from `/api/devices` and
-  `/api/users`, and only when `BetterDesk.searchCaps` says the session may call
+  `/api/users`, and only when `MindCore-Desk.searchCaps` says the session may call
   them. Results are cached for a minute.
 - Every typed word must match somewhere. Arrow keys move, Enter opens, Escape
   closes and returns focus.
@@ -89,8 +89,8 @@ design system (`web-nodejs/public/css/ux36/`):
   tables. Chat and Remote stay full-bleed workspaces with one rule between
   columns.
 - Design and interaction model: [@rathlinus](https://github.com/rathlinus)
-  ([issue #493](https://github.com/UNITRONIX/BetterDesk/issues/493),
-  [PR #495](https://github.com/UNITRONIX/BetterDesk/pull/495)), rebuilt in the
+  ([issue #493](https://github.com/UNITRONIX/MindCore-Desk/issues/493),
+  [PR #495](https://github.com/UNITRONIX/MindCore-Desk/pull/495)), rebuilt in the
   current EJS/JavaScript/CSS stack — Svelte is **not** part of this change.
 
 ## What does not change

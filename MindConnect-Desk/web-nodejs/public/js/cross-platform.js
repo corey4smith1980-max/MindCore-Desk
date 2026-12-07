@@ -1,5 +1,5 @@
 /* ===================================================================
-   BetterDesk — Cross-Platform Compatibility  (frontend)
+   MindCore-Desk — Cross-Platform Compatibility  (frontend)
    =================================================================== */
 (function () {
     'use strict';

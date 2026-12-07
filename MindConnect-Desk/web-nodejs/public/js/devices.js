@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Devices Page
+ * MindCore-Desk Console - Devices Page
  */
 
 (function() {
@@ -40,8 +40,8 @@
     // Map device_type to Material Icons
     function getDeviceTypeIcon(type) {
         switch ((type || '').toLowerCase()) {
-            case 'betterdesk': return 'desktop_windows';
-            case 'betterdesk-support': return 'support_agent';
+            case 'mindcore-desk': return 'desktop_windows';
+            case 'mindcore-desk-support': return 'support_agent';
             case 'desktop':  return 'desktop_windows';
             case 'scada':    return 'precision_manufacturing';
             case 'iot':      return 'sensors';
@@ -57,9 +57,9 @@
 
     function getDeviceTypeLabel(type) {
         switch ((type || '').toLowerCase()) {
-            case 'betterdesk': return 'MindCore-Desk';
-            case 'betterdesk-support': return 'MindCore-Desk Support';
-            case 'rustdesk': return 'RustDesk';
+            case 'mindcore-desk': return 'MindCore-Desk';
+            case 'mindcore-desk-support': return 'MindCore-Desk Support';
+            case 'rustdesk': return 'MindCore-Desk';
             case 'rdp': return 'RDP';
             case 'vnc': return 'VNC';
             default: return type || '-';
@@ -1204,7 +1204,7 @@
      * still reused through the BroadcastChannel handshake; the URL form simply
      * needs no handshake.
      */
-    const REMOTE_VIEWER_WINDOW = 'betterdesk-rdviewer';
+    const REMOTE_VIEWER_WINDOW = 'mindcore-desk-rdviewer';
     // Explicit size: a small popup trips the viewer's small-screen gate.
     const REMOTE_VIEWER_FEATURES = 'width=1600,height=950';
 
@@ -1267,10 +1267,10 @@
             return;
         }
 
-        const operatorKey = window.BetterDesk && window.BetterDesk.user
-            ? (window.BetterDesk.user.id || window.BetterDesk.user.username || 'current')
+        const operatorKey = window.MindCore-Desk && window.MindCore-Desk.user
+            ? (window.MindCore-Desk.user.id || window.MindCore-Desk.user.username || 'current')
             : 'current';
-        const queueKey = 'betterdesk.remote.pendingSessions.' +
+        const queueKey = 'mindcore-desk.remote.pendingSessions.' +
             encodeURIComponent(String(operatorKey));
         const drainQueue = function () {
             try {
@@ -1284,7 +1284,7 @@
             }
         };
 
-        const bc = new BroadcastChannel('betterdesk-remote');
+        const bc = new BroadcastChannel('mindcore-desk-remote');
         let handled = false;
 
         bc.onmessage = (ev) => {
@@ -1331,7 +1331,7 @@
                 window.open(`/remote-cdap/${encodeURIComponent(deviceId)}`, '_blank');
                 break;
             case 'control-hub':
-                window.location.href = '/plainapp?device=' + encodeURIComponent(deviceId);
+                window.location.href = '/mindcore-desk?device=' + encodeURIComponent(deviceId);
                 break;
             case 'send-command':
                 window.location.href = '/cdap/devices/' + encodeURIComponent(deviceId);
@@ -1646,7 +1646,7 @@
     }
     
     /**
-     * Connect to device via RustDesk desktop client (rustdesk:// protocol)
+     * Connect to device via MindCore-Desk desktop client (rustdesk:// protocol)
      */
     function connectDesktopClient(deviceId) {
         window.open('rustdesk://' + encodeURIComponent(deviceId), '_blank');
@@ -1855,7 +1855,7 @@
         Modal.show({
             title: (_('mesh.link_peer_title') || 'Link mesh agent') + ' — ' + deviceId,
             content: `
-                <p class="form-hint">${_('mesh.link_peer_hint') || 'Enter RustDesk or CDAP peer ID on the same host. Leave empty to unlink.'}</p>
+                <p class="form-hint">${_('mesh.link_peer_hint') || 'Enter MindCore-Desk or CDAP peer ID on the same host. Leave empty to unlink.'}</p>
                 <div class="form-group">
                     <label for="mesh-link-peer-id">${_('mesh.linked_peer') || 'Linked device'}</label>
                     <input type="text" id="mesh-link-peer-id" class="form-input" value="${Utils.escapeHtml(linkedId)}" placeholder="PEER_ID">
@@ -2673,8 +2673,8 @@
         });
     }
 
-    window.BetterDeskDevices = window.BetterDeskDevices || {};
-    window.BetterDeskDevices.showEditModal = showEditModal;
+    window.MindCore-DeskDevices = window.MindCore-DeskDevices || {};
+    window.MindCore-DeskDevices.showEditModal = showEditModal;
 
     function countDevicesWithTag(tag) {
         const expected = String(tag || '').trim().toLowerCase();
@@ -3104,7 +3104,7 @@
         try {
             const response = await fetchOnce('/api/device-groups', () => Utils.api('/api/device-groups'));
             deviceGroups = response.groups || [];
-            window._betterdesk_device_groups = deviceGroups;
+            window._mindcore-desk_device_groups = deviceGroups;
             renderDeviceGroups();
             updateGroupCounts();
         } catch (error) {
@@ -3371,7 +3371,7 @@
             const response = await fetchOnce('/api/folders', () => Utils.api('/api/folders'));
             folders = response.folders || [];
             // Expose folders globally for DeviceDetail panel
-            window._betterdesk_folders = folders;
+            window._mindcore-desk_folders = folders;
             renderFolders();
             updateBulkMoveSelect();
         } catch (error) {

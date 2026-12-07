@@ -1,6 +1,6 @@
-# MeshAgent onboarding on BetterDesk
+# MeshAgent onboarding on MindCore-Desk
 
-BetterDesk ships a native MeshCentral compatibility layer in `betterdesk-server` (optional module).
+MindCore-Desk ships a native MeshCentral compatibility layer in `mindcore-desk-server` (optional module).
 
 ## BetterCore / BetterViewer
 
@@ -20,22 +20,22 @@ For online `mesh_agent` devices, the device menu includes:
 - **TCP port relay** — browser tunnel to a host/port on the agent LAN
 - **Sleep / Reset** — `devicepower` via MeshAgent (`POST /api/mesh/devices/{id}/power`)
 
-Power **wake** on sleeping agents follows MeshCentral rules (other agents on the mesh send WoL); use RustDesk WoL on linked peers when a MAC is known.
+Power **wake** on sleeping agents follows MeshCentral rules (other agents on the mesh send WoL); use MindCore-Desk WoL on linked peers when a MAC is known.
 
 Session **recording** (server-side `.mcrec` capture): open web remote with `?record=1` on the desktop tunnel request (operator session).
 
 ## Interop CI
 
-`betterdesk-server/meshcentral/interop/run-interop.sh` runs:
+`mindcore-desk-server/meshcentral/interop/run-interop.sh` runs:
 
 1. Simulated MeshAgent handshake (`TestAgentHandshakeInterop`) — full binary auth + BetterCore push.
 2. Live MeshAgent binary (`TestMeshAgentLiveConnect`, `-tags=meshagent_live`) — downloads `meshagent_x86-64` from MeshCentral agents bundle.
 
-GitHub Actions job `mesh-interop` in `.github/workflows/go-server-ci.yml` runs both steps on every `betterdesk-server` change.
+GitHub Actions job `mesh-interop` in `.github/workflows/go-server-ci.yml` runs both steps on every `mindcore-desk-server` change.
 
 ## Enable
 
-The MeshCentral compatibility layer is **enabled by default** on full and minimal installs (`MESH_ENABLED=Y`). To disable, set `MESH_ENABLED=N` in the `betterdesk-server` service environment and restart the service.
+The MeshCentral compatibility layer is **enabled by default** on full and minimal installs (`MESH_ENABLED=Y`). To disable, set `MESH_ENABLED=N` in the `mindcore-desk-server` service environment and restart the service.
 
 1. Ensure panel HTTPS (`:5443`) proxies `.ashx` paths to the Go API port (default `21114`) — enabled automatically when using the Node.js console.
 
@@ -48,7 +48,7 @@ The MeshCentral compatibility layer is **enabled by default** on full and minima
 
 ## Behind an external reverse proxy (Nginx / NPM / Caddy)
 
-TLS usually terminates at the proxy. MeshAgent hashes the **public TLS cert** it sees on `MeshServer` and BetterDesk compares that to a configured web cert hash.
+TLS usually terminates at the proxy. MeshAgent hashes the **public TLS cert** it sees on `MeshServer` and MindCore-Desk compares that to a configured web cert hash.
 
 | Variable | Role |
 |----------|------|
@@ -68,9 +68,9 @@ If logs show `bad web cert hash` / `agent web cert hash mismatch`: mount the pro
 - Remote desktop: open `/remote/:deviceId` — transport auto-selects `mesh`.
 - API: `GET /api/peers/{id}` includes `mesh_connected: true` and `mesh_node_id`.
 
-## Hybrid hosts (RustDesk + MeshAgent)
+## Hybrid hosts (MindCore-Desk + MeshAgent)
 
-When MeshAgent and RustDesk client run on the same machine, BetterDesk auto-links peers by hostname when possible. Operators can also set `linked_peer_id` manually via the CDAP link API or device edit.
+When MeshAgent and MindCore-Desk client run on the same machine, MindCore-Desk auto-links peers by hostname when possible. Operators can also set `linked_peer_id` manually via the CDAP link API or device edit.
 
 ## Security
 
@@ -79,4 +79,4 @@ When MeshAgent and RustDesk client run on the same machine, BetterDesk auto-link
 
 ## Update
 
-Ships via **Settings → Updates** (panel updater) like other `betterdesk-server` and `web-nodejs` changes.
+Ships via **Settings → Updates** (panel updater) like other `mindcore-desk-server` and `web-nodejs` changes.

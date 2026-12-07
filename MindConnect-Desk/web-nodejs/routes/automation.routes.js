@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Automation & Alerts API Routes
+ * MindCore-Desk Console — Automation & Alerts API Routes
  *
  * CRUD for alert rules, alert history viewing / acknowledgement,
  * remote command execution, and SMTP configuration.

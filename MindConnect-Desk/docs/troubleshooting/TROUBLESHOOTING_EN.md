@@ -132,7 +132,7 @@ docker-compose up -d
 docker logs rustdesk-console
 
 # Expected result:
-✅ "Starting RustDesk Console..."
+✅ "Starting MindCore-Desk Console..."
 ✅ "Database initialized"
 ✅ No errors about "bash not found"
 ```
@@ -251,14 +251,14 @@ Thank you for reporting the problems! 🙏
 ## 🔴 Problem 3: All Devices Show as "Offline"
 
 ### Symptoms
-- All devices in BetterDesk Console are shown as "Offline"
-- RustDesk clients can connect to each other normally
+- All devices in MindCore-Desk Console are shown as "Offline"
+- MindCore-Desk clients can connect to each other normally
 - `status` column in database is always 0 or NULL
 
 ### Cause
-You are using the **original RustDesk hbbs binary** instead of the **BetterDesk enhanced binary**.
+You are using the **original MindCore-Desk hbbs binary** instead of the **MindCore-Desk enhanced binary**.
 
-The original hbbs does NOT update the `status` field in the database - this is a BetterDesk-specific feature.
+The original hbbs does NOT update the `status` field in the database - this is a MindCore-Desk-specific feature.
 
 ### How to Check
 
@@ -267,18 +267,18 @@ Run this command to see which binary you have:
 /opt/rustdesk/hbbs --help | head -5
 ```
 
-**BetterDesk binary shows:**
+**MindCore-Desk binary shows:**
 ```
 hbbs 1.1.14
-Purslane Ltd. <info@rustdesk.com>
-BetterDesk Enhanced Server v2.0.0
+Purslane Ltd. <info@mindcore.network>
+MindCore-Desk Enhanced Server v2.0.0
 ```
 
 **Original binary shows:**
 ```
 hbbs 1.1.14
-Purslane Ltd. <info@rustdesk.com>
-RustDesk ID/Rendezvous Server
+Purslane Ltd. <info@mindcore.network>
+MindCore-Desk ID/Rendezvous Server
 ```
 
 ### Solution
@@ -302,7 +302,7 @@ sudo pkill -f hbbs
 sudo cp /opt/rustdesk/hbbs /opt/rustdesk/hbbs.backup-original
 ```
 
-3. **Install BetterDesk binary:**
+3. **Install MindCore-Desk binary:**
 ```bash
 # Download if you don't have it
 git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
@@ -323,8 +323,8 @@ sudo ./hbbr &
 
 5. **Verify:**
 ```bash
-/opt/rustdesk/hbbs --help | grep -i betterdesk
-# Should show: BetterDesk Enhanced Server v2.0.0
+/opt/rustdesk/hbbs --help | grep -i mindcore-desk
+# Should show: MindCore-Desk Enhanced Server v2.0.0
 ```
 
 ### For Manual (non-systemd) Installations
@@ -337,7 +337,7 @@ If you're NOT using systemd services, you need to:
 cd /opt/rustdesk
 ./hbbs -k _ --api-port 21114 > hbbs.log 2>&1 &
 ./hbbr > hbbr.log 2>&1 &
-echo "RustDesk servers started"
+echo "MindCore-Desk servers started"
 ```
 
 2. **Or create systemd services** (recommended):
@@ -345,7 +345,7 @@ echo "RustDesk servers started"
 # Signal server service
 sudo tee /etc/systemd/system/rustdesksignal.service << 'EOF'
 [Unit]
-Description=RustDesk Signal Server (BetterDesk)
+Description=MindCore-Desk Signal Server (MindCore-Desk)
 After=network.target
 
 [Service]
@@ -362,7 +362,7 @@ EOF
 # Relay server service
 sudo tee /etc/systemd/system/rustdeskrelay.service << 'EOF'
 [Unit]
-Description=RustDesk Relay Server
+Description=MindCore-Desk Relay Server
 After=network.target
 
 [Service]
@@ -386,19 +386,19 @@ sudo systemctl start rustdesksignal rustdeskrelay
 
 ```
 ┌─────────────┐     register      ┌──────────────┐     updates      ┌──────────────┐
-│  RustDesk   │ ───────────────► │  BetterDesk  │ ───────────────► │   SQLite     │
+│  MindCore-Desk   │ ───────────────► │  MindCore-Desk  │ ───────────────► │   SQLite     │
 │   Client    │                  │    hbbs      │   status=1       │  db_v2.sqlite│
 └─────────────┘                  └──────────────┘   last_online    └──────────────┘
                                                                            │
                                                                            │ reads
                                                                            ▼
                                  ┌──────────────┐                   ┌──────────────┐
-                                 │  BetterDesk  │ ◄──────────────── │   Web UI     │
+                                 │  MindCore-Desk  │ ◄──────────────── │   Web UI     │
                                  │   Console    │    status=1?     │   Browser    │
                                  └──────────────┘    → Online       └──────────────┘
 ```
 
-**Key point:** Only the **BetterDesk enhanced hbbs** updates the database with online status. The original RustDesk hbbs does not have this feature.
+**Key point:** Only the **MindCore-Desk enhanced hbbs** updates the database with online status. The original MindCore-Desk hbbs does not have this feature.
 
 ---
 
@@ -406,23 +406,23 @@ sudo systemctl start rustdesksignal rustdeskrelay
 
 ### Symptoms
 
-RustDesk clients display:
+MindCore-Desk clients display:
 ```
 Relay connection failed: Connection to relay server failed. Please try again later.
 ```
 (German: "Verbindungsfehler — Verbindung über Relay-Server ist fehlgeschlagen")
 
-This happens across **all** client platforms (Windows, Linux, macOS, Android). No errors appear in BetterDesk server or console logs.
+This happens across **all** client platforms (Windows, Linux, macOS, Android). No errors appear in MindCore-Desk server or console logs.
 
 ### Root Cause
 
-The server resolved an **IPv6-only** address for `RELAY_SERVERS`. Many RustDesk clients cannot connect to a relay via pure IPv6, especially on networks without proper IPv6 support.
+The server resolved an **IPv6-only** address for `RELAY_SERVERS`. Many MindCore-Desk clients cannot connect to a relay via pure IPv6, especially on networks without proper IPv6 support.
 
 ### How to Check
 
 ```bash
 # Linux: check the systemd service for relay-servers parameter
-sudo systemctl cat betterdesk-server | grep relay-servers
+sudo systemctl cat mindcore-desk-server | grep relay-servers
 
 # If you see something like:
 #   -relay-servers 2a01:4f8:xxxx::1
@@ -431,8 +431,8 @@ sudo systemctl cat betterdesk-server | grep relay-servers
 
 ```powershell
 # Windows: check the scheduled task or NSSM service arguments
-nssm get BetterDeskServer AppParameters
-# Or check the task in Task Scheduler → BetterDesk → BetterDeskServer → Arguments
+nssm get MindCore-DeskServer AppParameters
+# Or check the task in Task Scheduler → MindCore-Desk → MindCore-DeskServer → Arguments
 ```
 
 ### Solution
@@ -442,7 +442,7 @@ Change `RELAY_SERVERS` to use an **IPv4 address** (or both IPv4 and IPv6):
 **Linux:**
 ```bash
 # Edit the service file
-sudo nano /etc/systemd/system/betterdesk-server.service
+sudo nano /etc/systemd/system/mindcore-desk-server.service
 
 # Change -relay-servers from IPv6 to IPv4:
 # Before: -relay-servers 2a01:4f8:xxxx::1
@@ -450,14 +450,14 @@ sudo nano /etc/systemd/system/betterdesk-server.service
 
 # Reload and restart
 sudo systemctl daemon-reload
-sudo systemctl restart betterdesk-server
+sudo systemctl restart mindcore-desk-server
 ```
 
 **Windows:**
 ```powershell
 # Update NSSM service parameters
-nssm set BetterDeskServer AppParameters "-mode all -relay-servers YOUR_IPV4_ADDRESS ..."
-Restart-Service BetterDeskServer
+nssm set MindCore-DeskServer AppParameters "-mode all -relay-servers YOUR_IPV4_ADDRESS ..."
+Restart-Service MindCore-DeskServer
 
 # Or edit the scheduled task arguments in Task Scheduler
 ```
@@ -466,7 +466,7 @@ Restart-Service BetterDeskServer
 ```yaml
 # docker-compose.yml
 services:
-  betterdesk-server:
+  mindcore-desk-server:
     command: >-
       -mode all
       -relay-servers YOUR_IPV4_ADDRESS
@@ -475,7 +475,7 @@ services:
 
 ### Prevention
 
-As of v2.4.0, the ALL-IN-ONE installation scripts (`betterdesk.sh` / `betterdesk.ps1`) automatically detect IPv6-only addresses and attempt to resolve an IPv4 address instead, preventing this issue from occurring during installation.
+As of v2.4.0, the ALL-IN-ONE installation scripts (`mindcore-desk.sh` / `mindcore-desk.ps1`) automatically detect IPv6-only addresses and attempt to resolve an IPv4 address instead, preventing this issue from occurring during installation.
 
 ---
 
@@ -483,7 +483,7 @@ As of v2.4.0, the ALL-IN-ONE installation scripts (`betterdesk.sh` / `betterdesk
 
 ### Symptoms
 
-RustDesk clients register successfully, but connections fail with:
+MindCore-Desk clients register successfully, but connections fail with:
 ```
 Failed to connect via relay server: Failed to connect to relay server: Please try later
 ```
@@ -497,7 +497,7 @@ or another Docker/container-network address.
 
 ### Root Cause
 
-The quick Docker image runs the BetterDesk server inside a bridge network. If the signal server advertises the container's private bridge IP as the relay server, RustDesk clients outside that Docker network cannot connect to it.
+The quick Docker image runs the MindCore-Desk server inside a bridge network. If the signal server advertises the container's private bridge IP as the relay server, MindCore-Desk clients outside that Docker network cannot connect to it.
 
 ### Solution
 
@@ -517,7 +517,7 @@ Then verify that TCP port `21117` is reachable from a client network.
 
 ## P2P vs relay connections (issue #157)
 
-RustDesk desktop clients normally try **direct P2P** (UDP hole punch) first, then fall back to the **relay server** if NAT/firewall blocks direct traffic.
+MindCore-Desk desktop clients normally try **direct P2P** (UDP hole punch) first, then fall back to the **relay server** if NAT/firewall blocks direct traffic.
 
 ### How to read server logs
 

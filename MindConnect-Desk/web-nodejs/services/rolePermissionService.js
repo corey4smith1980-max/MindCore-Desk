@@ -8,7 +8,7 @@
  * silently falling back to its stale default map after an override changes.
  */
 
-const betterdeskApi = require('./betterdeskApi');
+const mindcore-deskApi = require('./mindcore-deskApi');
 
 const CACHE_TTL_MS = 1000;
 const cache = new Map();
@@ -38,7 +38,7 @@ async function getEffectivePermissions(role) {
     }
 
     const request = Promise.resolve()
-        .then(() => betterdeskApi.getRolePermissions(role))
+        .then(() => mindcore-deskApi.getRolePermissions(role))
         .then((result) => {
             const permissions = toPermissionSet(result, role);
             cache.set(role, {

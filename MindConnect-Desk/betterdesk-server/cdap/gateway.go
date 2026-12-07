@@ -1,7 +1,7 @@
 // Package cdap implements the Custom Device Automation Protocol (CDAP) gateway.
-// CDAP enables non-RustDesk devices (SCADA, IoT, OS agents, custom hardware) to
-// connect to BetterDesk via a WebSocket-based JSON protocol and appear as
-// manageable devices in the admin panel alongside standard RustDesk peers.
+// CDAP enables non-MindCore-Desk devices (SCADA, IoT, OS agents, custom hardware) to
+// connect to MindCore-Desk via a WebSocket-based JSON protocol and appear as
+// manageable devices in the admin panel alongside standard MindCore-Desk peers.
 package cdap
 
 import (
@@ -18,15 +18,15 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/events"
-	"github.com/unitronix/betterdesk-server/peer"
-	"github.com/unitronix/betterdesk-server/ratelimit"
-	"github.com/unitronix/betterdesk-server/security"
-	"github.com/unitronix/betterdesk-server/sessiongrant"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/events"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/security"
+	"github.com/unitronix/mindcore-desk-server/sessiongrant"
 )
 
 // Gateway is the CDAP WebSocket server.

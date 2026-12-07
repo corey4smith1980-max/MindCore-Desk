@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/peer"
-	"github.com/unitronix/betterdesk-server/timesync"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	"github.com/unitronix/mindcore-desk-server/timesync"
 )
 
 func newTimeSyncTestServer(t *testing.T) (*Server, interface {

@@ -1,7 +1,7 @@
 /**
- * BetterDesk Console - RustDesk Client API Routes
+ * MindCore-Desk Console - MindCore-Desk Client API Routes
  * 
- * RustDesk-compatible API endpoints.
+ * MindCore-Desk-compatible API endpoints.
  * Runs on a dedicated port (default 21121) for WAN access.
  * 
  * Protocol Reference — Phase 1 (Core):
@@ -39,19 +39,19 @@ const crypto = require('crypto');
 const authService = require('../services/authService');
 const db = require('../services/database');
 const serverBackend = require('../services/serverBackend');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 const addressBookSync = require('../services/rustdeskAddressBookSync');
 const deviceGroupService = require('../services/deviceGroupService');
 const config = require('../config/config');
 const { goApiProxy } = require('../middleware/goApiProxy');
 const { roleHasPermission } = require('../middleware/auth');
 
-// After the API-port consolidation the RustDesk clients report audit events to
+// After the API-port consolidation the MindCore-Desk clients report audit events to
 // the Go server (port 21121). When Node's own client API listener is disabled
 // the Go server is the source of truth, so panel audit widgets must read audit
 // data back from Go to stay consistent (notably on SQLite, where Go and Node
 // keep separate database files).
-const AUDIT_SOURCE_IS_GO = config.serverBackend === 'betterdesk' && !config.apiEnabled;
+const AUDIT_SOURCE_IS_GO = config.serverBackend === 'mindcore-desk' && !config.apiEnabled;
 
 // ==================== Constants ====================
 
@@ -106,7 +106,7 @@ function extractBearerToken(req) {
 }
 
 /**
- * Build a RustDesk-compatible user payload
+ * Build a MindCore-Desk-compatible user payload
  */
 const ADMIN_ROLES = ['admin', 'super_admin', 'server_admin', 'global_admin'];
 function buildUserPayload(user) {
@@ -190,16 +190,16 @@ function canSyncDeviceTags(user) {
     return user && user.role !== 'pro' && roleHasPermission(user.role, 'device.edit');
 }
 
-// Bootstrap endpoint used by BetterDesk clients before user authentication.
+// Bootstrap endpoint used by MindCore-Desk clients before user authentication.
 // The panel origin must expose the same signed key as the dedicated Go API.
 router.get('/api/telemetry/key', (req, res) => {
-    if (config.serverBackend !== 'betterdesk') {
+    if (config.serverBackend !== 'mindcore-desk') {
         return res.status(503).json({ error: 'telemetry_key_unavailable' });
     }
     return goApiProxy(req, res);
 });
 
-function isReachableRustDeskDevice(device) {
+function isReachableMindCore-DeskDevice(device) {
     if (!device || device.banned || device.disabled) return false;
     if (device.online === true || device.live_online === true || device.cdap_connected === true) return true;
 
@@ -329,7 +329,7 @@ async function getAddressBookPeerIds(user) {
     return allowedIds;
 }
 
-async function filterDevicesForRustDeskUser(user, devices) {
+async function filterDevicesForMindCore-DeskUser(user, devices) {
     let scoped = devices;
     try {
         scoped = deviceGroupService.filterDevicesByScope(
@@ -392,7 +392,7 @@ async function getConsoleDeviceContext(user) {
     try {
         context.devices = await serverBackend.getAllDevices({});
         // Always apply device-group / folder ACL (including operators with device.view).
-        context.devices = await filterDevicesForRustDeskUser(user, context.devices);
+        context.devices = await filterDevicesForMindCore-DeskUser(user, context.devices);
     } catch (err) {
         console.warn('[API:AB] Failed to read panel devices:', err.message);
     }
@@ -464,14 +464,14 @@ async function getSyncedAddressBookTags(user) {
     return tags.sort((a, b) => a.localeCompare(b));
 }
 
-async function getRustDeskDeviceGroups(user) {
+async function getMindCore-DeskDeviceGroups(user) {
     const groups = [];
     let devices = [];
     const accessUser = await deviceGroupService.getUserAccessContext(db, user);
 
     try {
         devices = await serverBackend.getAllDevices();
-        devices = await filterDevicesForRustDeskUser(user, devices);
+        devices = await filterDevicesForMindCore-DeskUser(user, devices);
     } catch (err) {
         console.warn('[API:DEVICE-GROUP] Failed to read devices for dynamic counts:', err.message);
     }
@@ -536,7 +536,7 @@ async function getRustDeskDeviceGroups(user) {
 
 function rustDeskDeviceGroupPayload(group, index) {
     const guid = String(group.guid || '').trim();
-    // Build team.peers array from peer_ids — required by RustDesk Dart client
+    // Build team.peers array from peer_ids — required by MindCore-Desk Dart client
     const peerRefs = (group.peer_ids || []).map(id => ({ id: String(id) }));
     return {
         guid,
@@ -549,7 +549,7 @@ function rustDeskDeviceGroupPayload(group, index) {
     };
 }
 
-async function getRustDeskPeerList(user, params = {}) {
+async function getMindCore-DeskPeerList(user, params = {}) {
     let folders = [];
     try {
         folders = await db.getAllFolders();
@@ -571,7 +571,7 @@ async function getRustDeskPeerList(user, params = {}) {
         }
     } catch (_) { /* non-critical */ }
 
-    devices = await filterDevicesForRustDeskUser(user, devices);
+    devices = await filterDevicesForMindCore-DeskUser(user, devices);
     const accessUser = await deviceGroupService.getUserAccessContext(db, user);
 
     // Filter banned/disabled but keep offline devices visible (with correct status)
@@ -610,7 +610,7 @@ async function getRustDeskPeerList(user, params = {}) {
 
     const manualGroupNameByPeer = new Map();
     try {
-        const deviceGroups = await getRustDeskDeviceGroups(user);
+        const deviceGroups = await getMindCore-DeskDeviceGroups(user);
         for (const group of deviceGroups) {
             if (folderIdFromGroupGuid(group.guid) !== null) continue;
             for (const id of group.peer_ids || []) {
@@ -640,7 +640,7 @@ async function getRustDeskPeerList(user, params = {}) {
         const platform = sysinfo.platform || device.platform || device.os || '';
         const displayName = device.display_name || '';
         const alias = displayName || device.note || hostname || String(device.id || '');
-        const reachable = isReachableRustDeskDevice(device);
+        const reachable = isReachableMindCore-DeskDevice(device);
 
         // Match Go server PeerPayload format — info as nested map, status as int
         return {
@@ -684,7 +684,7 @@ function rustDeskAccessibleDeviceGroupPayload(group, index) {
     };
 }
 
-async function sendRustDeskDeviceGroups(req, res, accessibleOnly = null) {
+async function sendMindCore-DeskDeviceGroups(req, res, accessibleOnly = null) {
     try {
         if (req.authUser && req.authUser.role === 'pro') {
             return res.json({ data: [], total: 0, msg: 'success' });
@@ -692,7 +692,7 @@ async function sendRustDeskDeviceGroups(req, res, accessibleOnly = null) {
         const useAccessible = typeof accessibleOnly === 'boolean'
             ? accessibleOnly
             : String(req.path || '').includes('/device-group/accessible');
-        const groups = await getRustDeskDeviceGroups(req.authUser);
+        const groups = await getMindCore-DeskDeviceGroups(req.authUser);
         const payloadFn = useAccessible ? rustDeskAccessibleDeviceGroupPayload : rustDeskDeviceGroupPayload;
         return res.json({
             data: groups.map((g, i) => payloadFn(g, i)),
@@ -709,14 +709,14 @@ async function sendRustDeskDeviceGroups(req, res, accessibleOnly = null) {
 
 /**
  * GET /api/login-options
- * Returns available login methods for the stock RustDesk client.
+ * Returns available login methods for the stock MindCore-Desk client.
  * When OIDC is enabled on the Go API, includes oidc/<displayName>.
  * Legacy Node-only mode falls back to password-only.
  */
 router.get('/api/login-options', async (req, res) => {
-    if (config.serverBackend === 'betterdesk') {
+    if (config.serverBackend === 'mindcore-desk') {
         try {
-            const result = await betterdeskApi.apiClient.get('/login-options', { timeout: 5000 });
+            const result = await mindcore-deskApi.apiClient.get('/login-options', { timeout: 5000 });
             if (result && result.data && Array.isArray(result.data)) {
                 return res.json(result.data);
             }
@@ -729,7 +729,7 @@ router.get('/api/login-options', async (req, res) => {
 
 /**
  * POST /api/heartbeat
- * RustDesk client sends periodic heartbeat with CPU/memory/disk metrics.
+ * MindCore-Desk client sends periodic heartbeat with CPU/memory/disk metrics.
  * Stores metrics data and updates peer online status.
  * Device must exist in peer table (prevents phantom entries).
  */
@@ -794,7 +794,7 @@ router.post('/api/heartbeat', async (req, res) => {
 
 /**
  * POST /api/sysinfo
- * RustDesk client reports hardware/software info.
+ * MindCore-Desk client reports hardware/software info.
  * Parses and stores CPU, RAM, OS, hostname, displays, encoding, features.
  * Device must exist in peer table (prevents phantom entries).
  * 
@@ -827,7 +827,7 @@ router.post('/api/sysinfo', async (req, res) => {
     }
 
     try {
-        // RustDesk sends cpu and memory as formatted strings, parse them
+        // MindCore-Desk sends cpu and memory as formatted strings, parse them
         // cpu: "Intel Core i7-12700K, 5.2GHz, 24/16 cores"
         // memory: "31.87GB"
         const cpuRaw = sanitizeStr(body.cpu || '', MAX_STRING_LEN);
@@ -871,7 +871,7 @@ router.post('/api/sysinfo', async (req, res) => {
             }
         }
 
-        // Parse sysinfo fields from RustDesk client payload
+        // Parse sysinfo fields from MindCore-Desk client payload
         const sysinfo = {
             hostname: sanitizeStr(body.hostname || '', MAX_HOSTNAME_LEN),
             username: sanitizeStr(body.username || '', MAX_HOSTNAME_LEN),
@@ -911,7 +911,7 @@ router.post('/api/sysinfo', async (req, res) => {
 
 /**
  * POST /api/sysinfo_ver
- * RustDesk client checks if sysinfo needs to be re-uploaded.
+ * MindCore-Desk client checks if sysinfo needs to be re-uploaded.
  * Returns hash of current sysinfo; if client's hash matches, skip upload.
  * Empty response or any error triggers full sysinfo upload.
  */
@@ -944,7 +944,7 @@ router.post('/api/sysinfo_ver', async (req, res) => {
 /**
  * GET /api/ab
  * Address book — return stored address book for the authenticated user.
- * RustDesk expects: { data: "<json-string-with-tags-and-peers>", licensed_devices: 0 }
+ * MindCore-Desk expects: { data: "<json-string-with-tags-and-peers>", licensed_devices: 0 }
  */
 router.get('/api/ab', async (req, res) => {
     const token = extractBearerToken(req);
@@ -967,7 +967,7 @@ router.get('/api/ab', async (req, res) => {
 /**
  * POST /api/ab
  * Address book update — save the address book data from the client.
- * RustDesk sends: { data: "<json-string>" }
+ * MindCore-Desk sends: { data: "<json-string>" }
  */
 router.post('/api/ab', async (req, res) => {
     const token = extractBearerToken(req);
@@ -1027,9 +1027,9 @@ router.get('/api/audit', async (req, res) => {
     try {
         if (AUDIT_SOURCE_IS_GO) {
             const [c, f, a] = await Promise.all([
-                betterdeskApi.getClientAuditConnections({ limit: 50 }),
-                betterdeskApi.getClientAuditFiles({ limit: 50 }),
-                betterdeskApi.getClientAuditAlarms({ limit: 50 })
+                mindcore-deskApi.getClientAuditConnections({ limit: 50 }),
+                mindcore-deskApi.getClientAuditFiles({ limit: 50 }),
+                mindcore-deskApi.getClientAuditAlarms({ limit: 50 })
             ]);
             if (c || f || a) {
                 return res.json({
@@ -1072,7 +1072,7 @@ router.post('/api/ab/personal', async (req, res) => {
     }
     const { data } = req.body || {};
     const hasData = data !== undefined && data !== null && data !== '';
-    // RustDesk 1.4.7 probes with an empty POST body; legacy servers return 404.
+    // MindCore-Desk 1.4.7 probes with an empty POST body; legacy servers return 404.
     if (!hasData) {
         return res.status(404).end();
     }
@@ -1111,7 +1111,7 @@ router.get('/api/ab/tags', async (req, res) => {
 
 /**
  * GET /api/users
- * List users — return current user only (for RustDesk client with Bearer token).
+ * List users — return current user only (for MindCore-Desk client with Bearer token).
  * Falls through to panel routes if no Bearer token but session exists.
  */
 router.get('/api/users', async (req, res, next) => {
@@ -1143,7 +1143,7 @@ router.get('/api/users', async (req, res, next) => {
 /**
  * GET /api/peers
  * List peers/devices with sysinfo, metrics, and online status.
- * Returns RustDesk-compatible peer data merged with sysinfo.
+ * Returns MindCore-Desk-compatible peer data merged with sysinfo.
  * Falls through to panel routes if no Bearer token but session exists.
  */
 router.get('/api/peers', async (req, res, next) => {
@@ -1157,14 +1157,14 @@ router.get('/api/peers', async (req, res, next) => {
         return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
-    // Pro users are API-only accounts for RustDesk PRO activation/telemetry.
+    // Pro users are API-only accounts for MindCore-Desk PRO activation/telemetry.
     // They intentionally do not receive reachable device inventory.
     if (user.role === 'pro') {
         return res.json({ data: [], total: 0 });
     }
 
     try {
-        const result = await getRustDeskPeerList(user, requestFilterParams(req));
+        const result = await getMindCore-DeskPeerList(user, requestFilterParams(req));
         return res.json(result);
     } catch (err) {
         console.error('[API:PEERS] Error:', err.message);
@@ -1174,7 +1174,7 @@ router.get('/api/peers', async (req, res, next) => {
 
 /**
  * GET/POST /api/peers/list
- * RustDesk PRO-compatible peer-list envelope used by some desktop builds when
+ * MindCore-Desk PRO-compatible peer-list envelope used by some desktop builds when
  * a folder/group is selected in Available Devices.
  */
 router.all('/api/peers/list', requireAuth, async (req, res) => {
@@ -1182,7 +1182,7 @@ router.all('/api/peers/list', requireAuth, async (req, res) => {
         return res.json({ data: [], total: 0, msg: 'success' });
     }
     try {
-        const result = await getRustDeskPeerList(req.authUser, requestFilterParams(req));
+        const result = await getMindCore-DeskPeerList(req.authUser, requestFilterParams(req));
         return res.json({
             data: result.data,
             total: result.total,
@@ -1199,19 +1199,19 @@ router.all('/api/peers/list', requireAuth, async (req, res) => {
  * Returns accessible device groups for the current user.
  */
 router.get('/api/device-group/accessible', requireAuth, async (req, res) => {
-    return sendRustDeskDeviceGroups(req, res);
+    return sendMindCore-DeskDeviceGroups(req, res);
 });
 
-router.get('/api/group', requireAuth, sendRustDeskDeviceGroups);
-router.get('/api/group/get', requireAuth, sendRustDeskDeviceGroups);
-router.post('/api/group/get', requireAuth, sendRustDeskDeviceGroups);
+router.get('/api/group', requireAuth, sendMindCore-DeskDeviceGroups);
+router.get('/api/group/get', requireAuth, sendMindCore-DeskDeviceGroups);
+router.post('/api/group/get', requireAuth, sendMindCore-DeskDeviceGroups);
 
 /**
  * GET /api/device-group
  * List all device groups.
  */
 router.get('/api/device-group', requireAuth, async (req, res) => {
-    return sendRustDeskDeviceGroups(req, res);
+    return sendMindCore-DeskDeviceGroups(req, res);
 });
 
 /**
@@ -1309,7 +1309,7 @@ router.get('/api/software', (req, res) => {
 
 /**
  * POST /api/login
- * RustDesk-compatible login endpoint.
+ * MindCore-Desk-compatible login endpoint.
  * 
  * Request body (initial login):
  *   { username, password, id, uuid, autoLogin, type: "account" }
@@ -1319,7 +1319,7 @@ router.get('/api/software', (req, res) => {
  * 
  * Response types:
  *   { type: "access_token", access_token, user } — success
- *   { type: "email_check", tfa_type: "tfa_check", secret } — 2FA required (RustDesk 1.4.7+)
+ *   { type: "email_check", tfa_type: "tfa_check", secret } — 2FA required (MindCore-Desk 1.4.7+)
  */
 router.post('/api/login', async (req, res) => {
     const ip = getClientIp(req);
@@ -1346,7 +1346,7 @@ router.post('/api/login', async (req, res) => {
             deviceInfo
         } = body;
 
-        // Support both field names: tfaCode (our API) and verificationCode (RustDesk client)
+        // Support both field names: tfaCode (our API) and verificationCode (MindCore-Desk client)
         const totpCode = tfaCode || verificationCode;
 
         // ── TFA verification step ──
@@ -1400,11 +1400,11 @@ router.post('/api/login', async (req, res) => {
 
         // Check if TOTP 2FA is required
         if (user.totpRequired) {
-            // Issue #104: stock RustDesk OSS clients (v1.4.6 and earlier) do
+            // Issue #104: stock MindCore-Desk OSS clients (v1.4.6 and earlier) do
             // not implement the `tfa_check` response shape and reject it as
             // "bad response from server". When the operator has explicitly
             // opted in via RUSTDESK_API_DISABLE_TOTP=true, skip 2FA on this
-            // (RustDesk-only) endpoint and issue an access token directly.
+            // (MindCore-Desk-only) endpoint and issue an access token directly.
             // The web panel routes still enforce TOTP independently.
             //
             // SECURITY (audit fix H-04, 2026-04-10): the bypass also requires
@@ -1471,7 +1471,7 @@ router.post('/api/login', async (req, res) => {
         });
 
     } catch (err) {
-        console.error('RustDesk API login error:', err);
+        console.error('MindCore-Desk API login error:', err);
         return res.status(500).json({ error: 'Server error' });
     }
 });
@@ -1530,7 +1530,7 @@ async function handleTfaVerification(req, res, ip, totpCode) {
         });
 
     } catch (err) {
-        console.error('RustDesk API TFA error:', err);
+        console.error('MindCore-Desk API TFA error:', err);
         return res.status(500).json({ error: 'Server error' });
     }
 }
@@ -1538,7 +1538,7 @@ async function handleTfaVerification(req, res, ip, totpCode) {
 /**
  * POST /api/logout
  * Revoke the Bearer token.
- * RustDesk client sends { id, uuid } in body.
+ * MindCore-Desk client sends { id, uuid } in body.
  */
 router.post('/api/logout', async (req, res) => {
     const ip = getClientIp(req);
@@ -1560,7 +1560,7 @@ router.post('/api/logout', async (req, res) => {
         return res.json({});
 
     } catch (err) {
-        console.error('RustDesk API logout error:', err);
+        console.error('MindCore-Desk API logout error:', err);
         return res.json({});
     }
 });
@@ -1568,7 +1568,7 @@ router.post('/api/logout', async (req, res) => {
 /**
  * GET/POST /api/currentUser
  * Returns current user info based on Bearer token.
- * RustDesk client uses POST after login, GET for refresh.
+ * MindCore-Desk client uses POST after login, GET for refresh.
  */
 router.all('/api/currentUser', async (req, res) => {
     try {
@@ -1592,7 +1592,7 @@ router.all('/api/currentUser', async (req, res) => {
         });
 
     } catch (err) {
-        console.error('RustDesk API currentUser error:', err);
+        console.error('MindCore-Desk API currentUser error:', err);
         return res.status(500).json({ error: 'Server error' });
     }
 });
@@ -1617,7 +1617,7 @@ function cleanupTfaSessions(sessions) {
 
 /**
  * GET /api/server-key
- * Returns the RustDesk Rendezvous Server Ed25519 public key (base64).
+ * Returns the MindCore-Desk Rendezvous Server Ed25519 public key (base64).
  * This key is used by clients to verify peer identity (signed_id_pk).
  * Public key is inherently safe to expose — no auth required.
  */
@@ -1657,14 +1657,14 @@ router.get('/api/server-key/fingerprint', async (req, res) => {
 
 /**
  * POST /api/audit/conn
- * Report a connection event from RustDesk client.
+ * Report a connection event from MindCore-Desk client.
  * Body: { host_id, host_uuid, peer_id, peer_name, action, conn_type, session_id, ip }
  */
 router.post('/api/audit/conn', async (req, res) => {
     try {
         const body = req.body || {};
 
-        // Validate required fields (host_id may be string or number from RustDesk client)
+        // Validate required fields (host_id may be string or number from MindCore-Desk client)
         const hostId = body.host_id != null ? String(body.host_id) : '';
         if (!hostId) {
             return res.status(400).json({ error: 'host_id is required' });
@@ -1698,7 +1698,7 @@ router.post('/api/audit/conn', async (req, res) => {
  * GET /api/audit/conn
  * Query connection audit events.
  * Query params: host_id, peer_id, action, limit, offset
- * Supports both Bearer token (RustDesk client) and session cookie (panel).
+ * Supports both Bearer token (MindCore-Desk client) and session cookie (panel).
  */
 router.get('/api/audit/conn', async (req, res) => {
     // Check Bearer token first, then session cookie
@@ -1722,7 +1722,7 @@ router.get('/api/audit/conn', async (req, res) => {
         };
 
         if (AUDIT_SOURCE_IS_GO) {
-            const remote = await betterdeskApi.getClientAuditConnections(filters);
+            const remote = await mindcore-deskApi.getClientAuditConnections(filters);
             if (remote) return res.json(remote);
         }
 
@@ -1786,7 +1786,7 @@ router.get('/api/audit/file', requireAuth, async (req, res) => {
         };
 
         if (AUDIT_SOURCE_IS_GO) {
-            const remote = await betterdeskApi.getClientAuditFiles(filters);
+            const remote = await mindcore-deskApi.getClientAuditFiles(filters);
             if (remote) return res.json(remote);
         }
 
@@ -1844,7 +1844,7 @@ router.get('/api/audit/alarm', requireAuth, async (req, res) => {
         };
 
         if (AUDIT_SOURCE_IS_GO) {
-            const remote = await betterdeskApi.getClientAuditAlarms(filters);
+            const remote = await mindcore-deskApi.getClientAuditAlarms(filters);
             if (remote) return res.json(remote);
         }
 
@@ -2008,7 +2008,7 @@ router.delete('/api/strategies/:guid', requireAuth, requireAdmin, async (req, re
     }
 });
 
-async function resolveRustDeskStrategyRefs(body = {}) {
+async function resolveMindCore-DeskStrategyRefs(body = {}) {
     const peers = [];
     for (const ref of body.peers || []) {
         peers.push(await db.resolvePeerAssignmentKey(ref));
@@ -2059,7 +2059,7 @@ router.post('/api/strategies/assign', requireAuth, requireAdmin, async (req, res
             return res.status(400).json({ error: 'At least one target is required' });
         }
         const strategyGuid = sanitizeStr(body.strategy || '', 64);
-        const resolved = await resolveRustDeskStrategyRefs(body);
+        const resolved = await resolveMindCore-DeskStrategyRefs(body);
         await db.assignStrategy(strategyGuid, resolved);
         return res.json({ status: 'ok' });
     } catch (err) {
@@ -2141,6 +2141,6 @@ router.get('/api/peer-key/:id', requireAuth, async (req, res) => {
 });
 
 router.requireAuth = requireAuth;
-router.sendRustDeskDeviceGroups = sendRustDeskDeviceGroups;
+router.sendMindCore-DeskDeviceGroups = sendMindCore-DeskDeviceGroups;
 
 module.exports = router;

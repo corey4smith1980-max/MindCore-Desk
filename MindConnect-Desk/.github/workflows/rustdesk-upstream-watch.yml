@@ -1,4 +1,4 @@
-name: RustDesk Upstream Watch
+name: MindCore-Desk Upstream Watch
 
 on:
   schedule:
@@ -44,11 +44,11 @@ jobs:
             echo "No manifest changes to commit"
             exit 0
           fi
-          git config user.name "betterdesk-rustdesk-watch-bot"
-          git config user.email "betterdesk-rustdesk-watch-bot@users.noreply.github.com"
+          git config user.name "mindcore-desk-rustdesk-watch-bot"
+          git config user.email "mindcore-desk-rustdesk-watch-bot@users.noreply.github.com"
           git add config/rustdesk-upstream-watch.json
           git commit -m "$(cat <<'EOF'
-          chore(compat): refresh RustDesk upstream last_seen tags
+          chore(compat): refresh MindCore-Desk upstream last_seen tags
 
           Automated watch of rustdesk/rustdesk and rustdesk/rustdesk-server
           stable releases. Review Issues use label Next Updates.

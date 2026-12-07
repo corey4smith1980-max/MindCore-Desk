@@ -37,7 +37,7 @@
 
     function storageKey(userId) {
         var id = userId != null ? String(userId) : 'anonymous';
-        return 'betterdesk_remote_prefs_' + id;
+        return 'mindcore-desk_remote_prefs_' + id;
     }
 
     function loadRemoteViewerPrefs(userId) {

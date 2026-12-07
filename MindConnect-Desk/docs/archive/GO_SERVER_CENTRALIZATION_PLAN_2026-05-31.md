@@ -18,7 +18,7 @@ A code audit confirmed two problems raised by the project owner:
 
    | Channel | Initiator | Target | Protocol | Auth |
    |---|---|---|---|---|
-   | CDAP | Go sidecar (`betterdesk-agent`) | **Go server** `:21122/cdap` | WebSocket JSON | `device_token` |
+   | CDAP | Go sidecar (`mindcore-desk-agent`) | **Go server** `:21122/cdap` | WebSocket JSON | `device_token` |
    | Help / Chat | Tauri client (Rust) | **Node.js panel** `:5000/5443` | HTTP POST | `X-Device-Id` |
 
 2. **help-request and chat are not persisted.** In the Node.js panel they live only
@@ -145,7 +145,7 @@ protocol already used for `DESKTOP_STOP` / `CONSENT_*`, or a localhost loopback)
   deprecated shim during migration (feature-flagged), then delete.
 - [ ] **C2. Replace in-memory `helpRequests` / `chatHistory` Maps** with reads
   from Go: panel calls `GET /api/help/requests` and `GET /api/chat/history/*`
-  via the existing `betterdeskApi.js` client (server API key / operator JWT).
+  via the existing `mindcore-deskApi.js` client (server API key / operator JWT).
 - [ ] **C3. Real-time fan-out.** Subscribe the panel to Go's event bus
   (`deviceStatusPush.js` pattern) for `help_request` / chat events and re-emit to
   operator browsers via socket.io (`io.emit('help-request' | 'chat-message')`).
@@ -161,7 +161,7 @@ The agent must not be controllable by a rogue local process or a rogue/spoofed s
 
 - [ ] **D1. Enforce `wss://` in production.** Sidecar `config.go` currently only
   *warns* on `ws://`. Add a strict mode (default ON unless
-  `BETTERDESK_ALLOW_PLAINTEXT=1`) that refuses to connect over `ws://` to a
+  `MINDCORE_DESK_ALLOW_PLAINTEXT=1`) that refuses to connect over `ws://` to a
   non-loopback host. Mirror the agent-client `strict_tls` gate.
 - [ ] **D2. Server identity verification / pinning.** Today
   `websocket.Dial(ctx, cfg.Server, nil)` uses only the default CA chain. Add:
@@ -211,7 +211,7 @@ The agent must not be controllable by a rogue local process or a rogue/spoofed s
   `src/locales/{en,pl,zh-TW}.json`; any new panel strings to
   `web-nodejs/lang/{en,pl,zh}.json`.
 - [ ] **E5. Installer/scripts.** Ensure new Go tables auto-migrate (no manual SQL);
-  no new ports; confirm `betterdesk.sh` / `.ps1` / docker variants need no changes
+  no new ports; confirm `mindcore-desk.sh` / `.ps1` / docker variants need no changes
   beyond rebuilding the Go binary.
 
 ---

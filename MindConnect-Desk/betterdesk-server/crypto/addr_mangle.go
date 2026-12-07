@@ -1,4 +1,4 @@
-// Package crypto provides cryptographic utilities for the BetterDesk server.
+// Package crypto provides cryptographic utilities for the MindCore-Desk server.
 // Includes AddrMangle (address encoding/decoding) and Ed25519 key management.
 package crypto
 
@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// AddrMangle encodes and decodes socket addresses in the format used by RustDesk protocol.
+// AddrMangle encodes and decodes socket addresses in the format used by MindCore-Desk protocol.
 //
 // Format:
 //   IPv4: timestamp-mangled integer, little-endian, trailing zero bytes removed.

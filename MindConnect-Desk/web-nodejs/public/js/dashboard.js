@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Dashboard Page
+ * MindCore-Desk Console - Dashboard Page
  */
 
 (function() {
@@ -237,7 +237,7 @@
         else greetingKey = 'dashboard.greeting_evening';
         
         // Get username from global config
-        const username = window.BetterDesk?.user?.username || 'Admin';
+        const username = window.MindCore-Desk?.user?.username || 'Admin';
         
         const greeting = _(greetingKey);
         el.textContent = greeting.replace('{name}', username);
@@ -601,8 +601,8 @@
         const apiUrl = clientConfig?.api_url || `http://${host}:21114`;
         const publicKey = clientConfig?.public_key || 'YOUR_PUBLIC_KEY';
 
-        return `# Run elevated after RustDesk MSI (PSADT post-install / Intune Win32)
-$RustDesk = Join-Path $env:ProgramFiles 'RustDesk\\rustdesk.exe'
+        return `# Run elevated after MindCore-Desk MSI (PSADT post-install / Intune Win32)
+$MindCore-Desk = Join-Path $env:ProgramFiles 'MindCore-Desk\\rustdesk.exe'
 $ServerHost = '${host.replace(/'/g, "''")}'
 $PublicKey = '${publicKey.replace(/'/g, "''")}'
 $ApiUrl = '${apiUrl.replace(/'/g, "''")}'
@@ -616,9 +616,9 @@ $json = @{
 $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json)).TrimEnd('=')
 $CfgString = -join ($b64[-1..-($b64.Length)] -join '')
 
-Start-Process -FilePath $RustDesk -ArgumentList @('--config', $CfgString) -Wait -NoNewWindow
+Start-Process -FilePath $MindCore-Desk -ArgumentList @('--config', $CfgString) -Wait -NoNewWindow
 # Optional unattended password:
-# Start-Process -FilePath $RustDesk -ArgumentList @('--password', 'YourPermanentPassword') -Wait -NoNewWindow`;
+# Start-Process -FilePath $MindCore-Desk -ArgumentList @('--password', 'YourPermanentPassword') -Wait -NoNewWindow`;
     }
 
     function showIntuneScriptModal() {
@@ -1035,7 +1035,7 @@ Start-Process -FilePath $RustDesk -ArgumentList @('--config', $CfgString) -Wait 
             setActivationStatus(_('dashboard.activate_agent_qr_invalid'), true);
             return;
         }
-        if (payload?.type !== 'betterdesk-agent-pairing'
+        if (payload?.type !== 'mindcore-desk-agent-pairing'
             || payload.version !== 1
             || typeof payload.device_id !== 'string'
             || !payload.device_id.trim()) {
@@ -1161,8 +1161,8 @@ Start-Process -FilePath $RustDesk -ArgumentList @('--config', $CfgString) -Wait 
         return d.innerHTML;
     }
 
-    window.BetterDeskPanelMounts = window.BetterDeskPanelMounts || {};
-    window.BetterDeskPanelMounts.dashboard = {
+    window.MindCore-DeskPanelMounts = window.MindCore-DeskPanelMounts || {};
+    window.MindCore-DeskPanelMounts.dashboard = {
         mount: init,
         destroy: destroy,
         refresh: loadOverview

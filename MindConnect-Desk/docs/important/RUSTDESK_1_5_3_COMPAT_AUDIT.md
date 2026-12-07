@@ -1,11 +1,11 @@
-# Complete compatibility audit — RustDesk client 1.5.3 ↔ BetterDesk
+# Complete compatibility audit — MindCore-Desk client 1.5.3 ↔ MindCore-Desk
 
 **Date:** 2026-11-17  
-**Scope:** Stock RustDesk desktop/mobile clients **1.5.1 → 1.5.3** against BetterDesk clean-room Go server + Node panel (not AGPL `rustdesk-server` binaries).  
+**Scope:** Stock MindCore-Desk desktop/mobile clients **1.5.1 → 1.5.3** against MindCore-Desk clean-room Go server + Node panel (not AGPL `rustdesk-server` binaries).  
 **Upstream client:** [rustdesk/rustdesk 1.5.3](https://github.com/rustdesk/rustdesk/releases/tag/1.5.3) (published 2026-11-09)  
 **Upstream OSS server:** [rustdesk/rustdesk-server 1.1.16](https://github.com/rustdesk/rustdesk-server/releases/tag/1.1.16) (no newer OSS server for this client bump)  
 **Proto reference:** [rustdesk/hbb_common `protos/rendezvous.proto`](https://github.com/rustdesk/hbb_common/blob/master/protos/rendezvous.proto) (fetched 2026-11-17; tracks current client wire)  
-**Method:** Code review of BetterDesk signal/relay/API/panel + upstream release notes / PRs `#16696`, `#16858`, `#16548`, `#16784`, ConfigUpdate removal `9f9585c`. **No live stock GUI binaries in this pass** (lab remaining — see §8).
+**Method:** Code review of MindCore-Desk signal/relay/API/panel + upstream release notes / PRs `#16696`, `#16858`, `#16548`, `#16784`, ConfigUpdate removal `9f9585c`. **No live stock GUI binaries in this pass** (lab remaining — see §8).
 
 **Overall verdict: Partial / production-viable with conditions**
 
@@ -21,11 +21,11 @@
 
 | ID | Finding | Severity | Status |
 |----|---------|----------|--------|
-| R1 | `sendRelayResponse` forwards server-computed `RelayServer` to target **without** `relayAdvertisedToTarget` | **Fixed in code; lab pending** | Fixed on `dev`; verify with live 1.5.3 AlwaysUseRelay — [#504](https://github.com/UNITRONIX/BetterDesk/issues/504) |
+| R1 | `sendRelayResponse` forwards server-computed `RelayServer` to target **without** `relayAdvertisedToTarget` | **Fixed in code; lab pending** | Fixed on `dev`; verify with live 1.5.3 AlwaysUseRelay — [#504](https://github.com/UNITRONIX/MindCore-Desk/issues/504) |
 | R2 | 1.5.3 controlled peers drop `RequestRelay` if relay ∉ remembered offers and ≠ local default (`check_relay_request` / `#16858`) | **Critical** (client behaviour; interacts with R1) | Documented |
-| R3 | Heartbeat / strategy cannot change endpoint keys (`api-server`, rendezvous, relay, `key`, …) — `#16696` | **High** if operators relied on policy re-home; **OK** for BetterDesk defaults | Mitigated by design + tests |
+| R3 | Heartbeat / strategy cannot change endpoint keys (`api-server`, rendezvous, relay, `key`, …) — `#16696` | **High** if operators relied on policy re-home; **OK** for MindCore-Desk defaults | Mitigated by design + tests |
 | R4 | Clients ignore `ConfigUpdate` (TestNat `cu`) since ~1.5.1 | **Medium** (ops footgun) | Docs; emission still present |
-| R5 | Proto drift vs current `hbb_common` (`NOT_DEPLOYED`, `RequestRelay.controlled_context`/`switch_code`, `ControlPermissions.privacy_mode`/`usb`, `IdPk` WebRTC fields) | **Reduced; runtime attribution pending** | Additive fields synced and regenerated; emission/storage of audit context remains follow-up — [#505](https://github.com/UNITRONIX/BetterDesk/issues/505) |
+| R5 | Proto drift vs current `hbb_common` (`NOT_DEPLOYED`, `RequestRelay.controlled_context`/`switch_code`, `ControlPermissions.privacy_mode`/`usb`, `IdPk` WebRTC fields) | **Reduced; runtime attribution pending** | Additive fields synced and regenerated; emission/storage of audit context remains follow-up — [#505](https://github.com/UNITRONIX/MindCore-Desk/issues/505) |
 | R6 | `LOGGED_IN_ONLY_INITIATOR` / enrollment pending look like “grounded” peers | **High** if misconfigured; **Info** by design | Operator settings |
 | R7 | Deploy / QR always emit relay `host:port` | **OK** | Covered by tests |
 | R8 | Strategy UI + Go allowlist exclude locked keys; raw API can store junk JSON but heartbeat filters | **Low** | Optional harden on save |
@@ -36,22 +36,22 @@
 
 ## 2. Wire / protobuf parity
 
-Canonical BetterDesk: [`betterdesk-server/protos/rendezvous.proto`](../../betterdesk-server/protos/rendezvous.proto), [`message.proto`](../../betterdesk-server/protos/message.proto).
+Canonical MindCore-Desk: [`mindcore-desk-server/protos/rendezvous.proto`](../../mindcore-desk-server/protos/rendezvous.proto), [`message.proto`](../../mindcore-desk-server/protos/message.proto).
 
 Compared to current `hbb_common` `rendezvous.proto`:
 
-| Item | Upstream | BetterDesk | Impact |
+| Item | Upstream | MindCore-Desk | Impact |
 |------|----------|------------|--------|
 | Envelope field numbers 6–29 | Same | Same | OK |
 | `ConfigUpdate` / `TestNat*` | Present | Present | Clients ignore apply path |
-| `PunchHole.controlled_context` | Field 9 | Present | BetterDesk does **not emit** `conn_audit_ref` |
+| `PunchHole.controlled_context` | Field 9 | Present | MindCore-Desk does **not emit** `conn_audit_ref` |
 | `RequestRelay.controlled_context` | Field **10** | **Missing** | Controllers cannot attach audit ref on relay path |
 | `RequestRelay.switch_code` | Field **11** | **Missing** | Switch-code pairing on relay path incomplete |
 | `FetchLocalAddr.controlled_context` | Field **5** | **Missing** | Same attribution gap on LAN path |
 | `RegisterPkResponse.NOT_DEPLOYED` | Enum **8** | **Missing** (stops at `SERVER_ERROR=7`) | Enrollment denials map to `NOT_SUPPORT` |
-| `ControlPermissions` bits | Includes `privacy_mode=12`, `usb=13` | Stops at `remote_modify=11` | Extra bits ignored if set by peers; BetterDesk cannot request them |
+| `ControlPermissions` bits | Includes `privacy_mode=12`, `usb=13` | Stops at `remote_modify=11` | Extra bits ignored if set by peers; MindCore-Desk cannot request them |
 | `IdPk` (in `message.proto`) | Upstream adds `dtls_fingerprint`, `kx_version` | Only `id` + `pk` | WebRTC identity bind incomplete vs newest clients |
-| `HttpProxy*` | Present | Present; BetterDesk **rejects** with error | Correct (no SSRF) |
+| `HttpProxy*` | Present | Present; MindCore-Desk **rejects** with error | Correct (no SSRF) |
 | `IceCandidate` | Field 29 | Present + forwarded | OK |
 
 **Conclusion:** Core rendezvous/relay handshake remains interoperable. Gaps are additive fields and permission bits — not a full wire break — but R5 should be closed for 1.5.x completeness.
@@ -60,7 +60,7 @@ Compared to current `hbb_common` `rendezvous.proto`:
 
 ## 3. Relay path deep dive (root cause class for “grounded” devices)
 
-### 3.1 What RustDesk 1.5.3 does
+### 3.1 What MindCore-Desk 1.5.3 does
 
 From `src/rendezvous_mediator.rs` (tag 1.5.3):
 
@@ -70,7 +70,7 @@ From `src/rendezvous_mediator.rs` (tag 1.5.3):
   - `is_reported_relay(rr.relay_server)` **or** normalised request equals peer’s own `get_relay_server("")`.
 - Refusal is silent to the controller → **relay timeout**.
 
-### 3.2 What BetterDesk does well
+### 3.2 What MindCore-Desk does well
 
 | Mechanism | Location | Behaviour |
 |-----------|----------|-----------|
@@ -113,14 +113,14 @@ Other notes:
 | Strategy allowlist | **OK** | 8 feature toggles only; test excludes locked 1.5.3 keys |
 | Strategies UI | **OK** | Same 8 keys in `web-nodejs/public/js/strategies.js` |
 | Strategy POST storage | **Low gap** | Panel/Go can persist arbitrary JSON; heartbeat filters |
-| Branding → RustDesk options | **OK** | `display-name` only |
+| Branding → MindCore-Desk options | **OK** | `display-name` only |
 | Support Agent | **OK** | Strategy withheld; connection via signed `custom.txt` |
 | Audit conn extras (`primary_auth`, `two_factor`) | **Partial** | Accepted, not stored (from 1.4.9) |
 
 Locked keys clients ignore in strategy updates (`#16696`):  
 `api-server`, `custom-rendezvous-server`, `relay-server`, `key`, `2fa`, `bot`, `enable-trusted-devices`, `trusted-device-expiration-days`, `websocket-port`.
 
-Still allowed client-side via strategy (BetterDesk does not currently push most of these):  
+Still allowed client-side via strategy (MindCore-Desk does not currently push most of these):  
 `approve-mode`, `verification-method`, `access-mode`, `whitelist`, `id-whitelist`, `allow-auto-update`.
 
 ---
@@ -133,7 +133,7 @@ Still allowed client-side via strategy (BetterDesk does not currently push most 
 | Mobile deep link | **OK with caveat** — needs `allow-deep-link-server-settings` or Import (#368) |
 | Support `custom.txt` override-settings | **OK** — bake-time, not heartbeat |
 | TestNat `ConfigUpdate` (`RENDEZVOUS_SERVERS`) | **Dead on 1.5.x clients** — still emitted; do not use for re-home |
-| Standing `configure_update` message | **Not sent** by BetterDesk handlers |
+| Standing `configure_update` message | **Not sent** by MindCore-Desk handlers |
 
 ---
 
@@ -151,20 +151,20 @@ These are **not** new in 1.5.3 but amplify confusion when combined with relay ti
 
 ---
 
-## 7. Client-only 1.5.x features (no BetterDesk blocker)
+## 7. Client-only 1.5.x features (no MindCore-Desk blocker)
 
-| Feature | Impact on BetterDesk |
+| Feature | Impact on MindCore-Desk |
 |---------|----------------------|
 | Trusted Devices V2 (`#16548`) | Peer-local; mixed versions → TOTP |
 | Connection approval (`#16784`) | Controlled-side UX |
 | Windows IPC / installer hardening | Update all local components together |
-| Signed auto-update | Client/vendor; not BetterDesk server |
+| Signed auto-update | Client/vendor; not MindCore-Desk server |
 
 ---
 
 ## 8. Lab checklist (remaining — not executed in this pass)
 
-Use stock RustDesk **1.5.3** binaries against a BetterDesk lab (`dev` image):
+Use stock MindCore-Desk **1.5.3** binaries against a MindCore-Desk lab (`dev` image):
 
 1. [ ] Two peers, correct deploy string (`relay` with `:21117`) — remote + file transfer  
 2. [ ] Same with `AlwaysUseRelay` / force-relay — watch for R1 timeout  
@@ -180,8 +180,8 @@ Checklist template: [`rustdesk-compat-checklist.md`](rustdesk-compat-checklist.m
 
 ## 9. Recommended work (priority)
 
-1. **P0 — Live verification:** test the `sendRelayResponse` fix with stock 1.5.3 AlwaysUseRelay / force-relay and confirm the target accepts `relayAdvertisedToTarget` — [#504](https://github.com/UNITRONIX/BetterDesk/issues/504)  
-2. **P1 — Runtime proto follow-up:** additive fields are synced; emit/store `ControlledContext.conn_audit_ref` and validate WebRTC identity fields where BetterDesk can obtain them — [#505](https://github.com/UNITRONIX/BetterDesk/issues/505)
+1. **P0 — Live verification:** test the `sendRelayResponse` fix with stock 1.5.3 AlwaysUseRelay / force-relay and confirm the target accepts `relayAdvertisedToTarget` — [#504](https://github.com/UNITRONIX/MindCore-Desk/issues/504)  
+2. **P1 — Runtime proto follow-up:** additive fields are synced; emit/store `ControlledContext.conn_audit_ref` and validate WebRTC identity fields where MindCore-Desk can obtain them — [#505](https://github.com/UNITRONIX/MindCore-Desk/issues/505)
 3. **P2 — Ops:** optional stop emitting TestNat `ConfigUpdate`; Strategies UI hint that endpoints are deploy-only on 1.5.x  
 4. **P2 — Harden:** reject locked keys on strategy save (panel + Go)  
 5. **P3 — Attribution:** emit/store `conn_audit_ref` + audit JSON extras  
@@ -193,4 +193,4 @@ Checklist template: [`rustdesk-compat-checklist.md`](rustdesk-compat-checklist.m
 - Summary table: [`docs/RDCLIENT_VS_RUSTDESK_AUDIT.md`](../RDCLIENT_VS_RUSTDESK_AUDIT.md) (§ 1.5.3)  
 - Watch manifest: [`config/rustdesk-upstream-watch.json`](../../config/rustdesk-upstream-watch.json)  
 - Deploy guide: [`docs/setup/RUSTDESK_CLIENT_DEPLOYMENT.md`](../setup/RUSTDESK_CLIENT_DEPLOYMENT.md)  
-- Code anchors: `betterdesk-server/signal/handler.go` (`sendRelayResponse`, `relayAdvertisedToTarget`, `sanitizeClientRelayAddress`, `handleTestNat`), `api/client_api_handlers.go`, `signal/relay_identity_test.go`  
+- Code anchors: `mindcore-desk-server/signal/handler.go` (`sendRelayResponse`, `relayAdvertisedToTarget`, `sanitizeClientRelayAddress`, `handleTestNat`), `api/client_api_handlers.go`, `signal/relay_identity_test.go`  

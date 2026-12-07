@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — Phase 4/5 scaffolding routes
+ * MindCore-Desk Console — Phase 4/5 scaffolding routes
  *
  * Phase 4: operator identity profile + consent-popup metadata endpoint
  * Phase 5: agent templates (enrollment presets) + public downloads portal
@@ -20,7 +20,7 @@ const db      = require('../services/database');
 const { requireAuth, requirePermission } = require('../middleware/auth');
 const { fileAccessLimiter } = require('../middleware/rateLimiter');
 const genericAgentReleases = require('../services/genericAgentReleaseService');
-const betterdeskApi = require('../services/betterdeskApi');
+const mindcore-deskApi = require('../services/mindcore-deskApi');
 
 // Shared auth.db handle used for agent_templates (kept alongside users)
 let _templatesReady = false;
@@ -225,7 +225,7 @@ router.get('/api/agent-releases/signing-status', requireAuth, requirePermission(
     res.json({
         success: true,
         fingerprint: genericAgentReleases.signingKeyFingerprint(),
-        source: process.env.BETTERDESK_SUPPORT_RELEASE_PUBLIC_KEY
+        source: process.env.MINDCORE_DESK_SUPPORT_RELEASE_PUBLIC_KEY
             ? 'environment'
             : 'bundled',
     });
@@ -262,12 +262,12 @@ router.post('/api/agent-pairing/activate', requireAuth, requirePermission('enrol
         return res.status(400).json({ success: false, error: 'invalid_device_id' });
     }
     try {
-        const pending = await betterdeskApi.getEnrollmentPending();
+        const pending = await mindcore-deskApi.getEnrollmentPending();
         const isPending = (pending.data || []).some((item) => (
             String(item.device_id || '') === deviceId
         ));
         if (isPending) {
-            const approved = await betterdeskApi.approveEnrollment(
+            const approved = await mindcore-deskApi.approveEnrollment(
                 deviceId,
                 displayName,
                 'standard',
@@ -275,7 +275,7 @@ router.post('/api/agent-pairing/activate', requireAuth, requirePermission('enrol
             );
             if (!approved.success) return res.status(502).json(approved);
         } else {
-            const updated = await betterdeskApi.updatePeer(deviceId, {
+            const updated = await mindcore-deskApi.updatePeer(deviceId, {
                 display_name: displayName,
                 note: displayName,
             });
@@ -345,7 +345,7 @@ router.post('/api/bd/enroll', async (req, res) => {
  */
 router.get('/portal', (req, res) => {
     res.render('downloads-portal', {
-        title: req.t ? req.t('portal.title') : 'Download BetterDesk',
+        title: req.t ? req.t('portal.title') : 'Download MindCore-Desk',
         layout: false, // standalone page
     });
 });

@@ -107,7 +107,7 @@ export const smsConversationFragment = `
 `
 
 // This stays separate from the legacy fragment: GraphQL rejects unknown
-// fields on older PlainApp servers, so callers can retry without `addresses`.
+// fields on older MindCore-Desk servers, so callers can retry without `addresses`.
 export const smsConversationWithAddressesFragment = `
   fragment SmsConversationWithAddressesFragment on SmsConversation {
     id

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 const connectionModeCapability = "connection-mode.remote-control"
@@ -147,13 +147,13 @@ func (s *Server) connectionModeEligibility(peer *db.Peer) (controllable, support
 		return false, false
 	}
 	identity := s.verifiedIdentity(peer.ID)
-	if identity.ProductSKU == "betterdesk-support" {
+	if identity.ProductSKU == "mindcore-desk-support" {
 		return false, true
 	}
-	if identity.ProductSKU == "" && (identity.ConnMode == db.ConnectionModeIncomingOnly || strings.EqualFold(peer.DeviceType, "betterdesk-support")) {
+	if identity.ProductSKU == "" && (identity.ConnMode == db.ConnectionModeIncomingOnly || strings.EqualFold(peer.DeviceType, "mindcore-desk-support")) {
 		return false, true
 	}
-	if identity.ProductSKU == "betterdesk-desktop" && hasConnectionModeCapability(identity.Capabilities) {
+	if identity.ProductSKU == "mindcore-desk-desktop" && hasConnectionModeCapability(identity.Capabilities) {
 		return true, false
 	}
 	return false, false
@@ -217,28 +217,28 @@ func (s *Server) rememberUnverifiedIdentity(deviceID string, body clientHeartbea
 }
 
 func (s *Server) classifyPeerFromClient(deviceID, productSKU, connMode string, trusted bool) {
-	deviceType := classifyBetterDeskDevice(productSKU, connMode)
+	deviceType := classifyMindCore-DeskDevice(productSKU, connMode)
 	if deviceType == "" {
 		return
 	}
-	if !trusted && deviceType == "betterdesk-support" && s.verifiedIdentity(deviceID).ProductSKU == "betterdesk-desktop" {
+	if !trusted && deviceType == "mindcore-desk-support" && s.verifiedIdentity(deviceID).ProductSKU == "mindcore-desk-desktop" {
 		return
 	}
 	if err := s.db.UpdatePeerFields(deviceID, map[string]string{"device_type": deviceType}); err != nil {
-		log.Printf("[api] failed to classify BetterDesk device %s: %v", deviceID, err)
+		log.Printf("[api] failed to classify MindCore-Desk device %s: %v", deviceID, err)
 	}
 }
 
 func (s *Server) withholdClientStrategy(deviceID string, body clientHeartbeatRequest, peerDeviceType string, envelopeVerified bool) bool {
 	if envelopeVerified {
-		if body.ProductSKU == "betterdesk-support" || body.ConnMode == db.ConnectionModeIncomingOnly {
+		if body.ProductSKU == "mindcore-desk-support" || body.ConnMode == db.ConnectionModeIncomingOnly {
 			return true
 		}
 	} else if identity := s.verifiedIdentity(deviceID); identity.ProductSKU != "" || identity.ConnMode != "" {
-		if identity.ProductSKU == "betterdesk-support" || identity.ConnMode == db.ConnectionModeIncomingOnly {
+		if identity.ProductSKU == "mindcore-desk-support" || identity.ConnMode == db.ConnectionModeIncomingOnly {
 			return true
 		}
-	} else if classifyBetterDeskDevice(body.ProductSKU, body.ConnMode) == "betterdesk-support" || strings.EqualFold(peerDeviceType, "betterdesk-support") {
+	} else if classifyMindCore-DeskDevice(body.ProductSKU, body.ConnMode) == "mindcore-desk-support" || strings.EqualFold(peerDeviceType, "mindcore-desk-support") {
 		return true
 	}
 	policy, err := s.db.GetConnectionModePolicy(deviceID)
@@ -306,5 +306,5 @@ func (s *Server) writeHeartbeatResponse(w http.ResponseWriter, deviceID string, 
 			log.Printf("[api] connection mode delivered mark for %s: %v", deviceID, err)
 		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"betterdesk_envelope": envelope})
+	writeJSON(w, http.StatusOK, map[string]any{"mindcore-desk_envelope": envelope})
 }

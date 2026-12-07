@@ -6,15 +6,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/codec"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/peer"
-	pb "github.com/unitronix/betterdesk-server/proto"
-	"github.com/unitronix/betterdesk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/codec"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/peer"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
+	"github.com/unitronix/mindcore-desk-server/relay"
 )
 
 // TestSignalRelayWireFlow verifies signal relay assignment plus hbbr byte relay
-// without changing the RustDesk wire protocol (no RelayResponse after pairing).
+// without changing the MindCore-Desk wire protocol (no RelayResponse after pairing).
 func TestSignalRelayWireFlow(t *testing.T) {
 	cfgRelay := config.DefaultConfig()
 	ln, err := net.Listen("tcp", ":0")

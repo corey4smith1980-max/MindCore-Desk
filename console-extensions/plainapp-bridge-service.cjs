@@ -10,8 +10,8 @@ const GO_API_PORT = Number(process.env.GO_API_PORT || 21121);
 const CDAP_PORT = Number(process.env.CDAP_PORT || 21122);
 
 function getApiKey() {
-    if (process.env.BETTERDESK_API_KEY) {
-        return String(process.env.BETTERDESK_API_KEY).trim();
+    if (process.env.MINDCORE_DESK_API_KEY) {
+        return String(process.env.MINDCORE_DESK_API_KEY).trim();
     }
     try {
         const rootDir = path.resolve(__dirname, '..');
@@ -228,7 +228,7 @@ function executeCdapWidgetCommand(deviceId, widgetId, action, value, timeoutMs =
                 const resp = await goApiRequest(
                     `/api/cdap/devices/${encodeURIComponent(deviceId)}/command`,
                     'POST',
-                    { widget_id: widgetId, action, value, reason: 'plainapp-console' },
+                    { widget_id: widgetId, action, value, reason: 'mindcore-desk-console' },
                     timeoutMs
                 );
                 if (resp.statusCode < 200 || resp.statusCode >= 300) {
@@ -252,11 +252,11 @@ function executeCdapWidgetCommand(deviceId, widgetId, action, value, timeoutMs =
 }
 
 function executeGraphqlOverCdap(deviceId, query, variables = {}) {
-    return executeCdapWidgetCommand(deviceId, 'plainapp_graphql', 'query', { query, variables });
+    return executeCdapWidgetCommand(deviceId, 'mindcore-desk_graphql', 'query', { query, variables });
 }
 
 function executeRpcOverCdap(deviceId, method, params = {}) {
-    return executeCdapWidgetCommand(deviceId, 'plainapp_rpc', 'execute', { method, params });
+    return executeCdapWidgetCommand(deviceId, 'mindcore-desk_rpc', 'execute', { method, params });
 }
 
 function isSafeLanHost(host) {

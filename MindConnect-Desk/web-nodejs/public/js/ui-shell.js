@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — UI shell bridge (UX 3.5 default / UX 3.6 beta).
+ * MindCore-Desk Console — UI shell bridge (UX 3.5 default / UX 3.6 beta).
  *
  * Owns the one place that changes the shell from the browser, used by:
  *   - the topbar toggle (`#ui-shell-toggle`), present in both shells;
@@ -33,7 +33,7 @@
     }
 
     function currentShell() {
-        var fromSsr = window.BetterDesk && window.BetterDesk.uiShell;
+        var fromSsr = window.MindCore-Desk && window.MindCore-Desk.uiShell;
         return normalize(fromSsr) || DEFAULT_SHELL;
     }
 
@@ -48,7 +48,7 @@
         if (!next) return null;
         setCookie(next);
         try { localStorage.setItem(COOKIE, next); } catch (e) { /* ignore */ }
-        if (window.BetterDesk) window.BetterDesk.uiShell = next;
+        if (window.MindCore-Desk) window.MindCore-Desk.uiShell = next;
         return next;
     }
 
@@ -56,7 +56,7 @@
     function setShell(shell) {
         var next = normalize(shell);
         if (!next) return Promise.reject(new Error('unsupported shell'));
-        var token = window.BetterDesk && window.BetterDesk.csrfToken;
+        var token = window.MindCore-Desk && window.MindCore-Desk.csrfToken;
         return fetch('/api/ui-shell', {
             method: 'POST',
             headers: Object.assign(
@@ -143,7 +143,7 @@
     }
 
     function init() {
-        if (window.BetterDesk && window.BetterDesk.embed) return;
+        if (window.MindCore-Desk && window.MindCore-Desk.embed) return;
         // Keep the client mirror aligned with what the server just rendered.
         remember(currentShell());
         initTopbarToggle();

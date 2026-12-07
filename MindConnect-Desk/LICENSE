@@ -1,4 +1,4 @@
-BetterDesk — Licensing Information
+MindCore-Desk — Licensing Information
 ===================================
 
 Copyright (c) 2025-2026 UNITRONIX (Krzysztof Nienartowicz)
@@ -12,7 +12,7 @@ later version.
 
 ## License status (development)
 
-BetterDesk is transitioning to **AGPL-3.0** across the entire project
+MindCore-Desk is transitioning to **AGPL-3.0** across the entire project
 (server, web console, agents, clients, SDKs, and tooling).
 
 - **Development branch:** AGPL-3.0 applies to all commits on the active
@@ -34,12 +34,12 @@ withdrawn and recreated by the maintainer under AGPL-3.0 where applicable.
 
 ## Clean-room implementation notice
 
-BetterDesk Server (`betterdesk-server/`) is an independent, clean-room
-implementation of the RustDesk rendezvous and relay protocol. It contains
-**no code derived from the RustDesk project**.
+MindCore-Desk Server (`mindcore-desk-server/`) is an independent, clean-room
+implementation of the MindCore-Desk rendezvous and relay protocol. It contains
+**no code derived from the MindCore-Desk project**.
 
-BetterDesk Console (`web-nodejs/`) is an entirely original Node.js/Express
-web application with no code-level dependency on RustDesk.
+MindCore-Desk Console (`web-nodejs/`) is an entirely original Node.js/Express
+web application with no code-level dependency on MindCore-Desk.
 
 Protocol definitions (`.proto` files) describe message formats for
 interoperability and are not derived from any copyrighted source code.
@@ -57,10 +57,10 @@ licensing and are never included in releases, packages, or Docker images.
 
 ## Trademark notice
 
-"RustDesk" is a trademark of the RustDesk Team. BetterDesk is an independent
-project that implements the RustDesk protocol for client compatibility. Use of
-the name "RustDesk" in this project is purely descriptive and does not imply
-affiliation with or endorsement by the RustDesk Team.
+"MindCore-Desk" is a trademark of the MindCore-Desk Team. MindCore-Desk is an independent
+project that implements the MindCore-Desk protocol for client compatibility. Use of
+the name "MindCore-Desk" in this project is purely descriptive and does not imply
+affiliation with or endorsement by the MindCore-Desk Team.
 
 ---
 
@@ -68,10 +68,10 @@ affiliation with or endorsement by the RustDesk Team.
 
 | Component | License | Location |
 |-----------|---------|----------|
-| BetterDesk Server (Go) | AGPL-3.0 | `betterdesk-server/` |
-| BetterDesk Console (Node.js) | AGPL-3.0 | `web-nodejs/` |
-| BetterDesk Agent | AGPL-3.0 | `betterdesk-agent/` |
-| BetterDesk Support Agent | AGPL-3.0 | `betterdesk-support-agent/` |
+| MindCore-Desk Server (Go) | AGPL-3.0 | `mindcore-desk-server/` |
+| MindCore-Desk Console (Node.js) | AGPL-3.0 | `web-nodejs/` |
+| MindCore-Desk Agent | AGPL-3.0 | `mindcore-desk-agent/` |
+| MindCore-Desk Support Agent | AGPL-3.0 | `mindcore-desk-support-agent/` |
 | CDAP SDKs | AGPL-3.0 | `sdks/` |
 | CDAP Bridges | AGPL-3.0 | `bridges/` |
 

@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 const maxOrgPeerPasswordLen = 128

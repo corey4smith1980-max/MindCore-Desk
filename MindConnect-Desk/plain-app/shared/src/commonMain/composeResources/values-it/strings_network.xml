@@ -22,7 +22,7 @@
     <string name="fix">Correggi</string>
     <string name="security">Sicurezza</string>
     <string name="http_server_ok">Server HTTP avviato</string>
-    <string name="http_server_error">Il server HTTP non è stato avviato. Riavvia MindConnect Desk e riprova. Assicurati che non ci siano altre applicazioni che occupano le porte HTTP o HTTPS. Se il problema persiste, fornisci ulteriori dettagli sul problema contattando support@plainapp.app.</string>
+    <string name="http_server_error">Il server HTTP non è stato avviato. Riavvia MindConnect Desk e riprova. Assicurati che non ci siano altre applicazioni che occupano le porte HTTP o HTTPS. Se il problema persiste, fornisci ulteriori dettagli sul problema contattando support@mindcore-desk.app.</string>
     <string name="relaunch_app">Rilancia l'app</string>
     <string name="require_confirmation">Richiedi conferma</string>
     <string name="desktop_access">Accesso desktop</string>

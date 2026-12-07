@@ -21,7 +21,7 @@ function readPackageJsonVersion(consoleDir) {
 }
 
 /**
- * Read canonical BetterDesk product version.
+ * Read canonical MindCore-Desk product version.
  * Prefers repo-root VERSION, then web-nodejs/package.json, then fallback.
  */
 function readProductVersion({ rootDir, consoleDir, fallback = '0.0.0' } = {}) {
@@ -51,8 +51,8 @@ function readProductVersion({ rootDir, consoleDir, fallback = '0.0.0' } = {}) {
 }
 
 /**
- * Read the version that `betterdesk-server` embeds through
- * `betterdesk-server/internal/productversion/VERSION` (`//go:embed`).
+ * Read the version that `mindcore-desk-server` embeds through
+ * `mindcore-desk-server/internal/productversion/VERSION` (`//go:embed`).
  *
  * This file is part of the server source tree, so it is already refreshed by
  * `ensureServerSource()` before the Go build runs. `applyUpdate()` writes the

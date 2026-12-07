@@ -17,10 +17,10 @@ function clip(s, max) {
     return s.trim().slice(0, max);
 }
 
-/** Default API port from console config (BetterDesk Go API). */
+/** Default API port from console config (MindCore-Desk Go API). */
 function defaultApiPort() {
     try {
-        const raw = config.hbbsApiUrl || config.betterdeskApiUrl || '';
+        const raw = config.hbbsApiUrl || config.mindcore-deskApiUrl || '';
         const u = new URL(raw.includes('://') ? raw : `http://${raw}`);
         if (u.port) return u.port;
         return u.protocol === 'https:' ? '443' : '21114';
@@ -29,7 +29,7 @@ function defaultApiPort() {
     }
 }
 
-/** CDAP WebSocket gateway port (BetterDesk Go server). */
+/** CDAP WebSocket gateway port (MindCore-Desk Go server). */
 function defaultCdapPort() {
     const fromEnv = parseInt(process.env.CDAP_PORT || process.env.SIGNAL_PORT, 10);
     if (Number.isFinite(fromEnv) && fromEnv > 0) return fromEnv;
@@ -52,7 +52,7 @@ function configuredCertificatePin() {
 /** Suggested host prefill from local server config. */
 function defaultServerHost() {
     try {
-        const raw = config.hbbsApiUrl || config.betterdeskApiUrl || '';
+        const raw = config.hbbsApiUrl || config.mindcore-deskApiUrl || '';
         const u = new URL(raw.includes('://') ? raw : `http://${raw}`);
         return u.hostname || '';
     } catch (_) {
@@ -62,7 +62,7 @@ function defaultServerHost() {
 
 function defaultUseHttps() {
     try {
-        const raw = config.hbbsApiUrl || config.betterdeskApiUrl || '';
+        const raw = config.hbbsApiUrl || config.mindcore-deskApiUrl || '';
         const u = new URL(raw.includes('://') ? raw : `http://${raw}`);
         return u.protocol === 'https:';
     } catch (_) {

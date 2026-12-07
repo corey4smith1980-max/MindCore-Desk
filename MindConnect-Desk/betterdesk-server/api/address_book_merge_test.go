@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 func TestMergeAddressBookJSON(t *testing.T) {

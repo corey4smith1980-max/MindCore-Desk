@@ -1,4 +1,4 @@
-/* BetterDesk Console — Client Branding page */
+/* MindCore-Desk Console — Client Branding page */
 
 (function () {
     'use strict';
@@ -13,7 +13,7 @@
         warning: console.warn,
         info: console.info,
     };
-    const csrf = () => (window.BetterDesk && window.BetterDesk.csrfToken) || '';
+    const csrf = () => (window.MindCore-Desk && window.MindCore-Desk.csrfToken) || '';
 
     const MAX_LOGO = 512 * 1024;
     const state = {
@@ -106,7 +106,7 @@
         }
 
         const rd = {};
-        if (company && company.toLowerCase() !== 'betterdesk') {
+        if (company && company.toLowerCase() !== 'mindcore-desk') {
             rd['display-name'] = company;
         }
         const rdEl = $('cb-preview-rd');

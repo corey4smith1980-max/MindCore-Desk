@@ -1,5 +1,5 @@
 /**
- * Build and optionally sign BetterDesk Support `custom.txt` payloads.
+ * Build and optionally sign MindCore-Desk Support `custom.txt` payloads.
  *
  * Production Support Agent bundles always use Phase B:
  * base64(NaCl-sign(JSON bytes)).
@@ -72,7 +72,7 @@ function sortKeys(value) {
 
 /**
  * Sign custom-client JSON with a 32-byte NaCl seed (base64).
- * Output matches BetterDesk-Client `sign_custom_client_config.py`:
+ * Output matches MindCore-Desk-Client `sign_custom_client_config.py`:
  * base64(signature || message).
  *
  * @param {object} json

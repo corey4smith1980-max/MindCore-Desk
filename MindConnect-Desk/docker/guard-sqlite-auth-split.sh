@@ -5,21 +5,21 @@
 # Source after bootstrap-admin-credentials.sh on console / all-in-one entrypoints.
 set -e
 
-_guard_run_as_betterdesk() {
+_guard_run_as_mindcore-desk() {
     if [ "$(id -u)" = "0" ] && command -v su-exec >/dev/null 2>&1; then
-        su-exec betterdesk "$@"
+        su-exec mindcore-desk "$@"
     else
         "$@"
     fi
 }
 
 # Self-contained: unit tests source this file alone; entrypoints may also
-# define file_exists_as_betterdesk via bootstrap-admin-credentials.sh.
+# define file_exists_as_mindcore-desk via bootstrap-admin-credentials.sh.
 _guard_file_exists() {
-    if command -v file_exists_as_betterdesk >/dev/null 2>&1; then
-        file_exists_as_betterdesk "$1"
+    if command -v file_exists_as_mindcore-desk >/dev/null 2>&1; then
+        file_exists_as_mindcore-desk "$1"
     else
-        _guard_run_as_betterdesk test -f "$1"
+        _guard_run_as_mindcore-desk test -f "$1"
     fi
 }
 
@@ -44,14 +44,14 @@ guard_sqlite_auth_split() {
 
     _has_consolidation_marker=0
     if _guard_file_exists "$_primary_db"; then
-        if _guard_run_as_betterdesk sqlite3 "$_primary_db" \
-            "SELECT 1 FROM betterdesk_migrations WHERE name='sqlite_auth_consolidation_v1' AND status='complete' LIMIT 1;" 2>/dev/null | grep -q 1; then
+        if _guard_run_as_mindcore-desk sqlite3 "$_primary_db" \
+            "SELECT 1 FROM mindcore-desk_migrations WHERE name='sqlite_auth_consolidation_v1' AND status='complete' LIMIT 1;" 2>/dev/null | grep -q 1; then
             _has_consolidation_marker=1
         fi
     fi
     [ "$_has_consolidation_marker" -eq 1 ] && return 0
 
-    _auth_users=$(_guard_run_as_betterdesk sqlite3 "$_auth_db" \
+    _auth_users=$(_guard_run_as_mindcore-desk sqlite3 "$_auth_db" \
         "SELECT COUNT(*) FROM users;" 2>/dev/null || echo "")
     case "$_auth_users" in
         ''|*[!0-9]*) _auth_users=0 ;;
@@ -59,13 +59,13 @@ guard_sqlite_auth_split() {
 
     if [ "$_auth_users" -eq 0 ]; then
         echo "WARN [#385]: Removing empty orphan auth.db ($_auth_db) — fresh installs authenticate via db_v2.sqlite3." >&2
-        _guard_run_as_betterdesk rm -f "$_auth_db" "${_auth_db}-wal" "${_auth_db}-shm" 2>/dev/null || true
+        _guard_run_as_mindcore-desk rm -f "$_auth_db" "${_auth_db}-wal" "${_auth_db}-shm" 2>/dev/null || true
         return 0
     fi
 
     _primary_users=0
     if _guard_file_exists "$_primary_db"; then
-        _primary_users=$(_guard_run_as_betterdesk sqlite3 "$_primary_db" \
+        _primary_users=$(_guard_run_as_mindcore-desk sqlite3 "$_primary_db" \
             "SELECT COUNT(*) FROM users;" 2>/dev/null || echo "0")
         case "$_primary_users" in
             ''|*[!0-9]*) _primary_users=0 ;;
@@ -78,7 +78,7 @@ guard_sqlite_auth_split() {
         echo "       Preferred recovery for a deliberate split layout: set SQLITE_AUTH_DB_MODE=legacy" >&2
         echo "       (keeps panel accounts in auth.db; does NOT wipe data)." >&2
         echo "       Only wipe BOTH data stores on disposable test installs:" >&2
-        echo "       docker compose down && rm -rf <betterdesk-data>/* <console-data>/*" >&2
+        echo "       docker compose down && rm -rf <mindcore-desk-data>/* <console-data>/*" >&2
         echo "       Then: ADMIN_PASSWORD='YourSecurePassword123' docker compose up -d" >&2
         echo "       Keep INIT_ADMIN_PASS / DEFAULT_ADMIN_PASSWORD mapped in compose (see docker-compose.quick.single.yml)." >&2
         echo "       Docs: docs/docker/DOCKER_TROUBLESHOOTING.md" >&2

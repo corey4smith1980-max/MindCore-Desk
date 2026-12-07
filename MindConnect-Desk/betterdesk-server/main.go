@@ -1,4 +1,4 @@
-// BetterDesk Server — Clean-room RustDesk-compatible signal + relay server
+// MindCore-Desk Server — Clean-room MindCore-Desk-compatible signal + relay server
 // Single binary replacing both hbbs and hbbr
 package main
 
@@ -18,25 +18,25 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/admin"
-	"github.com/unitronix/betterdesk-server/api"
-	"github.com/unitronix/betterdesk-server/audit"
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/billing"
-	"github.com/unitronix/betterdesk-server/cdap"
-	"github.com/unitronix/betterdesk-server/config"
-	"github.com/unitronix/betterdesk-server/crypto"
-	"github.com/unitronix/betterdesk-server/db"
-	"github.com/unitronix/betterdesk-server/internal/productversion"
-	"github.com/unitronix/betterdesk-server/logging"
-	"github.com/unitronix/betterdesk-server/meshcentral"
-	"github.com/unitronix/betterdesk-server/metrics"
-	"github.com/unitronix/betterdesk-server/ratelimit"
-	"github.com/unitronix/betterdesk-server/relay"
-	"github.com/unitronix/betterdesk-server/reload"
-	"github.com/unitronix/betterdesk-server/security"
-	sigServer "github.com/unitronix/betterdesk-server/signal"
-	"github.com/unitronix/betterdesk-server/timesync"
+	"github.com/unitronix/mindcore-desk-server/admin"
+	"github.com/unitronix/mindcore-desk-server/api"
+	"github.com/unitronix/mindcore-desk-server/audit"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/billing"
+	"github.com/unitronix/mindcore-desk-server/cdap"
+	"github.com/unitronix/mindcore-desk-server/config"
+	"github.com/unitronix/mindcore-desk-server/crypto"
+	"github.com/unitronix/mindcore-desk-server/db"
+	"github.com/unitronix/mindcore-desk-server/internal/productversion"
+	"github.com/unitronix/mindcore-desk-server/logging"
+	"github.com/unitronix/mindcore-desk-server/meshcentral"
+	"github.com/unitronix/mindcore-desk-server/metrics"
+	"github.com/unitronix/mindcore-desk-server/ratelimit"
+	"github.com/unitronix/mindcore-desk-server/relay"
+	"github.com/unitronix/mindcore-desk-server/reload"
+	"github.com/unitronix/mindcore-desk-server/security"
+	sigServer "github.com/unitronix/mindcore-desk-server/signal"
+	"github.com/unitronix/mindcore-desk-server/timesync"
 )
 
 var (
@@ -167,7 +167,7 @@ func main() {
 	}
 
 	log.Printf("========================================")
-	log.Printf("  BetterDesk Server %s", Version)
+	log.Printf("  MindCore-Desk Server %s", Version)
 	log.Printf("  Build: %s", BuildDate)
 	log.Printf("========================================")
 	log.Printf("  Mode:       %s", cfg.Mode)
@@ -190,7 +190,7 @@ func main() {
 	}
 	if cfg.APITLSEnabled() {
 		log.Printf("  TLS API:    ENABLED")
-		log.Printf("  ⚠ WARNING:  TLS on API port breaks Node.js console (HTTP) and RustDesk client connections!")
+		log.Printf("  ⚠ WARNING:  TLS on API port breaks Node.js console (HTTP) and MindCore-Desk client connections!")
 		log.Printf("              Only enable --tls-api if ALL consumers use HTTPS. See issue #104.")
 		log.Printf("              To fix: remove TLS_API=Y from env or -tls-api from flags.")
 	}
@@ -972,8 +972,8 @@ func resolveAuthDBPath(explicit, dbPath string) string {
 		return explicit
 	}
 	candidates := []string{
-		"/opt/BetterDeskConsole/data/auth.db",
-		"/opt/rustdesk/../BetterDeskConsole/data/auth.db",
+		"/opt/MindCore-DeskConsole/data/auth.db",
+		"/opt/rustdesk/../MindCore-DeskConsole/data/auth.db",
 	}
 	if v := os.Getenv("CONSOLE_DATA_DIR"); v != "" {
 		candidates = append(candidates, filepath.Join(v, "auth.db"))
@@ -981,7 +981,7 @@ func resolveAuthDBPath(explicit, dbPath string) string {
 	if v := os.Getenv("DATA_DIR"); v != "" {
 		candidates = append(candidates, filepath.Join(v, "auth.db"))
 	}
-	if v := os.Getenv("BETTERDESK_AUTH_DB_PATH"); v != "" {
+	if v := os.Getenv("MINDCORE_DESK_AUTH_DB_PATH"); v != "" {
 		candidates = append(candidates, v)
 	}
 	if dbPath != "" && !strings.HasPrefix(dbPath, "postgres") {
@@ -989,8 +989,8 @@ func resolveAuthDBPath(explicit, dbPath string) string {
 		candidates = append(candidates,
 			filepath.Join(dir, "auth.db"),
 			filepath.Join(dir, "../data/auth.db"),
-			filepath.Join(dir, "../../BetterDeskConsole/data/auth.db"),
-			filepath.Join(dir, "../BetterDeskConsole/data/auth.db"),
+			filepath.Join(dir, "../../MindCore-DeskConsole/data/auth.db"),
+			filepath.Join(dir, "../MindCore-DeskConsole/data/auth.db"),
 		)
 	}
 	for _, p := range candidates {
@@ -1018,7 +1018,7 @@ func attachPanelTrust(apiSrv *api.Server) {
 	log.Printf("[panel-trust] enabled for panel-originated requests")
 }
 
-// attachPanelSync wires RustDesk group/folder sync to PostgreSQL, the
+// attachPanelSync wires MindCore-Desk group/folder sync to PostgreSQL, the
 // consolidated SQLite store, or a legacy auth.db during the migration window.
 func attachPanelSync(apiSrv *api.Server, billingSvc *billing.Service, database db.Database, primaryDBPath, authDBPath string) func() {
 	if pg, ok := database.(*db.PostgresDB); ok {
@@ -1026,7 +1026,7 @@ func attachPanelSync(apiSrv *api.Server, billingSvc *billing.Service, database d
 		if billingSvc != nil {
 			billingSvc.SetPanelSyncStore(pg)
 		}
-		log.Printf("RustDesk panel sync: PostgreSQL (device groups, folders, ACL)")
+		log.Printf("MindCore-Desk panel sync: PostgreSQL (device groups, folders, ACL)")
 		return func() {}
 	}
 	if _, ok := database.(*db.SQLiteDB); ok {
@@ -1035,23 +1035,23 @@ func attachPanelSync(apiSrv *api.Server, billingSvc *billing.Service, database d
 			log.Printf("WARN: cannot determine SQLite consolidation state: %v", err)
 		} else if consolidated {
 			authDBPath = primaryDBPath
-			log.Printf("RustDesk panel sync: consolidated SQLite database")
+			log.Printf("MindCore-Desk panel sync: consolidated SQLite database")
 		}
 	}
 	if strings.TrimSpace(authDBPath) == "" {
-		log.Printf("WARN: no panel sync source — device groups/folders unavailable to RustDesk client")
+		log.Printf("WARN: no panel sync source — device groups/folders unavailable to MindCore-Desk client")
 		return func() {}
 	}
 	consoleAuth, err := db.OpenConsoleAuth(authDBPath)
 	if err != nil {
-		log.Printf("WARN: console auth.db not opened (%s): %v — RustDesk groups from panel may be missing", authDBPath, err)
+		log.Printf("WARN: console auth.db not opened (%s): %v — MindCore-Desk groups from panel may be missing", authDBPath, err)
 		return func() {}
 	}
 	apiSrv.SetPanelStore(consoleAuth)
 	if billingSvc != nil {
 		billingSvc.SetPanelSyncStore(consoleAuth)
 	}
-	log.Printf("RustDesk panel sync: legacy auth.db at %s", authDBPath)
+	log.Printf("MindCore-Desk panel sync: legacy auth.db at %s", authDBPath)
 	return func() { _ = consoleAuth.Close() }
 }
 
@@ -1090,7 +1090,7 @@ func parseFlags() *config.Config {
 	flag.IntVar(&cfg.SignalRateLimitPerIP, "signal-rate-limit-per-ip", cfg.SignalRateLimitPerIP, "Max signal registrations per IP per minute (0 = unlimited; raise for large NAT deployments — issue #122)")
 	flag.BoolVar(&cfg.SameNATRelay, "same-nat-relay", cfg.SameNATRelay, "Auto-fallback to relay when both peers share the same public IP (avoids NAT hairpin failures — issue #121)")
 	flag.BoolVar(&cfg.AllowSharedNATInitiator, "allow-shared-nat-initiator", cfg.AllowSharedNATInitiator, "Allow PunchHole/RequestRelay when multiple live peers share the initiator public IP without token/udp_port (synthetic shared-nat-initiator — issue #399; default off)")
-	flag.BoolVar(&cfg.LoggedInOnlyInitiator, "logged-in-only-initiator", cfg.LoggedInOnlyInitiator, "Require a valid BetterDesk client login token for stock PunchHole/RequestRelay initiators (issue #414; default off)")
+	flag.BoolVar(&cfg.LoggedInOnlyInitiator, "logged-in-only-initiator", cfg.LoggedInOnlyInitiator, "Require a valid MindCore-Desk client login token for stock PunchHole/RequestRelay initiators (issue #414; default off)")
 	flag.BoolVar(&cfg.OperatorOnlyOutbound, "operator-only-outbound", cfg.OperatorOnlyOutbound, "Require a valid Admin/Operator client session for stock PunchHole/RequestRelay initiators (issue #425; default off)")
 	flag.BoolVar(&cfg.P2PFirst, "p2p-first", cfg.P2PFirst, "Wait for the target's hole punch before answering the initiator so direct P2P can succeed (issue #157; disable to always answer immediately)")
 	flag.IntVar(&cfg.P2PFallbackMs, "p2p-fallback-ms", cfg.P2PFallbackMs, "Grace period (ms) to wait for the target's PunchHoleSent before sending the relay fallback response (only with --p2p-first)")
@@ -1107,7 +1107,7 @@ func parseFlags() *config.Config {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Printf("betterdesk-server %s (built %s)\n", Version, BuildDate)
+		fmt.Printf("mindcore-desk-server %s (built %s)\n", Version, BuildDate)
 		os.Exit(0)
 	}
 

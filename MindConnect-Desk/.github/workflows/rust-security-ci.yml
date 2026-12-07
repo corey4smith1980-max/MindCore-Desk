@@ -1,8 +1,8 @@
 # RETIRED — Tauri client crates are no longer in this monorepo.
-# Cargo audit for desktop clients runs in UNITRONIX/BetterDesk-Client.
+# Cargo audit for desktop clients runs in UNITRONIX/MindCore-Desk-Client.
 #
 # Path filters previously matched archived trees / this workflow file and failed
-# on missing working directories (rdclient-desktop, betterdesk-agent-client).
+# on missing working directories (rdclient-desktop, mindcore-desk-agent-client).
 
 name: Rust Security CI
 
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Rust client audits moved to BetterDesk-Client
+      - name: Rust client audits moved to MindCore-Desk-Client
         run: |
-          echo "cargo-audit for desktop clients lives in https://github.com/UNITRONIX/BetterDesk-Client"
-          echo "This workflow no longer runs on push/PR to BetterDesk."
+          echo "cargo-audit for desktop clients lives in https://github.com/UNITRONIX/MindCore-Desk-Client"
+          echo "This workflow no longer runs on push/PR to MindCore-Desk."

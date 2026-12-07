@@ -1,8 +1,8 @@
 # SQLite authentication-store consolidation
 
-BetterDesk versions before the consolidation maintain two SQLite files:
+MindCore-Desk versions before the consolidation maintain two SQLite files:
 
-- `db_v2.sqlite3` — BetterDesk server data;
+- `db_v2.sqlite3` — MindCore-Desk server data;
 - `auth.db` — legacy Node.js panel users, MFA, tokens and panel state.
 
 The current runtime uses one selected database. On SQLite this is
@@ -10,15 +10,15 @@ The current runtime uses one selected database. On SQLite this is
 
 ## Upgrade an existing SQLite installation
 
-Stop the BetterDesk server and console first. Do not run the migration while
+Stop the MindCore-Desk server and console first. Do not run the migration while
 either process may write to either database.
 
 Run a validation-only pass. The dry run now executes the real merge against
 throwaway copies of both databases, so it fails wherever the real run would:
 
 ```sh
-AUTH_DB_PATH=/opt/BetterDeskConsole/data/auth.db \
-  betterdesk-server -db /opt/rustdesk/db_v2.sqlite3 \
+AUTH_DB_PATH=/opt/MindCore-DeskConsole/data/auth.db \
+  mindcore-desk-server -db /opt/rustdesk/db_v2.sqlite3 \
   -migrate-sqlite-auth -migrate-sqlite-auth-dry-run
 ```
 
@@ -29,8 +29,8 @@ can mean two different passwords, and picking one silently would hand access to
 whoever holds it. To keep the server-side hash and proceed, opt in explicitly:
 
 ```sh
-AUTH_DB_PATH=/opt/BetterDeskConsole/data/auth.db \
-  betterdesk-server -db /opt/rustdesk/db_v2.sqlite3 \
+AUTH_DB_PATH=/opt/MindCore-DeskConsole/data/auth.db \
+  mindcore-desk-server -db /opt/rustdesk/db_v2.sqlite3 \
   -migrate-sqlite-auth \
   -migrate-sqlite-auth-prefer-target-credentials
 ```
@@ -42,8 +42,8 @@ If it completes without conflicts, run the migration with a durable backup
 directory:
 
 ```sh
-AUTH_DB_PATH=/opt/BetterDeskConsole/data/auth.db \
-  betterdesk-server -db /opt/rustdesk/db_v2.sqlite3 \
+AUTH_DB_PATH=/opt/MindCore-DeskConsole/data/auth.db \
+  mindcore-desk-server -db /opt/rustdesk/db_v2.sqlite3 \
   -migrate-sqlite-auth \
   -migrate-sqlite-auth-backup-dir /opt/rustdesk/backups
 ```
@@ -79,15 +79,15 @@ period has elapsed.
 
 ## Verify and rollback
 
-Start BetterDesk and confirm login, MFA, device groups, folders and the
-RustDesk address book. The migration marker makes both the Go server and Node
+Start MindCore-Desk and confirm login, MFA, device groups, folders and the
+MindCore-Desk address book. The migration marker makes both the Go server and Node
 console read panel data from `db_v2.sqlite3`.
 
 If service verification fails before new data is written, stop services and
 restore the reported target snapshot:
 
 ```sh
-betterdesk-server -db /opt/rustdesk/db_v2.sqlite3 \
+mindcore-desk-server -db /opt/rustdesk/db_v2.sqlite3 \
   -rollback-sqlite-auth /opt/rustdesk/backups/db_v2.sqlite3.pre-auth-consolidation-YYYYMMDDTHHMMSSZ
 ```
 

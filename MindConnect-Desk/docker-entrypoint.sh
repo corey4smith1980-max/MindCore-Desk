@@ -1,5 +1,5 @@
 #!/bin/sh
-# Docker Entrypoint for BetterDesk Console (Node.js)
+# Docker Entrypoint for MindCore-Desk Console (Node.js)
 # ---------------------------------------------------
 # The Node.js application handles all database initialization,
 # migration, and admin user creation automatically on startup.
@@ -7,8 +7,8 @@
 set -e
 
 echo "========================================"
-echo "  BetterDesk Console - Container Startup"
-echo "  Version: ${BETTERDESK_IMAGE_VERSION:-3.5.272} (Node.js)"
+echo "  MindCore-Desk Console - Container Startup"
+echo "  Version: ${MINDCORE_DESK_IMAGE_VERSION:-3.5.272} (Node.js)"
 echo "========================================"
 
 # Public Docker examples use ADMIN_*; the Node.js console seeds from DEFAULT_ADMIN_*.
@@ -24,7 +24,7 @@ echo ""
 echo "Configuration:"
 echo "  NODE_ENV:        ${NODE_ENV:-production}"
 echo "  PORT:            ${PORT:-5000}"
-echo "  SERVER_BACKEND:  ${SERVER_BACKEND:-betterdesk}"
+echo "  SERVER_BACKEND:  ${SERVER_BACKEND:-mindcore-desk}"
 echo "  DB_TYPE:         ${DB_TYPE:-sqlite}"
 echo "  RUSTDESK_PATH:   ${RUSTDESK_PATH:-/opt/rustdesk}"
 echo "  DATA_DIR:        ${DATA_DIR:-/app/data}"
@@ -72,15 +72,15 @@ if [ "${DB_TYPE:-sqlite}" = "sqlite" ]; then
     fi
 fi
 
-# Wait for BetterDesk server (hbbs) to be available if using betterdesk backend
-if [ "${SERVER_BACKEND}" = "betterdesk" ] && [ -n "${HBBS_API_URL}" ]; then
-    echo "Waiting for BetterDesk server..."
+# Wait for MindCore-Desk server (hbbs) to be available if using mindcore-desk backend
+if [ "${SERVER_BACKEND}" = "mindcore-desk" ] && [ -n "${HBBS_API_URL}" ]; then
+    echo "Waiting for MindCore-Desk server..."
     RETRIES=0
     MAX_RETRIES=30
     while [ "$RETRIES" -lt "$MAX_RETRIES" ]; do
         if curl -sf "${HBBS_API_URL}/health" >/dev/null 2>&1 || \
-           curl -sf "${BETTERDESK_API_URL:-${HBBS_API_URL}}" >/dev/null 2>&1; then
-            echo "  BetterDesk server is ready"
+           curl -sf "${MINDCORE_DESK_API_URL:-${HBBS_API_URL}}" >/dev/null 2>&1; then
+            echo "  MindCore-Desk server is ready"
             break
         fi
         RETRIES=$((RETRIES + 1))
@@ -88,7 +88,7 @@ if [ "${SERVER_BACKEND}" = "betterdesk" ] && [ -n "${HBBS_API_URL}" ]; then
         sleep 2
     done
     if [ "$RETRIES" -ge "$MAX_RETRIES" ]; then
-        echo "  WARNING: BetterDesk server not reachable after ${MAX_RETRIES} attempts"
+        echo "  WARNING: MindCore-Desk server not reachable after ${MAX_RETRIES} attempts"
         echo "  Starting console anyway (some features may be unavailable)..."
     fi
 fi
@@ -117,7 +117,7 @@ if [ "${DB_TYPE}" = "postgresql" ] && [ -n "${DATABASE_URL}" ]; then
 fi
 
 echo ""
-echo "Starting BetterDesk Console..."
+echo "Starting MindCore-Desk Console..."
 echo "  Web Interface: http://localhost:${PORT:-5000}"
 echo "  Client API:    port ${API_PORT:-21121}"
 echo ""

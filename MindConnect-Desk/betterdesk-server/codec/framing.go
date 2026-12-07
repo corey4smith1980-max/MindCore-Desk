@@ -1,6 +1,6 @@
-// Package codec provides wire protocol encoding/decoding for the BetterDesk server.
+// Package codec provides wire protocol encoding/decoding for the MindCore-Desk server.
 //
-// RustDesk wire protocol framing (hbb_common::bytes_codec::BytesCodec):
+// MindCore-Desk wire protocol framing (hbb_common::bytes_codec::BytesCodec):
 //   - TCP: variable-length header (1-4 bytes) + protobuf payload
 //     Header encoding: bottom 2 bits of byte[0] = (header_length - 1)
 //     Remaining bits (little-endian uint >> 2) = payload length
@@ -15,13 +15,13 @@ import (
 	"net"
 	"time"
 
-	pb "github.com/unitronix/betterdesk-server/proto"
+	pb "github.com/unitronix/mindcore-desk-server/proto"
 	"google.golang.org/protobuf/proto"
 )
 
 const (
 	// MaxFrameSize is the maximum allowed frame size for rendezvous/control
-	// messages (64 KB). RustDesk control messages are typically small.
+	// messages (64 KB). MindCore-Desk control messages are typically small.
 	MaxFrameSize = 64 * 1024
 
 	// MaxPeerFrameSize is the maximum BytesCodec payload for peer relay data
@@ -30,11 +30,11 @@ const (
 	MaxPeerFrameSize = 16 * 1024 * 1024
 
 	// HeaderSize is the size of the legacy TCP frame header (2 bytes).
-	// Used only by internal framed communication, not RustDesk protocol.
+	// Used only by internal framed communication, not MindCore-Desk protocol.
 	HeaderSize = 2
 )
 
-// ---- RustDesk Variable-Length Frame Codec ----
+// ---- MindCore-Desk Variable-Length Frame Codec ----
 // hbb_common/src/bytes_codec.rs uses a variable-length header:
 //   bottom 2 bits of byte[0] = (header_length - 1)
 //   remaining bits (LE uint, shifted right by 2) = payload length
@@ -109,7 +109,7 @@ func readHeader(conn net.Conn) (headerLen int, payloadLen int, err error) {
 }
 
 // ReadRawProto reads a variable-length-framed protobuf message from a TCP connection.
-// This matches RustDesk's hbb_common::bytes_codec::BytesCodec format.
+// This matches MindCore-Desk's hbb_common::bytes_codec::BytesCodec format.
 func ReadRawProto(conn net.Conn, timeout time.Duration) (*pb.RendezvousMessage, error) {
 	if timeout > 0 {
 		if err := conn.SetReadDeadline(time.Now().Add(timeout)); err != nil {
@@ -143,7 +143,7 @@ func ReadRawProto(conn net.Conn, timeout time.Duration) (*pb.RendezvousMessage, 
 }
 
 // WriteRawProto writes a variable-length-framed protobuf message to a TCP connection.
-// This matches RustDesk's hbb_common::bytes_codec::BytesCodec format.
+// This matches MindCore-Desk's hbb_common::bytes_codec::BytesCodec format.
 func WriteRawProto(conn net.Conn, msg *pb.RendezvousMessage) error {
 	data, err := proto.Marshal(msg)
 	if err != nil {
@@ -213,13 +213,13 @@ func ReadRawBytesMax(conn net.Conn, timeout time.Duration, maxLen int) ([]byte, 
 	return payload, nil
 }
 
-// WriteFrame writes a framed protobuf message using RustDesk variable-length codec.
+// WriteFrame writes a framed protobuf message using MindCore-Desk variable-length codec.
 // Alias for WriteRawProto for backward compatibility in tests.
 func WriteFrame(conn net.Conn, msg *pb.RendezvousMessage) error {
 	return WriteRawProto(conn, msg)
 }
 
-// ReadFrame reads a framed protobuf message using RustDesk variable-length codec.
+// ReadFrame reads a framed protobuf message using MindCore-Desk variable-length codec.
 // Alias for ReadRawProto for backward compatibility in tests.
 func ReadFrame(conn net.Conn, timeout time.Duration) (*pb.RendezvousMessage, error) {
 	return ReadRawProto(conn, timeout)

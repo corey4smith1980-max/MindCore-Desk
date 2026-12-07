@@ -63,7 +63,7 @@ const ENUM_VALUES = new Map([
     ['DB_TYPE', new Set(['sqlite', 'postgres', 'postgresql'])],
     ['NODE_ENV', new Set(['development', 'test', 'production'])],
     ['LOG_LEVEL', new Set(['error', 'warn', 'info', 'debug'])],
-    ['SERVER_BACKEND', new Set(['betterdesk', 'rustdesk'])],
+    ['SERVER_BACKEND', new Set(['mindcore-desk', 'rustdesk'])],
     ['RUSTDESK_API_TLS', new Set(['auto', 'true', 'false'])],
     ['UPDATE_GITHUB_BRANCH', new Set(['main', 'dev'])],
     ['CDAP_TLS', new Set(['Y', 'N', 'y', 'n', 'true', 'false', '1', '0'])],
@@ -71,9 +71,9 @@ const ENUM_VALUES = new Map([
 
 const SECRET_KEY_RE = /(PASSWORD|PASS|SECRET|TOKEN|API_KEY|PRIVATE_KEY|DATABASE_URL)/i;
 const SERVICE_NAMES = {
-    linux: ['betterdesk-server', 'betterdesk-console'],
-    win32: ['BetterDeskServer', 'BetterDeskConsole'],
-    docker: ['betterdesk', 'betterdesk-server', 'betterdesk-console'],
+    linux: ['mindcore-desk-server', 'mindcore-desk-console'],
+    win32: ['MindCore-DeskServer', 'MindCore-DeskConsole'],
+    docker: ['mindcore-desk', 'mindcore-desk-server', 'mindcore-desk-console'],
 };
 
 function isWindows() {
@@ -164,13 +164,13 @@ function parseEnvKeys(examplePath) {
 
 function resolvePaths(options = {}) {
     const consolePath = options.consolePath
-        || process.env.BETTERDESK_CONSOLE_PATH
+        || process.env.MINDCORE_DESK_CONSOLE_PATH
         || path.resolve(__dirname, '..');
     const serverPath = options.serverPath
-        || process.env.BETTERDESK_PATH
+        || process.env.MINDCORE_DESK_PATH
         || process.env.RUSTDESK_DIR
         || process.env.RUSTDESK_PATH
-        || (isWindows() ? 'C:\\BetterDesk' : '/opt/betterdesk');
+        || (isWindows() ? 'C:\\MindCore-Desk' : '/opt/mindcore-desk');
     const dataPath = options.dataPath
         || process.env.DATA_DIR
         || path.join(consolePath, 'data');
@@ -222,7 +222,7 @@ function validateEnvValue(key, value, options = {}) {
             '/etc/letsencrypt',
         ];
         if (!allowedRoots.some((root) => isPathWithin(raw, root))) {
-            throw new Error(`Path is outside BetterDesk roots for ${key}`);
+            throw new Error(`Path is outside MindCore-Desk roots for ${key}`);
         }
     }
     if (PORT_KEYS.has(key)) {

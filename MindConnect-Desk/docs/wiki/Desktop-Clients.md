@@ -1,11 +1,11 @@
 # Desktop Clients
 
-BetterDesk provides two Tauri v2 desktop applications and a headless Go agent for different use cases.
+MindCore-Desk provides two Tauri v2 desktop applications and a headless Go agent for different use cases.
 
 > [!WARNING]
 > **The MGMT Client and Agent Client are in early alpha (v1.0.0-alpha) and are NOT production-ready.**
 > They are under active development, may contain bugs, incomplete features, and breaking changes between versions.
-> **Do not deploy these clients in production environments.** For production use, rely on the **Web Console** (Node.js) for administration and the **standard RustDesk client** for remote desktop connections. See the [[Alpha Software Notice]] page for full details.
+> **Do not deploy these clients in production environments.** For production use, rely on the **Web Console** (Node.js) for administration and the **standard MindCore-Desk client** for remote desktop connections. See the [[Alpha Software Notice]] page for full details.
 
 | Component | Status | Production Use |
 |-----------|--------|----------------|
@@ -18,11 +18,11 @@ BetterDesk provides two Tauri v2 desktop applications and a headless Go agent fo
 
 ---
 
-## BetterDesk Support Agent
+## MindCore-Desk Support Agent
 
 **Purpose:** Lightweight inbound-only end-user agent for remote support. Operators connect via **Web Remote (CDAP)** in the console — the Support Agent never initiates connections to other peers.
 
-**Technology:** Single Go binary with **Wails** UI by default (Fyne UI optional via `BETTERDESK_SUPPORT_FYNEUI=1`), embedding the `betterdesk-agent` CDAP engine.
+**Technology:** Single Go binary with **Wails** UI by default (Fyne UI optional via `MINDCORE_DESK_SUPPORT_FYNEUI=1`), embedding the `mindcore-desk-agent` CDAP engine.
 
 ### Features
 
@@ -34,23 +34,23 @@ BetterDesk provides two Tauri v2 desktop applications and a headless Go agent fo
 | **Chat** | Operator ↔ end-user chat in Web Remote |
 | **Remote audio** | CDAP audio stream in unified `/remote` viewer |
 | **Lock / restart** | Operator toolbar actions relayed to the agent |
-| **Branding** | Appearance from Client Branding at runtime; installers from BetterDesk-Client |
+| **Branding** | Appearance from Client Branding at runtime; installers from MindCore-Desk-Client |
 | **Enrollment** | Per-device register; unique `device_token` after approval (managed mode) |
 | **Artifacts** | Windows portable `.exe` / `.msi`; Linux portable, AppImage, `.deb`, `.rpm` |
 
 ### Build & deploy
 
-1. Console → **BetterDesk Agents** → **Import latest release** (or BetterDesk-Client GitHub releases)
+1. Console → **MindCore-Desk Agents** → **Import latest release** (or MindCore-Desk-Client GitHub releases)
 2. Set branding, server host, optional unattended
 3. Wait for platform builds (toolchain status shown in the editor)
 4. Share the public hub link `/d/:slug`
 5. After panel updates that change agent source, bundles are requeued automatically
 
-See also [`betterdesk-support-agent/README.md`](../../betterdesk-support-agent/README.md).
+See also [`mindcore-desk-support-agent/README.md`](../../mindcore-desk-support-agent/README.md).
 
 ---
 
-## BetterDesk MGMT Client
+## MindCore-Desk MGMT Client
 
 > ⚠️ **Alpha — not production-ready.** See [[Alpha Software Notice]] for known limitations.
 
@@ -79,15 +79,15 @@ See also [`betterdesk-support-agent/README.md`](../../betterdesk-support-agent/R
 
 ### Installation
 
-Download from the [Releases](https://github.com/UNITRONIX/BetterDesk/releases) page:
+Download from the [Releases](https://github.com/UNITRONIX/MindCore-Desk/releases) page:
 
-- **Windows (NSIS):** `BetterDesk_MGMT_1.0.0_x64-setup.exe`
-- **Windows (MSI):** `BetterDesk_MGMT_1.0.0_x64_en-US.msi`
+- **Windows (NSIS):** `MindCore-Desk_MGMT_1.0.0_x64-setup.exe`
+- **Windows (MSI):** `MindCore-Desk_MGMT_1.0.0_x64_en-US.msi`
 
 ### Building from Source
 
 ```bash
-cd betterdesk-mgmt
+cd mindcore-desk-mgmt
 npm install
 cd src-tauri
 cargo tauri build
@@ -97,14 +97,14 @@ cargo tauri build
 
 ### Configuration
 
-On first launch, enter your BetterDesk server address. The client connects to:
+On first launch, enter your MindCore-Desk server address. The client connects to:
 - **Port 5000** — Web console (for operator login)
 - **Port 21114** — Go server API (for device management)
 - **Port 21117** — Relay server (for remote sessions)
 
 ---
 
-## BetterDesk Agent Client
+## MindCore-Desk Agent Client
 
 > ⚠️ **Alpha — not production-ready.** See [[Alpha Software Notice]] for known limitations.
 
@@ -129,14 +129,14 @@ On first launch, enter your BetterDesk server address. The client connects to:
 
 ### Installation
 
-Download from the [Releases](https://github.com/UNITRONIX/BetterDesk/releases) page:
+Download from the [Releases](https://github.com/UNITRONIX/MindCore-Desk/releases) page:
 
-- **Windows (NSIS):** `BetterDesk_Agent_1.0.0_x64-setup.exe`
+- **Windows (NSIS):** `MindCore-Desk_Agent_1.0.0_x64-setup.exe`
 
 ### Setup Flow
 
 1. Install and launch the agent
-2. Enter your BetterDesk server address
+2. Enter your MindCore-Desk server address
 3. The agent validates:
    - Server availability
    - Protocol compatibility
@@ -149,7 +149,7 @@ Download from the [Releases](https://github.com/UNITRONIX/BetterDesk/releases) p
 ### Building from Source
 
 ```bash
-cd betterdesk-agent-client
+cd mindcore-desk-agent-client
 npm install
 cd src-tauri
 cargo tauri build
@@ -157,7 +157,7 @@ cargo tauri build
 
 ---
 
-## BetterDesk Native Agent (Go)
+## MindCore-Desk Native Agent (Go)
 
 **Purpose:** Headless agent for servers, IoT devices, and headless systems. Implements the CDAP protocol for telemetry, remote commands, and file management.
 
@@ -181,13 +181,13 @@ cargo tauri build
 
 ```bash
 # Linux
-cd betterdesk-agent
-go build -o betterdesk-agent .
+cd mindcore-desk-agent
+go build -o mindcore-desk-agent .
 sudo ./install/install.sh
 
 # Windows
-cd betterdesk-agent
-go build -o betterdesk-agent.exe .
+cd mindcore-desk-agent
+go build -o mindcore-desk-agent.exe .
 .\install\install.ps1
 ```
 
@@ -218,7 +218,7 @@ Create `config.json`:
 ### CLI Flags
 
 ```bash
-betterdesk-agent [flags]
+mindcore-desk-agent [flags]
 
   -server string     WebSocket server URL (overrides config)
   -auth string       Auth method: api_key, device_token, user_password

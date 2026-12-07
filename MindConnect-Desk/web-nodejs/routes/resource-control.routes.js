@@ -8,7 +8,7 @@ const { requireDeviceToken, requireTokenDeviceMatch } = require('../middleware/d
 
 let apiClient;
 try {
-    apiClient = require('../services/betterdeskApi').apiClient;
+    apiClient = require('../services/mindcore-deskApi').apiClient;
 } catch (e) {
     apiClient = null;
 }

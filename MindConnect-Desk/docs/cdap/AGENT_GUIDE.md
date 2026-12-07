@@ -1,21 +1,21 @@
 # Building a CDAP Agent
 
-This guide walks through building a custom CDAP agent that connects to a BetterDesk server.
+This guide walks through building a custom CDAP agent that connects to a MindCore-Desk server.
 
 ## Prerequisites
 
-- BetterDesk server running with CDAP enabled (`--cdap` flag or `CDAP_ENABLED=true`)
+- MindCore-Desk server running with CDAP enabled (`--cdap` flag or `CDAP_ENABLED=true`)
 - API key created via `POST /api/keys` or the web console
 - WebSocket library for your language
 
 ## Quick Start (Go)
 
-The reference agent is at `betterdesk-agent/`. It demonstrates the full lifecycle:
+The reference agent is at `mindcore-desk-agent/`. It demonstrates the full lifecycle:
 
 ```bash
-cd betterdesk-agent
-go build -o betterdesk-agent .
-./betterdesk-agent \
+cd mindcore-desk-agent
+go build -o mindcore-desk-agent .
+./mindcore-desk-agent \
     --server ws://your-server:21122/cdap \
     --auth-method api_key \
     --api-key YOUR_KEY \
@@ -26,15 +26,15 @@ go build -o betterdesk-agent .
 
 ## Quick Start (Python)
 
-Using the BetterDesk Python SDK:
+Using the MindCore-Desk Python SDK:
 
 ```bash
-pip install betterdesk-cdap   # or: pip install -e sdks/python/
+pip install mindcore-desk-cdap   # or: pip install -e sdks/python/
 ```
 
 ```python
 import asyncio
-from betterdesk_cdap import CDAPBridge, Widget
+from mindcore-desk_cdap import CDAPBridge, Widget
 
 class MyAgent(CDAPBridge):
     def __init__(self):
@@ -79,11 +79,11 @@ asyncio.run(MyAgent().run())
 ## Quick Start (Node.js)
 
 ```bash
-npm install betterdesk-cdap   # or: npm install ./sdks/nodejs/
+npm install mindcore-desk-cdap   # or: npm install ./sdks/nodejs/
 ```
 
 ```javascript
-const { CDAPBridge, Widget } = require('betterdesk-cdap');
+const { CDAPBridge, Widget } = require('mindcore-desk-cdap');
 
 const agent = new CDAPBridge({
     serverUrl: 'ws://your-server:21122/cdap',

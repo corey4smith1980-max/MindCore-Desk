@@ -6,7 +6,7 @@ Use this checklist before every tagged release to ensure quality and stability.
 
 ## 1. Go Server
 
-- [ ] **Build**: `cd betterdesk-server && go build -o betterdesk-server .` — exits 0
+- [ ] **Build**: `cd mindcore-desk-server && go build -o mindcore-desk-server .` — exits 0
 - [ ] **Vet**: `go vet ./...` — no warnings
 - [ ] **Tests**: `go test ./...` — all pass
 - [ ] **Cross-compile**: `GOOS=linux GOARCH=amd64`, `GOOS=linux GOARCH=arm64`, `GOOS=windows GOARCH=amd64`
@@ -37,11 +37,11 @@ Use this checklist before every tagged release to ensure quality and stability.
 - [ ] **Windows**: WebView2 runtime present; session connects
 - [ ] **Generator RdClient**: new bundle → 6 platform builds queue on build host with Rust/Tauri toolchain
 
-## 4. BetterDesk Desktop (native Rust + Flutter)
+## 4. MindCore-Desk Desktop (native Rust + Flutter)
 
-- [ ] **Core tests**: `cd betterdesk-desktop && cargo test`
-- [ ] **Flutter tests**: `cd betterdesk-desktop/flutter && flutter test`
-- [ ] **Toolchain check**: `python betterdesk-desktop/build.py check`
+- [ ] **Core tests**: `cd mindcore-desk-desktop && cargo test`
+- [ ] **Flutter tests**: `cd mindcore-desk-desktop/flutter && flutter test`
+- [ ] **Toolchain check**: `python mindcore-desk-desktop/build.py check`
 - [ ] **Windows artifacts**: EXE, portable ZIP and MSI are attached to the release
 - [ ] **Linux artifacts**: `.deb`, `.rpm`, AppImage and `.tar.gz` are attached
 - [ ] **Checksums**: `DESKTOP_CHECKSUMS.sha256` matches every desktop artifact
@@ -51,13 +51,13 @@ Use this checklist before every tagged release to ensure quality and stability.
 - [ ] **Elevation**: machine/security settings fail closed without UAC/polkit confirmation
 - [ ] **Identity**: durable device ID, secure Ed25519 key and rotating session password survive restart
 - [ ] **Remote desktop**: Windows capture, input, clipboard, bounded files, audio negotiation and monitor enumeration are exercised in both directions
-- [ ] **Interop**: BetterDesk Desktop ↔ BetterDesk server ↔ RustDesk peer and CDAP agent
-- [ ] **Stock RustDesk version**: if a newer stock client (or OSS `rustdesk-server`) shipped since the last review, complete [`docs/important/rustdesk-compat-checklist.md`](important/rustdesk-compat-checklist.md) and update [`docs/RDCLIENT_VS_RUSTDESK_AUDIT.md`](RDCLIENT_VS_RUSTDESK_AUDIT.md) / `config/rustdesk-upstream-watch.json`
+- [ ] **Interop**: MindCore-Desk Desktop ↔ MindCore-Desk server ↔ MindCore-Desk peer and CDAP agent
+- [ ] **Stock MindCore-Desk version**: if a newer stock client (or OSS `rustdesk-server`) shipped since the last review, complete [`docs/important/rustdesk-compat-checklist.md`](important/rustdesk-compat-checklist.md) and update [`docs/RDCLIENT_VS_RUSTDESK_AUDIT.md`](RDCLIENT_VS_RUSTDESK_AUDIT.md) / `config/rustdesk-upstream-watch.json`
 - [ ] **Performance**: UI remains responsive during connection, reconnect and transfers
 
-## 5. Desktop Client (Tauri — legacy betterdesk-mgmt)
+## 5. Desktop Client (Tauri — legacy mindcore-desk-mgmt)
 
-- [ ] **Install deps**: `cd betterdesk-mgmt && pnpm install`
+- [ ] **Install deps**: `cd mindcore-desk-mgmt && pnpm install`
 - [ ] **Frontend build**: `pnpm build` — no errors
 - [ ] **Tauri build**: `cargo tauri build` — NSIS + MSI produced
 - [ ] **Installer runs**: installs and launches without crash
@@ -65,14 +65,14 @@ Use this checklist before every tagged release to ensure quality and stability.
 
 ## 5. Agent Client (Tauri)
 
-- [ ] **Install deps**: `cd betterdesk-agent-client && pnpm install`
+- [ ] **Install deps**: `cd mindcore-desk-agent-client && pnpm install`
 - [ ] **Build**: `cargo tauri build` — NSIS produced
 - [ ] **Setup wizard**: 5-step onboarding completes successfully
 - [ ] **Registration**: device appears in server peer list
 
 ## 6. Native Agent (Go)
 
-- [ ] **Build**: `cd betterdesk-agent && go build -o betterdesk-agent .`
+- [ ] **Build**: `cd mindcore-desk-agent && go build -o mindcore-desk-agent .`
 - [ ] **Connection**: connects to CDAP gateway, manifests registers
 - [ ] **Heartbeat**: metrics flow (CPU / Memory / Disk)
 
@@ -87,20 +87,20 @@ Use this checklist before every tagged release to ensure quality and stability.
 
 ## 8. Installer Scripts
 
-- [ ] **Linux fresh**: `sudo ./betterdesk.sh --auto` on clean Ubuntu/Debian
-- [ ] **Linux update**: `sudo ./betterdesk.sh` option 2 preserves DB + config
+- [ ] **Linux fresh**: `sudo ./mindcore-desk.sh --auto` on clean Ubuntu/Debian
+- [ ] **Linux update**: `sudo ./mindcore-desk.sh` option 2 preserves DB + config
 - [ ] **Linux privilege migration**: run
   `sudo node web-nodejs/scripts/linux-ensure-console-user.js`; verify the
   sudoers file contains only the fixed
-  `/usr/local/libexec/betterdesk/betterdesk-privileged-update.js` broker and
+  `/usr/local/libexec/mindcore-desk/mindcore-desk-privileged-update.js` broker and
   no `ExecStartPre=+...linux-ensure-console-user.js` remains in the console
   unit.
 - [ ] **Linux protected binary**: if the Go server is root-owned, deploy the
   reviewed binary with the documented root-only helper; confirm the panel
   reports a manual step instead of using `sudo` on repository scripts.
-- [ ] **Windows fresh**: `.\betterdesk.ps1 -Auto` on clean Windows Server
-- [ ] **Windows update**: `.\betterdesk.ps1` option 2 preserves DB + config
-- [ ] **Docker script**: `./betterdesk-docker.sh` option 1 installs successfully
+- [ ] **Windows fresh**: `.\mindcore-desk.ps1 -Auto` on clean Windows Server
+- [ ] **Windows update**: `.\mindcore-desk.ps1` option 2 preserves DB + config
+- [ ] **Docker script**: `./mindcore-desk-docker.sh` option 1 installs successfully
 - [ ] **Static CI**: `Installer CI` passes Bash syntax, PowerShell AST and
   Compose validation; `install.sh` is included in version verification.
 - [ ] **Installer unit gate**: `Installer CI` runs the protocol, safe-path,
@@ -114,11 +114,11 @@ Use this checklist before every tagged release to ensure quality and stability.
   on a disposable Windows host with NSSM unavailable, the scheduled-task
   fallback starts and `-Uninstall` / `-u` removes both service/task variants
   while preserving data; use `-Purge` / `--purge` only for explicit cleanup.
-- [ ] **Support Agent lifecycle**: `betterdesk-support-agent -install` is
+- [ ] **Support Agent lifecycle**: `mindcore-desk-support-agent -install` is
   idempotent; `-uninstall` removes autostart and binaries while preserving
   enrollment state, and `-uninstall -purge` removes state only when requested.
-- [ ] **Native uninstall**: `betterdesk.sh --auto --uninstall` and
-  `betterdesk.ps1 -Auto -Uninstall` remove services while preserving data;
+- [ ] **Native uninstall**: `mindcore-desk.sh --auto --uninstall` and
+  `mindcore-desk.ps1 -Auto -Uninstall` remove services while preserving data;
   repeat with `--purge` / `-Purge` only when data removal is intended.
 - [ ] **Docker uninstall**: default `install.sh --uninstall` preserves
   volumes; `--purge` removes them only after an explicit data-loss decision.
@@ -143,7 +143,7 @@ Applies only to merges into **`main`** (stable). Version bump, tag, and GitHub R
 - [ ] **README.md:** reflects current features
 - [ ] **Version parity:** `node scripts/bump-version.js --verify` passes locally (CI enforces on version file changes)
 - [ ] **After merge:** verify CI created tag `v<version>` and GitHub Release
-- [ ] **GHCR image tags:** verify `ghcr.io/unitronix/betterdesk` (official), `betterdesk-server`, and `betterdesk-console` show semver tag (e.g. `3.1.0`) and git ref (`v3.1.0`) after workflow completes
+- [ ] **GHCR image tags:** verify `ghcr.io/unitronix/mindcore-desk` (official), `mindcore-desk-server`, and `mindcore-desk-console` show semver tag (e.g. `3.1.0`) and git ref (`v3.1.0`) after workflow completes
 - [ ] **Sync dev:** merge `main` → `dev` so development continues from the new minor version
 - [ ] **Manual fallback:** Actions → “Build & Publish Docker Images” → Run workflow → leave tag `latest` (publishes `latest` + current `VERSION`) or set tag input `v<version>` if you only need a custom tag. Confirm package tags include both semver and `latest` after a stable release.
 - [ ] **No secrets in diff:** `git diff --cached` has no API keys / passwords

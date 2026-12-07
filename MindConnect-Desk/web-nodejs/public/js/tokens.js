@@ -1,17 +1,17 @@
 /**
- * BetterDesk Console - Device Tokens Management
+ * MindCore-Desk Console - Device Tokens Management
  * Client-side logic for device enrollment token management.
  */
 (function () {
     'use strict';
 
-    const _ = window.BetterDesk?.translations
-        ? (key) => key.split('.').reduce((o, k) => (o && o[k]) || key, window.BetterDesk.translations)
+    const _ = window.MindCore-Desk?.translations
+        ? (key) => key.split('.').reduce((o, k) => (o && o[k]) || key, window.MindCore-Desk.translations)
         : (key) => key;
 
     let allTokens = [];
     let currentFilter = 'all';
-    const csrfToken = window.BetterDesk?.csrfToken || '';
+    const csrfToken = window.MindCore-Desk?.csrfToken || '';
 
     // ── Helpers ──────────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@
     }
 
     function showToast(message, type) {
-        if (window.BetterDesk?.notify) { window.BetterDesk.notify(message, type); return; }
+        if (window.MindCore-Desk?.notify) { window.MindCore-Desk.notify(message, type); return; }
         const container = document.getElementById('toast-container');
         if (!container) return;
         const toast = document.createElement('div');

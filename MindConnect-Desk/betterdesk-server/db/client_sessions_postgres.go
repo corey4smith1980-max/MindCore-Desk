@@ -8,7 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// clientSessionsPostgresDDL creates the RustDesk client session table (#242 / #284).
+// clientSessionsPostgresDDL creates the MindCore-Desk client session table (#242 / #284).
 const clientSessionsPostgresDDL = `CREATE TABLE IF NOT EXISTS client_sessions (
 			id          BIGSERIAL PRIMARY KEY,
 			token_hash  TEXT UNIQUE NOT NULL,
@@ -42,7 +42,7 @@ func (pg *PostgresDB) EnsureClientSessionsSchema() error {
 // ClientSession.CreatedAt (string). Raw created_at fails with OID 1184 (#300).
 const createClientSessionReturning = `id, to_char(created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS')`
 
-// CreateClientSession inserts a new RustDesk client session.
+// CreateClientSession inserts a new MindCore-Desk client session.
 func (pg *PostgresDB) CreateClientSession(sess *ClientSession) error {
 	err := pg.pool.QueryRow(pg.ctx,
 		`INSERT INTO client_sessions
@@ -83,7 +83,7 @@ func (pg *PostgresDB) GetClientSessionByTokenHash(tokenHash string) (*ClientSess
 	return sess, nil
 }
 
-// GetActiveClientSessionByClient returns the newest active session for a RustDesk
+// GetActiveClientSessionByClient returns the newest active session for a MindCore-Desk
 // client id and/or uuid, or nil when none match.
 func (pg *PostgresDB) GetActiveClientSessionByClient(clientID, clientUUID string) (*ClientSession, error) {
 	clientID = strings.TrimSpace(clientID)

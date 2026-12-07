@@ -12,7 +12,7 @@
 - [[Organizations and RBAC|Organizations-and-RBAC]]
 - [[LDAP / Active Directory|LDAP-AD]]
 - [[OIDC SSO|OIDC-SSO]]
-- [[BetterDesk Agents|Client-Generator]]
+- [[MindCore-Desk Agents|Client-Generator]]
 - [[Fleet and Policies|Fleet-and-Policies]]
 - [[Unattended Access and WoL|Unattended-and-WoL]]
 - [[Web Remote Desktop|Web-Remote]]
@@ -40,4 +40,4 @@
 - [[Licensing]]
 
 ---
-*Source: [docs/wiki/](https://github.com/UNITRONIX/BetterDesk/tree/dev/docs/wiki)*
+*Source: [docs/wiki/](https://github.com/UNITRONIX/MindCore-Desk/tree/dev/docs/wiki)*

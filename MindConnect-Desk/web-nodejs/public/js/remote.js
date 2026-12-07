@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console - Remote Desktop Session Manager
+ * MindCore-Desk Console - Remote Desktop Session Manager
  * Multi-tab remote desktop viewer with shared toolbar
  * Supports multiple concurrent RDClient sessions
  */
@@ -23,7 +23,7 @@
     // ---- Transport selection (PR 2.3) ----
     // The unified web client picks the right transport per-device based
     // on `window.__capabilities.transport` (set server-side from the Go
-    // peer record). RustDesk peers go through `RDClient`; OS-agent /
+    // peer record). MindCore-Desk peers go through `RDClient`; OS-agent /
     // CDAP-connected peers use `CDAPSession`, which exposes the same
     // public surface so the rest of the session manager is transport-
     // agnostic.
@@ -125,7 +125,7 @@
     const sessions = new Map(); // deviceId → SessionInfo
     let activeSessionId = null;
     const clipboardHub = window.rdClipboardHub || null;
-    let clipboardBridgeEnabled = window.localStorage.getItem('betterdesk.clipboardBridge') !== '0';
+    let clipboardBridgeEnabled = window.localStorage.getItem('mindcore-desk.clipboardBridge') !== '0';
 
     // File transfer uses the same authenticated sessions as the viewer. Keep
     // this read-only bridge private to the current page so the modal can offer
@@ -149,7 +149,7 @@
 
     const Prefs = window.RemoteViewerPrefs || {};
     const globalViewerPrefs = typeof Prefs.loadRemoteViewerPrefs === 'function'
-        ? Prefs.loadRemoteViewerPrefs(window.BetterDesk?.user?.id)
+        ? Prefs.loadRemoteViewerPrefs(window.MindCore-Desk?.user?.id)
         : { quality: 'Best', scale: 'fit', codec: 'Auto', fpsMode: 'adaptive', adaptiveQuality: true, backgroundFps: 1 };
 
     function cloneViewerPrefs(prefs) {
@@ -167,20 +167,20 @@
     function persistGlobalViewerPrefs(prefs) {
         Object.assign(globalViewerPrefs, prefs);
         if (typeof Prefs.saveRemoteViewerPrefs === 'function') {
-            Prefs.saveRemoteViewerPrefs(window.BetterDesk?.user?.id, globalViewerPrefs);
+            Prefs.saveRemoteViewerPrefs(window.MindCore-Desk?.user?.id, globalViewerPrefs);
         }
     }
 
     function buildClientOpts(session) {
         const prefs = session.viewerPrefs || globalViewerPrefs;
-        const userName = (window.BetterDesk.user && (window.BetterDesk.user.display_name || window.BetterDesk.user.username)) || 'BetterDesk Web';
+        const userName = (window.MindCore-Desk.user && (window.MindCore-Desk.user.display_name || window.MindCore-Desk.user.username)) || 'MindCore-Desk Web';
         const activeFps = typeof Prefs.getActiveFpsForMode === 'function'
             ? Prefs.getActiveFpsForMode(prefs.fpsMode, prefs.quality)
             : 60;
         return {
             deviceId: session.deviceId,
-            serverPubKey: window.BetterDesk.serverPubKey || '',
-            connection: window.BetterDesk.connection || null,
+            serverPubKey: window.MindCore-Desk.serverPubKey || '',
+            connection: window.MindCore-Desk.connection || null,
             myName: userName,
             scaleMode: prefs.scale || 'fit',
             fps: activeFps,
@@ -494,7 +494,7 @@
     // opener; only fall back to navigation when there is no opener (e.g. the
     // page was opened directly via URL).
     function isRdClientDesktop() {
-        if (window.__BETTERDESK_RDCLIENT_DESKTOP__) return true;
+        if (window.__MINDCORE_DESK_RDCLIENT_DESKTOP__) return true;
         return !!(window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === 'function');
     }
 
@@ -508,7 +508,7 @@
                 return;
             }
             // Desktop shell injected flag but IPC not ready — never navigate to /devices.
-            if (window.__BETTERDESK_RDCLIENT_DESKTOP__ && /\/remote\/[^/?#]+/.test(location.pathname)) {
+            if (window.__MINDCORE_DESK_RDCLIENT_DESKTOP__ && /\/remote\/[^/?#]+/.test(location.pathname)) {
                 return;
             }
         }
@@ -1146,7 +1146,7 @@
 
         c.on('diagnostics', (diagnostics) => {
             session.lastDiagnostics = diagnostics;
-            if (window.BetterDesk && window.BetterDesk.debugRelay === true) {
+            if (window.MindCore-Desk && window.MindCore-Desk.debugRelay === true) {
                 console.info('[Remote] Session diagnostics:', diagnostics);
             }
         });
@@ -1165,7 +1165,7 @@
             }
         });
 
-        // Native RustDesk transport: the rdclient emits `peer_info` once the
+        // Native MindCore-Desk transport: the rdclient emits `peer_info` once the
         // login completes. Reveal the monitors dropdown when the peer has more
         // than one display OR supports virtual displays, then rebuild it.
         c.on('peer_info', () => {
@@ -1614,7 +1614,7 @@
         clipboardToggle.checked = clipboardBridgeEnabled;
         clipboardToggle.addEventListener('change', () => {
             clipboardBridgeEnabled = clipboardToggle.checked;
-            window.localStorage.setItem('betterdesk.clipboardBridge', clipboardBridgeEnabled ? '1' : '0');
+            window.localStorage.setItem('mindcore-desk.clipboardBridge', clipboardBridgeEnabled ? '1' : '0');
             clipboardStatus(clipboardBridgeEnabled
                 ? t('remote.clipboard_bridge_on', 'Clipboard bridge enabled')
                 : t('remote.clipboard_bridge_off', 'Clipboard bridge disabled'));
@@ -1939,7 +1939,7 @@
 
         menu.appendChild(listWrap);
 
-        // Virtual displays (RustDesk IDD / Amyuni IDD)
+        // Virtual displays (MindCore-Desk IDD / Amyuni IDD)
         if (vd && vd.supported) {
             const vdWrap = document.createElement('div');
             vdWrap.className = 'monitors-menu-vd';
@@ -2068,7 +2068,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'betterdesk-' + session.deviceId + '-' + Date.now() + '.webm';
+                    a.download = 'mindcore-desk-' + session.deviceId + '-' + Date.now() + '.webm';
                     a.click();
                     URL.revokeObjectURL(url);
                     session.mediaRecorder = null;
@@ -2303,7 +2303,7 @@
     if (typeof window._ === 'undefined') {
         window._ = function (key) {
             const parts = key.split('.');
-            let val = window.BetterDesk?.translations;
+            let val = window.MindCore-Desk?.translations;
             for (const p of parts) {
                 if (!val) return key;
                 val = val[p];
@@ -2321,7 +2321,7 @@
     function attachMobileTouch(session) {
         if (!window.RdClientMobile || !window.RdClientMobile.isMobileRdClient()) return;
         if (typeof RDTouch !== 'function' || !session.client) return;
-        // RDTouch emits RustDesk mouseEvent messages. CDAP and Mesh expose
+        // RDTouch emits MindCore-Desk mouseEvent messages. CDAP and Mesh expose
         // different input contracts, so do not attach it unless this
         // transport explicitly provides the RDClient sendMessage callback.
         if (!session.client.input || typeof session.client.input.sendMessage !== 'function') return;
@@ -2450,10 +2450,10 @@
     function consumePendingViewerSessions() {
         if (isGuestAccessMode()) return [];
         try {
-            const operatorKey = window.BetterDesk && window.BetterDesk.user
-                ? (window.BetterDesk.user.id || window.BetterDesk.user.username || 'current')
+            const operatorKey = window.MindCore-Desk && window.MindCore-Desk.user
+                ? (window.MindCore-Desk.user.id || window.MindCore-Desk.user.username || 'current')
                 : 'current';
-            const key = 'betterdesk.remote.pendingSessions.' +
+            const key = 'mindcore-desk.remote.pendingSessions.' +
                 encodeURIComponent(String(operatorKey));
             const pending = JSON.parse(window.localStorage.getItem(key) || '[]');
             window.localStorage.removeItem(key);
@@ -2503,7 +2503,7 @@
         // Devices page can send {type:'add-session', deviceId, deviceName}
         // to add a new tab here without opening a new browser tab.
         try {
-            const bc = new BroadcastChannel('betterdesk-remote');
+            const bc = new BroadcastChannel('mindcore-desk-remote');
             bc.onmessage = (ev) => {
                 const msg = ev.data;
                 if (!msg || typeof msg !== 'object') return;

@@ -1,5 +1,5 @@
 /**
- * BetterDesk Console — UX 3.6 navigation model.
+ * MindCore-Desk Console — UX 3.6 navigation model.
  *
  * One list feeds the desktop sidebar, the breadcrumb hints, the mobile
  * drawer and the global search (Ctrl+K). The grouping follows the redesign
@@ -239,7 +239,7 @@ function buildNav({ t, allows, can, role, currentPage, currentTab, activateAgent
  *
  * Only pages the current request may open are returned, so the client cannot
  * use the index to learn about a page its role cannot reach. `searchPages` is
- * rendered into the page as `window.BetterDesk.searchPages`.
+ * rendered into the page as `window.MindCore-Desk.searchPages`.
  */
 function buildSearchPages({ t, allows, can, role }) {
     const translate = typeof t === 'function' ? t : (key) => key;

@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * BetterDesk Console — structured console logger with level gating and redaction.
+ * MindCore-Desk Console — structured console logger with level gating and redaction.
  *
  * LOG_LEVEL: error | warn | info | debug (default: warn in production, info otherwise)
  */
@@ -32,7 +32,7 @@ function formatPart(part) {
         })
         .replace(/'([^']{2,64})'/g, (m, inner) => {
             // Heuristic: skip obvious non-usernames (paths, env flags)
-            if (/[/\\.:]|^https?:|^BETTERDESK_|^LDAP\+|^Go server|^PBKDF2|^bcrypt/i.test(inner)) {
+            if (/[/\\.:]|^https?:|^MINDCORE_DESK_|^LDAP\+|^Go server|^PBKDF2|^bcrypt/i.test(inner)) {
                 return m;
             }
             if (/^(admin|operator|viewer|user|role|provider|hash type|empty|invalid)$/i.test(inner)) {

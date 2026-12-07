@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/unitronix/betterdesk-server/auth"
-	"github.com/unitronix/betterdesk-server/db"
+	"github.com/unitronix/mindcore-desk-server/auth"
+	"github.com/unitronix/mindcore-desk-server/db"
 )
 
 // TestPanelCatalogIsComplete proves the catalog Go serves is usable on its own:
@@ -56,7 +56,7 @@ func TestPanelCatalogIsComplete(t *testing.T) {
 	}
 
 	// The catalog must not grant the pro role any device permission: that role
-	// exists for RustDesk PRO activation only.
+	// exists for MindCore-Desk PRO activation only.
 	if perms := roleDefaults()[auth.RolePro]; len(perms) != 0 {
 		t.Errorf("pro role should have no permissions, got %v", perms)
 	}
