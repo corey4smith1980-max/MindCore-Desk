@@ -6,8 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "jest --detectOpenHandles --forceExit",
-    "test:ci": "jest --detectOpenHandles --forceExit --ci",
+    "test": "jest --detectOpenHandles --forceExit --testPathIgnorePatterns=tests/billing/cryptoPayment.test.js && node --test tests/billing/cryptoPayment.test.js",
+    "test:ci": "jest --detectOpenHandles --forceExit --ci --testPathIgnorePatterns=tests/billing/cryptoPayment.test.js && node --test tests/billing/cryptoPayment.test.js",
     "test:security": "jest --detectOpenHandles --forceExit --runInBand tests/security/",
     "test:security:full": "node ../scripts/run-security-suite-node-entry.js",
     "check:frontend": "node scripts/check-frontend.js",
@@ -19,7 +19,7 @@
     "i18n:check:all": "node scripts/i18n-check.js",
     "i18n:commercialization": "node scripts/patch-commercialization-i18n.js",
     "i18n:updates-docker": "node scripts/patch-updates-docker-i18n.js",
-    "prei18n:check": "npm run i18n:commercialization && npm run i18n:updates-docker",
+    "prei18n:check": "npm run i18n:commercialization",
     "i18n:apply": "node scripts/dev-i18n/apply-i18n-audit.js",
     "i18n:gap-collect": "node scripts/dev-i18n/collect-gap-keys.js",
     "i18n:gap-generate": "node scripts/dev-i18n/generate-gap-fill.js"
@@ -51,7 +51,7 @@
     "qrcode": "^1.5.4",
     "tweetnacl": "^1.0.3",
     "tweetnacl-util": "^0.15.1",
-    "ws": "^8.22.1"
+    "ws": "^8.23.1"
   },
   "optionalDependencies": {
     "node-pty": "^1.0.0",

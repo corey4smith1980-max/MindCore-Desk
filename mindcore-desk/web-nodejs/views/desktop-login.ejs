@@ -162,7 +162,7 @@
     <% } %>
 
     <script nonce="<%= cspNonce %>">
-        window.MindCoreDesk = window.MindCore-Desk = {
+        window.MindCoreDesk = {
             csrfToken: '<%= csrfToken || "" %>',
             lang: '<%= lang || "en" %>',
             availableLanguages: <%- bdJson(availableLanguageList || []) %>,
